@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DOMAINITEM_H
 #define DOMAINITEM_H
 
+#include <QSharedPointer>
+#include <QString>
+#include "ilwis.h"          // iUNDEF, IlwisTypes
 
 namespace Ilwis {
 class ItemRange;

@@ -14,22 +14,33 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <algorithm>
+#include <unordered_map>
+#include <utility>
+#include <vector>
+#include "ilwistypes.h"
+#include "errmessages.h"
+#include "ilwis.h"
+#include "datadefinition.h"
+#include "identity.h"
+#include "containerstatistics.h"
+#include "box.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "kernelmessages.h"
+#include "pixeliterator.h"
+#include "mastercatalog.h"
+#include "operationhelpergrid.h"
 #include "columndefinition.h"
-#include "basetable.h"
-#include "flattable.h"
 #include "domainitem.h"
 #include "itemdomain.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
+#include "record.h"
+#include "catalog/resource.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "tranquilizer.h"
 #include "zonalstatistics.h"
-#include <unordered_map>
 
 using namespace Ilwis;
 using namespace RasterOperations;

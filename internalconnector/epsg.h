@@ -16,6 +16,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #ifndef EPSG_H
 #define EPSG_H
+
+#include <QString>
+#include "ilwis.h"     // sUNDEF
 namespace Ilwis
 {
 

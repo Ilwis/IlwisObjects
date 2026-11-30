@@ -17,6 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef VERSIONEDSERIALIZER_H
 #define VERSIONEDSERIALIZER_H
 
+#include <QDataStream>
+#include <QString>
+#include <cstddef>
+#include <vector>
+#include "connectorinterface.h"
+#include "ilwistypes.h"
+
 namespace Ilwis {
 class DataDefinition;
 
@@ -38,7 +45,7 @@ public:
     bool dataIsLoaded() const ;
     bool store(IlwisObject *obj, const IOOptions& options = IOOptions() );
     virtual bool storeData(IlwisObject *obj, const IOOptions& options = IOOptions() ) { return true;} // not mandatory to implement this, so empty is ok
-    virtual quint32 loadGridBlock(IlwisObject *data, quint32 block, QByteArray &blockdata, const RawConverter& converter, const IOOptions &) { return 0;}
+    virtual quint32 loadGridBlock(IlwisObject *data, quint32 block, std::vector<std::byte> &blockdata, const RawConverter& converter, const IOOptions &) { return 0;}
     void connector(StreamConnector *streamconnector);
     qint64 beginDataSection() const;
 

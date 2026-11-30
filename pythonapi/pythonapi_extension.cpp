@@ -1,52 +1,31 @@
-#include "../../core/kernel.h"
-
-#include "pythonapi_extension.h"
-#include "pythonapi_qissuelogger.h"
-#include "pythonapi_error.h"
-
-#include <QtCore/QCoreApplication>
 #include <QString>
-#include <QSettings>
-#include <QFileInfo>
-#include <iostream>
-#include <QProcessEnvironment>
-#include <QDir>
+#include <string>
+#include "../../core/kernel.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "pythonapi_extension.h"
 
 
 namespace pythonapi {
 
-    static QIssueLogger* logger;
-    static QMetaObject::Connection connection;
-    static QCoreApplication* app = 0;
-    static bool cleanupIlwisContext = false;
-
+    // Under Qt this created a QCoreApplication when there was none (the module loaded by a plain
+    // Python) and only then initialized ILWIS; inside an ILWIS host the kernel already existed.
+    // The QtWrapper has no application object; initIlwis does nothing when the context already
+    // exists, so it is simply called.
     std::string _initIlwisObjects(const char * ilwisDir){
-        int argc = 0;
-        char * argv[1] = {};
-        std::string ret = "";
-
-        app = QCoreApplication::instance();
-        if (!app){
-            cleanupIlwisContext = false; // hmm dunno if you have to cleaunup this ( on linux crashes). I think the app deletes itself after the process has ended
-            app = new QCoreApplication(argc, argv);
-            ret = Ilwis::initIlwis(Ilwis::rmCOMMANDLINE|Ilwis::rmNOUI, ilwisDir);
-        }
-        pythonapi::logger = new pythonapi::QIssueLogger();
-        pythonapi::connection = QObject::connect(Ilwis::kernel()->issues().data(),&Ilwis::IssueLogger::updateIssues,pythonapi::logger,&QIssueLogger::ilwiserrormessage);
-        return ret;
+        return Ilwis::initIlwis(Ilwis::rmCOMMANDLINE|Ilwis::rmNOUI, ilwisDir);
     }
 
     void _exitIlwisObjects() {
-        if (cleanupIlwisContext && app)
-            delete app;
     }
 
+    // Under Qt these (dis)connected IssueLogger::updateIssues to a QObject that passed each issue
+    // to pythonapi::log(), which does nothing (its body is commented out). The QtWrapper has no
+    // signals, so they are kept as no-ops for the Python API.
     void disconnectIssueLogger(){
-        QObject::disconnect(pythonapi::connection);
     }
 
     void connectIssueLogger(){
-        pythonapi::connection = QObject::connect(Ilwis::kernel()->issues().data(),&Ilwis::IssueLogger::updateIssues,pythonapi::logger,&QIssueLogger::ilwiserrormessage);
     }
 
     std::string _ilwistype2string(const quint64 &type)

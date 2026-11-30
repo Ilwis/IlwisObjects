@@ -14,14 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QVariant>
+#include <algorithm>
 #include <functional>
-#include <future>
-#include <QThread>
-#include <QCoreApplication>
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "box.h"
+#include "ilwis.h"
+#include "datadefinition.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operation.h"
+#include "operationExpression.h"
+#include "operationhelpergrid.h"
+#include "pixeliterator.h"
+#include "kernelmessages.h"
+#include "operationhelper.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "numericoperation.h"
 #include "binarymathraster.h"
 

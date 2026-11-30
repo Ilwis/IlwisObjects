@@ -17,33 +17,34 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TRANQUILIZER_H
 #define TRANQUILIZER_H
 
-#include <QObject>
+#include <QString>
+#include <chrono>
 #include <memory>
+#include <mutex>
+#include "kernel_global.h"
 #include "locker.h"
 #include "iooptions.h"
 
 namespace Ilwis {
 
-class KERNELSHARED_EXPORT TranquilizerWorker : public QObject {
-    Q_OBJECT
+class KERNELSHARED_EXPORT TranquilizerWorker  {
 
 public:
     TranquilizerWorker();
-public slots:
+
 
     void updateTranquilizer(quint64 id, double amount);
     void createTranquilizer(quint64 id, const QString &title, const QString &description, double start, double end);
     void removeTranquilizer(quint64 id);
-signals:
     void sendUpdateTranquilizer(quint64 id, double amount);
     void sendCreateTranquilizer(quint64 id,const QString &title, const QString &description, double start, double end);
     void sendRemoveTranquilizer(quint64 id);
     //void sendtranquilizersChanged();
 };
 
-class KERNELSHARED_EXPORT Tranquilizer : public QObject{
+class KERNELSHARED_EXPORT Tranquilizer {
 public:
-    explicit Tranquilizer(QObject *parent = 0);
+    explicit Tranquilizer();
     ~Tranquilizer();
     virtual double current() const = 0;
     virtual void current(double cur) =0;
@@ -60,9 +61,8 @@ public:
 
 class KERNELSHARED_EXPORT BaseTranquilizer : public Tranquilizer
 {
-    Q_OBJECT
 public:
-    explicit BaseTranquilizer(const IOOptions &, QObject *parent = 0);
+    explicit BaseTranquilizer(const IOOptions &);
     ~BaseTranquilizer();
 
     double current() const;
@@ -82,20 +82,18 @@ protected:
     double _current;
     std::mutex _mutex;
     std::unique_ptr<Tranquilizer> _tranquilizer;
-signals:
+
     void updateTranquilizer(quint64 id, double current);
     void removeTranquilizer(quint64 id);
     void tranquilizerCreated(quint64 id, const QString &title, const QString &description, quint64 end);
     
-public slots:
     void stopTranquilizer();
     
 };
 
 class EmptyTranquilizer : public BaseTranquilizer{
-    Q_OBJECT
 public:
-    EmptyTranquilizer(const IOOptions &opt, QObject* parent);
+    EmptyTranquilizer(const IOOptions &opt);
     void prepare(const QString &title, const QString &description, double end, double start=0);
 
     bool update(double step);

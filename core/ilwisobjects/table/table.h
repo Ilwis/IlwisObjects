@@ -17,16 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TABLE_H
 #define TABLE_H
 
-#include <QSqlDatabase>
-#include <unordered_map>
-
-#include "record.h"
+#include <QString>
+#include <QVariant>
+#include <vector>
 #include "kernel_global.h"
-#include "containerstatistics.h"
+#include "ilwis.h"                // sUNDEF
+#include "ilwisdata.h"            // IlwisData
+#include "ilwisobject.h"          // IlwisObject (base class)
+#include "containerstatistics.h"  // NumericStatistics
 
 namespace Ilwis {
 
 class ColumnDefinition;
+class Record;
+class Domain;
+typedef IlwisData<Domain> IDomain;
 
 static const quint32 NEW_RECORD=1e9;
 

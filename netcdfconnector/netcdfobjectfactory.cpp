@@ -14,22 +14,22 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QFileInfo>
+#include <QHash>
+#include <QSqlError>
 #include <QSqlQuery>
 #include <QStringList>
-#include <QSqlError>
-#include <QHash>
-
+#include <QUrlQuery>
+#include "ilwistypes.h"
+#include "errmessages.h"
 #include "kernel.h"
-#include "ilwiscontext.h"
-#include "ilwisdata.h"
 #include "factory.h"
 #include "abstractfactory.h"
 #include "ilwisobjectfactory.h"
 #include "connectorinterface.h"
+#include "kernelmessages.h"
 #include "mastercatalog.h"
 #include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "connectorfactory.h"
 #include "netcdfobjectfactory.h"
 

@@ -1,7 +1,11 @@
 #ifndef PYTHONAPI_CATALOG_H
 #define PYTHONAPI_CATALOG_H
 
+#include <string>
+#include "catalog/catalog.h"
+#include "ilwistypes.h"
 #include "pythonapi_ilwisobject.h"
+#include "pythonapi_object.h"
 /*
 namespace Ilwis {
     class ICatalog;

@@ -14,16 +14,9 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
-#include "kernel.h"
-#include "raster.h"
-#include "columndefinition.h"
-#include "table.h"
-#include "basetable.h"
-#include "flattable.h"
-#include "symboltable.h"
-#include "ilwisoperation.h"
+#include <QString>
+#include "operationExpression.h"
+#include "operation.h"
 #include "unarymath.h"
 
 using namespace Ilwis;

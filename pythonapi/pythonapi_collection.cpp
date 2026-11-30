@@ -1,7 +1,10 @@
-#include "../../core/kernel.h"
-#include "pythonapi_engine.h"
+#include <stdexcept>
+#include <string>
+#include <vector>
+#include "ilwistypes.h"
 #include "pythonapi_collection.h"
 #include "pythonapi_error.h"
+#include "pythonapi_object.h"
 
 using namespace pythonapi;
 

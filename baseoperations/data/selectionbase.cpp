@@ -14,41 +14,39 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QString>
 #include <QRegularExpression>
-#include <functional>
-#include <future>
+#include <QString>
+#include <algorithm>
+#include <map>
 #include <memory>
-#include "geos/geom/PrecisionModel.h"
-#include "geos/algorithm/locate/SimplePointInAreaLocator.h"
+#include <utility>
+#include <vector>
+#include "rastercoverage.h"
+#include "geos/geom/Coordinate.h"
+#include "geos/geom/CoordinateSequence.h"
+#include "geos/geom/GeometryFactory.h"
+#include "geos/geom/LinearRing.h"
 #include "geos/geom/Point.h"
 #include "geos/geom/Polygon.h"
-#ifdef Q_OS_WIN
 #include "geos/geom/PrecisionModel.h"
-#include "geos/geom/Envelope.h"
-#include "geos/geom/Coordinate.h"
-#endif
-#include "geos/geom/CoordinateArraySequence.h"
-#include "geos/geom/GeometryFactory.h"
 #include "coverage.h"
+#include "ilwisinterfaces.h"
+#include "location.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
 #include "table.h"
 #include "featurecoverage.h"
 #include "feature.h"
-#include "raster.h"
-#include "symboltable.h"
 #include "operationExpression.h"
-#include "operationmetadata.h"
 #include "operation.h"
 #include "operationhelper.h"
-#include "operationhelperfeatures.h"
-#include "featureiterator.h"
 #include "geometryhelper.h"
 #include "selectionbase.h"
 
 using namespace Ilwis;
 using namespace BaseOperations;
 
-std::unique_ptr<geos::geom::GeometryFactory> SelectionBase::_geomfactory;
+UPGeomFactory SelectionBase::_geomfactory;
 
 SelectionBase::SelectionBase()
 {
@@ -58,8 +56,9 @@ SelectionBase::SelectionBase()
 SelectionBase::SelectionBase(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
     if (!_geomfactory){
-        geos::geom::PrecisionModel *pm = new geos::geom::PrecisionModel(geos::geom::PrecisionModel::FLOATING);
-        _geomfactory.reset(new geos::geom::GeometryFactory(pm,-1));
+        // GeometryFactory::create copies the precision model
+        const geos::geom::PrecisionModel pm(geos::geom::PrecisionModel::FLOATING);
+        _geomfactory.reset(geos::geom::GeometryFactory::create(&pm, -1).release());
     }
 }
 
@@ -67,29 +66,27 @@ void SelectionBase::ExpressionPart::setEnvelopePolygon(const IRasterCoverage& ra
 {
     double deltax = _envelope.size().xsize() / 10.0;
     double deltay = _envelope.size().ysize() / 10.0;
-    std::vector<geos::geom::Coordinate> *coords = new std::vector<geos::geom::Coordinate>();
+    auto coords = std::make_unique<geos::geom::CoordinateSequence>();
     double x,y = _envelope.min_corner().y;
     for(x = _envelope.min_corner().x; x < _envelope.max_corner().x; x+= deltax){
        Pixel px = raster->georeference()->coord2Pixel(Coordinate(x,y));
-       coords->push_back(geos::geom::Coordinate(px.x, px.y,0));
+       coords->add(geos::geom::Coordinate(px.x, px.y,0));
     }
     for(y = _envelope.min_corner().y; y < _envelope.max_corner().y; y+= deltay){
        Pixel px = raster->georeference()->coord2Pixel(Coordinate(x,y));
-       coords->push_back(geos::geom::Coordinate(px.x, px.y,0));
+       coords->add(geos::geom::Coordinate(px.x, px.y,0));
     }
     for(x = _envelope.max_corner().x; x > _envelope.min_corner().x; x-= deltax){
        Pixel px = raster->georeference()->coord2Pixel(Coordinate(x,y));
-       coords->push_back(geos::geom::Coordinate(px.x, px.y,0));
+       coords->add(geos::geom::Coordinate(px.x, px.y,0));
     }
     for(y = _envelope.max_corner().y; y > _envelope.min_corner().y; y-= deltay){
        Pixel px = raster->georeference()->coord2Pixel(Coordinate(x,y));
-       coords->push_back(geos::geom::Coordinate(px.x, px.y,0));
+       coords->add(geos::geom::Coordinate(px.x, px.y,0));
     }
     Pixel px = raster->georeference()->coord2Pixel(Coordinate(_envelope.min_corner().x,_envelope.min_corner().y));
-    coords->push_back(geos::geom::Coordinate(px.x, px.y,0));
-    geos::geom::CoordinateArraySequence *points = new  geos::geom::CoordinateArraySequence(coords);
-    geos::geom::LinearRing *ring = _geomfactory->createLinearRing(points);
-    _polygon.reset( _geomfactory->createPolygon(ring, 0));
+    coords->add(geos::geom::Coordinate(px.x, px.y,0));
+    _polygon = _geomfactory->createPolygon(_geomfactory->createLinearRing(std::move(coords)));
 }
 
 SelectionBase::ExpressionPart::ExpressionPart(const ICoverage& coverage, const QString& p){
@@ -238,10 +235,8 @@ bool SelectionBase::ExpressionPart::match(const Pixel& location,double pixelValu
         return _box.contains(location);
     }
     if ( _type == ExpressionPart::ptPOLYGON && _polygon.get() != 0)   {
-       geos::geom::Point *pnt = operation->pixel2point(location);
-       bool ok = _polygon->contains(pnt);
-       delete pnt;
-       return ok;
+       std::unique_ptr<geos::geom::Point> pnt = operation->pixel2point(location);
+       return pnt && _polygon->contains(pnt.get());
     }
     if ( _type == ExpressionPart::ptENVELOPE && _envelope.isValid())   {
         return checkForBounds(location);
@@ -267,9 +262,8 @@ bool SelectionBase::ExpressionPart::checkForBounds(const Pixel& location) const{
     if(!_box.contains(location))
         ok = false;
     if ( _polygon){
-        geos::geom::Point *pnt = _geomfactory->createPoint(geos::geom::Coordinate(location.x, location.y));
-        ok = _polygon->contains(pnt);
-        delete pnt;
+        std::unique_ptr<geos::geom::Point> pnt = _geomfactory->createPoint(geos::geom::Coordinate(location.x, location.y));
+        ok = _polygon->contains(pnt.get());
     }
     return ok;
 
@@ -277,13 +271,13 @@ bool SelectionBase::ExpressionPart::checkForBounds(const Pixel& location) const{
 
 //-------------------------------------------
 
-geos::geom::Point *SelectionBase::pixel2point(const Pixel& pix){
+std::unique_ptr<geos::geom::Point> SelectionBase::pixel2point(const Pixel& pix){
     IRasterCoverage raster = _inputObj.as<RasterCoverage>();
     if ( raster.isValid())    {
         Coordinate crd = raster->georeference()->pixel2Coord(pix);
         return _geomfactory->createPoint(crd);
     }
-    return 0;
+    return nullptr;
 }
 
 QVariant SelectionBase::attribute(double pixelValue,int columnIndex){

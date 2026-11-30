@@ -17,8 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef POLYGON2LINE_H
 #define POLYGON2LINE_H
 
+#include "ilwisdata.h"
+#include "ilwisinterfaces.h" // UPGeometry
+#include "operation.h"
+
 
 namespace Ilwis {
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+
 namespace FeatureOperations {
 
 class Polygon2Line : public OperationImplementation

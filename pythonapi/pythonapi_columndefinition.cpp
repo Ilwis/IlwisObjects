@@ -1,18 +1,17 @@
-#include "../../core/kernel.h"
-#include "../../core/ilwisobjects/ilwisobject.h"
+#include <QString>
+#include <cstddef>
+#include <memory>
+#include <string>
 #include "../../core/ilwisobjects/ilwisdata.h"
-#include "../../core/ilwisobjects/domain/domainitem.h"
 #include "../../core/ilwisobjects/domain/domain.h"
-#include "../../core/util/range.h"
 #include "../../core/ilwisobjects/domain/datadefinition.h"
 #include "../../core/ilwisobjects/table/columndefinition.h"
-
 #include "pythonapi_columndefinition.h"
+#include "ilwistypes.h"
 #include "pythonapi_datadefinition.h"
 #include "pythonapi_domain.h"
 #include "pythonapi_range.h"
 #include "pythonapi_error.h"
-#include "pythonapi_extension.h"
 
 using namespace pythonapi;
 

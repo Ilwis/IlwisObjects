@@ -17,11 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef PixelIterator_H
 #define PixelIterator_H
 
+#include <QString>
+#include <QVariant>
+#include <algorithm>
 #include <iterator>
+#include <memory>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwis.h"            // PIXVALUETYPE
+#include "location.h"         // Pixel
+#include "box.h"              // BoundingBox
+#include "rastercoverage.h"   // IRasterCoverage, Grid
 
 namespace geos{
 namespace geom {
-class Geometery;
+class Geometry;
 }
 }
 
@@ -158,6 +168,16 @@ public:
     PixelIterator& operator=(const Pixel &pix){
 			qint64 dIndex = 0;
 			auto xz = pix.z == iUNDEF ? 0 : pix.z;
+			// at the end, x/y/z lie beyond the raster and move() refuses forward moves, so a relative
+			// move gave a wrong block/offset (point2raster crashed writing the pixel): set it directly
+			if (isAtEnd() && _selectionIndex < 0) {
+				_x = pix.x;
+				_y = pix.y;
+				_z = xz;
+				_yChanged = _xChanged = _zChanged = true;
+				initPosition();
+				return *this;
+			}
 			switch (_flow) {
 			case fXYZ:
 				dIndex = (pix.x - _x) + (pix.y - _y) * _box.xlength() + (xz - _z) * _box.xlength() * _box.ylength();

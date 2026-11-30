@@ -16,7 +16,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
 #include <QDataStream>
-#include "kernel.h"
+//#include "kernel.h"
 #include "identity.h"
 
 using namespace Ilwis;

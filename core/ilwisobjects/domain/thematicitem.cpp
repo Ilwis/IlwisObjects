@@ -15,17 +15,11 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-#include <QSharedPointer>
-#include "kernel.h"
-#include "identity.h"
-#include "ilwisdata.h"
-#include "ilwisobject.h"
-#include "domainitem.h"
-#include "itemdomain.h"
+#include <QStringList>
+#include "ilwis.h"            // sUNDEF
+#include "ilwistypes.h"       // itTHEMATICITEM
+#include "identifierrange.h"  // ThematicRange (createRange())
 #include "thematicitem.h"
-#include "itemrange.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
 
 using namespace Ilwis;
 

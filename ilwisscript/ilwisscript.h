@@ -17,7 +17,20 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef EXECUTESCRIPT_H
 #define EXECUTESCRIPT_H
 
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <map>
+#include <memory>
+#include <string>
+#include "ilwisdata.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "mastercatalog.h"
+#include "ilwisobject.h"
+#include "operation.h"
 #include "operationhelper.h"
+#include "symboltable.h"   // Symbol (used in copyObject)
 
 namespace Ilwis {
 class RasterCoverage;

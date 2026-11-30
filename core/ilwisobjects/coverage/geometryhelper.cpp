@@ -14,45 +14,66 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel_global.h"
-#include "ilwis.h"
-#include "geos/geom/CoordinateArraySequence.h"
-#include "geos/geom/Point.h"
+#include <QString>
+#include <vector>
+#include "kernelmessages.h"   // ERROR0, ERROR2, TR, ERR_NOT_COMPATIBLE2
+#include "ilwistypes.h"       // itPOINT, itLINE, itPOLYGON
+#include "csytransform.h"     // CsyTransform, ICoordinateSystem
+#include "geos/geom/Geometry.h"
+#include "geos/geom/CoordinateSequence.h"
 #include "geos/geom/LineString.h"
-#include "geos/geom/LinearRing.h"
 #include "geos/geom/Polygon.h"
-#include "geos/geom/GeometryFactory.h"
-#include "geos/geom/Coordinate.h"
 #include "geos/io/WKTReader.h"
-#ifdef Q_OS_WIN
-#include "geos/io/WKTReader.h"
-#endif
 #include "geos/io/WKTWriter.h"
 #include "geos/io/ParseException.h"
-#include "coverage.h"
-#include "ilwiscoordinate.h"
-#include "location.h"
-#include "geometries.h"
-#include "coordinatesystem.h"
-#include "featurecoverage.h"
-#include "feature.h"
-#include "geos/geom/CoordinateFilter.h"
-#include "csytransform.h"
-
+#include "geos/geom/util/GeometryTransformer.h"
 #include "geometryhelper.h"
 
 
 using namespace Ilwis;
 
+namespace {
+
+// Copies every coordinate sequence of a geometry to an XYZ one (z is NaN where there was none).
+class XYZTransformer : public geos::geom::util::GeometryTransformer
+{
+protected:
+    geos::geom::CoordinateSequence::Ptr transformCoordinates(const geos::geom::CoordinateSequence *coords,
+                                                             const geos::geom::Geometry *) override
+    {
+        auto xyz = std::make_unique<geos::geom::CoordinateSequence>(coords->size(), true, false);
+        geos::geom::Coordinate crd;
+        for (std::size_t i = 0; i < coords->size(); ++i) {
+            coords->getAt(i, crd);  // z NaN for XY, M dropped for XYM
+            xyz->setAt(crd, i);
+        }
+        return xyz;
+    }
+};
+
+} // namespace
+
 QString GeometryHelper::toWKT(const geos::geom::Geometry* geom){
     geos::io::WKTWriter writer;
+    // Geometries are XYZ (toXYZ()); leave out a Z that is NaN everywhere, as GEOS 3.4 wrote 2D WKT.
+    writer.setRemoveEmptyDimensions(true);
     return QString::fromStdString(writer.write(geom));
+}
+
+geos::geom::Geometry* GeometryHelper::toXYZ(geos::geom::Geometry* geom){
+    if (geom == nullptr || geom->hasZ() || geom->isEmpty())
+        return geom;
+    XYZTransformer toXyz;
+    geos::geom::Geometry *xyz = toXyz.transform(geom).release();
+    xyz->setUserData(geom->getUserData());
+    delete geom;
+    return xyz;
 }
 
 geos::geom::Geometry* GeometryHelper::fromWKT(const QString& wkt, const ICoordinateSystem& csy) {
     try{
         geos::io::WKTReader reader;
-        geos::geom::Geometry* geom = reader.read(wkt.toStdString());
+        geos::geom::Geometry* geom = toXYZ(reader.read(wkt.toStdString()).release()); // the caller owns it
         if (geom){
             if ( csy.isValid()){
                 GeometryHelper::setCoordinateSystem(geom, csy.ptr());
@@ -109,24 +130,20 @@ void GeometryHelper::setCoordinateSystem(geos::geom::Geometry* geom, Ilwis::Coor
     geom->setUserData(csy);
 }
 
+// The sequences are new copies, owned by the caller.
 std::vector<geos::geom::CoordinateSequence *> GeometryHelper::geometry2coords(const geos::geom::Geometry *geom){
     std::vector<geos::geom::CoordinateSequence *> result;
     auto type = geom->getGeometryTypeId();
-    if ( type == geos::geom::GEOS_LINESTRING)    {
-        result.push_back(geom->getCoordinates());
-    }else if(type == geos::geom::GEOS_LINEARRING){
-        geos::geom::CoordinateSequence *seq = geom->getCoordinates();
-        result.push_back(seq);
-    }else if ( type == geos::geom::GEOS_POINT){
-        result.push_back(geom->getCoordinates());
+    if ( type == geos::geom::GEOS_LINESTRING || type == geos::geom::GEOS_LINEARRING || type == geos::geom::GEOS_POINT) {
+        result.push_back(geom->getCoordinates().release());
     }else if ( type == geos::geom::GEOS_POLYGON){
         const geos::geom::Polygon *pol = dynamic_cast<const geos::geom::Polygon *>(geom);
         const geos::geom::LineString *exterior = pol->getExteriorRing();
-        result.push_back(exterior->getCoordinates());
+        result.push_back(exterior->getCoordinates().release());
 
-        for(int i=0; i < pol->getNumInteriorRing() ; ++i){
+        for(std::size_t i=0; i < pol->getNumInteriorRing() ; ++i){
             const geos::geom::LineString *inner = pol->getInteriorRingN(i);
-            result.push_back(inner->getCoordinates());
+            result.push_back(inner->getCoordinates().release());
         }
     }else if ( type ==geos::geom::GEOS_MULTILINESTRING ||  type ==geos::geom::GEOS_MULTIPOINT ||  type ==geos::geom::GEOS_MULTIPOLYGON ) {
         int n = (int)geom->getNumGeometries();

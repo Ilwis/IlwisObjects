@@ -19,10 +19,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QList>
 #include <QMap>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
 #include "kernel_global.h"
+#include "ilwistypes.h"     // IlwisTypes
+#include "identity.h"       // Identity (base class)
+#include "symboltable.h"    // SymbolTable() (default argument)
 
 namespace Ilwis {
-    class SymbolTable;
 
     enum OperationType{otUnknown=0,otFunction=1, otCommand=2, otSelection=4};
 

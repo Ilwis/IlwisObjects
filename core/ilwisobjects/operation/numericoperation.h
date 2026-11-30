@@ -17,7 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef NUMERICOPERATION_H
 #define NUMERICOPERATION_H
 
+#include <QSharedPointer>
+#include <QString>
+#include <algorithm>
+#include <cmath>
+#include "kernel_global.h"
+#include "ilwis.h"          // rUNDEF
+#include "operation.h"      // OperationImplementation (base class)
+
 namespace Ilwis {
+class NumericRange;
+typedef QSharedPointer<NumericRange> SPNumericRange;
+
 class KERNELSHARED_EXPORT NumericOperation : public OperationImplementation
 {
 public:

@@ -14,12 +14,12 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
-#include "module.h"
-#include "kernel.h"
-#include "ilwisdata.h"
+#include <QString>
+#include <QVariant>
+#include <set>
+#include "catalog/resource.h"
+#include "mastercatalog.h"      // mastercatalog()
 #include "domain.h"
-#include "mastercatalog.h"
 
 using namespace Ilwis;
 
@@ -114,34 +114,8 @@ IlwisTypes Domain::ilwType(const QString &value) {
 
 IlwisTypes Domain::ilwType(const QVariant &v)
 {
-    QVariant::Type ty = v.type();
-    switch(ty) {
-        case QVariant::Bool:
-            return itUINT8; break;
-        case QVariant::Double:
-            return itDOUBLE; break;
-        case QVariant::Int:
-          return itINT32; break;
-        case QVariant::LongLong:
-        case QVariant::ULongLong:
-            return itINT64; break;
-        case QVariant::UInt:
-            return itUINT32; break;
-        case QVariant::String:
-              return itSTRING; break;
-        case QVariant::Time:
-            return itTIME; break;
-        case QVariant::Date:
-            return itDATE; break;
-        case QVariant::DateTime:
-            return itDATETIME;
-        case QVariant::List:
-            return itCOLLECTION;
-        default:
-            return itUNKNOWN;
+    return v.type();
 
-    }
-    return itUNKNOWN;
 }
 
 

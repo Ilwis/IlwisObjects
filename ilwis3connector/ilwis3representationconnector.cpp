@@ -14,21 +14,27 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QColor>
+#include <QString>
+#include <QVariant>
+#include <fstream>
+#include <map>
+#include <vector>
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "domainitem.h"
+#include "kernelmessages.h"
+#include "publicdatabase.h"
 #include "kernel.h"
-#include "ilwisdata.h"
 #include "connectorinterface.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
 #include "inifile.h"
 #include "ilwis3connector.h"
 #include "representation.h"
 #include "ilwis3representationconnector.h"
 #include "domain.h"
 #include "itemdomain.h"
-#include "interval.h"
 #include "identifierrange.h"
-#include "geos/geom/Coordinate.h"
-#include "rawconverter.h"
 #include "binaryilwis3table.h"
 #include "datadefinition.h"
 #include "colordomain.h"

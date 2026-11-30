@@ -14,12 +14,21 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QString>
 #include <QRegularExpression>
-#include <functional>
-#include <future>
+#include <QString>
+#include <QVariant>
 #include <memory>
+#include <vector>
+#include "featureiterator.h"
+#include "errmessages.h"
+#include "box.h"
 #include "coverage.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "kernel.h"
+#include "catalog/resource.h"
+#include "mastercatalog.h"
 #include "table.h"
 #include "featurecoverage.h"
 #include "feature.h"
@@ -27,9 +36,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "operationExpression.h"
 #include "operationmetadata.h"
 #include "operation.h"
-#include "operationhelper.h"
 #include "operationhelperfeatures.h"
-#include "featureiterator.h"
 #include "geometryhelper.h"
 #include "selectionbase.h"
 #include "selectionfeatures.h"

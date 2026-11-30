@@ -14,8 +14,13 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "ilwisdata.h"
+#include <QString>
+#include <map>
+#include <utility>
+#include <vector>
+#include "kernelmessages.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
 #include "domain.h"
 #include "logicalexpressionparser.h"
 

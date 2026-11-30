@@ -16,7 +16,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QJsonObject>
+#include <QJsonValue>
+#include <memory>
+#include "connectorinterface.h"
 #include "ilwis4connector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
 
 namespace Ilwis {
 	class WorkFlowNode;

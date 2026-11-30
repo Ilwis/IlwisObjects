@@ -14,16 +14,25 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <algorithm>
+#include <vector>
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "ilwisobject.h"
 #include "kernel.h"
 #include "ilwisdata.h"
 #include "domain.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
 #include "commandhandler.h"
 #include "operation.h"
 #include "itemdomain.h"
-#include "itemiterator.h"
 #include "factory.h"
 #include "coverage.h"
 #include "catalog.h"
@@ -71,7 +80,7 @@ bool Ilwis::BaseOperations::CreateFeatureCoverage::execute(ExecutionContext *ctx
 	for (auto fc : _features) {
 		FeatureIterator iterIn1(fc);
 		int offset = _outputFeatures->featureCount();
-		for_each(iterIn1, iterIn1.end(), [&](SPFeatureI feature) {
+		std::for_each(iterIn1, iterIn1.end(), [&](SPFeatureI feature) {
 			_outputFeatures->newFeatureFrom(feature, fc->coordinateSystem());
             auto targetTable = _outputFeatures->attributeTable();
             merger.mergeTableData(fc->attributeTable(), targetTable, offset);

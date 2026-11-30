@@ -17,8 +17,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef UNARYMATHRASTERANDNUMBER_H
 #define UNARYMATHRASTERANDNUMBER_H
 
+#include <QString>
+#include <functional>
+#include "ilwisdata.h"
+#include "catalog/resource.h"
+#include "numericrange.h"
+#include "unarymath.h"
+#include "box.h"
+
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 class NumericRange;
 
 namespace BaseOperations{

@@ -1,4 +1,5 @@
 import unittest
+import localpackage   # must come before "import ilwis"; see there
 import ilwis
 import config
 import numpy as np

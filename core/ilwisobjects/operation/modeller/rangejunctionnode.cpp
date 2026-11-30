@@ -14,21 +14,8 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "symboltable.h"
-#include "geos/geom/Coordinate.h"
-#include "location.h"
-#include "ilwiscoordinate.h"
-#include "box.h"
-#include "operationExpression.h"
-#include "commandhandler.h"
-#include "operationmetadata.h"
-#include "operation.h"
-#include "mastercatalog.h"
-#include "operationhelper.h"
-#include "workflownode.h"
-#include "workflow.h"
+#include <QString>
+#include "ilwis.h"
 #include "rangenode.h"
 #include "rangejunctionnode.h"
 

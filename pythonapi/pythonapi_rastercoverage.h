@@ -1,6 +1,10 @@
 #ifndef PYTHONAPI_RASTERCOVERAGE_H
 #define PYTHONAPI_RASTERCOVERAGE_H
 
+#include <QString>
+#include <QVariant>
+#include <string>
+#include "ilwis.h"
 #include "pythonapi_coverage.h"
 #include "pythonapi_geometry.h"
 #include "pythonapi_pixeliterator.h"

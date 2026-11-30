@@ -17,7 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef BUFFER_H
 #define BUFFER_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class SPFeatureI;
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+
 namespace FeatureOperations {
 class Buffer : public OperationImplementation
 {

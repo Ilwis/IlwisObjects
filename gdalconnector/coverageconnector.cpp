@@ -14,33 +14,24 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QLibrary>
+#include <QFileInfo>
 #include <QString>
-#include <QSqlQuery>
-#include <QSqlError>
-#include <QSqlRecord>
-
+#include <QUrl>
+#include "iooptions.h"
+#include "gdalconnector/gdalconnector.h"
+#include "gdal/ogr_api.h"
+#include "ilwistypes.h"
+#include "gdal/ogr_core.h"
 #include "kernel.h"
+#include "issuelogger.h"
+#include "kernelmessages.h"
+#include "catalog/resource.h"
+#include "ilwisobject.h"
 #include "coverage.h"
-#include "module.h"
-
 #include "projection.h"
-#include "ilwisdata.h"
-#include "numericdomain.h"
-#include "numericrange.h"
-#include "columndefinition.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
 #include "coordinatesystem.h"
-#include "proj4parameters.h"
 #include "conventionalcoordinatesystem.h"
-#include "table.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "gdalproxy.h"
-#include "dataformat.h"
-#include "gdalconnector.h"
 #include "coverageconnector.h"
 
 
@@ -104,7 +95,7 @@ OGRSpatialReferenceH CoverageConnector::createSRS(const ICoordinateSystem& coord
         if ( csy->projection().isValid()){
             QString proj4def = csy->projection()->toProj4();
             OGRSpatialReferenceH srsH = gdal()->newSpatialRef(0);
-            OGRErr errOgr = gdal()->importFromProj4(srsH, proj4def.toLocal8Bit());
+            OGRErr errOgr = gdal()->importFromProj4(srsH, proj4def.toStdString().c_str());
             if ( errOgr != OGRERR_NONE) {
                 return 0;
             }

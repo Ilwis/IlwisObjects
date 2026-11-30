@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef WORKFLOWCONNECTOR_H
 #define WORKFLOWCONNECTOR_H
 
+
+#include <QString>
+#include "ilwisobjectconnector.h"
 namespace Ilwis {
 namespace Internal {
 

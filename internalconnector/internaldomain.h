@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef INTERNALDOMAIN_H
 #define INTERNALDOMAIN_H
 
+
+#include <QString>
+#include "ilwisobjectconnector.h"
 namespace Ilwis {
 namespace Internal {
 

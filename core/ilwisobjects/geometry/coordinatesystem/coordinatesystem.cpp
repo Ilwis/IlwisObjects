@@ -14,17 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QFileInfo>
+#include <QSqlRecord>
 #include <QString>
+#include <QUrl>
 #include <regex>
-
-#include "kernel.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-//#include "domain.h"
-#include "coordinatesystem.h"
-#include "projection.h"
-#include "ellipsoid.h"
-#include "conventionalcoordinatesystem.h"
+#include <string>
+#include "ilwis.h"                          // sUNDEF, rUNDEF
+#include "ilwistypes.h"                     // itCOORDSYSTEM, itCONVENTIONALCOORDSYSTEM, itBOUNDSONLYCSY
+#include "locker.h"
+#include "internaldatabaseconnection.h"
+#include "catalog/resource.h"
+#include "ellipsoid.h"                      // IEllipsoid
+#include "projection.h"                     // Projection, IProjection
+#include "conventionalcoordinatesystem.h"   // IConventionalCoordinateSystem (also coordinatesystem.h)
 
 using namespace Ilwis;
 

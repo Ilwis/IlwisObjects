@@ -17,6 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CTPGEOREFERENCE_H
 #define CTPGEOREFERENCE_H
 
+#include <QString>
+#include <vector>
+#include "kernel_global.h"
+#include "location.h"               // Pixel
+#include "ilwiscoordinate.h"        // Coordinate
+#include "controlpoint.h"           // ControlPoint (members)
+#include "georefimplementation.h"   // GeoRefImplementation (base class)
+
 namespace Ilwis {
 
 
@@ -39,7 +47,7 @@ public:
     static QString typeName();
 	QString grfType() const;
 
-protected slots:
+protected:
     void copyTo(GeoRefImplementation *impl);
 private:
     std::vector<ControlPoint> _controlPoints;

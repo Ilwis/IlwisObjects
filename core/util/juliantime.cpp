@@ -14,13 +14,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QDateTime>
-#include <time.h>
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "domain.h"
-#include "range.h"
-#include "numericrange.h"
+#include <QDataStream>
+#include <QDateTime>        // QDateTime, QDate, QTime
+#include <QStringList>
+#include <cmath>            // floor
+#include <cstdlib>          // abs
+#include <ctime>            // mktime, localtime, gmtime
+#include "kernelmessages.h" // ERROR2, ERR_COULD_NOT_CONVERT_2
+#include "domain.h"         // Domain::ilwType
 #include "juliantime.h"
 
 #define YEARDAYS 365.25
@@ -800,7 +801,7 @@ Duration::Duration(const QString& duration, IlwisTypes tp) {
             v+=c;
         else if ( c == 'Y' || c == 'M'|| c == 'D' || c == 'h' || c == 'm' ||c == 's') {
             double value = v.toDouble();
-            values[QString(c)] += value;
+            values[QString(QChar(c))] += value;   // QChar(char) is explicit
             v = "";
         }
         else if ( c == 'T') {

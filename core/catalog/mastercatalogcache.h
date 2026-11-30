@@ -16,9 +16,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #ifndef MASTERCATALOGCACHE_H
 #define MASTERCATALOGCACHE_H
+#include <QUrl>
 #include <unordered_map>
+#include <vector>
+#include "kernel_global.h"
+#include "resource.h"       // Resource (held by value in _hashes)
+
+class QDataStream;
 
 namespace Ilwis {
+class Time;
 
 class KERNELSHARED_EXPORT MasterCatalogCache
 {

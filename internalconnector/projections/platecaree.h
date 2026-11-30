@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef PLATECAREE_H
 #define PLATECAREE_H
 
+
+#include <QString>
+#include "projectionimplementationinternal.h"
 namespace Ilwis {
 namespace Internal {
 class PlateCaree : public ProjectionImplementationInternal

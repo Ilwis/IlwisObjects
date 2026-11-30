@@ -17,7 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CORNERSGEOREFERENCE_H
 #define CORNERSGEOREFERENCE_H
 
+#include <QString>
 #include "kernel_global.h"
+#include "box.h"                    // Envelope
+#include "simpelgeoreference.h"     // SimpelGeoReference (base class)
 
 namespace Ilwis {
 

@@ -14,19 +14,24 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QVariant>
+#include <vector>
+#include "featureiterator.h"
+#include "errmessages.h"
+#include "rastercoverage.h"
+#include "columndefinition.h"
 #include "coverage.h"
-#include "numericrange.h"
-#include "numericdomain.h"
+#include "ilwistypes.h"
+#include "geos/geom/Coordinate.h"
+#include "ilwiscoordinate.h"
+#include "location.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
+#include "ilwis.h"
 #include "table.h"
-#include "raster.h"
-#include "factory.h"
-#include "abstractfactory.h"
 #include "featurefactory.h"
 #include "featurecoverage.h"
 #include "feature.h"
-#include "featureiterator.h"
 #include "symboltable.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
@@ -62,10 +67,12 @@ bool PointRasterCrossing::execute(ExecutionContext *ctx, SymbolTable &symTable)
         SPFeatureI newFeature = _outputFeatures->newFeatureFrom(infeature);
         auto datarecord = infeature->recordRef();
         newFeature->record(datarecord);
-        const geos::geom::Coordinate *crd = newFeature->geometry()->getCoordinate();
-        if (!crd)
+        // GEOS 3.15: getCoordinate() gives a CoordinateXY
+        const geos::geom::CoordinateXY *crdxy = newFeature->geometry()->getCoordinate();
+        if (!crdxy)
             continue;
-        Coordinate coord =  _doCoordTransform ? _outputFeatures->coordinateSystem()->coord2coord(_inputRaster->coordinateSystem(), *crd) : *crd;
+        const Coordinate crd(crdxy->x, crdxy->y);
+        Coordinate coord =  _doCoordTransform ? _outputFeatures->coordinateSystem()->coord2coord(_inputRaster->coordinateSystem(), crd) : crd;
 
         Pixel pix = _inputRaster->georeference()->coord2Pixel(coord);
         for(int z = 0; z < _inputRaster->size().zsize(); ++z){

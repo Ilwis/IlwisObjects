@@ -14,58 +14,37 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QtPlugin>
-#include <QScopedPointer>
-#include <functional>
+#include <QPluginLoader>
+#include <QString>
+#include <QVariant>
+#include "gdal/gdal.h"
 #include "kernel.h"
-
-#include "kernel.h"
-#include "raster.h"
-#include "geometries.h"
-#include "range.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
-#include "projection.h"
-#include "table.h"
-#include "catalog.h"
-#include "pixeliterator.h"
-#include "gdalproxy.h"
-#include "ilwisobjectconnector.h"
-#include "catalogconnector.h"
+#include "issuelogger.h"
+#include "ilwistypes.h"
+#include "ilwisobject.h"
 #include "dataformat.h"
+#include "connectorfactory.h"
+#include "catalogconnector.h"
+#include "gdalproxy.h"
 #include "gdalconnector.h"
 #include "coordinatesystemconnector.h"
-#include "coverageconnector.h"
-#include "itemrange.h"
-#include "colorrange.h"
-#include "gridcoverageconnector.h"
-#include "featurecoverage.h"
-#include "feature.h"
-#include "gdalfeatureconnector.h"
-#include "gdalfeaturetableconnector.h"
-#include "domainconnector.h"
-#include "abstractfactory.h"
-#include "connectorfactory.h"
 #include "domainconnector.h"
 #include "georefconnector.h"
-#include "abstractfactory.h"
-#include "connectorfactory.h"
-#include "catalogconnectorfactory.h"
-#include "symboltable.h"
-#include "operationExpression.h"
-#include "gdalmodule.h"
-#include "catalogexplorer.h"
-#include "dataformat.h"
-#include "ilwisobjectfactory.h"
+#include "gridcoverageconnector.h"
+#include "gdalfeatureconnector.h"
+#include "gdalfeaturetableconnector.h"
 #include "gdalobjectfactory.h"
-#include "gdalproxy.h"
-#include "dataformat.h"
+#include "module.h"
+#include "gdalmodule.h"
 
 using namespace Ilwis;
 using namespace Gdal;
 
-GdalModule::GdalModule(QObject *parent) :
-    Module(parent, "gdalconnector", "iv40","1.0")
+// Replaces Qt's Q_PLUGIN_METADATA: the plugin loader in core gets the module through this.
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::Gdal::GdalModule, Ilwis::Module)
+
+GdalModule::GdalModule() :
+    Module("gdalconnector", "iv40","1.0")
 {
 }
 
@@ -129,8 +108,6 @@ QString GdalModule::getVersion() const
     return "1.0";
 }
 
-void GdalModule::getOperations(QVector<ICommandInfo *> &) const{
-}
 
 
 

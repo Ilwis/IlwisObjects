@@ -14,24 +14,36 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlQuery>
-#include <QSqlError>
-#include <QFile>
 #include <QDir>
+#include <QFile>
+#include <QIODevice>
+#include <QRegExp>
+#include <QSqlError>
+#include <QSqlQuery>
+#include <QStringList>
+#include <algorithm>
+#include <cstddef>
+#include <filesystem>
 #include <fstream>
-#include <iterator>
-#include <future>
-
+#include <ios>
+#include <map>
+#include <vector>
+#include "errmessages.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "georeference.h"
+#include "grid.h"
+#include "containerstatistics.h"
+#include "box.h"
 #include "kernel.h"
-#include "raster.h"
-#include "columndefinition.h"
+#include "kernelmessages.h"
+#include "locker.h"
+#include "size.h"
 #include "table.h"
 #include "module.h"
 #include "numericrange.h"
 #include "connectorinterface.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
 #include "catalogconnector.h"
 #include "inifile.h"
 #include "numericdomain.h"
@@ -354,12 +366,12 @@ void RasterCoverageConnector::loadBlock(UPGrid& grid,QFile& file, quint32 blockI
 
     quint64 seekPos = fileBlock * blockSizeBytes;
     if (file.seek(seekPos)) {
-        QByteArray bytes = file.read(blockSizeBytes);
+        const std::vector<std::byte> bytes = file.read(blockSizeBytes);
         quint32 noItems = grid->blockSize(blockIndex);
         if (noItems != iUNDEF) {
             vector<double> values(noItems);
             for (quint32 i = 0; i < noItems; ++i) {
-                double v = value(bytes.constData(), i);
+                double v = value(reinterpret_cast<const char *>(bytes.data()), i);
                 if (_converter.isNeutral()) {
                     if (v != iILW3UNDEF && v != shILW3UNDEF)
                         values[i] = v;
@@ -464,7 +476,7 @@ bool RasterCoverageConnector::storeBinaryData(IlwisObject *obj)
             hasUndefs = false; // nothing else needed, as long as conv.real2raw() converts rUNDEF to 0
         RawConverter conv(stats[NumericStatistics::pMIN], stats[NumericStatistics::pMAX], precision, hasUndefs);
 
-        std::ofstream output_file(filename.toLatin1(),ios_base::out | ios_base::binary | ios_base::trunc);
+        std::ofstream output_file(std::filesystem::path(filename.toStdU16String()),ios_base::out | ios_base::binary | ios_base::trunc);
         if ( !output_file.is_open())
             return ERROR1(ERR_COULD_NOT_OPEN_WRITING_1,filename);
 
@@ -484,7 +496,7 @@ bool RasterCoverageConnector::storeBinaryData(IlwisObject *obj)
 
     } else if ( dom->ilwisType() == itITEMDOMAIN ){
         if ( hasType(dom->valueType(), itTHEMATICITEM | itNAMEDITEM | itNUMERICITEM | itINDEXEDITEM)) {
-            std::ofstream output_file(filename.toLatin1(),ios_base::out | ios_base::binary | ios_base::trunc);
+            std::ofstream output_file(std::filesystem::path(filename.toStdU16String()),ios_base::out | ios_base::binary | ios_base::trunc);
             if ( !output_file.is_open()){
                 return ERROR1(ERR_COULD_NOT_OPEN_WRITING_1,filename);
             }

@@ -1,10 +1,8 @@
-#include "../../core/kernel.h"
-#include "../../core/ilwiscontext.h"
-#include "../../core/catalog/catalog.h"
-#include "../../core/ilwisobjects/ilwisdata.h"
-#include "../../core/ilwisobjects/ilwisobject.h"
+#include <string>
 #include "pythonapi_booleanobject.h"
-#include "pythonapi_error.h"
+#include "ilwistypes.h"
+#include "pythonapi_util.h"
+#include "pythonapi_pyobject.h"
 
 using namespace pythonapi;
 

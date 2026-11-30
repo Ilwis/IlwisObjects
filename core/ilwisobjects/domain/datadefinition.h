@@ -17,7 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DATADEFINITION_H
 #define DATADEFINITION_H
 
-#include "containerstatistics.h"
+#include <QSharedPointer>
+#include "kernel_global.h"
+#include "range.h"                // SPRange (member)
+#include "domain.h"               // IDomain (member)
+#include "representation.h"       // IRepresentation (member)
+#include "containerstatistics.h"  // NumericStatistics (member)
 
 namespace Ilwis {
 

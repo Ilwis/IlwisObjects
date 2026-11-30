@@ -17,7 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ELLIPSOID_H
 #define ELLIPSOID_H
 
+#include <QString>
+#include <QVariant>             // Q_DECLARE_METATYPE
+#include <map>
 #include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "ilwiscoordinate.h"    // Coordinate, LatLon
+#include "ilwisobject.h"        // IlwisObject (base class)
+#include "ilwisdata.h"          // IlwisData (IEllipsoid)
 
 namespace Ilwis {
 class Ellipsoid;

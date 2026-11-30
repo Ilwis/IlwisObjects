@@ -1,9 +1,8 @@
-#include "pythonapi_error.h"
-
-#include "../../core/kernel.h"
-#include "../../core/errorobject.h"
-
+#include <exception>
+#include <string>
 #include <typeinfo>
+#include "pythonapi_error.h"
+#include "../../core/errorobject.h"
 
 namespace pythonapi {
 
@@ -39,20 +38,22 @@ namespace pythonapi {
         return this->_what.c_str();
     }
 
-    const QByteArray get_err_message(std::exception &e){
+    std::string get_err_message(std::exception &e){
         Ilwis::ErrorObject* err = dynamic_cast<Ilwis::ErrorObject*>(&e);
         if (err)
-            return QString("ILWIS %1: %2").arg(err->what(), err->message()).toLocal8Bit();
+            return QString("ILWIS %1: %2").arg(err->what(), err->message()).toStdString();
         else
             return e.what();
     }
 
-    const std::type_info& ilwisErrorObject_type_info(){
-        return typeid(Ilwis::ErrorObject);
+    // dynamic_cast, not a typeid comparison: ILWIS throws subclasses of ErrorObject
+    // (CheckExpressionError, InternalError, ...), which must map to the same Python exception.
+    bool isIlwisErrorObject(const std::exception& e){
+        return dynamic_cast<const Ilwis::ErrorObject*>(&e) != nullptr;
     }
 
-    const std::type_info& ilwisFeatureCreationError_type_info(){
-        return typeid(Ilwis::FeatureCreationError);
+    bool isIlwisFeatureCreationError(const std::exception& e){
+        return dynamic_cast<const Ilwis::FeatureCreationError*>(&e) != nullptr;
     }
 
 }//namespace pythonapi

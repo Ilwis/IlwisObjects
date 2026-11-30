@@ -17,7 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RANGEJUNCTIONNODE_H
 #define RANGEJUNCTIONNODE_H
 
+#include <memory>
 #include "kernel_global.h"
+#include "workflownode.h"
 
 namespace Ilwis {
 

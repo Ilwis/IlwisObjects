@@ -17,7 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef IFOPERATION_H
 #define IFOPERATION_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class DataDefinition;
+class Coverage;
+typedef IlwisData<Coverage> ICoverage;
+
 namespace BaseOperations {
 class IfOperation : public OperationImplementation
 {

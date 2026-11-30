@@ -17,11 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef LOOPNODE_H
 #define LOOPNODE_H
 
+#include <QString>
+#include <QVariant>
+#include <memory>
+#include <vector>
+#include "kernel_global.h"
 #include "ilwis.h"
+#include "workflownode.h"
 
 namespace Ilwis {
 
-class WorkFlowNode;
 class RangeTestNode;
 typedef std::shared_ptr<RangeTestNode> SPRangeTestNode;
 

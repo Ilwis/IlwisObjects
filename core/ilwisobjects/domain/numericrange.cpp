@@ -15,7 +15,15 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QDataStream>
-#include "kernel.h"
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <algorithm>          // std::min, std::max
+#include <cmath>              // std::abs, std::floor, log10, fabs
+#include "kernelmessages.h"   // ERROR2
+#include "ilwis.h"            // iUNDEF, rUNDEF, sUNDEF, isNumericalUndef
+#include "ilwistypes.h"       // hasType, itNUMBER, itINTEGER, ...
+#include "juliantime.h"       // Ilwis::Time (canConvert<Time>())
 #include "numericrange.h"
 
 using namespace Ilwis;
@@ -275,7 +283,7 @@ bool NumericRange::contains(const QVariant &value, bool inclusive) const
 {
     bool ok;
     double v = value.toDouble(&ok);
-    if(value.type() == TypeHelper::_timeUserId){
+    if(value.canConvert<Ilwis::Time>()){
         Time temp = value.value<Ilwis::Time>();
         QVariant qVar ((double)temp);
         v = qVar.toDouble(&ok);

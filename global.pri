@@ -9,6 +9,9 @@ QMAKE_CXXFLAGS_RELEASE -= -O2
 QMAKE_CXXFLAGS_RELEASE *= -O3
 DEFINES += QT_NO_DEBUG_OUTPUT
 DEFINES += QT_NO_WARNING_OUTPUT
+# QtWrapper: with CONFIG -= qt, qmake no longer adds QT_NO_DEBUG to release builds, so qglobal.h
+# would define QT_DEBUG. Every module must agree on it (e.g. Ilwis::Locker's layout depends on it).
+DEFINES += QT_NO_DEBUG
 CONFIG += optimize_full
 }
 
@@ -80,6 +83,10 @@ INCLUDEPATH +=  ./core/ \
                 $$BOOST \
                 $$EXTERNAL
 
+# GEOS (core/geos) is used through its C++ API; without this every GEOS header prints a
+# "#pragma message" that the API is unstable.
+DEFINES += USE_UNSTABLE_GEOS_CPP_API
+
 OUTPUTPATH=$$clean_path($$PWD/../output/$$PREFIX_COMPILER/$$CONF/bin)
 LIBPATH=$$clean_path($$PWD/../temp/generated/objectfiles/$$PREFIX_COMPILER$$TARGET/$$CONF)
 LIBPATH=$$replace(LIBPATH,/,$$DIR_SEPARATOR)
@@ -100,15 +107,21 @@ equals(TARGET, ilwiscore){
     OUTLIBPATH= $$OUTPUTPATH/extensions/$$TARGET
 }
 
+# The project's resources folder is copied as a whole to a "resources" folder next to its dll
+# (ilwiscore: <bin>/resources, a plugin: <bin>/extensions/<plugin>/resources), never loose into
+# the dll's own folder.
 exists($$PWD/$$FOLDER/resources){
     SOURCE_RESOURCE = $$clean_path($$PWD/$$FOLDER/resources)
-    TARGET_RESOURCE_DIR=$$OUTLIBPATH
-    SOURCE_RESOURCE = $$replace(SOURCE_RESOURCE,/,$$DIR_SEPARATOR)
-    TARGET_RESOURCE_DIR = $$replace(TARGET_RESOURCE_DIR,/,$$DIR_SEPARATOR)
-    !exists($${TARGET_RESOURCE_DIR}) {
-        QMAKE_PRE_LINK += $$QMAKE_MKDIR $$TARGET_RESOURCE_DIR $$escape_expand(\n\t)
+    TARGET_RESOURCE_DIR = $$clean_path($$OUTLIBPATH/resources)
+    win32 {
+        SOURCE_RESOURCE = $$shell_path($$SOURCE_RESOURCE)
+        TARGET_RESOURCE_DIR = $$shell_path($$TARGET_RESOURCE_DIR)
+        # xcopy /i creates the target folder and copies the source folder's contents into it
+        QMAKE_PRE_LINK += xcopy /s /q /y /i $$shell_quote($$SOURCE_RESOURCE) $$shell_quote($$TARGET_RESOURCE_DIR) >nul $$escape_expand(\n\t)
+    } else {
+        QMAKE_PRE_LINK += mkdir -p $$shell_quote($$TARGET_RESOURCE_DIR) $$escape_expand(\n\t)
+        QMAKE_PRE_LINK += cp -R -f $$shell_quote($$SOURCE_RESOURCE/.) $$shell_quote($$TARGET_RESOURCE_DIR) $$escape_expand(\n\t)
     }
-    QMAKE_PRE_LINK += $$QMAKE_COPY_DIR $$SOURCE_RESOURCE $$TARGET_RESOURCE_DIR $$escape_expand(\n\t)
 }
 OUTLIBPATH=$$replace(OUTLIBPATH,/,$$DIR_SEPARATOR)
 DESTDIR=$$OUTLIBPATH

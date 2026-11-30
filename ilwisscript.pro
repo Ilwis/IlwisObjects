@@ -10,6 +10,13 @@ TEMPLATE = lib
 DEFINES += ILWISSCRIPT_LIBRARY
 
 include(global.pri)
+
+# QtWrapper test: no Qt; the wrapper classes (built into ilwiscore) stand in for Qt's.
+# global.pri adds Qt modules; without "qt" in CONFIG qmake ignores QT (and runs no moc).
+CONFIG -= qt
+CONFIG += c++17
+INCLUDEPATH += ./core/qtwrapper/include
+
 INCLUDEPATH += ./ilwisscript
 
 # The following define makes your compiler emit warnings if you use

@@ -8,7 +8,7 @@
  *
  * This is free software; you can redistribute and/or modify it under
  * the terms of the GNU Lesser General Licence as published
- * by the Free Software Foundation. 
+ * by the Free Software Foundation.
  * See the COPYING file for more information.
  *
  **********************************************************************
@@ -19,51 +19,83 @@
 
 #include <geos/noding/SimpleNoder.h>
 #include <geos/noding/SegmentString.h>
-#include <geos/noding/SegmentIntersector.h>
 #include <geos/geom/CoordinateSequence.h>
+#include <geos/noding/ArcIntersector.h>
+#include <geos/noding/NodedSegmentString.h>
+#include <geos/noding/NodableArcString.h>
 
 using namespace geos::geom;
 
 namespace geos {
 namespace noding { // geos.noding
 
+template<typename T1, typename T2>
+static void computeIntersectsImpl(ArcIntersector& intersector, T1& e0, T2& e1)
+{
+    for(std::size_t i = 0; i < e0.getSize(); i++) {
+        for(std::size_t j = 0; j < e1.getSize(); j++) {
+            intersector.processIntersections(e0, i, e1, j);
+        }
+    }
+}
+
 /*private*/
 void
-SimpleNoder::computeIntersects(SegmentString* e0, SegmentString* e1)
+SimpleNoder::computeIntersects(PathString& e0, PathString& e1)
 {
-	assert(segInt); // must provide a segment intersector!
+    assert(m_intersector); // must provide a segment intersector!
 
-	const CoordinateSequence* pts0 = e0->getCoordinates();
-	const CoordinateSequence* pts1 = e1->getCoordinates();
-	for (unsigned int i0=0, n0=pts0->getSize()-1; i0<n0; i0++) {
-		for (unsigned int i1=0, n1=pts1->getSize()-1; i1<n1; i1++) {
-			segInt->processIntersections(e0, i0, e1, i1);
-		}
-	}
- 
+    SegmentString* linear0 = dynamic_cast<SegmentString*>(&e0);
+    SegmentString* linear1 = dynamic_cast<SegmentString*>(&e1);
+
+    if (linear0 && linear1) {
+        computeIntersectsImpl(*m_intersector, *linear0, *linear1);
+    } else if (!linear0 && !linear1) {
+        computeIntersectsImpl(*m_intersector, *detail::down_cast<ArcString*>(&e0), *detail::down_cast<ArcString*>(&e1));
+    } else if (!linear0) {
+        computeIntersectsImpl(*m_intersector, *detail::down_cast<ArcString*>(&e0), *linear1);
+    } else {
+        computeIntersectsImpl(*m_intersector, *linear0, *detail::down_cast<ArcString*>(&e1));
+    }
 }
 
 /*public*/
 void
-SimpleNoder::computeNodes(SegmentString::NonConstVect* inputSegmentStrings)
+SimpleNoder::computePathNodes(const std::vector<PathString*>& inputPathStrings)
 {
-	nodedSegStrings=inputSegmentStrings;
+    m_pathStrings = inputPathStrings;
 
-	for (SegmentString::NonConstVect::const_iterator
-			i0=inputSegmentStrings->begin(), i0End=inputSegmentStrings->end();
-			i0!=i0End; ++i0)
-	{
-		SegmentString* edge0 = *i0;
-		for (SegmentString::NonConstVect::iterator
-			i1=inputSegmentStrings->begin(), i1End=inputSegmentStrings->end();
-			i1!=i1End; ++i1)
-		{
-		        SegmentString* edge1 = *i1;
-			computeIntersects(edge0, edge1);
-		}
-	}
+    for (auto* edge0: m_pathStrings) {
+        for (auto* edge1: m_pathStrings) {
+            computeIntersects(*edge0, *edge1);
+        }
+    }
 }
 
+std::vector<std::unique_ptr<PathString>>
+SimpleNoder::getNodedPaths()
+{
+    std::vector<std::unique_ptr<PathString>> nodedPaths;
+
+    for (PathString* ps : m_pathStrings) {
+        if (auto* nss = dynamic_cast<NodedSegmentString*>(ps)) {
+            std::vector<std::unique_ptr<SegmentString>> tmp;
+            nss->getNodeList().addSplitEdges(tmp);
+            for (auto& segString : tmp) {
+                nodedPaths.push_back(std::move(segString));
+            }
+        } else {
+            std::vector<std::unique_ptr<ArcString>> tmp;
+            auto* nas = detail::down_cast<NodableArcString*>(ps);
+            nas->getNoded(tmp);
+            for (auto& arcString : tmp) {
+                nodedPaths.push_back(std::move(arcString));
+            }
+        }
+    }
+
+    return nodedPaths;
+}
 
 } // namespace geos.noding
 } // namespace geos

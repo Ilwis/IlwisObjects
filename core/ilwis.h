@@ -113,7 +113,7 @@ const double EPS6=1.e-6;
 const double EPS5=1.e-5;
 
 const int COVERAGEATRIB = 100000000;
-const int STREAMBLOCKSIZE = 10e6;
+const int STREAMBLOCKSIZE = (int)10e6;
 const QString PIXELVALUE = "Pixel value";
 
 template<class T> inline IlwisTypes numericType() {

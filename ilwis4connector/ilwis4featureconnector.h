@@ -14,8 +14,21 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#ifndef ILWIS4FEATURECONNECTOR_H
+#define ILWIS4FEATURECONNECTOR_H
+
+#include <QJsonObject>
+#include "connectorinterface.h"
+#include "ilwisdata.h"
+#include "ilwis4connector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+
 
 namespace Ilwis {
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
 	namespace Ilwis4C {
 
 		class Ilwis4FeatureConnector : public Ilwis4Connector
@@ -37,4 +50,4 @@ namespace Ilwis {
 	}
 }
 
-
+#endif // ILWIS4FEATURECONNECTOR_H

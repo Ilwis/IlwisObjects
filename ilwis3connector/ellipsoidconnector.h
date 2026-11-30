@@ -17,6 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ELLIPSOIDCONNECTOR_H
 #define ELLIPSOIDCONNECTOR_H
 
+#include <QString>
+#include "connectorinterface.h"
+#include "ilwis3connector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+
 namespace Ilwis {
 namespace Ilwis3{
 

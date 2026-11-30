@@ -14,31 +14,26 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QString>
+#include <QVariant>
+#include <vector>
+#include "errmessages.h"
+#include "gdal/ogr_api.h"
+#include "gdal/cpl_port.h"
+#include "gdal/ogr_core.h"
 #include "ilwisobject.h"
-#include "ilwisdata.h"
+#include "ilwistypes.h"
+#include "juliantime.h"
 #include "domain.h"
 #include "datadefinition.h"
-#include "module.h"
-#include "ilwiscontext.h"
-#include "catalog.h"
-#include "numericdomain.h"
-#include "numericrange.h"
 #include "columndefinition.h"
+#include "qnamespace.h"
+#include "kernelmessages.h"
 #include "table.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "textdomain.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
-#include "gdalproxy.h"
-#include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
-#include "dataformat.h"
-#include "gdalconnector.h"
-#include "juliantime.h"
+#include "numericrange.h"
+#include "numericdomain.h"
 #include "domainhelper.h"
-
+#include "gdalproxy.h"
 #include "gdaltableloader.h"
 
 using namespace Ilwis;

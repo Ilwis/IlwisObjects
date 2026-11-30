@@ -14,24 +14,27 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <algorithm>
 #include <functional>
-#include <future>
 #include <memory>
-#include <functional>
+#include <set>
+#include <vector>
+#include "featureiterator.h"
+#include "errmessages.h"
 #include "geos/geom/Geometry.h"
 #include "geos/util/GEOSException.h"
-#include "coverage.h"
-#include "table.h"
+#include "kernelmessages.h"
+#include "ilwistypes.h"
+#include "mastercatalog.h"
+#include "kernel.h"
 #include "featurecoverage.h"
 #include "feature.h"
 #include "symboltable.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
 #include "operation.h"
-#include "operationhelper.h"
 #include "operationhelperfeatures.h"
 #include "geometryhelper.h"
-#include "featureiterator.h"
 #include "spatialrelation.h"
 
 using namespace Ilwis;
@@ -181,7 +184,7 @@ OperationImplementation::State SpatialRelationOperation::prepare(ExecutionContex
     OperationImplementation::prepare(ctx,st);
     QString fc = _expression.parm(0).value();
 
-    if (!_inputFeatures.prepare(fc)) {
+    if (!_inputFeatures.prepare(fc, {"mustexist", true})) {
         ERROR2(ERR_COULD_NOT_LOAD_2,fc,"");
         return sPREPAREFAILED;
     }
@@ -197,7 +200,7 @@ OperationImplementation::State SpatialRelationOperation::prepare(ExecutionContex
 
     }else if ( hasType(_expression.parm(1).valuetype(), itFEATURE)){
         fc =  _expression.parm(1).value();
-        if(!_relatedFeatures.prepare(fc)){
+        if(!_relatedFeatures.prepare(fc, {"mustexist", true})){
             ERROR2(ERR_COULD_NOT_LOAD_2,fc,"");
             return sPREPAREFAILED;
         }

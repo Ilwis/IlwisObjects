@@ -17,6 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GRIDINTERPOLATOR_H
 #define GRIDINTERPOLATOR_H
 
+#include "kernel_global.h"
+#include "location.h"         // Pixeld
+#include "ilwiscoordinate.h"  // Coordinate
+#include "georeference.h"     // IGeoReference (member)
+#include "grid.h"             // UPGrid
+#include "rastercoverage.h"   // IRasterCoverage (member)
+
 namespace Ilwis {
 class Grid;
 

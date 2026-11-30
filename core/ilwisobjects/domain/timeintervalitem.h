@@ -18,7 +18,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
 
-#include "thematicitem.h"
+#include <QSharedPointer>
+#include <QString>
+#include "kernel_global.h"
+#include "ilwistypes.h"       // IlwisTypes
+#include "juliantime.h"       // TimeInterval (member, compared in CompareTimeItem)
+#include "thematicitem.h"     // ThematicItem (base class)
 
 namespace Ilwis {
 

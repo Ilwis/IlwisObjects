@@ -18,7 +18,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MAPFLOWDIRECTION_H
 #define MAPFLOWDIRECTION_H
 
+#include <QString>
+#include <vector>
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "location.h"
+#include "pixeliterator.h"
+#include "operation.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
     namespace Hydroflow {
 
 	class MapFlowDirection : public OperationImplementation

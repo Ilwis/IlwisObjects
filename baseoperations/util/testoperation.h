@@ -17,8 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TESTOPERATION_H
 #define TESTOPERATION_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 namespace BaseOperations {
 
 class TestOperation :  public OperationImplementation

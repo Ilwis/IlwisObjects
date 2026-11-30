@@ -16,7 +16,18 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <QStringList>
+#include "ilwisdata.h"
+#ifndef CREATETIMEINTERVALDOMAIN_H
+#define CREATETIMEINTERVALDOMAIN_H
+
+#include "operation.h"
+
 namespace Ilwis {
+class Domain;
+typedef IlwisData<Domain> IDomain;
+
 	namespace BaseOperations {
 		class CreateTimeIntervalDomain : public OperationImplementation
 		{
@@ -42,4 +53,4 @@ namespace Ilwis {
 	}
 }
 
-
+#endif // CREATETIMEINTERVALDOMAIN_H

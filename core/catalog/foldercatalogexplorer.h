@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FolderCatalogExplorer_H
 #define FolderCatalogExplorer_H
 
+#include <QFileInfo>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <vector>
 #include "kernel_global.h"
+#include "iooptions.h"
+#include "resource.h"
+#include "catalogexplorer.h"     // CatalogExplorer (base class)
+#include "catalogconnector.h"    // CatalogConnector::foFULLPATHS (default argument)
 
 namespace Ilwis {
 class KERNELSHARED_EXPORT FolderCatalogExplorer : public CatalogExplorer

@@ -14,12 +14,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include "errmessages.h"
+#include "georeference.h"
+#include "coverage.h"
+#include "rastercoverage.h"
+#include "ilwistypes.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operation.h"
+#include "operationExpression.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "mastergeoreference.h"
 
 using namespace Ilwis;
@@ -56,9 +61,14 @@ Ilwis::OperationImplementation::State MasterGeoreference::prepare(ExecutionConte
 {
     OperationImplementation::prepare(ctx,st);
    QString georef = _expression.parm(0).value();
-   if(!_georef.prepare(georef)) {
-       ERROR2(ERR_COULD_NOT_LOAD_2,georef,"");
-       return sPREPAREFAILED;
+   if(!_georef.prepare(georef, {"mustexist", true})) {
+       // a raster: its georeference (the IGeoReference used to hold the raster itself)
+       IRasterCoverage raster;
+       if (!raster.prepare(georef, {"mustexist", true}) || !raster->georeference().isValid()) {
+           ERROR2(ERR_COULD_NOT_LOAD_2,georef,"");
+           return sPREPAREFAILED;
+       }
+       _georef = raster->georeference();
    }
    return sPREPARED;
 }

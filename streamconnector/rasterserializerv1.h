@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef STREAMRASTERDATAINTERFACE_H
 #define STREAMRASTERDATAINTERFACE_H
 
+#include <QDataStream>
+#include <QString>
+#include "coverageserializerv1.h"
+
 namespace Ilwis {
 namespace Stream {
 
@@ -31,7 +35,7 @@ public:
     bool storeData(IlwisObject *obj, const IOOptions& options = IOOptions()) override ;
     bool loadMetaData(IlwisObject*obj, const IOOptions & options);
     bool loadData(IlwisObject *data, const IOOptions &options);
-//    quint32 loadGridBlock(IlwisObject *data, quint32 block, QByteArray& blockdata, const RawConverter& converter, const IOOptions &options);
+//    quint32 loadGridBlock(IlwisObject *data, quint32 block, std::vector<std::byte>& blockdata, const RawConverter& converter, const IOOptions &options);
     static VersionedSerializer *create(QDataStream &stream, const QString &version);
 
 private:

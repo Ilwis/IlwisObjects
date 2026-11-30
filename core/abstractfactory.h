@@ -17,10 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ABSTRACTFACTORY_H
 #define ABSTRACTFACTORY_H
 
+#include <QString>
+#include <memory>
 #include "kernel_global.h"
-
-
-
+#include "factory.h"
 
 namespace Ilwis {
 

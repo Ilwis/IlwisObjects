@@ -17,30 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef PROJ_MODULE
 #define PROJ_MODULE
 
-#include <QObject>
-#include <QLibrary>
 #include "module.h"
-#include "kernel.h"
-//#include "factory.h"
-//#include "abstractfactory.h"
 
 namespace Ilwis {
 
+// Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in projectionmodule.cpp.
 class ProjectionModule : public Module
 {
-    Q_OBJECT
-    Q_INTERFACES(Ilwis::Module)
 public:
-    explicit ProjectionModule(QObject *parent = 0);
+    ProjectionModule();
 
     void prepare();
-
-    Q_PLUGIN_METADATA(IID "n52.ilwis.projectionimplproj4" FILE  "projectionImplProj4.json")
-
-signals:
-
-public slots:
-
 };
 }
 

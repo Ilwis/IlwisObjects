@@ -14,11 +14,21 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <QVariant>
+#include <iostream>
+#include <memory>
+#include <ostream>
+#include "errmessages.h"
+#include "ilwis.h"
+#include "ilwiscoordinate.h"
+#include "ilwistypes.h"
+#include "box.h"
 #include "kernel.h"
 #include "coverage.h"
-#include "raster.h"
+#include "location.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "pixeliterator.h"
 #include "geos/geom/Point.h"
 #include "geos/geom/GeometryFactory.h"
@@ -27,10 +37,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "featurefactory.h"
 #include "featurecoverage.h"
 #include "feature.h"
-#include "featureiterator.h"
+#include "catalog/resource.h"
 #include "table.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
 #include "operation.h"
@@ -71,9 +80,9 @@ bool RasterToPoint::execute(ExecutionContext *ctx, SymbolTable &symTable)
              std::cout<<res<<std::endl;
              Pixel p = iter.position();
              Coordinate coord = _inputraster->georeference()->pixel2Coord(p);
-             geos::geom::Point *point = _outputfeatures->geomfactory()->createPoint(coord);
+             std::unique_ptr<geos::geom::Point> point = _outputfeatures->geomfactory()->createPoint(coord);
              if(point->isValid()){
-                 _outputfeatures->newFeature(point);
+                 _outputfeatures->newFeature(point.release()); // the feature takes ownership
              }
              ++count;
          }

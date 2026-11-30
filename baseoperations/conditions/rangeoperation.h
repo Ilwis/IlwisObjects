@@ -17,6 +17,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RANGE1_H
 #define RANGE1_H
 
+#include "operation.h"
+
 
 namespace Ilwis {
 namespace BaseOperations{

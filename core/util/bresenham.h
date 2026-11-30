@@ -16,7 +16,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #ifndef BRESENHAM_H
 #define BRESENHAM_H
+
+#include <vector>
 #include "kernel_global.h"
+#include "ilwisdata.h"        // IlwisData
+#include "ilwiscoordinate.h"  // Coordinate
+#include "location.h"         // Pixel
+#include "size.h"             // Size<>
+// complete types: the exported class instantiates IlwisData<T>'s members (copy assignment)
+#include "georeference.h"     // IGeoReference
+#include "coordinatesystem.h" // ICoordinateSystem
 
 namespace Ilwis {
 

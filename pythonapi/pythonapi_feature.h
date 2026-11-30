@@ -1,9 +1,13 @@
 #ifndef PYTHONAPI_FEATURE_H
 #define PYTHONAPI_FEATURE_H
 
+#include <memory>
+#include <string>
+#include "ilwistypes.h"
+#include "pythonapi_coordinatesystem.h"
 #include "pythonapi_geometry.h"
 #include "pythonapi_columndefinition.h"
-#include <memory>
+#include "pythonapi_object.h"
 
 namespace Ilwis{    
     class FeatureInterface;

@@ -13,51 +13,57 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
-#include <functional>
-#include <future>
+#include <QSharedPointer>
+#include <QStringList>
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <cstdlib>
+#include <map>
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
+#include "ilwis.h"
+#include "identity.h"
+#include "commandhandler.h"
+#include "ilwistypes.h"
+#include "errmessages.h"
+#include "ilwisobject.h"
+#include "georeference.h"
+#include "geos/geom/Coordinate.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "kernelmessages.h"
+#include "operationhelpergrid.h"
+#include "mastercatalog.h"
+#include "location.h"
+#include "numericrange.h"
+#include "size.h"
+#include "catalog/resource.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "ilwiscoordinate.h"
-#include "blockiterator.h"
 #include "pixeliterator.h"
 #include "conventionalcoordinatesystem.h"
 #include "ellipsoid.h"
 #include "table.h"
-#include "symboltable.h"
 #include "columndefinition.h"
-#include "basetable.h"
 #include "flattable.h"
-#include "domainitem.h"
 #include "itemdomain.h"
 #include "identifieritem.h"
 #include "identifierrange.h"
-
 #include "featurecoverage.h"
-#include "table.h"
-#include "feature.h"
 #include "featureiterator.h"
-#include "conventionalcoordinatesystem.h"
-#include "geos/geom/CoordinateArraySequence.h"
+#include "feature.h"
 #include "geos/geom/CoordinateSequence.h"
-#include "geos/geom/CoordinateSequenceFactory.h"
 #include "geos/geom/GeometryFactory.h"
 #include "geos/geom/LineString.h"
 #include "geos/geom/Point.h"
 #include "geos/geom/Polygon.h"
-
 #include "coordinatedomain.h"
-#include "ellipsoid.h"
-#include "itemdomain.h"
-#include "thematicitem.h"
-
-#include "georefimplementation.h"
-#include "simpelgeoreference.h"
 #include "cornersgeoreference.h"
-
 #include "MapCatchmentMerge.h"
-#include <QRegExp>
 
 
 using namespace Ilwis;
@@ -143,7 +149,7 @@ bool MapCatchmentMerge::execute(ExecutionContext* ctx, SymbolTable& symTable)
 						{
 							double area = polygon->getArea();
 							double length = polygon->getLength();
-							geos::geom::Point* centroid = polygon->getInteriorPoint();
+							std::unique_ptr<geos::geom::Point> centroid = polygon->getInteriorPoint();
 							Coordinate crd;
 							crd.x = centroid->getX();
 							crd.y = centroid->getY();
@@ -395,8 +401,8 @@ Ilwis::OperationImplementation::State MapCatchmentMerge::prepare(ExecutionContex
 
 bool MapCatchmentMerge::isDigitStr(QString str)
 {
-	QByteArray barr = str.toLatin1();//QString to char
-	const char* s = barr.data();
+	std::string barr = str.toStdString();
+	const char* s = barr.c_str();
 
 	while (*s && *s >= '0' && *s <= '9')
 		s++;
@@ -818,8 +824,8 @@ void MapCatchmentMerge::CleanSegment(IFeatureCoverage smpTo, IFeatureCoverage sm
 				}
 
 				long iNumC2 = 1;
-				geos::geom::CoordinateSequence* crdbufFrom = ls_geom->getCoordinates();
-				geos::geom::CoordinateSequence* crdbufnew = crdbufFrom->clone();
+				std::unique_ptr<geos::geom::CoordinateSequence> crdbufFrom = ls_geom->getCoordinates();
+				std::unique_ptr<geos::geom::CoordinateSequence> crdbufnew = crdbufFrom->clone();
 
 				std::vector<long>::iterator pos = find(vOutletID.begin(), vOutletID.end(), iSegVal);
 				if (pos != vOutletID.end())
@@ -842,13 +848,12 @@ void MapCatchmentMerge::CleanSegment(IFeatureCoverage smpTo, IFeatureCoverage sm
 				else
 					iNumC2 = crdbufFrom->size();
 
-				std::vector<geos::geom::Coordinate>* coords = new std::vector<geos::geom::Coordinate>();
+				auto points = std::make_unique<geos::geom::CoordinateSequence>(0, std::size_t(3)); // XYZ
 
 				for (int j = 0; j < iNumC2; j++)
-					coords->push_back(crdbufnew->getAt(j));
+					points->add(crdbufnew->getAt(j));
 
-				geos::geom::CoordinateArraySequence* points = new  geos::geom::CoordinateArraySequence(coords);
-				geos::geom::Geometry* geometry = smpTo->geomfactory()->createLineString(points);
+				geos::geom::Geometry* geometry = smpTo->geomfactory()->createLineString(std::move(points)).release();
 
 				if (geometry->isValid())
 				{
@@ -974,8 +979,7 @@ void MapCatchmentMerge::ComputeOtherAttributes()
 	int rec = 0;
 	for (long i = 1; i <= iCatchments; i++)
 	{
-		geos::geom::CoordinateSequence* longestcrdbuf = 0;
-		longestcrdbuf = _longestPathFeature->geomfactory()->getCoordinateSequenceFactory()->create();
+		std::unique_ptr<geos::geom::CoordinateSequence> longestcrdbuf = std::make_unique<geos::geom::CoordinateSequence>(0, std::size_t(3)); // XYZ
 
 		rec = i - 1;
 		double rTotlaDrainageLen = 0;
@@ -1116,7 +1120,7 @@ void MapCatchmentMerge::ComputeOtherAttributes()
 			m_vStream.push_back(_inDrngOrderRaster->georeference()->pixel2Coord(m_vDrainageAtt[streamid - 1].DownStreamCoord));
 			m_vStream.push_back(_inDrngOrderRaster->georeference()->pixel2Coord(m_vDrainageAtt[streamid - 1].UpstreamCoord));
 			iRaw = pdsrt[streamid - 1];
-			Coordinate cdDownstreamCoord = StoreSegment(_internelDranageSegmentMap, longestcrdbuf, iRaw, i);
+			Coordinate cdDownstreamCoord = StoreSegment(_internelDranageSegmentMap, longestcrdbuf.get(), iRaw, i);
 		}
 
 		rHeight2 = *iterDem(lastrc);
@@ -1166,7 +1170,7 @@ void MapCatchmentMerge::ComputeOtherAttributes()
 		FlowPathAtt.DownstreamCoord = m_vStream[m_vStream.size() - 1];
 
 		if (m_vOutlet[i - 1].fExtractOverlandFlowPath)
-			StoreSourceSegment(longestcrdbuf, i);
+			StoreSourceSegment(longestcrdbuf.get(), i);
 		double rFlowPathLen = m_rSourceWaterFlowPathLen;
 		long iDownFlowID = colDownLinkID[iRaw].toInt();
 		bool IsExist;
@@ -1190,11 +1194,11 @@ void MapCatchmentMerge::ComputeOtherAttributes()
 						Pixel rcUpstream = _inDrngOrderRaster->georeference()->coord2Pixel(crdup);
 						rcUpstream.x--;
 						rcUpstream.y--;
-						FlowPathAtt.DownstreamCoord = SplitSegment(_internelDranageSegmentMap, longestcrdbuf, iRaw, rLongestFlowPathLength, i, rcUpstream);
+						FlowPathAtt.DownstreamCoord = SplitSegment(_internelDranageSegmentMap, longestcrdbuf.get(), iRaw, rLongestFlowPathLength, i, rcUpstream);
 					}
 					else
 					{
-						FlowPathAtt.DownstreamCoord = StoreSegment(_internelDranageSegmentMap, longestcrdbuf, iRaw, i);
+						FlowPathAtt.DownstreamCoord = StoreSegment(_internelDranageSegmentMap, longestcrdbuf.get(), iRaw, i);
 						rFlowPathLen += colFlowLength[iRaw].toDouble();
 					}
 					iDownFlowID = colDownLinkID[iRaw].toInt();
@@ -1230,7 +1234,7 @@ void MapCatchmentMerge::ComputeOtherAttributes()
 			for (int j = longestcrdbuf->getSize()-1; j >=0; j--)
 			{
 				if ( j > minpos )
-					longestcrdbuf->deleteAt(longestcrdbuf->getSize() - 1);
+					longestcrdbuf->pop_back();
 			}
 
 			Pixel minpospxl = _inDrngOrderRaster->georeference()->coord2Pixel(mindiscrd);
@@ -1240,7 +1244,7 @@ void MapCatchmentMerge::ComputeOtherAttributes()
 			if (minposht <= otletht)
 				longestcrdbuf->add(crdolt);
 
-			geos::geom::Geometry* geometry = _longestPathFeature->geomfactory()->createLineString(longestcrdbuf);
+			geos::geom::Geometry* geometry = _longestPathFeature->geomfactory()->createLineString(std::move(longestcrdbuf)).release();
 
 			if (geometry->isValid())
 			{
@@ -1334,7 +1338,7 @@ Coordinate MapCatchmentMerge::SplitSegment(IFeatureCoverage smpFrom, geos::geom:
 
 		if (ls_geom && !ls_geom->isEmpty() && ftid == iRaw)
 		{
-			const geos::geom::CoordinateSequence* crdbufFrom = ls_geom->getCoordinates();
+			std::unique_ptr<geos::geom::CoordinateSequence> crdbufFrom = ls_geom->getCoordinates();
 
 			int iFlow = 1;
 			bool fCalculate = true;
@@ -1400,7 +1404,7 @@ Coordinate MapCatchmentMerge::StoreSegment(IFeatureCoverage smpFrom, geos::geom:
 		{
 			if (ftid == id)
 			{
-				geos::geom::CoordinateSequence* crdbufFrom = ls_geom->getCoordinates();
+				std::unique_ptr<geos::geom::CoordinateSequence> crdbufFrom = ls_geom->getCoordinates();
 
 				for (long k = 0; k < crdbufFrom->size()-1; k++)
 					crdbuf->add(crdbufFrom->getAt(k));
@@ -1468,8 +1472,8 @@ Coordinate MapCatchmentMerge::ComputeCenterDrainage(long iDrainageID, double rLe
 
 		if (ls_geom && !ls_geom->isEmpty() && ftid == iDrainageID)
 		{
-			geos::geom::CoordinateSequence* crdbufFrom = ls_geom->getCoordinates();
-			geos::geom::CoordinateSequence* crdbufnew = crdbufFrom->clone();
+			std::unique_ptr<geos::geom::CoordinateSequence> crdbufFrom = ls_geom->getCoordinates();
+			std::unique_ptr<geos::geom::CoordinateSequence> crdbufnew = crdbufFrom->clone();
 
 			c1 = crdbufFrom->getAt(0);
 			for (long i = 0; i < crdbufnew->size(); ++i)
@@ -2048,7 +2052,8 @@ void MapCatchmentMerge::InitOutletVector()
 			continue;
 		// get the coordinate of the feature. fortunately points are simple, only one coordinate. Note that we might have multipoints but for
 		// the simplicity of the example we ignore that for the moment
-		Coordinate crd(*feature->geometry()->getCoordinate());
+		const geos::geom::CoordinateXY *xy = feature->geometry()->getCoordinate(); // GEOS 3.15: a CoordinateXY
+		Coordinate crd(xy->x, xy->y);
 		// if the coordinate system of input and output dont match we need to transform the input coordinate to something that
 		// makes sense in the system of the output raster
 

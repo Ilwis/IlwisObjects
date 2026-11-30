@@ -14,32 +14,32 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QHash>
+#include <QRegExp>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <memory>
+#include <vector>
 #include "kernel.h"
+#include "issuelogger.h"
+#include "ilwistypes.h"
 #include "ilwisdata.h"
-#include "domain.h"
 #include "table.h"
-#include "raster.h"
+#include "rastercoverage.h"
 #include "featurecoverage.h"
 #include "symboltable.h"
-#include "geos/geom/Coordinate.h"
-#include "location.h"
-#include "ilwiscoordinate.h"
-#include "box.h"
-#include "operationExpression.h"
 #include "commandhandler.h"
 #include "operationmetadata.h"
-#include "operation.h"
 #include "mastercatalog.h"
 #include "operationhelper.h"
-#include "workflownode.h"
+#include "catalog.h"
 #include "workflow.h"
 #include "operationnode.h"
 #include "conditionNode.h"
-#include "executionnode.h"
-#include "catalog.h"
 #include "rangenode.h"
-#include "rangejunctionnode.h"
 #include "workflowimplementation.h"
+#include "executionnode.h"
 
 using namespace Ilwis;
 

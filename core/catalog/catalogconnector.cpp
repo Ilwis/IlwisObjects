@@ -14,41 +14,33 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QString>
-#include <QSharedPointer>
-#include <QVector>
-#include <QUrl>
 #include <QFileInfo>
-#include <qtconcurrentmap.h>
-#include <QCoreApplication>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <QVector>
+#include <algorithm>
+#include <future>
+#include <iterator>
+#include <mutex>
+#include <utility>
+#include <vector>
 #include "kernel.h"
+#include "issuelogger.h"
+#include "errorobject.h"
+#include "locker.h"
 #include "ilwisdata.h"
-#include "abstractfactory.h"
-#include "connectorinterface.h"
+#include "iooptions.h"
+#include "resource.h"
+#include "ilwisobject.h"
 #include "connectorfactory.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogconnector.h"
 #include "catalogexplorer.h"
-#include "domain.h"
-#include "datadefinition.h"
-#include "columndefinition.h"
-#include "raster.h"
-#include "commandhandler.h"
-#include "ilwiscontext.h"
-#include "symboltable.h"
-#include "ilwisoperation.h"
-#include "workflownode.h"
-#include "conditionNode.h"
-#include "junctionNode.h"
-#include "rangenode.h"
-#include "executionnode.h"
-#include "workflowimplementation.h"
-#include "workflow.h"
-#include "table.h"
 #include "catalog.h"
+#include "mastercatalog.h"
 #include "mastercatalogcache.h"
-#include "dataset.h"
+#include "ilwiscontext.h"
+#include "workflow.h"
+#include "catalogconnector.h"
 
 using namespace Ilwis;
 
@@ -226,7 +218,6 @@ std::vector<Resource> loadExplorerData(const std::pair<CatalogExplorer *, IOOpti
 
 void gatherData(std::vector<Resource>& outputItems, const std::vector<Resource>& inputItems){
     std::copy(inputItems.begin(), inputItems.end(), std::back_inserter(outputItems));
-    kernel()->deleteTLS("workingcatalog");
 }
 
 bool CatalogConnector::loadDataThreaded(IlwisObject *obj, const IOOptions &options){
@@ -244,9 +235,21 @@ bool CatalogConnector::loadDataThreaded(IlwisObject *obj, const IOOptions &optio
         opt.addOption("workingcatalog", var);
        explorers.push_back({explorer.get(), opt});
     }
-    QFuture<std::vector<Resource>> res = QtConcurrent::mappedReduced(explorers,loadExplorerData, gatherData);
-    res.waitForFinished();
-    std::vector<Resource> items = res.result();
+    // Each explorer loads in its own thread (as QtConcurrent::mappedReduced did); the results are
+    // gathered here once all are done. The working catalog that loadExplorerData sets is thread
+    // local, so the worker clears it itself.
+    std::vector<std::future<std::vector<Resource>>> tasks;
+    tasks.reserve(explorers.size());
+    for (const auto& explorer : explorers) {
+        tasks.push_back(std::async(std::launch::async, [explorer] {
+            std::vector<Resource> found = loadExplorerData(explorer);
+            kernel()->deleteTLS("workingcatalog");
+            return found;
+        }));
+    }
+    std::vector<Resource> items;
+    for (auto& task : tasks)
+        gatherData(items, task.get());
     std::vector<Resource> updateableItems;
     for(auto& item : items){
         IWorkflow wf;

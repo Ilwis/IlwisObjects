@@ -17,6 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef REPRESENTATION_H
 #define REPRESENTATION_H
 
+#include <QString>
+#include <memory>
+#include "kernel_global.h"
+#include "ilwisobject.h"    // IlwisObject (base class)
+#include "domain.h"         // IDomain
 #include "colorlookup.h"
 #include "shapelookup.h"
 

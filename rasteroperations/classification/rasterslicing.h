@@ -17,7 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RASTERSLICING_H
 #define RASTERSLICING_H
 
+#include <vector>
+#include "ilwisdata.h"
+#include "itemdomain.h"
+#include "operation.h"
+
 namespace Ilwis {
+class Interval;
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 namespace RasterOperations {
 class RasterSlicing : public OperationImplementation
 {

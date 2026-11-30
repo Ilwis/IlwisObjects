@@ -14,21 +14,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
+#include <QSqlError>
+#include <QSqlField>
 #include <QSqlQuery>
 #include <QSqlRecord>
-#include <QSqlField>
-#include <QSqlError>
-
+#include <QUrl>
+#include "internaldatabaseconnection.h"
 #include "kernel.h"
-#include "geometries.h"
+#include "kernelmessages.h"
 #include "mastercatalog.h"
 #include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "inifile.h"
-#include "ilwisdata.h"
 #include "ilwis3connector.h"
 #include "ellipsoid.h"
 #include "ellipsoidconnector.h"

@@ -17,6 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CREATECORNERSGEOREFERENCE_H
 #define CREATECORNERSGEOREFERENCE_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "operation.h"
+
 
 namespace Ilwis {
 

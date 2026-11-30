@@ -14,31 +14,32 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QRegExp>
 #include <QString>
-#include <functional>
-#include <future>
-#include <memory>
-#include "kernel.h"
+#include <QStringList>
+#include <QVariant>
+#include <algorithm>
+#include <string>
+#include <vector>
+#include "ilwis.h"
+#include "ilwistypes.h"
 #include "ilwisdata.h"
+#include "ilwisobject.h"
+#include "resource.h"
 #include "datadefinition.h"
 #include "columndefinition.h"
 #include "attributedefinition.h"
-#include "raster.h"
-#include "table.h"
+#include "coverage.h"
+#include "rastercoverage.h"
 #include "featurecoverage.h"
-#include "feature.h"
-#include "symboltable.h"
-#include "catalog.h"
-#include "operationExpression.h"
-#include "operationmetadata.h"
-#include "operation.h"
-#include "commandhandler.h"
-#include "proj4parameters.h"
-#include "basetable.h"
+#include "table.h"
 #include "flattable.h"
+#include "georeference.h"
 #include "conventionalcoordinatesystem.h"
 #include "numericdomain.h"
 #include "itemdomain.h"
+#include "catalog.h"
+#include "mastercatalog.h"
 #include "ilwiscontext.h"
 #include "natural_sorting.h"
 #include "operationhelper.h"
@@ -168,12 +169,11 @@ QString OperationHelper::unquote(const QString& name){
 }
 
 QString OperationHelper::variant2string(const QVariant& v, IlwisTypes tp){
-    QMetaType::Type metatype = static_cast<QMetaType::Type>(v.type());
-    bool inttype = metatype == QMetaType::Int ||  metatype == QMetaType::UInt ||
-            metatype == QMetaType::LongLong ||  metatype == QMetaType::ULongLong ||
-            metatype == QMetaType::Long ||  metatype == QMetaType::ULong ||
-            metatype == QMetaType::Short || metatype == QMetaType::UShort ||
-            metatype == QMetaType::Char || metatype == QMetaType::UChar;
+    IlwisTypes metatype = v.type();
+    bool inttype = metatype == itINT32 ||  metatype == itUINT32 ||
+            metatype == itINT64 ||  metatype == itUINT64 ||
+            metatype == itINT16 || metatype == itUINT16 ||
+            metatype ==  itINT8 || metatype == itUINT8;
     if ( inttype)
         return QString::number(v.toLongLong());
 
@@ -181,9 +181,9 @@ QString OperationHelper::variant2string(const QVariant& v, IlwisTypes tp){
         QString b =  v.toString();
         return b;
     }
-    if ( metatype == QMetaType::Double || metatype == QMetaType::Float)
+    if ( metatype == itFLOAT || itDOUBLE)
         return QString::number(v.toDouble());
-    if ( metatype == QMetaType::QString)
+    if ( metatype == itSTRING)
         return v.toString();
 
     if ( hasType(tp, itILWISOBJECT)){

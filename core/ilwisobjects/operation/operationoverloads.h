@@ -17,18 +17,26 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef OPERATIONOVERLOADS_H
 #define OPERATIONOVERLOADS_H
 #include "kernel_global.h"
+#include "ilwisdata.h"
 
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator+(const Ilwis::IRasterCoverage& raster1, double);
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator-(const Ilwis::IRasterCoverage& raster1, double);
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator*(const Ilwis::IRasterCoverage& raster1, double);
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator/(const Ilwis::IRasterCoverage& raster1, double);
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator+(const Ilwis::IRasterCoverage& raster1, const Ilwis::IRasterCoverage& raster2);
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator*(const Ilwis::IRasterCoverage& raster1, const Ilwis::IRasterCoverage& raster2);
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator/(const Ilwis::IRasterCoverage& raster1, const Ilwis::IRasterCoverage& raster2);
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator-(const Ilwis::IRasterCoverage& raster1, const Ilwis::IRasterCoverage& raster2);
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator/(double number,const Ilwis::IRasterCoverage &raster1);
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator-(double number,const Ilwis::IRasterCoverage &raster1);
-KERNELSHARED_EXPORT Ilwis::IRasterCoverage operator<(const Ilwis::IRasterCoverage& raster1, double);
+namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
+// In namespace Ilwis so that argument-dependent lookup finds them: as global functions they were
+// hidden in code inside namespace Ilwis by Ilwis' own operator+ etc. (Coordinate, Box, Size, ...).
+KERNELSHARED_EXPORT IRasterCoverage operator+(const IRasterCoverage& raster1, double);
+KERNELSHARED_EXPORT IRasterCoverage operator-(const IRasterCoverage& raster1, double);
+KERNELSHARED_EXPORT IRasterCoverage operator*(const IRasterCoverage& raster1, double);
+KERNELSHARED_EXPORT IRasterCoverage operator/(const IRasterCoverage& raster1, double);
+KERNELSHARED_EXPORT IRasterCoverage operator+(const IRasterCoverage& raster1, const IRasterCoverage& raster2);
+KERNELSHARED_EXPORT IRasterCoverage operator*(const IRasterCoverage& raster1, const IRasterCoverage& raster2);
+KERNELSHARED_EXPORT IRasterCoverage operator/(const IRasterCoverage& raster1, const IRasterCoverage& raster2);
+KERNELSHARED_EXPORT IRasterCoverage operator-(const IRasterCoverage& raster1, const IRasterCoverage& raster2);
+KERNELSHARED_EXPORT IRasterCoverage operator/(double number,const IRasterCoverage &raster1);
+KERNELSHARED_EXPORT IRasterCoverage operator-(double number,const IRasterCoverage &raster1);
+KERNELSHARED_EXPORT IRasterCoverage operator<(const IRasterCoverage& raster1, double);
+}
 KERNELSHARED_EXPORT Ilwis::IRasterCoverage sin(const Ilwis::IRasterCoverage& raster1);
 KERNELSHARED_EXPORT Ilwis::IRasterCoverage cos(const Ilwis::IRasterCoverage& raster1);
 KERNELSHARED_EXPORT Ilwis::IRasterCoverage tan(const Ilwis::IRasterCoverage& raster1);

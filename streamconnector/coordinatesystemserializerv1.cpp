@@ -14,20 +14,19 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <memory>
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "version.h"
-#include "geometries.h"
-#include "ilwisdata.h"
 #include "ellipsoid.h"
 #include "projection.h"
 #include "geodeticdatum.h"
 #include "coordinatesystem.h"
-#include "proj4parameters.h"
 #include "conventionalcoordinatesystem.h"
 #include "factory.h"
 #include "abstractfactory.h"
 #include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
 #include "streamconnector.h"
 #include "versionedserializer.h"
 #include "versioneddatastreamfactory.h"

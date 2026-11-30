@@ -17,10 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DATABASECONNECTION_H
 #define DATABASECONNECTION_H
 
-#include <QSqlQuery>
+#include <QSql>
 #include <QSqlError>
 #include <QSqlRecord>
-#include "publicdatabase.h"
+#include <QString>
+#include <QVariant>
+#include "kernel_global.h"
+#include "ilwis.h"
 
 namespace Ilwis {
 class KERNELSHARED_EXPORT InternalDatabaseConnection
@@ -44,8 +47,6 @@ public:
 	void closeConnection();
 private:
 	int _index = iUNDEF;
-	//static std::recursive_mutex _guard;
-
 	void warning() const;
 };
 }

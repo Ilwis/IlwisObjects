@@ -14,25 +14,15 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QString>
 #include <QThread>
-#include <functional>
-#include <future>
-#include <memory>
-#include "kernel.h"
+#include <algorithm>
+#include <vector>
+#include "ilwis.h"
+#include "ilwistypes.h"
 #include "ilwisdata.h"
-#include "datadefinition.h"
-#include "columndefinition.h"
-#include "attributedefinition.h"
-#include "coverage.h"
-#include "columndefinition.h"
-#include "table.h"
+#include "ilwisobject.h"
+#include "resource.h"
 #include "featurecoverage.h"
-#include "feature.h"
-#include "symboltable.h"
-#include "operationExpression.h"
-#include "operationmetadata.h"
-#include "operation.h"
 #include "commandhandler.h"
 #include "operationhelper.h"
 #include "operationhelperfeatures.h"

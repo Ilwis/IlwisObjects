@@ -14,14 +14,15 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "raster.h"
-#include "itemdomain.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
-#include "thematicitem.h"
-#include "samplestatistics.h"
+#include <algorithm>              // std::fill, std::min
+#include <cmath>                  // std::sqrt
+#include <memory>
+#include "kernelmessages.h"       // TR
+#include "errorobject.h"
+#include "ilwis.h"                // Raw, isNumericalUndef
+#include "numericrange.h"         // NumericRange
+#include "rastercoverage.h"       // raster->datadef(band)
+#include "samplestatistics.h"     // also itemdomain.h, thematicitem.h, identifierrange.h
 
 using namespace Ilwis;
 

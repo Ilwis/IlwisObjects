@@ -14,21 +14,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
-#include "kernel.h"
-#include "connectorinterface.h"
-#include "ilwisobject.h"
-#include "ilwisdata.h"
+#include <QSharedPointer>
+#include <algorithm>            // std::max
+#include <map>
+#include <memory>
+#include "ilwistypes.h"         // itNUMBER, itNAMEDITEM, itINDEXEDITEM
 #include "domain.h"
-#include "numericrange.h"
-#include "numericdomain.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "itemrange.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
-#include "itemdomain.h"
-#include "thematicitem.h"
+#include "numericrange.h"       // NumericRange
+#include "numericdomain.h"      // INumericDomain
+#include "identifieritem.h"     // NamedIdentifier, IndexedIdentifier
+#include "identifierrange.h"    // NamedIdentifierRange, IndexedIdentifierRange
+#include "itemdomain.h"         // INamedIdDomain, IIndexedIdDomain
 #include "domainmerger.h"
 
 using namespace Ilwis;

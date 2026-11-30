@@ -17,8 +17,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ERRORMESSAGES_H
 #define ERRORMESSAGES_H
 
-#endif // ERRORMESSAGES_H
-
 #define ERR_FIND_SYSTEM_OBJECT_1 "Couldn't find system object %1"
 #define ERR_MISSING_CODE_FOR_SYSTEM_OBJECT "Missing code in query for system object"
 #define ERR_NO_OBJECT_TYPE_FOR_2 "No %1 found for %2"
@@ -60,4 +58,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #define WARN_COULDNT_CREATE_OBJECT_FOR_1 "Could not create %1"
 #define WARN_READ_ONLY1 "%1 is read only"
 #define WARN_INVALID_OBJECT "invalid %1 in %2"
+
+#endif // ERRORMESSAGES_H
 

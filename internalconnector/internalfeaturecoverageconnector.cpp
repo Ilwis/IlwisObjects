@@ -14,20 +14,10 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "coverage.h"
-#include "numericrange.h"
-#include "numericdomain.h"
-#include "table.h"
-#include "factory.h"
-#include "abstractfactory.h"
-#include "featurefactory.h"
+#include <QString>
+#include "iooptions.h"
+#include "resource.h"
 #include "featurecoverage.h"
-#include "feature.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "internalfeaturecoverageconnector.h"
 
 using namespace Ilwis;

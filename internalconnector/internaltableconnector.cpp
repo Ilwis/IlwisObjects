@@ -14,26 +14,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlQuery>
-#include <QSqlError>
-
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "connectorinterface.h"
-#include "domain.h"
-#include "numericrange.h"
-#include "numericdomain.h"
-#include "datadefinition.h"
-#include "columndefinition.h"
+#include <QFile>
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include "iooptions.h"
+#include "resource.h"
 #include "table.h"
-#include "basetable.h"
 #include "flattable.h"
-#include "containerstatistics.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "ilwiscontext.h"
 #include "internaltableconnector.h"
 

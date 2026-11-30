@@ -17,9 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef OPERATIONMETADATA_H
 #define OPERATIONMETADATA_H
 
+#include <QScopedPointer>
 #include <QString>
+#include <QStringList>
+#include <QUrl>
 #include <memory>
+#include <vector>
 #include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "catalog/resource.h"   // Resource (base of OperationResource)
+#include "ilwisobject.h"        // IlwisObject (base of OperationMetaData)
+#include "ilwisdata.h"          // IlwisData (IOperationMetaData)
 
 namespace Ilwis {
 

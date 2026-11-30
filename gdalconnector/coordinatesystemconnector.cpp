@@ -14,33 +14,36 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include <QSqlError>
+#include <QFile>
+#include <QFileInfo>
+#include <QString>
 #include <QStringList>
-
+#include <QTextStream>
+#include <vector>
+#include "errmessages.h"
+#include "iooptions.h"
+#include "ilwistypes.h"
+#include "gdalconnector/gdalconnector.h"
+#include "gdal/ogr_api.h"
+#include "gdal/cpl_port.h"
+#include "box.h"
+#include "gdal/ogr_core.h"
 #include "kernel.h"
-#include "geometries.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "ilwisdata.h"
+#include "issuelogger.h"
+#include "ilwis.h"
+#include "ilwiscontext.h"
+#include "kernelmessages.h"
+#include "qnamespace.h"
+#include "catalog/resource.h"
+#include "ilwisobject.h"
 #include "ellipsoid.h"
 #include "geodeticdatum.h"
 #include "projection.h"
-//#include "domain.h"
 #include "coordinatesystem.h"
-#include "proj4parameters.h"
 #include "conventionalcoordinatesystem.h"
 #include "boundsonlycoordinatesystem.h"
 #include "gdalproxy.h"
-#include "dataformat.h"
-#include "gdalconnector.h"
 #include "coordinatesystemconnector.h"
-#include "ilwiscontext.h"
 
 using namespace Ilwis;
 using namespace Gdal;

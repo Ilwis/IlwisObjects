@@ -14,10 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "raster.h"
-#include "ilwiscontext.h"
-#include "connectorinterface.h"
-#include "geometries.h"
+#include <QDir>
+#include <QFile>
+#include <QString>
+#include <algorithm>
+#include <map>
+#include <new>                  // std::bad_alloc
+#include <vector>
+#include "kernelmessages.h"     // TR, ERROR1, ERROR2, ERR_* texts
+#include "errorobject.h"
+#include "locker.h"
+#include "iooptions.h"
+#include "ilwiscontext.h"       // context()
+#include "mastercatalog.h"      // mastercatalog()
+#include "rastercoverage.h"     // IRasterCoverage
 #include "grid.h"
 
 using namespace Ilwis;
@@ -280,7 +290,7 @@ PIXVALUETYPE Grid::value(const Pixel &pix, int threadIndex) {
     return value(bandBlocks + block, offset, threadIndex);
 }
 
-PIXVALUETYPE &Grid::value(quint32 block, int offset, int threadIndex)  {
+PIXVALUETYPE &Grid::value(quint64 block, quint64 offset, int threadIndex)  {
 	//Locker<> lock(_mutex);
     if ( _blocks[block]->inMemory() ) // no load needed
         return _blocks[block]->at(offset);

@@ -14,19 +14,16 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "range.h"
-#include "domain.h"
-#include "itemrange.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "identifieritem.h"
-#include "thematicitem.h"
-#include "numericdomain.h"
-#include "numericrange.h"
-#include "identifierrange.h"
-#include "juliantime.h"
+#include <QString>
+#include "ilwistypes.h"       // itINTEGER, itTHEMATICITEM, ...
+#include "domain.h"           // IDomain
+#include "numericrange.h"     // NumericRange
+#include "numericdomain.h"    // NumericDomain
+#include "thematicitem.h"     // ThematicItem
+#include "identifieritem.h"   // NamedIdentifier
+#include "identifierrange.h"  // NamedIdentifierRange, ThematicRange (their createRange())
+#include "itemdomain.h"       // ThematicDomain, NamedIdDomain
+#include "juliantime.h"       // TimeInterval
 #include "domainhelper.h"
 
 using namespace Ilwis;

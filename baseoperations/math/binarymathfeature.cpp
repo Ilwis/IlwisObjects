@@ -14,12 +14,15 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include "box.h"
 #include "coverage.h"
-#include "numericrange.h"
-#include "numericdomain.h"
-#include "columndefinition.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "table.h"
 #include "factory.h"
 #include "abstractfactory.h"
@@ -55,12 +58,12 @@ bool BinaryMathFeature::execute(ExecutionContext *ctx, SymbolTable &symTable)
 
 
     FeatureIterator iterIn1(_inputFeatureSet1);
-    for_each(iterIn1, iterIn1.end(), [&](SPFeatureI feature){
+    std::for_each(iterIn1, iterIn1.end(), [&](SPFeatureI feature){
         _outputFeatures->newFeatureFrom(feature, _inputFeatureSet1->coordinateSystem());
     });
 
     FeatureIterator iterIn2(_inputFeatureSet2);
-    for_each(iterIn2, iterIn2.end(), [&](SPFeatureI feature){
+    std::for_each(iterIn2, iterIn2.end(), [&](SPFeatureI feature){
         _outputFeatures->newFeatureFrom(feature, _inputFeatureSet2->coordinateSystem());
     });
 

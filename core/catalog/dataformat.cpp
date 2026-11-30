@@ -14,12 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlQuery>
-#include <QSqlError>
-#include <QJsonDocument>
+#include <QFile>
 #include <QJsonArray>
+#include <QJsonDocument>
 #include <QJsonObject>
+#include <QJsonValue>
+#include <QSqlError>
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <map>
+#include <utility>
 #include "kernel.h"
+#include "issuelogger.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "ilwisobject.h"
+#include "internaldatabaseconnection.h"
 #include "dataformat.h"
 
 using namespace Ilwis;
@@ -142,7 +153,7 @@ QVariantList DataFormat::getFormatProperties(FormatProperties prop, IlwisTypes t
     if (db.exec(stmt)) {
         while(db.next()){
             QVariant var = db.value(0).toString();
-            if ( var.type() == QVariant::String){
+            if ( var.type() == itSTRING){
                 QStringList parts = var.toString().split(",");
                 for(QString part : parts) {
                     if ( part.size() > 0)
@@ -255,11 +266,11 @@ bool DataFormat::store()
 
 QVariant DataFormat::set(const QVariant &original) const
 {
-    if ( original.type() == QVariant::String){
+    if ( original.type() == itSTRING){
         if ( original.toString() == "")
             return sUNDEF;
     }
-    if ( original.type() == QVariant::ULongLong){
+    if ( original.type() == itUINT64){
         bool ok;
         original.toULongLong(&ok);
         if (!ok )

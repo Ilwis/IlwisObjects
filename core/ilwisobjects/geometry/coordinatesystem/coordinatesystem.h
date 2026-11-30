@@ -17,7 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COORDINATESYSTEM_H
 #define COORDINATESYSTEM_H
 
+#include <QString>
 #include "kernel_global.h"
+#include "ilwisdata.h"   // IlwisData
+#include "ilwisobject.h" // IlwisObject
+#include "box.h"         // Envelope
 
 namespace Ilwis {
 

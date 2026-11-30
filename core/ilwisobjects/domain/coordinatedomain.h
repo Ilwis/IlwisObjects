@@ -17,7 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COORDINATEDOMAIN_H
 #define COORDINATEDOMAIN_H
 
-#include "domain.h"
+#include <QVariant>
+#include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "range.h"              // SPRange (member)
+#include "domain.h"             // Domain (base class)
+#include "coordinatesystem.h"   // ICoordinateSystem (member)
 
 namespace Ilwis {
 /**

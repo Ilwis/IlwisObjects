@@ -14,18 +14,24 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <unordered_map>
-#include "kernel.h"
+#include <QVariant>
+#include <cfloat>
+#include <cmath>
+#include <cstdlib>
+#include <limits>
+#include <map>
+#include <vector>
+#include "eigen3/Eigen/LU"
+#include "ilwis.h"
+#include "errmessages.h"
 #include "ilwisdata.h"
 #include "itemdomain.h"
+#include "kernelmessages.h"
 #include "thematicitem.h"
-#include "location.h"
-#include "raster.h"
 #include "table.h"
 #include "pixeliterator.h"
 #include "classification/samplestatistics.h"
 #include "classification/sampleset.h"
-#include "eigen3/Eigen/LU"
 #include "classifier.h"
 
 using namespace Ilwis;

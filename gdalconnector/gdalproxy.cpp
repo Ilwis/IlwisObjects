@@ -14,20 +14,35 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QLibrary>
-#include <QDebug>
 #include <QFileInfo>
-#include <QSettings>
-#include <functional>
-#include <QSqlQuery>
-#include <QSqlError>
+#include <QRegExp>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <QVariant>
+#include <cstddef>
+#include "errmessages.h"
+#include "gdal/gdal.h"
+#include "ilwistypes.h"
+#include "gdal/cpl_error.h"
+#include "gdal/ogr_api.h"
+#include "box.h"
+#include "ilwiscoordinate.h"
+#include "ilwis.h"
+#include "gdal/ogr_core.h"
 #include "kernel.h"
+#include "issuelogger.h"
 #include "errorobject.h"
 #include "ilwiscontext.h"
+#include "kernelmessages.h"
+#include "qnamespace.h"
+#include "location.h"
+#include "catalog/resource.h"
+#include "mastercatalog.h"
 #include "dataformat.h"
 #include "supportlibraryloader.h"
-#include "gdalproxy.h"
 #include "oshelper.h"
+#include "gdalproxy.h"
 
 
 Ilwis::Gdal::GDALProxy* Ilwis::Gdal::GDALProxy::_proxy = 0;
@@ -63,8 +78,8 @@ void* GdalHandle::handle(){
 GDALProxy::GDALProxy() {
 	QFileInfo ilw = context()->ilwisFolder();
 	QFileInfo respath = context()->resourcesLocation("gdalconnector");
-    QString path = ilw.canonicalFilePath();
-    SupportLibraryLoader loader(respath.canonicalFilePath() + "/libraries.config");
+    QString path = ilw.absoluteFilePath();
+    SupportLibraryLoader loader(respath.absoluteFilePath() + "/libraries.config");
     QString gdallibname = loader.order2name(100000);
     bool ok = false;
     if ( gdallibname != sUNDEF){
@@ -270,8 +285,8 @@ bool GDALProxy::prepare() {
         }
 
         QFileInfo ilw = context()->ilwisFolder();
-        QString path = ilw.canonicalFilePath() + "/extensions/gdalconnector/resources";
-        pushFinderLocation(path.toLocal8Bit());
+        QString path = ilw.absoluteFilePath() + "/extensions/gdalconnector/resources";
+        pushFinderLocation(path.toStdString().c_str());
         //feature extensions
         ogrRegisterAll();
 
@@ -398,7 +413,7 @@ bool GDALProxy::supports(const Resource &resource) const{
             if (ext != "" && sNotUsedExtensions.contains("." + ext))
                 return false;
             else
-                return 0 != gdal()->identifyDriver(resource.toLocalFile().toLocal8Bit(), 0); // last resort, let GDAL actually probe the file
+                return 0 != gdal()->identifyDriver(resource.toLocalFile().toStdString().c_str(), 0); // last resort, let GDAL actually probe the file
         }
     }
 
@@ -416,11 +431,11 @@ GdalHandle* GDALProxy::openFile(const QString& name, quint64 asker, GDALAccess m
     if (_openedDatasets.contains(name)){
         return _openedDatasets[name];
     } else {
-        handle = gdal()->open(name.toLocal8Bit(), mode);
+        handle = gdal()->open(name.toStdString().c_str(), mode);
         if (handle) {
             return _openedDatasets[name] = new GdalHandle(handle, GdalHandle::etGDALDatasetH, asker);
         } else {
-            handle = gdal()->ogrOpen(name.toLocal8Bit(), mode, NULL);
+            handle = gdal()->ogrOpen(name.toStdString().c_str(), mode, NULL);
             if (handle) {
                 return _openedDatasets[name] = new GdalHandle(handle, GdalHandle::etOGRDataSourceH, asker);
             }
@@ -435,7 +450,7 @@ GdalHandle* GDALProxy::openFile(const QString& name, quint64 asker, GDALAccess m
 
 GdalHandle* GDALProxy::openUrl(const QUrl& url, quint64 asker, GDALAccess mode, bool message){
     void* handle = nullptr;
-    auto name = QUrl::fromPercentEncoding(url.toString(QUrl::None).toLocal8Bit());
+    auto name = QUrl::fromPercentEncoding(url.toString(QUrl::None).toUtf8());
     if (message){
         setCPLErrorHandler(GDALProxy::cplErrorHandler);
     }else
@@ -447,17 +462,17 @@ GdalHandle* GDALProxy::openUrl(const QUrl& url, quint64 asker, GDALAccess mode, 
     } else if ( ok){
         Resource res = mastercatalog()->id2Resource(asker);
         QString localFile = QFileInfo(res.container(true).toLocalFile()).absoluteFilePath();
-        handle = gdal()->open(localFile.toLocal8Bit(), mode);
+        handle = gdal()->open(localFile.toStdString().c_str(), mode);
         if (handle){
             return _openedDatasets[localFile] = new GdalHandle(handle, GdalHandle::etGDALDatasetH, asker);
         }
     }
     else {
-        handle = gdal()->ogrOpen(name.toLocal8Bit(), mode, NULL);
+        handle = gdal()->ogrOpen(name.toStdString().c_str(), mode, NULL);
         if (handle){
             return _openedDatasets[name] = new GdalHandle(handle, GdalHandle::etOGRDataSourceH, asker);
         }else{
-            handle = gdal()->open(name.toLocal8Bit(), mode);
+            handle = gdal()->open(name.toStdString().c_str(), mode);
             if (handle){
                 return _openedDatasets[name] = new GdalHandle(handle, GdalHandle::etGDALDatasetH, asker);
             }else{

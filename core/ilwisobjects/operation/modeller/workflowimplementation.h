@@ -17,28 +17,25 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef WORKFLOWIMPL_H
 #define WORKFLOWIMPL_H
 
+#include <QMutex>
+#include <QString>
+#include <QVariant>
+#include <map>
 #include <mutex>
-#include "kernel.h"
+#include "kernel_global.h"
+#include "ilwis.h"
 #include "ilwisdata.h"
 #include "symboltable.h"
-#include "operationExpression.h"
-#include "commandhandler.h"
-#include "operationmetadata.h"
 #include "operation.h"
 #include "workflownode.h"
 #include "executionnode.h"
 #include "workflow.h"
-#include "kernel_global.h"
 
 namespace Ilwis {
 
-class Workflow;
-typedef IlwisData<Workflow> IWorkflow;
 
-
-class KERNELSHARED_EXPORT WorkflowImplementation :  public QObject,public OperationImplementation
+class KERNELSHARED_EXPORT WorkflowImplementation : public OperationImplementation
 {
-    Q_OBJECT
 public:
     WorkflowImplementation();
     WorkflowImplementation(quint64 metaid, const Ilwis::OperationExpression &expr);
@@ -56,9 +53,7 @@ public:
     void clearCalculatedValues(qint32 nodeid);
     IWorkflow workflow();
 
-signals:
     void sendMessage(const QString& type, const QString& subtype, const QVariantMap& parameters);
-public slots:
     void acceptMessage(const QString& type, const QString& subtype, const QVariantMap& parameters);
 
 private:

@@ -14,17 +14,13 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "raster.h"
-#include "numericrange.h"
-#include "numericdomain.h"
-#include "columndefinition.h"
-#include "table.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
+#include <QString>
+#include "iooptions.h"
+#include "resource.h"
+#include "range.h"
+#include "datadefinition.h"
+#include "grid.h"
+#include "rastercoverage.h"
 #include "internalrastercoverageconnector.h"
 
 using namespace Ilwis;

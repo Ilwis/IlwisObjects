@@ -14,31 +14,34 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlQuery>
-#include <QSqlError>
 #include <QDir>
-
+#include <QFileInfo>
+#include <QRegExp>
+#include <QSqlError>
+#include <QSqlQuery>
+#include <fstream>
+#include <vector>
+#include "thematicitem.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "identity.h"
 #include "kernel.h"
-#include "geos/geom/Coordinate.h"
 #include "connectorinterface.h"
+#include "locker.h"
+#include "kernelmessages.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
 #include "catalogconnector.h"
 #include "inifile.h"
-#include "errorobject.h"
 #include "ilwisdata.h"
 #include "domainitem.h"
 #include "domain.h"
-#include "textdomain.h"
+#include "oshelper.h"
 #include "itemdomain.h"
 #include "numericrange.h"
-#include "identifieritem.h"
-#include "thematicitem.h"
 #include "datadefinition.h"
 #include "columndefinition.h"
 #include "representation.h"
-#include "basetable.h"
 #include "flattable.h"
 #include "numericdomain.h"
 #include "ilwis3connector.h"

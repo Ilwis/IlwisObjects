@@ -17,9 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SELECTABLETABLE_H
 #define SELECTABLETABLE_H
 
-#include "table.h"
-
+#include <QString>
+#include <vector>
 #include "kernel_global.h"
+#include "table.h"
 
 namespace Ilwis {
 

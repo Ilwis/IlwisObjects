@@ -14,16 +14,11 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "geometries.h"
-#include "ilwisobject.h"
-#include "ilwisdata.h"
-#include "coordinatesystem.h"
-#include "ilwiscoordinate.h"
-#include "georeference.h"
-#include "georefimplementation.h" 
-#include "simpelgeoreference.h"
-#include "cornersgeoreference.h"
+#include <QString>
+#include <cmath>                    // std::abs
+#include <vector>
+#include "coordinatesystem.h"       // coordinateSystem()->isLatLon()
+#include "cornersgeoreference.h"    // also simpelgeoreference.h, box.h
 
 using namespace Ilwis;
 

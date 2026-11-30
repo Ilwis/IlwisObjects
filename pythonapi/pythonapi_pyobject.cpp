@@ -1,4 +1,10 @@
-#include <cmath>
+#include <cstddef>
+#include <cstdio>
+#include <cstdlib>
+#include <exception>
+#include <new>
+#include <stdexcept>
+#include <string>
 #if defined(_DEBUG) && defined(SWIG_PYTHON_INTERPRETER_NO_DEBUG)
 /* Use debug wrappers with the Python release dll */
 # undef _DEBUG
@@ -44,9 +50,9 @@ namespace pythonapi {
             return PyExc_MemoryError;
         }else if (typeid(e) == typeid(std::bad_cast)){
             return invalidObjectException;
-        }else if(typeid(e) == ilwisFeatureCreationError_type_info()){
+        }else if(isIlwisFeatureCreationError(e)){   // before isIlwisErrorObject: it is a subclass
             return featureCreationError;
-        }else if(typeid(e) == ilwisErrorObject_type_info()){
+        }else if(isIlwisErrorObject(e)){
             return ilwisException;
         }else if (typeid(e) == typeid(InvalidObject)){
             return invalidObjectException;
@@ -84,6 +90,11 @@ namespace pythonapi {
 
     PyObject* PyBoolFromLong(long v){
         return PyBool_FromLong(v);
+    }
+
+    PyObject* PyNone(){
+        Py_INCREF(Py_None);
+        return Py_None;
     }
 
     PyObject* PyLongFromSize_t(quint32 v){

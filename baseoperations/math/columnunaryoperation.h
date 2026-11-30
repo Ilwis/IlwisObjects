@@ -17,7 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COLUMNUNARYOPERATION_H
 #define COLUMNUNARYOPERATION_H
 
+#include <QString>
+#include <vector>
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "numericoperation.h"
+#include "containerstatistics.h"
+
 namespace Ilwis {
+class Table;
+typedef IlwisData<Table> ITable;
+
 namespace BaseOperations{
 
 class ColumnUnaryOperation : public NumericOperation

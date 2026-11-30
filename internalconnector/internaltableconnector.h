@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef INTERNALTABLECONNECTOR_H
 #define INTERNALTABLECONNECTOR_H
 
+
+#include <QString>
+#include "ilwisobjectconnector.h"
 namespace Ilwis {
 	class Table;
 namespace Internal {

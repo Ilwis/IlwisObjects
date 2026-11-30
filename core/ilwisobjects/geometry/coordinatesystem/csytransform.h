@@ -17,6 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CSYTRANSFORM_H
 #define CSYTRANSFORM_H
 
+#include "geos/geom/Coordinate.h"
+#include "geos/geom/CoordinateFilter.h"   // CoordinateFilter (base class)
+#include "kernel_global.h"
+#include "coordinatesystem.h"             // ICoordinateSystem (members)
+
 namespace Ilwis {
 class KERNELSHARED_EXPORT CsyTransform : public geos::geom::CoordinateFilter
 {
@@ -24,7 +29,11 @@ public:
     CsyTransform(const ICoordinateSystem& source, const ICoordinateSystem& target);
     CsyTransform(CoordinateSystem *source,const ICoordinateSystem& target);
 
-    void filter_rw(geos::geom::Coordinate *crd) const;
+    // GEOS 3.12+ calls the overload for the sequence's coordinate type: a 2D (XY) sequence the
+    // CoordinateXY one, an XYZ sequence the Coordinate one (XYM and XYZM ones end in the XY one).
+    // Without the XY override 2D geometries would not be transformed.
+    void filter_rw(geos::geom::Coordinate *crd) const override;
+    void filter_rw(geos::geom::CoordinateXY *crd) const override;
 private:
     ICoordinateSystem _source;
     ICoordinateSystem _target;

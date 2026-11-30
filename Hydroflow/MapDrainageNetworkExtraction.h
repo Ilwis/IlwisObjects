@@ -18,6 +18,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MAPDRAINAGENETWOREXTRACTION_H
 #define MAPDRAINAGENETWOREXTRACTION_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "location.h"
+#include "operationmetadata.h"
+#include "pixeliterator.h"
+#include "operation.h"
+
+namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+}
+
 namespace Ilwis {
 	namespace Hydroflow {
 

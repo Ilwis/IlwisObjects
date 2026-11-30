@@ -14,15 +14,8 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <iterator>
-
-#include "coverage.h"
-#include "geos/geom/Geometry.h"
-#include "numericrange.h"
-#include "numericdomain.h"
-#include "table.h"
-#include "featurecoverage.h"
-#include "feature.h"
+#include "connectorinterface.h"   // connector()->dataIsLoaded()
+#include "feature.h"              // Feature, SPFeatureI
 #include "featureiterator.h"
 
 using namespace Ilwis;

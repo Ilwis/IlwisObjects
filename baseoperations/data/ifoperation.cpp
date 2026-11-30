@@ -15,13 +15,15 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-#include <functional>
-#include <future>
-#include "kernel.h"
-#include "raster.h"
-#include "symboltable.h"
-#include "pixeliterator.h"
-#include "ilwisoperation.h"
+#include <algorithm>
+#include <vector>
+#include "ilwis.h"
+#include "datadefinition.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "rastercoverage.h"
 #include "ifoperation.h"
 
 using namespace Ilwis;

@@ -17,20 +17,26 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWISOBJECTCONNECTOR_H
 #define ILWISOBJECTCONNECTOR_H
 
-#include <QBuffer>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <memory>
+#include <mutex>
 #include "kernel_global.h"
-#include "kernel.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "oshelper.h"
+#include "ilwis.h"              // IlwisTypes, sUNDEF
+#include "iooptions.h"           // IOOptions (member)
+#include "connectorinterface.h"  // ConnectorInterface (base class)
+#include "catalog/resource.h"    // Resource (member)
+#include "ilwisobject.h"         // IlwisObject::ConnectorMode (member)
+#include "mastercatalog.h"       // mastercatalog() in setObject()
+#include "oshelper.h"            // OSHelper in setObject()
 
 namespace Ilwis {
 class CatalogConnector;
 typedef std::unique_ptr<Ilwis::CatalogConnector> UPCatalogConnector;
 
-class KERNELSHARED_EXPORT IlwisObjectConnector : public QObject, public ConnectorInterface
+class KERNELSHARED_EXPORT IlwisObjectConnector : public ConnectorInterface
 {
-    Q_OBJECT
 public:
     IlwisObjectConnector(const Ilwis::Resource &resource, bool,const IOOptions& options=IOOptions() );
     virtual ~IlwisObjectConnector();
@@ -79,10 +85,6 @@ protected:
 
 private:
     IOOptions _options;
-
-signals:
-    void dataAvailable(QBuffer *buf, bool lastBlock);
-	void finishedReadingData();
 
 
 };

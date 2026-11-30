@@ -14,13 +14,11 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "version.h"
-#include "ilwisdata.h"
+#include <QDataStream>
+#include <QString>
 #include "connectorinterface.h"
 #include "versionedserializer.h"
 #include "operationmetadataserializerv1.h"
-#include "operationmetadata.h"
 
 using namespace Ilwis;
 using namespace Stream;

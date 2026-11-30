@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GEOREFADAPTER_H
 #define GEOREFADAPTER_H
 
+#include <vector>
+#include "kernel_global.h"
+#include "location.h"       // Pixeld
+
 namespace Ilwis {
 class GeoRefAdapter
 {

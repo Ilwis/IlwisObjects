@@ -17,7 +17,30 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GRIDCOVERAGECONNECTOR_H
 #define GRIDCOVERAGECONNECTOR_H
 
+#include <QFile>
+#include <QString>
+#include <QUrl>
+#include <algorithm>
+#include <cmath>
+#include <fstream>
+#include <vector>
+#include "box.h"
+#include "connectorinterface.h"
+#include "containerstatistics.h"
+#include "grid.h"
+#include "ilwisdata.h"
+#include "ilwisobject.h"
+#include "inifile.h"
+#include "ilwistypes.h"
+#include "pixeliterator.h"
+#include "rawconverter.h"
+#include "coverageconnector.h"
+#include "catalog/resource.h"
+#include "size.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 class BaseGrid;
 
 namespace Ilwis3{
@@ -57,7 +80,7 @@ private:
         T c = 0;
         const char *ptr = reinterpret_cast<const char*>(&c);
         //std::ofstream dum("d:/dummyout.txt",ios_base::out | ios_base::trunc);
-        for_each(pixiter, pixiter.end(), [&](double& v){
+        std::for_each(pixiter, pixiter.end(), [&](double& v){
             c = (qint64)floor(conv.real2raw(v) + 0.5);
              ++i;
             output_file.write(ptr, sizeof(T));
@@ -73,7 +96,7 @@ private:
         double c = 0;
         const char *ptr = reinterpret_cast<const char*>(&c);
         //std::ofstream dum("d:/dummyout.txt",ios_base::out | ios_base::trunc);
-        for_each(pixiter, pixiter.end(), [&](double& v){
+        std::for_each(pixiter, pixiter.end(), [&](double& v){
             c = v;
              ++i;
             output_file.write(ptr, sizeof(double));

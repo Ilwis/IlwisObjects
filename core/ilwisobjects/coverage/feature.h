@@ -17,10 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FEATURE_H
 #define FEATURE_H
 
-#include "kernel_global.h"
+#include <QString>
+#include <QVariant>
+#include <memory>
+#include <vector>
 #include "boost/container/flat_map.hpp"
-#include "ilwisinterfaces.h"
-#include "record.h"
+#include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "ilwisinterfaces.h"    // FeatureInterface (base class)
+#include "record.h"             // Record (member)
+#include "featurecoverage.h"    // FeatureCoverage (_parentFCoverage-> in the templates), FeatureAttributeDefinition
+
+class QDataStream;
 
 namespace geos{
 namespace geom{
@@ -32,8 +40,6 @@ class Geometry;
 namespace Ilwis {
 
 class ColumnDefinition;
-typedef std::unique_ptr<geos::geom::Geometry> UPGeometry;
-typedef std::unique_ptr<geos::geom::GeometryFactory> UPGeomFactory;
 class VertexIterator;
 class Feature;
 class FeatureCoverage;

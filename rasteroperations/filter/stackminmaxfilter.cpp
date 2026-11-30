@@ -14,14 +14,22 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
-#include <QSqlQuery>
 #include <QSqlError>
+#include <QSqlQuery>
+#include <QVariant>
+#include <functional>
+#include <vector>
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "errmessages.h"
+#include "ilwisobject.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "operationhelpergrid.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "pixeliterator.h"
 #include "stackminmaxfilter.h"
 

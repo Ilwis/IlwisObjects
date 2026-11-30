@@ -14,9 +14,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <iostream>
+#include <QVariant>
+#include <algorithm>
+#include "ilwis.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
 #include "kernel.h"
-#include "ilwisdata.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"

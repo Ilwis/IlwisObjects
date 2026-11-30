@@ -1,5 +1,7 @@
-#include "../../core/kernel.h"
-#include "../../core/ilwisobjects/ilwisdata.h"
+#include <QColor>
+#include <QRegExp>
+#include <memory>
+#include <string>
 #include "../../core/util/range.h"
 #include "../../core/ilwisobjects/domain/domain.h"
 #include "../../core/ilwisobjects/domain/domainitem.h"
@@ -13,14 +15,17 @@
 #include "../../core/ilwisobjects/domain/identifierrange.h"
 #include "../../core/ilwisobjects/domain/colorrange.h"
 #include "../../core/ilwisobjects/domain/coloritem.h"
-#include "../../core/ilwisobjects/domain/rangeiterator.h"
-
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "juliantime.h"
+#include "ilwisobject.h"
 #include "pythonapi_pyobject.h"
 #include "pythonapi_range.h"
 #include "pythonapi_qvariant.h"
 #include "pythonapi_domainitem.h"
-
 #include "pythonapi_error.h"
+#include "pythonapi_rangeiterator.h"
+#include "pythonapi_util.h"
 
 #define BIGTIME 1e150
 

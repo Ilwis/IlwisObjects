@@ -14,14 +14,16 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QVariant>
+#include "ilwistypes.h"
 #include "kernel.h"
-#include "ilwisdata.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
 #include "commandhandler.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
 #include "operation.h"
-#include "operationhelper.h"
 #include "setvariable.h"
 
 using namespace Ilwis;

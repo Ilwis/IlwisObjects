@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RESAMPLERASTER_H
 #define RESAMPLERASTER_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+#include "rasterinterpolator.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class GeoReference;
+typedef IlwisData<GeoReference> IGeoReference;
+
 namespace BaseOperations {
 class ResampleRaster : public OperationImplementation
 {

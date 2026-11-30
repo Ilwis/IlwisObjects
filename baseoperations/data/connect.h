@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CONNECT_H
 #define CONNECT_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+
 
 namespace Ilwis {
 namespace BaseOperations {

@@ -17,7 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CLASSIFIER_H
 #define CLASSIFIER_H
 
+#include <QString>
+#include <map>
+#include <vector>
+#include "eigen3/Eigen/Core"
+#include "ilwis.h"
+#include "ilwisdata.h"
+
 namespace Ilwis {
+class PixelIterator;
+class Table;
+typedef IlwisData<Table> ITable;
 
 class SampleSet;
 

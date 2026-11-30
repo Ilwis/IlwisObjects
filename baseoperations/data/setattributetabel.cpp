@@ -14,14 +14,24 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "raster.h"
+#include <QString>
+#include <QVariant>
+#include <set>
+#include <vector>
+#include "errmessages.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "pixeliterator.h"
+#include "ilwistypes.h"
+#include "operationhelper.h"
+#include "ilwis.h"
+#include "kernel.h"
+#include "kernelmessages.h"
+#include "operationhelpergrid.h"
+#include "operationmetadata.h"
 #include "table.h"
-#include "featurecoverage.h"
 #include "feature.h"
-#include "featureiterator.h"
-#include "raster.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "mastercatalog.h"
 #include "setattributetabel.h"
 

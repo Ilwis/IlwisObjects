@@ -17,6 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CATALOGSERIALIZER_H
 #define CATALOGSERIALIZER_H
 
+#include <QDataStream>
+#include <QString>
+#include <vector>
+#include "versionedserializer.h"
+
 namespace Ilwis {
 namespace Stream {
 class CatalogserializerV1 : public VersionedSerializer

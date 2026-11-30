@@ -17,6 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COLORLOOKUP_H
 #define COLORLOOKUP_H
 
+#include <QColor>
+#include <QString>
+#include <utility>
+#include <vector>
+#include "kernel_global.h"
+#include "numericrange.h"   // NumericRange() (default arguments)
+#include "domain.h"         // IDomain() (default argument)
+
+class QDataStream;
+
 namespace Ilwis {
 
 class Domain;

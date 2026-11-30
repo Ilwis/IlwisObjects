@@ -17,6 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GDALITEM_H
 #define GDALITEM_H
 
+
+#include <QFileInfo>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <map>
+#include <set>
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "resource.h"
+#include "size.h"
+#include "gdalproxy.h"   // GdalHandle
 namespace Ilwis {
 namespace Gdal {
 class GDALItems : public std::set<Resource>

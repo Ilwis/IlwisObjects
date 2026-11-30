@@ -14,21 +14,22 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QFile>
+#include <QFileInfo>
+#include <QIODevice>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
-#include "version.h"
-#include "ilwisdata.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "kernel.h"
 #include "connectorinterface.h"
 #include "domain.h"
 #include "numericdomain.h"
 #include "itemdomain.h"
 #include "textdomain.h"
-#include "colordomain.h"
+#include "colorrange.h"
 #include "numericrange.h"
-#include "domainitem.h"
-#include "itemdomain.h"
 #include "identifieritem.h"
 #include "thematicitem.h"
 #include "itemrange.h"
@@ -36,12 +37,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "interval.h"
 #include "intervalrange.h"
 #include "datadefinition.h"
-#include "columndefinition.h"
 #include "table.h"
-#include "ilwisobjectconnector.h"
 #include "ilwis4connector.h"
 #include "ilwis4domainconnector.h"
-#include "ilwisobjectconnector.h"
 #include "factory.h"
 #include "abstractfactory.h"
 

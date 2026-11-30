@@ -30,6 +30,11 @@ namespace Ilwis {
  *Exceptions are not widely used in ILwis, there is more a reliance on return values. But were they are used they must be derived from ErrorObject
  *The reason is that there must still be logging to the issuelogger and this can be done through the errorobject
  */
+#ifdef _MSC_VER
+// C4275: std::exception is not dll-exported. Harmless: core and the plugins share the C++ runtime DLL.
+#pragma warning(push)
+#pragma warning(disable: 4275)
+#endif
 class KERNELSHARED_EXPORT ErrorObject :public std::exception{
 public:
     /*!
@@ -48,6 +53,9 @@ private:
     QString _message;
 
 };
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
 
 class KERNELSHARED_EXPORT InternalError : public ErrorObject {
 public:

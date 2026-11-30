@@ -4,12 +4,19 @@
 #include "symbols.h"
 #include <QFile>
 #include <QStringList>
-#include <QStringRef>
-#include <QFile>
 #include <QTextStream>
 #include <QDebug>
 
 using namespace QtCSV;
+
+// QChar::category() == QChar::Separator_Space (Unicode category Zs), for the space trimming
+// below; the wrapper's QChar has no category() (and no QStringRef: the code uses QString::mid).
+static bool isSpaceSeparator(QChar c)
+{
+    const ushort u = c.unicode();
+    return u == 0x0020 || u == 0x00A0 || u == 0x1680 || (u >= 0x2000 && u <= 0x200A) ||
+           u == 0x202F || u == 0x205F || u == 0x3000;
+}
 
 inline bool openFile(const QString& filePath, QFile& file)
 {
@@ -383,8 +390,7 @@ int ReaderPrivate::findMiddleElementPosition(
         int numOfDelimiters = 0;
         for (int pos = elemEndPos; startPos <= pos; --pos, ++numOfDelimiters)
         {
-            QStringRef strRef = str.midRef(pos, txtDelim.size());
-            if (QStringRef::compare(strRef, txtDelim) != 0)
+            if (str.mid(pos, txtDelim.size()) != txtDelim)
             {
                 break;
             }
@@ -443,8 +449,7 @@ bool ReaderPrivate::isElementLast(
     int numOfDelimiters = 0;
     for (int pos = str.size() - 1; startPos <= pos; --pos, ++numOfDelimiters)
     {
-        QStringRef strRef = str.midRef(pos, txtDelim.size());
-        if (QStringRef::compare(strRef, txtDelim) != 0)
+        if (str.mid(pos, txtDelim.size()) != txtDelim)
         {
             break;
         }
@@ -473,7 +478,7 @@ void ReaderPrivate::removeExtraSymbols(
     const QString doubleTextDelim = textDelimiter + textDelimiter;
     for (int i = 0; i < elements.size(); ++i)
     {
-        QStringRef str(&elements.at(i));
+        const QString& str = elements.at(i);
         if (str.isEmpty()) { continue; }
 
         int startPos = 0, endPos = str.size() - 1;
@@ -481,30 +486,25 @@ void ReaderPrivate::removeExtraSymbols(
         // Find first non-space char
         for (;
              startPos < str.size() &&
-                 str.at(startPos).category() == QChar::Separator_Space;
+                 isSpaceSeparator(str.at(startPos));
              ++startPos);
 
         // Find last non-space char
         for (;
              endPos >= 0 &&
-                 str.at(endPos).category() == QChar::Separator_Space;
+                 isSpaceSeparator(str.at(endPos));
              --endPos);
 
         if (false == textDelimiter.isEmpty())
         {
             // Skip text delimiter symbol if element starts with it
-            QStringRef strStart(&elements.at(i), startPos, textDelimiter.size());
-            if (strStart == textDelimiter)
+            if (str.mid(startPos, textDelimiter.size()) == textDelimiter)
             {
                 startPos += textDelimiter.size();
             }
 
             // Skip text delimiter symbol if element ends with it
-            QStringRef strEnd(
-                &elements.at(i),
-                endPos - textDelimiter.size() + 1,
-                textDelimiter.size());
-            if (strEnd == textDelimiter)
+            if (str.mid(endPos - textDelimiter.size() + 1, textDelimiter.size()) == textDelimiter)
             {
                 endPos -= textDelimiter.size();
             }

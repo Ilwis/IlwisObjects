@@ -14,14 +14,18 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QDataStream>
+#include <QString>
+#include <algorithm>
+#include <iterator>
+#include <vector>
+#include "ilwistypes.h"
 #include "kernel.h"
-#include "version.h"
-#include "ilwisdata.h"
+#include "mastercatalog.h"
 #include "factory.h"
 #include "connectorinterface.h"
 #include "versionedserializer.h"
 #include "catalog.h"
-#include "oshelper.h"
 #include "catalogserializerv1.h"
 
 using namespace Ilwis;

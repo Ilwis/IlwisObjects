@@ -14,20 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <QVariant>
+#include <vector>
 #include "kernel.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
 #include "ilwisdata.h"
+#include "juliantime.h"
 #include "domain.h"
 #include "domainitem.h"
-#include "itemdomain.h"
-#include "range.h"
 #include "identifieritem.h"
 #include "identifierrange.h"
+#include "itemdomain.h"
 #include "datadefinition.h"
 #include "columndefinition.h"
+#include "table.h"
 #include "logicalexpressionparser.h"
-#include "connectorinterface.h"
-#include "basetable.h"
-#include "flattable.h"
 #include "tableselector.h"
 
 using namespace Ilwis;

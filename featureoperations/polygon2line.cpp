@@ -14,18 +14,21 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <memory>
+#include <set>
+#include <utility>
+#include <vector>
+#include "featureiterator.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
 #include "kernel.h"
-#include "coverage.h"
-#include "geos/geom/Point.h"
 #include "geos/geom/GeometryFactory.h"
-#include "factory.h"
-#include "abstractfactory.h"
 #include "featurefactory.h"
 #include "featurecoverage.h"
 #include "feature.h"
-#include "featureiterator.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "table.h"
 #include "symboltable.h"
 #include "operationExpression.h"
@@ -36,7 +39,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "identifieritem.h"
 #include "geometryhelper.h"
 #include "geos/geom/LineString.h"
-#include "geos/geom/LinearRing.h"
 #include "geos/geom/Polygon.h"
 #include "polygon2line.h"
 
@@ -63,16 +65,17 @@ Polygon2Line::Polygon2Line(quint64 metaid, const Ilwis::OperationExpression &exp
 
 void Polygon2Line::extractBoundary(const UPGeometry& g, quint32& record){
         const geos::geom::Geometry *geom1 = g.get();
+        // geometry2coords returns new sequences; the line strings take them over
         std::vector<geos::geom::CoordinateSequence *> coords = GeometryHelper::geometry2coords(geom1);
-        geos::geom::Geometry *geometry;
+        geos::geom::Geometry *geometry = nullptr;
         if ( coords.size() == 1)
-            geometry = _outputfeatures->geomfactory()->createLineString(coords[0]);
+            geometry = _outputfeatures->geomfactory()->createLineString(std::unique_ptr<geos::geom::CoordinateSequence>(coords[0])).release();
 
         else if ( coords.size() > 1){
-            std::vector<geos::geom::Geometry *> lines;
+            std::vector<std::unique_ptr<geos::geom::LineString>> lines;
             for(int i=0; i < coords.size(); ++i)
-                lines.push_back(_outputfeatures->geomfactory()->createLineString(coords[i]));
-            geometry = _outputfeatures->geomfactory()->createMultiLineString(lines);
+                lines.push_back(_outputfeatures->geomfactory()->createLineString(std::unique_ptr<geos::geom::CoordinateSequence>(coords[i])));
+            geometry = _outputfeatures->geomfactory()->createMultiLineString(std::move(lines)).release();
         }
 
         if ( geometry){
@@ -117,7 +120,7 @@ Ilwis::OperationImplementation::State Polygon2Line::prepare(ExecutionContext *ct
     QString features = _expression.parm(0).value();
     QString outputName = _expression.parm(0,false).value();
 
-    if (!_inputfeatures.prepare(features, itFEATURE)) {
+    if (!_inputfeatures.prepare(features, itFEATURE, {"mustexist", true})) {
 
         ERROR2(ERR_COULD_NOT_LOAD_2,features,"");
         return sPREPAREFAILED;

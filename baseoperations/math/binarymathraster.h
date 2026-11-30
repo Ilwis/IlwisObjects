@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef BINARYMATHRASTER_H
 #define BINARYMATHRASTER_H
 
+#include "ilwisdata.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "numericoperation.h"
+#include "box.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 namespace BaseOperations{
 class BinaryMathRaster : public NumericOperation
 {

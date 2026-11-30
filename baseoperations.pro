@@ -8,6 +8,13 @@ TARGET = baseoperations
 TEMPLATE = lib
 
 include(global.pri)
+
+# QtWrapper test: no Qt; the wrapper classes (built into ilwiscore) stand in for Qt's.
+# global.pri adds Qt modules; without "qt" in CONFIG qmake ignores QT (and runs no moc).
+CONFIG -= qt
+CONFIG += c++17
+INCLUDEPATH += ./core/qtwrapper/include
+
 INCLUDEPATH += ./baseoperations \
     ./baseoperations/data \
     ./baseoperations/conditions \

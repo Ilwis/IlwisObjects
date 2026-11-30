@@ -17,9 +17,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SELECTIONFEATURES_H
 #define SELECTIONFEATURES_H
 
-#include "geos/geom/Geometry.h"
-#include "geometries.h"
-#include <memory>
+#include "selectionbase.h"
+
 
 namespace Ilwis {
 namespace BaseOperations {

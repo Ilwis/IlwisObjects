@@ -14,11 +14,10 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include "internaldatabaseconnection.h"
 #include "kernel.h"
 #include "publicdatabase.h"
 #include "mastercatalog.h"
-#include "locker.h"
-#include "internaldatabaseconnection.h"
 
 using namespace Ilwis;
 

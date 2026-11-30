@@ -17,8 +17,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef LINE2RASTER_H
 #define LINE2RASTER_H
 
+#include "datadefinition.h"
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class GeoReference;
+typedef IlwisData<GeoReference> IGeoReference;
 namespace RasterOperations {
 
 class Line2Raster : public OperationImplementation

@@ -17,6 +17,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef NUMBERCONDITION_H
 #define NUMBERCONDITION_H
 
+#include "numericoperation.h"
+
 namespace Ilwis {
 namespace BaseOperations{
 class NumberCondition : public NumericOperation

@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ISCOMPATIBLE_H
 #define ISCOMPATIBLE_H
 
+#include "ilwisdata.h"
+#include "ilwistypes.h"
+#include "operation.h"
+
 
 namespace Ilwis {
 namespace BaseOperations{

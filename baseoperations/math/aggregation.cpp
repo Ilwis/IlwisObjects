@@ -14,25 +14,30 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <QVariant>
+#include <map>
+#include <vector>
+#include "ilwis.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "ilwisdata.h"
+#include "kernelmessages.h"
+#include "catalog/resource.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
 #include "domain.h"
 #include "numericdomain.h"
 #include "datadefinition.h"
 #include "columndefinition.h"
 #include "table.h"
-#include "basetable.h"
 #include "flattable.h"
-#include "symboltable.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
 #include "commandhandler.h"
 #include "operation.h"
 #include "numericoperation.h"
-#include "tranquilizer.h"
 #include "aggregation.h"
 
 using namespace Ilwis;

@@ -17,6 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef AreaNumbering_H
 #define AreaNumbering_H
 
+#include <vector>
+#include "ilwis3buf.h"
+#include "ilwisdata.h"
+#include "itemdomain.h"
+#include "operation.h"
+
 namespace Ilwis {
 namespace RasterOperations {
 class AreaNumbering : public OperationImplementation
@@ -42,12 +48,12 @@ private:
     long iAreaNumber(double rValue, long& iArnv, long iLastColPlus1, long iCount);
     std::vector<long> ArnToBeReplacedWith;
     std::vector<double> ArnRealAtt;
-    LongBufExt  iCurrLine;
-    RealBufExt  rCurrLine;
-    LongBufExt  iArnLine;
-    LongBufExt  iPrevLine;
-    RealBufExt  rPrevLine;
-    LongBufExt  iPrevArnLine;
+    Ilwis3::LongBufExt  iCurrLine;
+    Ilwis3::RealBufExt  rCurrLine;
+    Ilwis3::LongBufExt  iArnLine;
+    Ilwis3::LongBufExt  iPrevLine;
+    Ilwis3::RealBufExt  rPrevLine;
+    Ilwis3::LongBufExt  iPrevArnLine;
 
     NEW_OPERATION(AreaNumbering);
 

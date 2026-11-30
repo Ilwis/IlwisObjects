@@ -17,18 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWISOBJECTIMPL_H
 #define ILWISOBJECTIMPL_H
 
-#include <QSharedData>
-#include <QDateTime>
+#include <QScopedPointer>
+#include <QString>
 #include <QUrl>
-#include <QDebug>
+#include <QVariant>         // qVariantFromValue (IVARIANT)
+#include <QVector>
+#include <map>
+#include <mutex>
 #include "kernel_global.h"
-#include "locker.h"
-#include "identity.h"
-#include "catalog/resource.h"
-#include "numericrange.h"
-#include "juliantime.h"
-#include "iooptions.h"
-
+#include "ilwis.h"          // rUNDEF
+#include "ilwistypes.h"     // IlwisTypes
+#include "identity.h"       // IdentityInterface (base class)
+#include "iooptions.h"      // IOOptions (default arguments)
 
 class QSqlRecord;
 
@@ -38,7 +38,7 @@ class IlwisObjectFactory;
 class ConnectorInterface;
 class Resource;
 class IlwisObject;
-class IOOptions;
+class Time;
 
 typedef IlwisTypes (*IlwisTypeFunction)(const QString& resource);
 
@@ -109,9 +109,8 @@ typedef IlwisTypes (*IlwisTypeFunction)(const QString& resource);
  * - itCOLOR : an item on a color domain
  * - itANY : the wildcard type
  */
-class KERNELSHARED_EXPORT IlwisObject : public QObject, public IdentityInterface
+class KERNELSHARED_EXPORT IlwisObject :public IdentityInterface
 {
-    Q_OBJECT
 
     friend class IlwisObjectFactory; //  needs to set validity of object
     friend void addFactory(IlwisObjectFactory *);

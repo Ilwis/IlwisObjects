@@ -7,7 +7,7 @@
  *
  * This is free software; you can redistribute and/or modify it under
  * the terms of the GNU Lesser General Licence as published
- * by the Free Software Foundation. 
+ * by the Free Software Foundation.
  * See the COPYING file for more information.
  *
  **********************************************************************
@@ -20,7 +20,10 @@
 #include <geos/geom/CoordinateSequence.h> // for apply and delete
 #include <geos/geom/CoordinateFilter.h> // for inheritance
 #include <geos/noding/ScaledNoder.h>
+#include <geos/noding/NodedSegmentString.h>
 #include <geos/noding/SegmentString.h>
+#include <geos/operation/valid/RepeatedPointRemover.h>
+#include <geos/operation/valid/RepeatedPointTester.h>
 #include <geos/util/math.h>
 #include <geos/util.h>
 
@@ -32,7 +35,7 @@
 #define GEOS_DEBUG 0
 #endif
 
-#ifdef GEOS_DEBUG
+#if GEOS_DEBUG
 #include <iostream>
 #include <string>
 #endif
@@ -50,75 +53,79 @@ namespace {
 void
 sqlPrint(const std::string& table, std::vector<SegmentString*>& ssv)
 {
-	std::cerr << "CREATE TABLE \"" << table
-		<< "\" (id integer, geom geometry);" << std::endl;
+    std::cerr << "CREATE TABLE \"" << table
+              << "\" (id integer, geom geometry);" << std::endl;
 
-	std::cerr << "COPY \"" << table
-		<< "\" FROM stdin;" << std::endl;
+    std::cerr << "COPY \"" << table
+              << "\" FROM stdin;" << std::endl;
 
-	for (size_t i=0, n=ssv.size(); i<n; i++)
-	{
-		SegmentString* ss=ssv[i];
-		geom::CoordinateSequence* cs = ss->getCoordinates();
-		assert(cs);
+    for(std::size_t i = 0, n = ssv.size(); i < n; i++) {
+        SegmentString* ss = ssv[i];
+        geom::CoordinateSequence* cs = ss->getCoordinates();
+        assert(cs);
 
-		std::cerr << i << '\t' << "LINESTRING"
-			<< *cs
-			<< std::endl;
-	}
-	std::cerr << "\\." << std::endl;
+        std::cerr << i << '\t' << "LINESTRING"
+                  << *cs
+                  << std::endl;
+    }
+    std::cerr << "\\." << std::endl;
 }
 #endif // GEOS_DEBUG > 1
 
-} // anonym namespace 
+} // anonym namespace
 
 class ScaledNoder::Scaler : public geom::CoordinateFilter {
 public:
-	const ScaledNoder& sn;
-	Scaler(const ScaledNoder&n): sn(n)
-	{
+    const ScaledNoder& sn;
+    Scaler(const ScaledNoder& n): sn(n)
+    {
 #if GEOS_DEBUG
-		std::cerr << "Scaler: offsetX,Y: " << sn.offsetX << ","
-			<< sn.offsetY << " scaleFactor: " << sn.scaleFactor
-			<< std::endl;
+        std::cerr << "Scaler: offsetX,Y: " << sn.offsetX << ","
+                  << sn.offsetY << " scaleFactor: " << sn.scaleFactor
+                  << std::endl;
 #endif
-	}
+    }
 
-	//void filter_ro(const geom::Coordinate* c) { assert(0); }
+    //void filter_ro(const geom::Coordinate* c) { assert(0); }
 
-	void filter_rw(geom::Coordinate* c) const {
-		c->x = util::round( ( c->x - sn.offsetX ) * sn.scaleFactor );
-		c->y = util::round( ( c->y - sn.offsetY ) * sn.scaleFactor );
-	}
+    void
+    filter_rw(geom::CoordinateXY* c) const override
+    {
+        c->x = util::round((c->x - sn.offsetX) * sn.scaleFactor);
+        c->y = util::round((c->y - sn.offsetY) * sn.scaleFactor);
+    }
 
 private:
     // Declare type as noncopyable
-    Scaler(const Scaler& other);
-    Scaler& operator=(const Scaler& rhs);
+    Scaler(const Scaler& other) = delete;
+    Scaler& operator=(const Scaler& rhs) = delete;
 };
 
 class ScaledNoder::ReScaler: public geom::CoordinateFilter {
 public:
-	const ScaledNoder& sn;
-	ReScaler(const ScaledNoder&n): sn(n)
-	{
+    const ScaledNoder& sn;
+    ReScaler(const ScaledNoder& n): sn(n)
+    {
 #if GEOS_DEBUG
-		std::cerr << "ReScaler: offsetX,Y: " << sn.offsetX << ","
-			<< sn.offsetY << " scaleFactor: " << sn.scaleFactor
-			<< std::endl;
+        std::cerr << "ReScaler: offsetX,Y: " << sn.offsetX << ","
+                  << sn.offsetY << " scaleFactor: " << sn.scaleFactor
+                  << std::endl;
 #endif
-	}
+    }
 
-	void filter_ro(const geom::Coordinate* c)
+    void
+    filter_ro(const geom::CoordinateXY* c) override
     {
         ::geos::ignore_unused_variable_warning(c);
         assert(0);
     }
 
-	void filter_rw(geom::Coordinate* c) const {
-		c->x = c->x / sn.scaleFactor + sn.offsetX;
-		c->y = c->y / sn.scaleFactor + sn.offsetY;
-	}
+    void
+    filter_rw(geom::CoordinateXY* c) const override
+    {
+        c->x = c->x / sn.scaleFactor + sn.offsetX;
+        c->y = c->y / sn.scaleFactor + sn.offsetY;
+    }
 
 private:
     // Declare type as noncopyable
@@ -128,98 +135,96 @@ private:
 
 /*private*/
 void
-ScaledNoder::rescale(SegmentString::NonConstVect& segStrings) const
+ScaledNoder::rescale(std::vector<std::unique_ptr<SegmentString>>& segStrings) const
 {
-	ReScaler rescaler(*this);
-	for (SegmentString::NonConstVect::const_iterator
-		i0=segStrings.begin(), i0End=segStrings.end();
-			i0!=i0End; ++i0)
-	{
-
-		SegmentString* ss=*i0;
-
-		ss->getCoordinates()->apply_rw(&rescaler);
-
-	}
+    ReScaler rescaler(*this);
+    for(auto& ss : segStrings) {
+        auto copy = ss->getCoordinates()->clone();
+        copy->apply_rw(&rescaler);
+        ss->setCoordinates(std::move(copy));
+    }
 }
 
 
 /*private*/
 void
-ScaledNoder::scale(SegmentString::NonConstVect& segStrings) const
+ScaledNoder::scale(const SegmentString::NonConstVect& segStrings) const
 {
-	Scaler scaler(*this);
-	for (SegmentString::NonConstVect::const_iterator
-		i0=segStrings.begin(), i0End=segStrings.end();
-			i0!=i0End; ++i0)
-	{
-		SegmentString* ss=*i0;
+    Scaler scaler(*this);
+    for(std::size_t i = 0; i < segStrings.size(); i++) {
+        SegmentString* ss = segStrings[i];
 
-		CoordinateSequence* cs=ss->getCoordinates();
+        auto cs = ss->getCoordinates()->clone();
 
 #ifndef NDEBUG
-		size_t npts = cs->size();
+        std::size_t npts = cs->size();
 #endif
-		cs->apply_rw(&scaler);
-		assert(cs->size() == npts);
+        cs->apply_rw(&scaler);
+        assert(cs->size() == npts);
 
-		// Actually, we should be creating *new*
-		// SegmentStrings here, but who's going
-		// to delete them then ? And is it worth
-		// the memory cost ?
-		cs->removeRepeatedPoints();
-
-	}
+        operation::valid::RepeatedPointTester rpt;
+        // FIXME remove hardcoded hasZ, hasM and derive from input
+        if (rpt.hasRepeatedPoint(cs.get())) {
+            auto cs2 = operation::valid::RepeatedPointRemover::removeRepeatedPoints(cs.get());
+            const_cast<std::vector<SegmentString*>&>(segStrings)[i] = new NodedSegmentString(std::move(cs2), true, false, ss->getData());
+            delete ss;
+        } else {
+            ss->setCoordinates(std::move(cs));
+        }
+    }
 }
 
 ScaledNoder::~ScaledNoder()
 {
-	for (std::vector<geom::CoordinateSequence*>::const_iterator
-		it=newCoordSeq.begin(), end=newCoordSeq.end();
-		it != end;
-		++it)
-	{
-		delete *it;
-	}
+    for(std::vector<geom::CoordinateSequence*>::const_iterator
+            it = newCoordSeq.begin(), end = newCoordSeq.end();
+            it != end;
+            ++it) {
+        delete *it;
+    }
 }
 
 
 /*public*/
-SegmentString::NonConstVect*
-ScaledNoder::getNodedSubstrings() const
+std::vector<std::unique_ptr<SegmentString>>
+ScaledNoder::getNodedSubstrings()
 {
-	SegmentString::NonConstVect* splitSS = noder.getNodedSubstrings();
+    auto splitSS = noder.getNodedSubstrings();
 
 #if GEOS_DEBUG > 1
-	sqlPrint("nodedSegStr", *splitSS);
+    sqlPrint("nodedSegStr", *splitSS);
 #endif
 
-	if ( isScaled ) rescale(*splitSS);
+    if(isScaled) {
+        rescale(splitSS);
+    }
 
 #if GEOS_DEBUG > 1
-	sqlPrint("scaledNodedSegStr", *splitSS);
+    sqlPrint("scaledNodedSegStr", *splitSS);
 #endif
 
-	return splitSS;
+    return splitSS;
 
 }
 
 /*public*/
 void
-ScaledNoder::computeNodes(SegmentString::NonConstVect* inputSegStr)
+ScaledNoder::computeNodes(const SegmentString::NonConstVect& inputSegStr)
 {
 
 #if GEOS_DEBUG > 1
-	sqlPrint("inputSegStr", *inputSegStr);
+    sqlPrint("inputSegStr", *inputSegStr);
 #endif
 
-	if (isScaled) scale(*inputSegStr);
+    if(isScaled) {
+        scale(inputSegStr);
+    }
 
 #if GEOS_DEBUG > 1
-	sqlPrint("scaledInputSegStr", *inputSegStr);
+    sqlPrint("scaledInputSegStr", *inputSegStr);
 #endif
 
-	noder.computeNodes(inputSegStr);
+    noder.computeNodes(inputSegStr);
 }
 
 

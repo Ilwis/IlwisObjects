@@ -14,36 +14,37 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QFileInfo>
 #include <QJsonDocument>
+#include <QStringList>
+#include <QUrl>
+#include <QVariant>
+#include <exception>
+#include <iostream>
+#include <map>
+#include <ostream>
+#include <string>
+#include <utility>
+#include <vector>
+#include "box.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "kernel.h"
 #include "connectorinterface.h"
 #include "mastercatalog.h"
 #include "ilwisobjectconnector.h"
 #include "catalogconnector.h"
-#include "ilwisobjectconnector.h"
 #include "abstractfactory.h"
 #include "connectorfactory.h"
 #include "catalogexplorer.h"
 #include "foldercatalogexplorer.h"
-#include "catalogconnector.h"
-#include "raster.h"
 #include "catalog.h"
-#include "table.h"
-#include "basetable.h"
-#include "flattable.h"
-#include "featurecoverage.h"
+#include "size.h"
+#include "rastercoverage.h"
+#include "catalog/resource.h"
 #include "feature.h"
 #include "factory.h"
-#include "symboltable.h"
-#include "operationmetadata.h"
-#include "location.h"
-#include "workflownode.h"
-#include "workflow.h"
-#include "abstractfactory.h"
-#include "ilwiscontext.h"
 #include "netcdfcatalogconnector.h"
-#include "mastercatalogcache.h"
-#include <netcdf.h>
 
 
 using namespace Ilwis;
@@ -531,7 +532,7 @@ std::vector<Resource> NetCdfCatalogExplorer::createResources(const QUrl& url)  {
     }catch(netCDF::exceptions::NcException& e)
     {
       e.what();
-      std::cout<<"FAILURE*************************************"<<endl;
+      std::cout<<"FAILURE*************************************"<<std::endl;
       return items;
     }
 

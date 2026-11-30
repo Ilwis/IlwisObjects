@@ -1,7 +1,10 @@
 #ifndef PROJ4PARAMETERS_H
 #define PROJ4PARAMETERS_H
 
+#include <QString>
 #include <map>
+#include "kernel_global.h"
+#include "ilwis.h"
 
 struct Proj4Def{
     Proj4Def(const QString& name=sUNDEF, const QString& proj4def=sUNDEF, const QString epsg=sUNDEF) : _proj4def(proj4def), _name(name), _epsg(epsg){}

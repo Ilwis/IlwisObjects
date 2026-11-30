@@ -17,6 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COORDINATESYSTEMCONNECTOR_H
 #define COORDINATESYSTEMCONNECTOR_H
 
+
+#include <QString>
+#include <vector>
+#include "projection.h"     // Projection::ProjectionParamValue, IProjection
+#include "gdalconnector.h"  // GdalConnector (base class)
+
+namespace Ilwis {
+class ConventionalCoordinateSystem;
+}
 namespace Ilwis{
 namespace Gdal{
 

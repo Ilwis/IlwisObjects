@@ -14,9 +14,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <QVariant>
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "ilwisdata.h"
 #include "domain.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "numericdomain.h"
 #include "symboltable.h"
 #include "operationExpression.h"

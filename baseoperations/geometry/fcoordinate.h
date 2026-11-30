@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FCOORDINATE_H
 #define FCOORDINATE_H
 
+#include "operation.h"
+#include "ilwiscoordinate.h"
+
 namespace Ilwis {
 namespace BaseOperations {
 class FCoordinate : public OperationImplementation

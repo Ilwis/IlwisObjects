@@ -14,22 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QRegExp>
-#include <QUrlQuery>
-#include <QSqlQuery>
+#include <QDataStream>
+#include <QFile>
+#include <QHash>
 #include <QSqlRecord>
-#include <QSqlError>
-#include <QSettings>
-#include <QSqlField>
-#include "identity.h"
+#include <QString>
+#include <QUrl>
+#include <algorithm>
+#include <vector>
 #include "kernel.h"
+#include "issuelogger.h"
 #include "version.h"
-#include "ilwisdata.h"
+#include "identity.h"
+#include "juliantime.h"
+#include "resource.h"
+#include "internaldatabaseconnection.h"
 #include "oshelper.h"
-#include "connectorinterface.h"
 #include "ilwiscontext.h"
-#include "mastercatalog.h"
-#include "oshelper.h"
 #include "mastercatalogcache.h"
 
 using namespace Ilwis;

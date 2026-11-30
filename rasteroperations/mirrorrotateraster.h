@@ -17,7 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TRANSPOSERASTER_H
 #define TRANSPOSERASTER_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class PixelIterator;
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 namespace RasterOperations {
 
 class MirrorRotateRaster : public OperationImplementation

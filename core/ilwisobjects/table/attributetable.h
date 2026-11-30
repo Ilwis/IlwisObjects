@@ -17,6 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ATTRIBUTETABLE_H
 #define ATTRIBUTETABLE_H
 
+#include <QString>
+#include <QVariant>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "ilwisdata.h"
+#include "record.h"
+#include "columndefinition.h"
 #include "selectabletable.h"
 #include "containerstatistics.h"
 

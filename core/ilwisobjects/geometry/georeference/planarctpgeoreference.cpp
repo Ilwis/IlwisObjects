@@ -15,19 +15,12 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-
-#include "kernel.h"
-#include "ilwis.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "coordinatesystem.h"
-#include "controlpoint.h"
-#include "georeference.h"
-#include "georefimplementation.h"
-#include "ctpgeoreference.h"
-#include "eigen3/Eigen/LU"
-#include "mathhelper.h"
-#include "planarctpgeoreference.h"
+#include <cmath>                    // sqrt, abs
+#include <vector>
+#include "eigen3/Eigen/LU"          // Matrix2d::inverse()
+#include "ilwis.h"                  // rUNDEF, EPS10, isNumericalUndef
+#include "mathhelper.h"             // MathHelper
+#include "planarctpgeoreference.h"  // also ctpgeoreference.h, controlpoint.h
 
 using namespace Ilwis;
 

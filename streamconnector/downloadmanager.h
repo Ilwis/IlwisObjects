@@ -17,14 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DOWNLOADMANAGER_H
 #define DOWNLOADMANAGER_H
 
-#include <QObject>
-#include <QNetworkAccessManager>
-#include <QNetworkDiskCache>
-#include <QNetworkReply>
-#include <QNetworkAccessManager>
-#include <QDataStream>
-#include "ilwis.h"
-#include "identity.h"
+#include <cstddef>
+#include <memory>
+#include <vector>
 #include "catalog/resource.h"
 #include "iooptions.h"
 #include "connectorinterface.h"
@@ -41,28 +36,26 @@ namespace Stream {
 class VersionedSerializer;
 
 
-class DownloadManager : public QObject
+// Remote (http) streaming of ilwis objects. The network requests were already disabled
+// (commented out) under Qt; without Qt networking the class only keeps the parsing of a
+// downloaded byte stream (_bytes), which nothing fills at the moment.
+class DownloadManager
 {
-    Q_OBJECT
 public:
     DownloadManager(const Ilwis::Resource &resource);
     bool loadMetaData(IlwisObject *object, const IOOptions &options);
     bool loadData(IlwisObject *object, const IOOptions &options);
     std::vector<Resource> loadItems();
 
-protected slots:
-    void readReady();
+private:
     void readReadyRaster();
-    void downloadProgress(qint64 bytesReceived, qint64 bytesTotal);
-    void error(QNetworkReply::NetworkError code);
     void finishedMetadata();
     void finishedData();
     void finishedDataExplorer();
 
-private:
     Resource _resource;
     std::unique_ptr<VersionedSerializer> _versionedConnector;
-    QByteArray _bytes;
+    std::vector<std::byte> _bytes;
     std::vector<Resource> _items;
     IlwisObject *_object = 0;
 

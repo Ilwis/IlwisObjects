@@ -14,24 +14,26 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
-#include <QDateTime>
-#include <QFileInfo>
-#include <QSqlRecord>
 #include <QSqlField>
 #include <QSqlQuery>
-#include "kernel.h"
+#include <QSqlRecord>
+#include <QString>
+#include <QUrl>
+#include <map>
+#include <mutex>
+#include "kernel.h"                     // kernel()->factory<>(), issues(), TR, ERRORn
+#include "errorobject.h"
+#include "locker.h"
+#include "ilwistypes.h"                 // TypeHelper
+#include "juliantime.h"                 // Time
+#include "catalog/resource.h"
+#include "mastercatalog.h"              // mastercatalog(), ESPIlwisObject
+#include "ilwiscontext.h"               // context()
+#include "internaldatabaseconnection.h"
 #include "connectorinterface.h"
-#include "abstractfactory.h"
 #include "connectorfactory.h"
 #include "ilwisobjectfactory.h"
-#include "ilwisdata.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "ilwiscontext.h"
-#include "catalog.h"
-#include "version.h"
+#include "ilwisobject.h"
 
 
 

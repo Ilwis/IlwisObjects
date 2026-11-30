@@ -14,40 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QtPlugin>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include <QSqlError>
+#include <QPluginLoader>
+#include "issuelogger.h"
 #include "kernel.h"
-#include "symboltable.h"
-#include "operationExpression.h"
+#include "module.h"
 #include "rasteroperationsmodule.h"
-#include "ilwisdata.h"
-#include "raster.h"
-#include "domain.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
-#include "operationExpression.h"
-#include "operationmetadata.h"
 #include "commandhandler.h"
 #include "operation.h"
-#include "pixeliterator.h"
 #include "aggregateraster.h"
-#include "domainitem.h"
-#include "identifieritem.h"
-#include "itemrange.h"
-#include "identifierrange.h"
-#include "itemdomain.h"
-#include "crossrasters.h"
 #include "rasterstrechoperation.h"
 
 using namespace Ilwis;
 using namespace RasterOperations;
 
-RasterOperationsModule::RasterOperationsModule(QObject *parent) :
-    Module(parent, "RasterOperations", "iv40","1.0")
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::RasterOperationsModule, Ilwis::Module)
+
+RasterOperationsModule::RasterOperationsModule() :
+    Module("RasterOperations", "iv40","1.0")
 {
 }
 

@@ -17,9 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CATALOGCONNECTOR_H
 #define CATALOGCONNECTOR_H
 
-#include "kernel_global.h"
-#include <memory>
+#include <QFileInfo>
+#include <QString>
 #include <QStringList>
+#include <QUrl>
+#include <memory>
+#include <mutex>
+#include <vector>
+#include "kernel_global.h"
+#include "iooptions.h"
+#include "resource.h"
+#include "ilwisobjectconnector.h"
 
 namespace Ilwis {
 

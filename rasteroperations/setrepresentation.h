@@ -1,3 +1,10 @@
+
+#ifndef SETREPRESENTATION_H
+#define SETREPRESENTATION_H
+
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "operation.h"
 #pragma once
 
 /*IlwisObjects is a framework for analysis, processing and visualization of remote sensing and gis data
@@ -17,6 +24,10 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class Representation;
+typedef IlwisData<Representation> IRepresentation;
 	namespace RasterOperations {
 
 
@@ -45,4 +56,4 @@ namespace Ilwis {
 	}
 }
 
-
+#endif // SETREPRESENTATION_H

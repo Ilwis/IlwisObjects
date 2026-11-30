@@ -1,3 +1,10 @@
+
+#ifndef PERCENTILEGROUPSCOLUMN_H
+#define PERCENTILEGROUPSCOLUMN_H
+
+#include <vector>
+#include "ilwisdata.h"
+#include "operation.h"
 #pragma once
 
 /*IlwisObjects is a framework for analysis, processing and visualization of remote sensing and gis data
@@ -17,6 +24,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
+class Table;
+typedef IlwisData<Table> ITable;
 	namespace RasterOperations {
 		class PercentileGroupsColumn : public OperationImplementation
 		{
@@ -46,3 +55,5 @@ namespace Ilwis {
 
 
 #pragma once
+
+#endif // PERCENTILEGROUPSCOLUMN_H

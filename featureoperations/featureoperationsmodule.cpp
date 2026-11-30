@@ -14,23 +14,12 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QtPlugin>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include <QSqlError>
-#include "coverage.h"
-#include "symboltable.h"
-#include "operationExpression.h"
+#include <QPluginLoader>
+#include "commandhandler.h"
+#include "module.h"
+#include "kernel.h"
+#include "issuelogger.h"
 #include "featureoperationsmodule.h"
-#include "table.h"
-#include "featurecoverage.h"
-#include "feature.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
-#include "operationExpression.h"
-#include "operationmetadata.h"
 #include "operation.h"
 #include "gridding.h"
 
@@ -38,8 +27,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace FeatureOperations;
 
-FeatureOperationsModule::FeatureOperationsModule(QObject *parent) :
-    Module(parent, "FeatureOperations", "iv40","1.0")
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::FeatureOperations::FeatureOperationsModule, Ilwis::Module)
+
+FeatureOperationsModule::FeatureOperationsModule() :
+    Module("FeatureOperations", "iv40","1.0")
 {
 }
 

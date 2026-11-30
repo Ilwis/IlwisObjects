@@ -18,11 +18,25 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QFileInfo>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
 #include <map>
 #include <netcdf>
+#include <string>
+#include <utility>
+#include <vector>
+#include "catalog/resource.h"
+#include "catalogexplorer.h"     // CatalogExplorer (base class), NEW_CATALOGEXPLORER
+#include "ilwisdata.h"
+#include "ilwistypes.h"
+#include "iooptions.h"
+#include "juliantime.h"          // Time
 #include "size.h"
 
 namespace Ilwis {
+    class IlwisObject;
     class CoordinateSystem;
     typedef IlwisData<CoordinateSystem> ICoordinateSystem;
     class GeoReference;

@@ -17,7 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TIMESAT_NRS_H
 #define TIMESAT_NRS_H
 
+#include <vector>
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class PixelIterator;
 namespace BaseOperations {
 
 

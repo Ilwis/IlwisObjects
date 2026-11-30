@@ -17,9 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SYMBOLTABLE_H
 #define SYMBOLTABLE_H
 
-#include "kernel_global.h"
-#include <QVariant>
+#include <QHash>
 #include <QMultiHash>
+#include <QString>
+#include <QVariant>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwistypes.h"     // IlwisTypes, itUNKNOWN
 
 namespace Ilwis {
 

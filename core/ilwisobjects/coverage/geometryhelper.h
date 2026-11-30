@@ -17,11 +17,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GEOMETRYHELPER_H
 #define GEOMETRYHELPER_H
 
+#include <QString>
+#include <cmath>
 #include <complex>
+#include <memory>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwis.h"          // M_PI (rotate2d)
+#include "ilwistypes.h"     // IlwisTypes
 
 namespace geos {
 namespace geom {
     class Geometry;
+    class CoordinateSequence;
 }
 namespace io{
     class ParseException;
@@ -30,13 +38,22 @@ namespace io{
 
 namespace Ilwis {
 
+template<class T> class IlwisData;
+
 class CoordinateSystem;
 typedef IlwisData<CoordinateSystem> ICoordinateSystem;
 
 class KERNELSHARED_EXPORT GeometryHelper{
     public:
         static QString toWKT(const geos::geom::Geometry* geom);
+        // The geometry is XYZ (see toXYZ()); the caller owns it.
         static geos::geom::Geometry* fromWKT(const QString &wkt, const Ilwis::ICoordinateSystem &csy);
+        // Makes geom store its coordinates as XYZ (z NaN when it had none) and returns it, or a
+        // new copy of it (geom is then deleted; its user data, the coordinate system, is kept).
+        // Since GEOS 3.12 a CoordinateSequence keeps the dimension it was made with, and a 2D (XY)
+        // one has no room for z: VertexIterator, which hands out geos::geom::Coordinate references
+        // into the sequences, needs XYZ. An XYZM geometry and an empty one are returned as they are.
+        static geos::geom::Geometry* toXYZ(geos::geom::Geometry* geom);
 
         static IlwisTypes geometryType(const geos::geom::Geometry* geom);
 

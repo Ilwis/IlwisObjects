@@ -17,8 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWISOBJECTFACTORY_H
 #define ILWISOBJECTFACTORY_H
 
+#include <QString>
+#include <QUrl>
+#include <vector>
 #include "kernel_global.h"
-#include "ilwis.h"
+#include "ilwis.h"              // sUNDEF
+#include "ilwistypes.h"         // IlwisTypes
+#include "iooptions.h"          // IOOptions() (default argument)
+#include "abstractfactory.h"    // AbstractFactory (base class)
 
 namespace Ilwis {
 

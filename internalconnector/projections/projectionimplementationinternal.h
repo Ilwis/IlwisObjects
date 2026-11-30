@@ -17,6 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef PROJECTIONIMPLEMENTATIONINTERNAL_H
 #define PROJECTIONIMPLEMENTATIONINTERNAL_H
 
+
+#include <QString>
+#include "ilwiscoordinate.h"           // Coordinate, LatLon, PhiLam
+#include "projectionimplementation.h"
+
+namespace Ilwis {
+class ConventionalCoordinateSystem;
+class Resource;
+}
 namespace Ilwis {
 namespace Internal {
 class ProjectionImplementationInternal : public ProjectionImplementation

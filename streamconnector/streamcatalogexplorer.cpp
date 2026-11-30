@@ -14,36 +14,38 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QFile>
+#include <QFileInfo>
+#include <QIODevice>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <vector>
+#include "ilwistypes.h"
+#include "ilwisdata.h"
+#include "errorobject.h"
+#include "issuelogger.h"
 #include "kernel.h"
 #include "connectorinterface.h"
+#include "kernelmessages.h"
 #include "mastercatalog.h"
 #include "ilwisobjectconnector.h"
 #include "catalogconnector.h"
-#include "ilwisobjectconnector.h"
 #include "abstractfactory.h"
 #include "connectorfactory.h"
 #include "catalogexplorer.h"
 #include "foldercatalogexplorer.h"
-#include "catalogconnector.h"
-#include "raster.h"
 #include "catalog.h"
+#include "rastercoverage.h"
+#include "catalog/resource.h"
 #include "table.h"
-#include "basetable.h"
 #include "flattable.h"
 #include "featurecoverage.h"
 #include "feature.h"
 #include "factory.h"
-#include "symboltable.h"
-#include "operationmetadata.h"
-#include "location.h"
 #include "workflownode.h"
 #include "workflow.h"
-#include "abstractfactory.h"
-#include "rawconverter.h"
-#include "ilwiscontext.h"
 #include "streamcatalogexplorer.h"
-#include "streamconnector.h"
-#include "versionedserializer.h"
 #include "mastercatalogcache.h"
 #include "versioneddatastreamfactory.h"
 

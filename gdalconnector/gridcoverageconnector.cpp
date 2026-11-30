@@ -14,41 +14,49 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlQuery>
-#include <QSqlError>
-#include <QFile>
-#include <QDir>
 #include <QColor>
-
+#include <QFile>
+#include <QFileInfo>
+#include <QSharedPointer>
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <map>
+#include <vector>
+#include "errmessages.h"
+#include "iooptions.h"
+#include "gdalconnector/coverageconnector.h"
+#include "ilwiscoordinate.h"
+#include "ilwis.h"
+#include "gdal/gdal.h"
+#include "gdal/cpl_error.h"
+#include "box.h"
+#include "grid.h"
+#include "ilwistypes.h"
+#include "gdal/ogr_api.h"
 #include "kernel.h"
-#include "raster.h"
-#include "georefimplementation.h"
-#include "simpelgeoreference.h"
-#include "cornersgeoreference.h"
-
-#include "numericrange.h"
+#include "issuelogger.h"
+#include "kernelmessages.h"
+#include "rangeiterator.h"
+#include "catalog/resource.h"
+#include "ilwisobject.h"
+#include "domain.h"
 #include "numericrange.h"
 #include "numericdomain.h"
-#include "pixeliterator.h"
-#include "columndefinition.h"
-#include "table.h"
-#include "catalog.h"
-#include "ilwiscontext.h"
-#include "gdalproxy.h"
-#include "ilwisobjectconnector.h"
-#include "dataformat.h"
-#include "gdalconnector.h"
-#include "coverageconnector.h"
-#include "domainitem.h"
 #include "itemrange.h"
 #include "coloritem.h"
 #include "colorrange.h"
+#include "georeference.h"
+#include "cornersgeoreference.h"
+#include "coordinatesystem.h"
+#include "rastercoverage.h"
+#include "pixeliterator.h"
+#include "size.h"
+#include "table.h"
+#include "gdalproxy.h"
 #include "gridcoverageconnector.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
-#include "projection.h"
-#include "proj4parameters.h"
-#include "conventionalcoordinatesystem.h"
 
 using namespace Ilwis;
 using namespace Gdal;
@@ -658,7 +666,7 @@ bool RasterCoverageConnector::setGeotransform(RasterCoverage *raster,GDALDataset
 
 bool RasterCoverageConnector::loadDriver()
 {
-    _driver = gdal()->getGDALDriverByName(_gdalShortName.toLocal8Bit());
+    _driver = gdal()->getGDALDriverByName(_gdalShortName.toStdString().c_str());
     if ( !_driver ) {
         return ERROR2(ERR_COULD_NOT_LOAD_2, "data-source", _fileUrl.toString());
     }
@@ -702,9 +710,9 @@ bool RasterCoverageConnector::store(IlwisObject *obj, const IOOptions &options )
     GDALDatasetH dataset = 0;
     if ( ispaletteMap && format() == "GTiff"){
         char options[20] = "PHOTOMETRIC=PALETTE";
-        dataset = gdal()->create( _driver, filename.toLocal8Bit(), sz.xsize(), sz.ysize(),  sz.zsize(), gdalType, (char **)options);
+        dataset = gdal()->create( _driver, filename.toStdString().c_str(), sz.xsize(), sz.ysize(),  sz.zsize(), gdalType, (char **)options);
     }else
-        dataset = gdal()->create( _driver, filename.toLocal8Bit(), sz.xsize(), sz.ysize(),  isColorMap ?  sz.zsize() * 3 : sz.zsize(), gdalType, 0 );
+        dataset = gdal()->create( _driver, filename.toStdString().c_str(), sz.xsize(), sz.ysize(),  isColorMap ?  sz.zsize() * 3 : sz.zsize(), gdalType, 0 );
     if ( dataset == 0) {
         return ERROR2(ERR_COULDNT_CREATE_OBJECT_FOR_2, "data set",_fileUrl.toLocalFile());
     }

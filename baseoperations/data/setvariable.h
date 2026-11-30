@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SETVARIABLE_H
 #define SETVARIABLE_H
 
+#include <QString>
+#include "operation.h"
+
 namespace Ilwis {
 namespace BaseOperations {
 class SetVariable : public OperationImplementation

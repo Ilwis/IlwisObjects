@@ -18,6 +18,20 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWMAPOVERLANDFLOWLENGTH_H
 #define ILWMAPOVERLANDFLOWLENGTH_H
 
+#include <QString>
+#include <vector>
+#include "ilwis.h"
+#include "ilwisdata.h"
+#include "ilwiscoordinate.h"
+#include "location.h"
+#include "pixeliterator.h"
+#include "operation.h"
+
+namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+}
+
 namespace Ilwis {
 	namespace Hydroflow {
 

@@ -14,15 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <QVariant>
+#include "errmessages.h"
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "ilwisdata.h"
+#include "rastercoverage.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
 #include "commandhandler.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
-#include  "raster.h"
 #include "table.h"
-#include "basetable.h"
 #include "flattable.h"
 #include "featurecoverage.h"
 #include "operation.h"
@@ -83,7 +88,7 @@ Ilwis::OperationImplementation::State Connect::prepare(ExecutionContext *ctx, co
 {
     OperationImplementation::prepare(ctx,st);
     QString url = _expression.parm(0).value();
-    if (!_object.prepare(url)) {
+    if (!_object.prepare(url, {"mustexist", true})) {
         ERROR2(ERR_COULD_NOT_LOAD_2,url,"");
         return sPREPAREFAILED;
     }

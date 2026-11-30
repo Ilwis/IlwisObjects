@@ -14,18 +14,19 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QEventLoop>
+#include <QBuffer>
+#include <QIODevice>
+#include <QUrl>
+#include <QUrlQuery>
+#include <algorithm>
 #include <cstring>
+#include <vector>
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "catalog/resource.h"
-#include "version.h"
-#include "ilwisdata.h"
-#include "raster.h"
+#include "rastercoverage.h"
 #include "connectorinterface.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "streamconnector.h"
 #include "versionedserializer.h"
 #include "factory.h"
@@ -131,14 +132,6 @@ bool DownloadManager::loadMetaData(IlwisObject *object, const IOOptions &options
     return true;
 }
 
-void DownloadManager::readReady()
-{
-
-    if (QNetworkReply *reply = qobject_cast<QNetworkReply*>(sender())) {
-        _bytes.append(reply->readAll());
-    }
-}
-
 void DownloadManager::copyData(bool lastBlock)
 {
     int bytesLeft = _bytes.size();
@@ -154,11 +147,10 @@ void DownloadManager::copyData(bool lastBlock)
     }
 }
 
+// Was the readyRead slot of a raster download: parses the bytes received so far in _bytes.
 void DownloadManager::readReadyRaster()
 {
-
-    if (QNetworkReply *reply = qobject_cast<QNetworkReply*>(sender())) {
-         _bytes.append(reply->readAll());
+    {
         if ( _initialRasterData){
             VersionedDataStreamFactory *factory = kernel()->factory<VersionedDataStreamFactory>("ilwis::VersionedDataStreamFactory");
             if (factory){
@@ -200,22 +192,6 @@ void DownloadManager::readReadyRaster()
     }
 }
 
-
-void DownloadManager::downloadProgress(qint64 bytesReceived, qint64 bytesTotal)
-{
-    Q_UNUSED(bytesReceived);
-    Q_UNUSED(bytesTotal);
-}
-
-void DownloadManager::error(QNetworkReply::NetworkError code)
-{
-    Q_UNUSED(code);
-    if (QNetworkReply *reply = qobject_cast<QNetworkReply*>(sender())) {
-        qErrnoWarning("Error!");
-
-        reply->deleteLater();
-    }
-}
 
 void DownloadManager::finishedData()
 {

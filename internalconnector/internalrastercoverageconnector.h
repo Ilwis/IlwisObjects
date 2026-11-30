@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GRIDCOVERAGECONNECTOR_H
 #define GRIDCOVERAGECONNECTOR_H
 
+
+#include <QString>
+#include "ilwistypes.h"
+#include "ilwisobjectconnector.h"
 namespace Ilwis {
 
 namespace Internal {

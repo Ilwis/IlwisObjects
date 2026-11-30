@@ -14,13 +14,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "ilwisdata.h"
+#include <QString>
+#include <QStringList>
+#include <vector>
+#include "ilwistypes.h"
+#include "juliantime.h"
 #include "domain.h"
 #include "itemdomain.h"
 #include "domainitem.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
 #include "parsestackdefinition.h"
 
 using namespace Ilwis;

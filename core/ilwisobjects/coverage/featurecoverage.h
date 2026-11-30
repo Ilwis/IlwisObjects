@@ -17,9 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FEATURECOVERAGE_H
 #define FEATURECOVERAGE_H
 
+#include <QString>
+#include <QVariant>
+#include <map>
 #include <memory>
+#include <mutex>
+#include <vector>
 #include "kernel_global.h"
 #include "ilwisinterfaces.h"
+#include "coverage.h"             // Coverage (base class)
+#include "attributedefinition.h"  // FeatureAttributeDefinition (member)
 
 namespace geos{
 namespace geom{
@@ -40,7 +47,6 @@ typedef std::vector<SPFeatureI> Features;
 
 class FeatureIterator;
 class FeatureFactory;
-typedef std::unique_ptr<geos::geom::GeometryFactory> UPGeomFactory;
 
 struct FeatureInfo {
     static const quint32 ALLFEATURES = 100000;

@@ -17,6 +17,30 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GDALFEATURECONNECTOR_H
 #define GDALFEATURECONNECTOR_H
 
+
+#include <QFileInfo>
+#include <QString>
+#include <QVariant>
+#include <vector>
+#include "ilwistypes.h"
+#include "iooptions.h"
+#include "resource.h"
+#include "ilwisdata.h"
+#include "coverageconnector.h"  // CoverageConnector (base class)
+
+namespace geos {
+namespace geom {
+class Geometry;
+}
+}
+namespace Ilwis {
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class Table;
+typedef IlwisData<Table> ITable;
+class SPFeatureI;
+class ColumnDefinition;
+}
 namespace Ilwis{
 namespace Gdal {
 

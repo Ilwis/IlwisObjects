@@ -14,15 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <QVariant>
+#include <vector>
 #include "kernel.h"
+#include "issuelogger.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
 #include "ilwisdata.h"
-#include "range.h"
-#include "connectorinterface.h"
+#include "juliantime.h"
+#include "domain.h"
+#include "domainitem.h"
+#include "itemrange.h"
 #include "itemdomain.h"
+#include "numericrange.h"
 #include "datadefinition.h"
 #include "columndefinition.h"
-#include "basetable.h"
-#include "datadefinition.h"
+#include "attributedefinition.h"
 
 
 using namespace Ilwis;
@@ -186,7 +194,7 @@ void AttributeDefinition::clearAttributeDefinitions()
 QVariant AttributeDefinition::checkInput(const QVariant& inputVar, quint32 columnIndex)  const{
     QVariant actualval= inputVar;
     const ColumnDefinition& coldef = columndefinitionRef(columnIndex);
-	QVariant::Type vtype = inputVar.type();
+    IlwisTypes vtype = inputVar.type();
     if ( !coldef.datadef().domain<>().isValid()){
         ERROR2(ERR_NO_INITIALIZED_2,"Domain",coldef.name());
         return QVariant();
@@ -197,7 +205,7 @@ QVariant AttributeDefinition::checkInput(const QVariant& inputVar, quint32 colum
     if ( domtype == itITEMDOMAIN){
         if ( inputVar == sUNDEF){
             return QVariant((int)iUNDEF);
-        } else if ( vtype == QMetaType::QString){
+        } else if ( vtype == itSTRING){
             actualval = dm->impliedValue(inputVar);
 
             SPItemRange rng2 = coldef.datadef().range<ItemRange>();
@@ -214,7 +222,7 @@ QVariant AttributeDefinition::checkInput(const QVariant& inputVar, quint32 colum
                 actualval = item->raw();
             }
 		}
-		else if (vtype == QMetaType::Double || vtype == QMetaType::Int || vtype == QMetaType::UInt) {
+        else if (vtype == itDOUBLE || vtype == itINT32 || vtype == itUINT32) {
 			SPItemRange rng2 = coldef.datadef().range<ItemRange>();
 
 			if (!hasType(valueType, itINDEXEDITEM)) {
@@ -230,7 +238,7 @@ QVariant AttributeDefinition::checkInput(const QVariant& inputVar, quint32 colum
 			}
 		}
     }else if ( domtype == itNUMERICDOMAIN){
-        if (vtype == QMetaType::QString)
+        if (vtype == itSTRING)
             actualval =  dm->impliedValue(inputVar);
         if ( hasType(valueType,itDATETIME) && actualval.value<Ilwis::Time>() == tUNDEF)
             return actualval;

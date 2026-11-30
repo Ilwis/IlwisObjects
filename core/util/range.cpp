@@ -15,22 +15,13 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "domain.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "identifieritem.h"
 #include "range.h"
-#include "numericrange.h"
-#include "itemrange.h"
-#include "identifierrange.h"
-#include "interval.h"
-#include "intervalrange.h"
-#include "juliantime.h"
-#include "geometries.h"
-#include "box.h"
-#include "colorrange.h"
+#include "numericrange.h"     // NumericRange
+#include "identifierrange.h"  // NamedIdentifierRange, ThematicRange, IndexedIdentifierRange
+#include "intervalrange.h"    // IntervalRange
+#include "juliantime.h"       // TimeInterval
+#include "box.h"              // Envelope, BoundingBox
+#include "colorrange.h"       // ContinuousColorRange, ColorPalette
 
 using namespace Ilwis;
 

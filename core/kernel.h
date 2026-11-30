@@ -17,33 +17,36 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef KERNEL_H
 #define KERNEL_H
 
-#include <QSqlDatabase>
+// Qt wrapper classes used in this header
 #include <QCache>
-#include <QFileInfo>
-#include <QThreadStorage>
-#include <QMutex>
-#include <QMutexLocker>
+#include <QHash>
+#include <QList>
+#include <QScopedPointer>
+#include <QString>
 #include <QStringList>
+#include <QThreadStorage>
 #include <QUrl>
-#include <QNetworkAccessManager>
-#include <QDataStream>
-#include <QWaitCondition>
-#include <fstream>
-#include <set>
-#include "boost/current_function.hpp"
-#include <time.h>
+#include <QVariant>
+
 #include <chrono>
+#include <map>
+#include <memory>
+#include <set>
+#include <string>
+#include <vector>
+
 #include "kernel_global.h"
-#include "ilwis.h"
-#include "iooptions.h"
-#include "issuelogger.h"
-#include "module.h"
-#include "internaldatabaseconnection.h"
-#include "ilwisobject.h"
-#include "factory.h"
+#include "kernelmessages.h" // TR, ERRORn/WARNn/MESSAGEn/DEBUGn/CRITICALn, kernel()
+#include "ilwis.h"          // sUNDEF
+#include "ilwistypes.h"     // IlwisTypes
+#include "iooptions.h"      // IOOptions (default argument of factory())
+#include "issuelogger.h"    // IssueObject::IssueType, IssueLogger
+#include "module.h"         // ModuleMap
+#include "factory.h"        // FactoryInterface (used in the factory() templates)
 
 namespace Ilwis {
 // forwards
+class PublicDatabase;
 class Version;
 class FactoryInterface;
 class IssueLogger;
@@ -54,7 +57,7 @@ class OperationResource;
 typedef QScopedPointer<Version> SPVersion;
 typedef std::shared_ptr<Tranquilizer> SPTranquilizer;
 
-enum RunMode {rmEMPTY=0, rmDESKTOP=1, rmAPPLICATIONSERVER=2, rmCOMMANDLINE=4, rmNOUI=8, rmTEST = 16};
+enum RunMode {rmEMPTY=0, rmDESKTOP=1, rmAPPLICATIONSERVER=2, rmCOMMANDLINE=4, rmNOUI=8, rmTEST = 16, rmSILENT = 32};
 
 /*!
  The Kernel class a singleton object that controls some essential resources in the system.
@@ -64,17 +67,14 @@ enum RunMode {rmEMPTY=0, rmDESKTOP=1, rmAPPLICATIONSERVER=2, rmCOMMANDLINE=4, rm
  - masterfactory. the kernel is the place were the factory of factories (masterfactory) resides
  - operations. Though operations are executed in the modules, the publication of the operations takes place through the kernel
  */
-class KERNELSHARED_EXPORT Kernel : public QObject
+class KERNELSHARED_EXPORT Kernel
 {
-    Q_OBJECT
-
     friend KERNELSHARED_EXPORT Ilwis::Kernel* kernel();
 public:
     /*!
      Constructor. The kernel is constructed when the kernel() method, a global method , is called.
-     * \param parent
      */
-    explicit Kernel(QObject *parent = 0);
+    Kernel();
 
     ~Kernel();
      /*!
@@ -203,15 +203,9 @@ public:
     //for debugging
     void startClock();
     QString endClock(const QString &label="");
-    //QNetworkAccessManager& network();
-    void newTranquilizer(quint64 id, const QString &title, const QString &description, qint64 start, qint64 end);
     const Module* module(const QString& name) const;
     const ModuleMap& modules() const;
     void loadModulesFromLocation(const QString& location);
-    void addSyncLock(quint32 runid);
-    void removeSyncLock(quint32 runid);
-    QWaitCondition& waitcondition(quint32, bool& ok);
-    QWaitCondition _dummyWait;
 
 	void adaptOperationDefinition(OperationResource *operation) const;
 
@@ -231,63 +225,20 @@ private:
     ModuleMap _modules;
     SPVersion _version;
     std::unique_ptr<PublicDatabase> _dbPublic;
-    //QNetworkAccessManager _networkmanager;
     QScopedPointer<IssueLogger> _issues;
     QHash<QString, FactoryInterface * > _masterfactory;
     mutable std::chrono::high_resolution_clock::time_point _start_clock;
     static Kernel *_kernel;
-    std::mutex _syncLocksGuard;
-    std::map<quint32, QWaitCondition> _syncLocks;
 	std::map<QString, AltOperation> _alternateOperationDefs;
 
 	void loadAlternateOperationDefintions();
-
-
-signals:
-    void doCommand(const QString& expr, ExecutionContext* ctx);
-    void updateTranquilizer(quint64 id, double amount);
-    void createTranquilizer(quint64 id,const QString &title, const QString &description, double start, double end);
-    void removeTranquilizer(quint64 id);
-    void stopAllThreads();
-    void sendMessage(const QString& type, const QString& subtype, const QVariantMap& parameters);
-
-public slots:
-    void changeTranquilizer(quint64 id, double amount);
-    void deleteTranquilizer(quint64 id);
-    void acceptMessage(const QString& type, const QString& subtype, const QVariantMap& parameters);
 };
 KERNELSHARED_EXPORT Ilwis::Kernel* kernel();
 KERNELSHARED_EXPORT std::string initIlwis(int mode, const QString & ilwisDir = "");
 KERNELSHARED_EXPORT void exitIlwis();
-#define TR(s) (kernel()->translate(s))
 
 }
 
-
-#define ERROR0(m) ( kernel()->message(m,IssueObject::itError, sUNDEF, sUNDEF, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define ERROR1(m, p) ( kernel()->message(m,IssueObject::itError, p, sUNDEF, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define ERROR2(m, p1, p2) ( kernel()->message(m,IssueObject::itError, p1, p2, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define ERROR3(m, p1, p2, p3) ( kernel()->message(m,IssueObject::itError,p1, p2, p3, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-
-#define WARN(m) ( kernel()->message(m,IssueObject::itWarning,sUNDEF, sUNDEF, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define WARN1(m, p) ( kernel()->message(m,IssueObject::itWarning, p, sUNDEF, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define WARN2(m, p1, p2) ( kernel()->message(m,IssueObject::itWarning, p1, p2, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define WARN3(m, p1, p2, p3) ( kernel()->message(m,IssueObject::itWarning,p1, p2, p3, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-
-#define MESSAGE0(m) ( kernel()->message(m,IssueObject::itMessage, sUNDEF, sUNDEF, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define MESSAGE1(m, p) ( kernel()->message(m,IssueObject::itMessage, p, sUNDEF, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define MESSAGE2(m, p1, p2) ( kernel()->message(m,IssueObject::itMessage, p1, p2, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define MESSAGE3(m, p1, p2, p3) ( kernel()->message(m,IssueObject::itMessage,p1, p2, p3, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-
-#define DEBUG0(m) ( kernel()->message(m,IssueObject::itDebug, sUNDEF, sUNDEF, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define DEBUG1(m, p) ( kernel()->message(m,IssueObject::itDebug, p, sUNDEF, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define DEBUG2(m, p1, p2) ( kernel()->message(m,IssueObject::itDebug, p1, p2, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define DEBUG3(m, p1, p2, p3) ( kernel()->message(m,IssueObject::itDebug,p1, p2, p3, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-
-#define CRITICAL0(m) ( kernel()->message(m,IssueObject::itCritical, sUNDEF, sUNDEF, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define CRITICAL1(m, p) ( kernel()->message(m,IssueObject::itCritical, p, sUNDEF, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define CRITICAL2(m, p1, p2) ( kernel()->message(m,IssueObject::itCritical, p1, p2, sUNDEF, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
-#define CRITICAL3(m, p1, p2, p3) ( kernel()->message(m,IssueObject::itCritical,p1, p2, p3, __FILE__, __LINE__, BOOST_CURRENT_FUNCTION))
 
 typedef QList<IlwisTypes> IlwTypeList;
 typedef std::set<QUrl> UrlSet;

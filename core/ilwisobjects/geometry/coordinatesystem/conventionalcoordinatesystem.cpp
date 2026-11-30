@@ -15,14 +15,17 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
-#include "kernel.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
-#include "projection.h"
-#include "coordinatesystem.h"
-#include "proj4parameters.h"
+#include <QString>
+#include <memory>
+#include <vector>
+#include "kernel.h"                 // kernel()->issues(), TR, ERROR2
+#include "locker.h"
+#include "catalog/resource.h"
+#include "mastercatalog.h"          // mastercatalog()
+#include "ellipsoid.h"              // Ellipsoid (IEllipsoid)
+#include "geodeticdatum.h"          // GeodeticDatum (_datum)
+#include "projection.h"             // Projection (IProjection)
+#include "proj4parameters.h"        // Proj4Parameters
 #include "conventionalcoordinatesystem.h"
 
 using namespace Ilwis;

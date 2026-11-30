@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CATALOGQUERY_H
 #define CATALOGQUERY_H
 
+#include <QHash>
+#include <QString>
+#include <vector>
+
 namespace Ilwis {
 class CatalogQuery
 {

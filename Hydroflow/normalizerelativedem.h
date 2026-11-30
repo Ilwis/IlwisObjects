@@ -17,7 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef NORMALIZERELATIVEDEM_H
 #define NORMALIZERELATIVEDEM_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+
 namespace Hydroflow {
 
 class NormalizeRelativeDEM : public OperationImplementation

@@ -14,23 +14,27 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
 #include <QString>
+#include <QVariant>
+#include <cmath>
+#include <functional>
+#include "ilwistypes.h"
+#include "errmessages.h"
+#include "georeference.h"
+#include "ilwis.h"
+#include "coverage.h"
 #include "kernel.h"
-#include "raster.h"
-#include "columndefinition.h"
-#include "basetable.h"
-#include "flattable.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "numericdomain.h"
-#include "numericrange.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "operationhelpergrid.h"
+#include "pixeliterator.h"
+#include "location.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
+#include "size.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "rasterinterpolator.h"
+#include "table.h"
 #include "densifyraster.h"
 
 

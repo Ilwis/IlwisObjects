@@ -17,10 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COMMANDHANDLER_H
 #define COMMANDHANDLER_H
 
-#include <QObject>
-#include <QVector>
+#include <QString>
 #include <QVariant>
+#include <functional>
+#include <iosfwd>
 #include <map>
+#include <vector>
 #include "kernel_global.h"
 #include "ilwis.h"
 #include "symboltable.h"
@@ -51,13 +53,12 @@ struct KERNELSHARED_EXPORT ExecutionContext {
 
 };
 
-class KERNELSHARED_EXPORT CommandHandler : public QObject
+class KERNELSHARED_EXPORT CommandHandler
 {
-    Q_OBJECT
 public:
     friend KERNELSHARED_EXPORT CommandHandler* commandhandler();
 
-    explicit CommandHandler(QObject *parent);
+    CommandHandler();
     ~CommandHandler();
 
     bool execute(const QString &command, ExecutionContext *ctx);
@@ -70,12 +71,6 @@ public:
 private:
     std::map<quint64, CreateOperation> _commands;
     static CommandHandler *_commandHandler;
-
-
-signals:
-
-public slots:
-
 };
 
 KERNELSHARED_EXPORT CommandHandler* commandhandler();

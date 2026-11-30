@@ -16,7 +16,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #ifndef APPLICATIONSETUP_H
 #define APPLICATIONSETUP_H
+#include <QString>
+#include <memory>
 #include "kernel_global.h"
+#include "identity.h"
+#include "ilwisdata.h"
+#include "model.h"
+
+class QDataStream;
 
 #define NEW_MODELAPPLICATION \
     private: \
@@ -26,9 +33,6 @@ static Ilwis::ApplicationModel *dummy_model;
     Ilwis::ApplicationModel *classname::dummy_model = ModellerFactory::registerModelApplication(modelname, classname::create);
 
 namespace Ilwis {
-
-class Model;
-typedef IlwisData<Model> IModel;
 
 class KERNELSHARED_EXPORT ApplicationModel : public Identity
 {

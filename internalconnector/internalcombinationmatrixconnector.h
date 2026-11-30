@@ -18,6 +18,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #define INTERNALCOMBINATIONMATRIXCONNECTOR_H
 
 
+
+#include <QString>
+#include "ilwisobjectconnector.h"
 namespace Ilwis {
 namespace Internal {
 

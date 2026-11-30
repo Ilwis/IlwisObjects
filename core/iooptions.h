@@ -17,6 +17,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef IOOptions_H
 #define IOOptions_H
 
+#include <QPair>
 #include <QVariantMap>
 #include "kernel_global.h"
 

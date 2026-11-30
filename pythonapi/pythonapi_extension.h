@@ -1,8 +1,9 @@
 #ifndef PYTHONAPI_EXTENSION_H
 #define PYTHONAPI_EXTENSION_H
 
+#include <limits>
+#include <string>
 #include "pythonapi_qtGNUTypedefs.h"
-
 #include "../../core/ilwistypes.h"
 #include "../../core/ilwis.h"
 

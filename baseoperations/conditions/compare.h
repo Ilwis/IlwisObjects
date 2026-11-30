@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COMPARE_H
 #define COMPARE_H
 
+#include <QString>
+#include "ilwis.h"
+#include "operation.h"
+
 
 namespace Ilwis {
 namespace BaseOperations{

@@ -14,19 +14,31 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlQuery>
-#include <QSqlError>
-#include <QRegExp>
 #include <QColor>
-
+#include <QRegExp>
+#include <QSqlError>
+#include <QSqlQuery>
+#include <QStringList>
+#include <vector>
+#include "interval.h"
+#include "intervalrange.h"
+#include "identifierrange.h"
+#include "identifieritem.h"
+#include "errmessages.h"
+#include "rastercoverage.h"
+#include "coordinatesystem.h"
+#include "coverage.h"
+#include "issuelogger.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "box.h"
+#include "containerstatistics.h"
 #include "kernel.h"
-#include "raster.h"
+#include "kernelmessages.h"
+#include "oshelper.h"
 #include "module.h"
-#include "featurecoverage.h"
 #include "connectorinterface.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
 #include "catalogconnector.h"
 #include "inifile.h"
 #include "catalog.h"
@@ -36,22 +48,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "numericrange.h"
 #include "domainitem.h"
 #include "itemdomain.h"
-#include "identifieritem.h"
 #include "thematicitem.h"
 #include "itemrange.h"
-#include "identifierrange.h"
-#include "interval.h"
-#include "intervalrange.h"
 #include "columndefinition.h"
 #include "table.h"
 #include "rawconverter.h"
 #include "ilwis3connector.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
-#include "projection.h"
 #include "tableconnector.h"
 #include "colorrange.h"
-#include "coordinatesystemconnector.h"
 #include "coverageconnector.h"
 #include "odfitem.h"
 

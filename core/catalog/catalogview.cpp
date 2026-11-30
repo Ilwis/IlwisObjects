@@ -15,38 +15,37 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
+#include <QStringList>
 #include <QUrl>
-#include <QFileInfo>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include "identity.h"
-#include "kernel.h"
+#include <QVariant>
+#include <algorithm>
+#include <set>
+#include <vector>
+#include "ilwistypes.h"
 #include "ilwisdata.h"
 #include "catalog/resource.h"
-#include "catalogview.h"
-#include "catalogquery.h"
+#include "box.h"
 #include "catalog.h"
-#include "geometries.h"
 #include "ilwiscontext.h"
 #include "mastercatalog.h"
 #include "ilwisconfiguration.h"
+#include "catalogview.h"
 
 using namespace Ilwis;
 
-CatalogView::CatalogView(QObject *parent) :
-    QObject(parent)
+CatalogView::CatalogView()
 {
 }
 
-CatalogView::CatalogView(const Resource &resource) : QObject(){
+CatalogView::CatalogView(const Resource &resource){
     filter("basefilter", resource["filter"].toString());
 }
 
-CatalogView::CatalogView(const QString &baseFilter) : QObject(){
+CatalogView::CatalogView(const QString &baseFilter){
     filter("basefilter", baseFilter);
 }
 
-CatalogView::CatalogView(const CatalogView &cat) : QObject(),
+CatalogView::CatalogView(const CatalogView &cat) :
      _fixedItems(cat._fixedItems)
  {
      _filters = cat._filters;

@@ -14,6 +14,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#ifndef ILWIS4RASTERCONNECTOR_H
+#define ILWIS4RASTERCONNECTOR_H
+
+#include <QJsonObject>
+#include "connectorinterface.h"
+#include "ilwisdata.h"
+#include "ilwis4connector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+
 
 namespace Ilwis {
 	class RasterCoverage;
@@ -42,4 +53,4 @@ namespace Ilwis {
 	}
 }
 
-
+#endif // ILWIS4RASTERCONNECTOR_H

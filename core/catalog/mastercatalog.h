@@ -17,13 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MASTERCATALOG_H
 #define MASTERCATALOG_H
 
-#include <QMultiMap>
-#include <QObject>
-#include <QSqlQuery>
-#include <set>
+#include <QHash>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
 #include <memory>
 #include <mutex>
-#include "ilwis.h"
+#include <set>
+#include <vector>
 #include "ilwistypes.h"
 #include "kernel_global.h"
 
@@ -44,10 +45,8 @@ typedef std::shared_ptr<IlwisObject> ESPIlwisObject;
  found in this database. The fields in the database are a reflection of the fields in the resource class and the
  variable set of properties each resource can have.
  */
-class KERNELSHARED_EXPORT MasterCatalog : public QObject
+class KERNELSHARED_EXPORT MasterCatalog
 {
-    Q_OBJECT
-
     friend KERNELSHARED_EXPORT MasterCatalog* mastercatalog();
 	friend class InternalDatabaseConnection;
 
@@ -243,8 +242,6 @@ public:
 #endif
     static const QString MASTERCATALOG;
 
-signals:
-    void contentChanged(const UrlSet& locs);
 private:
     static MasterCatalog *_masterCatalog;
     QHash<quint64, ESPIlwisObject> _lookup;

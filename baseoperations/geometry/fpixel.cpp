@@ -14,12 +14,16 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QVariant>
+#include "ilwis.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "fpixel.h"
 
 using namespace Ilwis;

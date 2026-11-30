@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RECORD_H
 #define RECORD_H
 
+#include <QVariant>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwis.h"         // i64UNDEF
+#include "ilwistypes.h"    // IlwisTypes
+
+class QDataStream;
+
 namespace Ilwis {
+class IOOptions;
 
 typedef std::vector<QVariant>::const_iterator CRecordIter;
 typedef std::vector<QVariant>::iterator RecordIter;

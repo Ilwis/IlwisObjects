@@ -14,12 +14,11 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "coordinatesystem.h"
-#include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
+#include <QString>
+#include "ilwis.h"
+#include "ilwisobject.h"
+#include "iooptions.h"
+#include "resource.h"
 #include "internalcoordinatesystemconnector.h"
 
 

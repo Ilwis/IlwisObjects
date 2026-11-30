@@ -14,45 +14,57 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "coverage.h"
-#include "numericrange.h"
-#include "numericdomain.h"
-#include "table.h"
-#include "factory.h"
-#include "abstractfactory.h"
-#include "featurefactory.h"
+#include <QString>
+#include <algorithm>
+#include <map>
+#include <mutex>
+#include <vector>
+#include "kernel.h"                 // TR, kernel()->factory<>()
+#include "locker.h"
+#include "connectorinterface.h"     // connector()->loadData()
+#include "commandhandler.h"         // ExecutionContext, commandhandler()
+#include "symboltable.h"
+#include "table.h"                  // ITable
+#include "attributetable.h"         // IAttributeTable
+#include "featurefactory.h"         // FeatureFactory, CreateFeature
 #include "featurecoverage.h"
-#include "attributetable.h"
 #include "feature.h"
-#include "featureiterator.h"
-#include "geos/geom/CoordinateFilter.h"
-#include "geos/geom/PrecisionModel.h"
-#include "geos/algorithm/locate/SimplePointInAreaLocator.h"
-#include "geos/geom/Point.h"
-#include "geos/geom/Polygon.h"
-#include "representation.h"
-#include "geos/geom/GeometryFactory.h"
-#include "geos/io/ParseException.h"
+#include "featureiterator.h"        // range-for over an IFeatureCoverage
 #include "geometryhelper.h"
 #include "csytransform.h"
+#include "geos/geom/GeometryFactory.h"
+#include "geos/geom/PrecisionModel.h"
+#include "geos/geom/Point.h"
+#include "geos/geom/Polygon.h"
+#include "geos/algorithm/locate/SimplePointInAreaLocator.h"
 
 using namespace Ilwis;
+
+void Ilwis::GeomFactoryDeleter::operator()(geos::geom::GeometryFactory *factory) const
+{
+    if (factory)
+        factory->destroy();
+}
+
+namespace {
+// A factory for geometries with a floating precision model and SRID -1; the factory copies the model.
+UPGeomFactory createGeomFactory()
+{
+    const geos::geom::PrecisionModel pm(geos::geom::PrecisionModel::FLOATING);
+    return UPGeomFactory(geos::geom::GeometryFactory::create(&pm, -1).release());
+}
+}
 
 FeatureCoverage::FeatureCoverage() : _featureTypes(itUNKNOWN),_featureFactory(0)
 {
     _featureInfo.resize(4);
-    geos::geom::PrecisionModel *pm = new geos::geom::PrecisionModel(geos::geom::PrecisionModel::FLOATING);
-    _geomfactory.reset(new geos::geom::GeometryFactory(pm,-1));
-    delete pm;
+    _geomfactory = createGeomFactory();
 }
 
 FeatureCoverage::FeatureCoverage(const Resource& resource) : Coverage(resource),_featureTypes(itUNKNOWN),_featureFactory(0)
 {
     _featureInfo.resize(4);
-    geos::geom::PrecisionModel *pm = new geos::geom::PrecisionModel( geos::geom::PrecisionModel::FLOATING);
-    _geomfactory.reset(new geos::geom::GeometryFactory(pm,-1));
-    delete pm;
+    _geomfactory = createGeomFactory();
 }
 
 FeatureCoverage::~FeatureCoverage() {
@@ -94,16 +106,17 @@ QVariant FeatureCoverage::coord2value(const Coordinate &crd, const QString &attr
     double boundsDelta = std::min(envelope().xlength() + 1, envelope().ylength() + 1);
     boundsDelta *= 0.01;
     QVariant var;
-    geos::geom::Point *pnt = geomfactory()->createPoint(crd);
+    const std::unique_ptr<geos::geom::Point> pnt = geomfactory()->createPoint(crd);
     quint32 index = 0;
     FeatureAttributeDefinition& attDef = fc->attributeDefinitionsRef();
     quint32 definitionCount = attDef.definitionCount();
     for(auto feature : fc){
         bool ok = false;
         if ( feature->geometryType() == itPOLYGON ){
-            ok = geos::algorithm::locate::SimplePointInAreaLocator::containsPointInPolygon(crd, dynamic_cast<geos::geom::Polygon*>(feature->geometry().get()));
+            // In the polygon or on its boundary (GEOS 3.4's containsPointInPolygon)
+            ok = geos::algorithm::locate::SimplePointInAreaLocator::isContained(crd, feature->geometry().get());
         } else if ( hasType(feature->geometryType(),itPOINT | itLINE)){
-            double d = feature->geometry()->distance(pnt);
+            double d = feature->geometry()->distance(pnt.get());
             ok = d <= boundsDelta;
         }
 
@@ -124,7 +137,6 @@ QVariant FeatureCoverage::coord2value(const Coordinate &crd, const QString &attr
         }
         ++index;
     }
-    delete pnt;
     return var;
 }
 
@@ -186,7 +198,7 @@ SPFeatureI FeatureCoverage::newFeatureFrom(const SPFeatureI& existingFeature, co
         if ( geom.get() == 0)
             return 0;
 
-        geos::geom::Geometry *newgeom = geom->clone();
+        geos::geom::Geometry *newgeom = geom->clone().release();
         if ( csySource.isValid() && !csySource->isEqual(coordinateSystem().ptr())){
             CsyTransform trans(csySource, coordinateSystem());
             newgeom->apply_rw(&trans);
@@ -206,6 +218,8 @@ SPFeatureI FeatureCoverage::newFeatureFrom(const SPFeatureI& existingFeature, co
     auto variantIndexes = _attributeDefinition.indexes();
     for(auto index : variantIndexes){
         const auto& variant = existingFeature[index];
+        if ( !variant) // the source feature has no sub feature for this index (e.g. it isn't stacked)
+            continue;
         auto *variantFeature = createNewFeature(variant->geometryType());
         const auto& geom = variant->geometry();
         variantFeature->geometry(transform(geom)) ;
@@ -294,8 +308,16 @@ void FeatureCoverage::setFeatureCount(IlwisTypes types, qint32 featureCnt, quint
     if ( featureCnt != iUNDEF) {
         if (featureCnt > 0 )
             _featureTypes |= types;
-        else
-            _featureTypes &= !types;
+        else {
+            // drop a type only when no features of it are left. (Was "&= !types": !types is 0 or 1,
+            // so e.g. the count change for a new feature's not-yet-set geometry (itUNKNOWN, -1)
+            // cleared every type but itPOINT, and storing a mixed coverage then crashed.)
+            const IlwisTypes geomTypes[] = {itPOINT, itLINE, itPOLYGON};
+            for(int i = 0; i < 3; ++i){
+                if ( hasType(types, geomTypes[i]) && _featureInfo[i + 1]._featureCnt == 0)
+                    _featureTypes &= ~geomTypes[i];
+            }
+        }
     }
 }
 

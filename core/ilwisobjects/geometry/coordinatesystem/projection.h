@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef PROJECTION_H
 #define PROJECTION_H
 
+#include <QScopedPointer>
+#include <QString>
+#include <QStringList>
+#include <QVariant>             // QVariant, Q_DECLARE_METATYPE
+#include <map>
 #include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "ilwiscoordinate.h"    // Coordinate, LatLon
+#include "ilwisobject.h"        // IlwisObject (base class), IOOptions
+#include "ilwisdata.h"          // IlwisData (IProjection)
 
 namespace Ilwis {
 

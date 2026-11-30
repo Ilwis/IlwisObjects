@@ -14,23 +14,30 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QStringList>
-#include <QSharedPointer>
-#include "coverage.h"
-#include "table.h"
-#include "factory.h"
-#include "abstractfactory.h"
-#include "featurefactory.h"
-#include "record.h"
-#include "featurecoverage.h"
+#include <QDataStream>
+#include <QString>
+#include <QVariant>
+#include <memory>
+#include <vector>
+#include "kernel.h"                 // TR
+#include "errorobject.h"
+#include "iooptions.h"
+#include "columndefinition.h"
 #include "feature.h"
+#include "featurefactory.h"         // CreateFeature, FeatureFactory::getCreator()
 #include "vertexiterator.h"
 #include "geometryhelper.h"
-#include "geos/geom/LineString.h"
+#include "geos/geom/Geometry.h"
+#include "geos/geom/Coordinate.h"
+#include "geos/geom/CoordinateSequence.h"
+#include "geos/geom/GeometryFactory.h"
+#include "geos/geom/LineString.h"     // the factory->create...() results convert to Geometry *
 #include "geos/geom/LinearRing.h"
-#include "geos/geom/Polygon.h"
+#include "geos/geom/MultiLineString.h"
+#include "geos/geom/MultiPoint.h"
+#include "geos/geom/MultiPolygon.h"
 #include "geos/geom/Point.h"
-#include "geos/geom/CoordinateArraySequence.h"
+#include "geos/geom/Polygon.h"
 
 using namespace Ilwis;
 
@@ -278,11 +285,13 @@ void Feature::store(const FeatureAttributeDefinition& columns, QDataStream &stre
 
 void Feature::storeGeometry(QDataStream &stream)
 {
-    auto StoreSequence = [&] (geos::geom::CoordinateSequence *crds, QDataStream& stream){
+    auto StoreSequence = [&] (const std::unique_ptr<geos::geom::CoordinateSequence>& crds, QDataStream& stream){
         stream << (quint64) crds->size();
-        for(int i = 0; i < crds->size(); ++i)
-            stream << crds->getAt(i).x << crds->getAt(i).y << crds->getAt(i).z;
-        delete crds;
+        geos::geom::Coordinate crd; // getAt(i, crd): z is NaN for a 2D (XY) sequence
+        for(std::size_t i = 0; i < crds->size(); ++i) {
+            crds->getAt(i, crd);
+            stream << crd.x << crd.y << crd.z;
+        }
     };
 
     auto StorePolygon = [&] (const geos::geom::Geometry* geom,QDataStream& stream ){
@@ -325,62 +334,54 @@ void Feature::loadGeometry(QDataStream &stream)
     const UPGeomFactory &factory = _parentFCoverage->geomfactory();
     stream >> gtype;
 
-    auto LoadSequence = [&] (QDataStream& stream)-> geos::geom::CoordinateSequence *{
+    // An XYZ sequence, as stored by storeGeometry().
+    auto LoadSequence = [&] (QDataStream& stream)-> std::unique_ptr<geos::geom::CoordinateSequence> {
         quint64 nrOfCoords;
         stream >> nrOfCoords;
-        std::vector<geos::geom::Coordinate> *coords = new std::vector<geos::geom::Coordinate>(nrOfCoords) ;
-        for(int i = 0; i < nrOfCoords; ++i){
+        auto seq = std::make_unique<geos::geom::CoordinateSequence>(nrOfCoords, true, false);
+        for(std::size_t i = 0; i < nrOfCoords; ++i){
             double x,y,z;
             stream >> x >> y >> z;
-            coords->at(i) = geos::geom::Coordinate(x,y,z);
+            seq->setAt(geos::geom::Coordinate(x,y,z), i);
         }
-        geos::geom::CoordinateArraySequence *seq = new geos::geom::CoordinateArraySequence(coords);
         return seq;
     };
 
-    auto LoadPolygon = [&] (QDataStream& stream )-> geos::geom::Polygon * {
-        geos::geom::CoordinateSequence *seq = LoadSequence(stream);
-        geos::geom::LinearRing *outerring = factory->createLinearRing(seq);
+    auto LoadPolygon = [&] (QDataStream& stream )-> std::unique_ptr<geos::geom::Polygon> {
+        std::unique_ptr<geos::geom::LinearRing> outerring = factory->createLinearRing(LoadSequence(stream));
         quint64 numInteriorRings;
         stream >> numInteriorRings;
-        std::vector<geos::geom::Geometry*> *inners = new std::vector<geos::geom::Geometry*>(numInteriorRings);
-        for(int g = 0; g < numInteriorRings; ++g){
-            geos::geom::CoordinateSequence *seq = LoadSequence(stream);
-            (*inners)[g] = factory->createLinearRing(seq);
+        std::vector<std::unique_ptr<geos::geom::LinearRing>> inners(numInteriorRings);
+        for(std::size_t g = 0; g < numInteriorRings; ++g){
+            inners[g] = factory->createLinearRing(LoadSequence(stream));
         }
-        geos::geom::Polygon *pol = factory->createPolygon(outerring, inners);
-        return pol;
+        return factory->createPolygon(std::move(outerring), std::move(inners));
     };
 
     if ( gtype == geos::geom::GEOS_POINT){
-        geos::geom::CoordinateSequence *seq = LoadSequence(stream);
-        _geometry.reset( factory->createPoint(seq));
+        _geometry = factory->createPoint(LoadSequence(stream));
     }else if ( gtype == geos::geom::GEOS_MULTIPOINT){
-         geos::geom::CoordinateSequence *seq = LoadSequence(stream);
-         _geometry.reset(factory->createMultiPoint(*seq));
-         delete seq;
+        _geometry = factory->createMultiPoint(*LoadSequence(stream));
     }else if ( gtype == geos::geom::GEOS_LINESTRING){
-        geos::geom::CoordinateSequence *seq = LoadSequence(stream);
-        _geometry.reset( factory->createLineString(seq));
+        _geometry = factory->createLineString(LoadSequence(stream));
     } else if ( gtype == geos::geom::GEOS_MULTILINESTRING){
         quint64 numSubGeoms;
         stream >> numSubGeoms;
-        std::vector<geos::geom::Geometry*> *subgeoms = new std::vector<geos::geom::Geometry*>(numSubGeoms);
-        for(int g =0; g < numSubGeoms; ++g){
-            geos::geom::CoordinateSequence *seq = LoadSequence(stream);
-            (*subgeoms)[g] = factory->createLineString(seq);
+        std::vector<std::unique_ptr<geos::geom::LineString>> subgeoms(numSubGeoms);
+        for(std::size_t g =0; g < numSubGeoms; ++g){
+            subgeoms[g] = factory->createLineString(LoadSequence(stream));
         }
-        _geometry.reset(factory->createMultiLineString(subgeoms));
+        _geometry = factory->createMultiLineString(std::move(subgeoms));
     } else if (gtype == geos::geom::GEOS_POLYGON ) {
-        _geometry.reset(LoadPolygon(stream));
+        _geometry = LoadPolygon(stream);
     } else if (gtype == geos::geom::GEOS_MULTIPOLYGON) {
         quint64 numSubGeoms;
         stream >> numSubGeoms;
-        std::vector<geos::geom::Geometry*> *subgeoms = new std::vector<geos::geom::Geometry*>(numSubGeoms);
-        for(int g = 0; g < numSubGeoms; ++g ){
-            (*subgeoms)[g] = LoadPolygon(stream);
+        std::vector<std::unique_ptr<geos::geom::Polygon>> subgeoms(numSubGeoms);
+        for(std::size_t g = 0; g < numSubGeoms; ++g ){
+            subgeoms[g] = LoadPolygon(stream);
         }
-        _geometry.reset(factory->createMultiPolygon(subgeoms));
+        _geometry = factory->createMultiPolygon(std::move(subgeoms));
     }
     _parentFCoverage->setFeatureCount( GeometryHelper::geometryType(_geometry.get()),1,FeatureInfo::ALLFEATURES);
 
@@ -427,7 +428,7 @@ void Feature::geometry(geos::geom::Geometry *geom){
 
     IlwisTypes geomType = geometryType();
     _parentFCoverage->setFeatureCount(geomType,-1, _level);
-    _geometry.reset(geom);
+    _geometry.reset(GeometryHelper::toXYZ(geom)); // VertexIterator needs XYZ sequences
     geomType = geometryType();
     _parentFCoverage->setFeatureCount(geomType,1, _level);
 }
@@ -490,7 +491,7 @@ FeatureInterface *Feature::clone(FeatureCoverage *fcoverage) const
     }
     f->_parentFCoverage = fcoverage;
     if ( _geometry)
-        f->_geometry.reset(_geometry->clone());
+        f->_geometry = _geometry->clone();
     f->_attributes = _attributes;
     f->_level = _level;
 

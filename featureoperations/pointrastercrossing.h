@@ -17,7 +17,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef POINTRASTERCROSSING_H
 #define POINTRASTERCROSSING_H
 
+#include <QString>
+#include <QVariant>
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class Table;
+typedef IlwisData<Table> ITable;
+
 namespace FeatureOperations {
 
 

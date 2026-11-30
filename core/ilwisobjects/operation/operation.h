@@ -17,12 +17,28 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef OPERATION_H
 #define OPERATION_H
 
-#include "tranquilizer.h"
+#include <QScopedPointer>
+#include <QString>
+#include <QVariant>
+#include <chrono>
+#include <cstddef>
+#include <functional>
+#include <memory>
+#include <vector>
+#include "kernel_global.h"
+#include "kernel.h"               // kernel()->issues() (in calculate())
+#include "issuelogger.h"          // IssueLogger::log (in calculate())
+#include "errorobject.h"          // ErrorObject (in calculate())
+#include "ilwis.h"                // LogicalOperator, rUNDEF
+#include "identity.h"             // Identity (base class)
+#include "ilwisdata.h"            // IIlwisObject
+#include "tranquilizer.h"         // UPTranquilizer
+#include "operationmetadata.h"    // IOperationMetaData (member)
+#include "operationExpression.h"  // OperationExpression (in templates)
+#include "symboltable.h"          // SymbolTable (in calculate())
+#include "commandhandler.h"       // ExecutionContext, commandhandler()
 
 namespace Ilwis {
-
-class OperationExpression;
-class SymbolTable;
 
 class KERNELSHARED_EXPORT OperationImplementation : public Identity
 {

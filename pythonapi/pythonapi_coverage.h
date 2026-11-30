@@ -3,10 +3,7 @@
 
 #include "pythonapi_ilwisobject.h"
 #include "pythonapi_coordinatesystem.h"
-#include "pythonapi_table.h"
-#include "pythonapi_util.h"
 
-#include <vector>
 
 typedef struct _object PyObject;
 

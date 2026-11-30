@@ -15,26 +15,22 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QDir>
-#include <QDirIterator>
+#include <QFileInfo>
 #include <QPluginLoader>
+#include <QString>
+#include <QStringList>
+#include <exception>
 #include "module.h"
 #include "kernel.h"
-#include "factory.h"
-#include "abstractfactory.h"
-#include "mastercatalog.h"
-#include "ilwisdata.h"
-#include "ilwiscontext.h"
 #include "supportlibraryloader.h"
 #include "errorobject.h"
-#include "version.h"
 
 
 using namespace Ilwis;
 
 
 //-----------------------------------
-Module::Module(QObject *parent, const QString& name, const QString &ivers, const QString& vers) :
-    QObject(parent),
+Module::Module(const QString& name, const QString &ivers, const QString& vers) :
     _moduleName(name),
     _interfaceVersion(ivers),
     _version(vers)
@@ -78,9 +74,10 @@ ModuleMap::~ModuleMap() {
 void ModuleMap ::loadPlugin(const QFileInfo& file){
     QPluginLoader loader(file.absoluteFilePath());
 
-    QObject *plugin = loader.instance();
+    // the plugin exports its Module with QTWRAPPER_PLUGIN_INSTANCE(..., Ilwis::Module)
+    void *plugin = loader.instance();
     if (plugin)  {
-        Module *module = qobject_cast<Module *>(plugin);
+        Module *module = static_cast<Module *>(plugin);
         if (module != 0) {
             module->prepare();
             insert(module->name(),module);

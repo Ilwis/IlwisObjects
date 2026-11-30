@@ -14,12 +14,13 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <memory>
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "version.h"
-#include "ilwisdata.h"
 #include "connectorinterface.h"
 #include "versionedserializer.h"
-#include "itemdomain.h"
 #include "representation.h"
 #include "factory.h"
 #include "abstractfactory.h"

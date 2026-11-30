@@ -1,15 +1,17 @@
+#include <memory>
+#include <string>
 #include "../../core/kernel.h"
 #include "../../core/ilwisobjects/ilwisobject.h"
 #include "../../core/ilwisobjects/ilwisdata.h"
-
-#include "../../core/util/geometries.h"
-#include "../../core/ilwiscontext.h"
-#include "../../core/catalog/catalog.h"
 #include "../../core/ilwisobjects/geometry/coordinatesystem/coordinatesystem.h"
 #include "../../core/ilwisobjects/geometry/georeference/georeference.h"
-
 #include "pythonapi_georeference.h"
+#include "ilwistypes.h"
+#include "pythonapi_coordinatesystem.h"
 #include "pythonapi_error.h"
+#include "pythonapi_ilwisobject.h"
+#include "pythonapi_util.h"
+#include "pythonapi_object.h"
 
 namespace pythonapi {
 

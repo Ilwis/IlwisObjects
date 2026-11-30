@@ -17,6 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef INTERNALCATALOGCONNECTOR_H
 #define INTERNALCATALOGCONNECTOR_H
 
+
+#include <QFileInfo>
+#include <QString>
+#include <QUrl>
+#include <vector>
+#include "iooptions.h"
+#include "resource.h"
+#include "catalogexplorer.h"
 namespace Ilwis {
 namespace Internal {
 class InternalCatalogExplorer : public CatalogExplorer

@@ -15,17 +15,19 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QColor>
-#include <QRegularExpression>
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "range.h"
-#include "domainitem.h"
-#include "domain.h"
-#include "itemrange.h"
-#include "rangeiterator.h"
-#include "coloritem.h"
-#include "itemiterator.h"
-#include "datadefinition.h"
+#include <QDataStream>
+#include <QRegExp>
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <algorithm>          // std::min, std::max
+#include <vector>
+#include "ilwis.h"            // iUNDEF, rUNDEF, sUNDEF
+#include "ilwistypes.h"       // hasType, itPALETTECOLOR, itNUMBER
+#include "domain.h"           // Domain::ilwType
+#include "coloritem.h"        // ColorItem
+#include "rangeiterator.h"    // RangeIterator
+#include "itemiterator.h"     // ItemIterator
 #include "colorrange.h"
 
 using namespace Ilwis;
@@ -130,9 +132,9 @@ QColor ColorRangeBase::defaultColor(int index)
 
 QColor ColorRangeBase::toColor(const QVariant &v, ColorRangeBase::ColorModel colormodel)
 {
-    if ( v.type() == QVariant::Color)
+    if ( v.type() == itCOLOR)
         return QColor(v.value<QColor>());
-    else if ( v.type() == QVariant::String){
+    else if ( v.type() == itSTRING){
         QRegExp separ("[(]|,|[)]");
         QStringList parts = (v.toString()).split(separ);
         if(parts.last().isEmpty())
@@ -155,8 +157,8 @@ QColor ColorRangeBase::toColor(const QVariant &v, ColorRangeBase::ColorModel col
                    clr.setAlphaF(component4);
                 }
                 else{
-                    clr.setRgb(component1,component2, component3);
-                    clr.setAlpha(component4);
+                    clr.setRgb((int)component1,(int)component2, (int)component3);
+                    clr.setAlpha(static_cast<int>(component4));
                 }
             }else if ( parts[0].toLower() == "hsla"){
                 if ( isFractional){
@@ -164,8 +166,8 @@ QColor ColorRangeBase::toColor(const QVariant &v, ColorRangeBase::ColorModel col
                    clr.setAlphaF(component4);
                 }
                 else{
-                    clr.setHsl(component1,component2, component3);
-                    clr.setAlpha(component4);
+                    clr.setHsl(static_cast<int>(component1), static_cast<int>(component2), static_cast<int>(component3));
+                    clr.setAlpha(static_cast<int>(component4));
                 }
 
             } else if ( parts[0].toLower() == "cmyka" && parts.size() == 6){
@@ -174,15 +176,15 @@ QColor ColorRangeBase::toColor(const QVariant &v, ColorRangeBase::ColorModel col
                    clr.setAlphaF(component5);
                 }
                 else{
-                    clr.setCmyk(component1,component2, component3, component4);
-                    clr.setAlpha(component5);
+                    clr.setCmyk(static_cast<int>(component1), static_cast<int>(component2), static_cast<int>(component3), static_cast<int>(component4));
+                    clr.setAlpha(static_cast<int>(component5));
                 }
             }
             return clr;
         }
-    } else if( v.type() == QVariant::ULongLong){
+    } else if( v.type() == itUINT64){
         return ColorRangeBase::toColor(v.toULongLong(),colormodel);
-    } else if( v.type() == QVariant::Double){
+    } else if( v.type() == itDOUBLE){
         return ColorRangeBase::toColor(v.toULongLong(),colormodel);
     }
 
@@ -314,7 +316,7 @@ QVariant ContinuousColorRange::ensure(const QVariant &v, bool inclusive) const
 bool ContinuousColorRange::contains(const QVariant &v, bool inclusive) const
 {
     QColor clr;
-    if( v.type() == QVariant::Double){
+    if( v.type() == itDOUBLE){
         clr =  ColorRangeBase::toColor(v.toULongLong(),defaultColorModel());
     } else
         clr = v.value<QColor>();
@@ -427,13 +429,13 @@ QColor ContinuousColorRange::valueAt(double& index, const Range *rng)
         return QColor();
 
     int delta = colors->limitColor2().red() - colors->limitColor1().red();
-    int red = std::max(0.0,std::min(255.0,colors->limitColor1().red() + delta * index));
+    int red = static_cast<int>(std::max(0.0,std::min(255.0,colors->limitColor1().red() + delta * index)));
     delta = colors->limitColor2().green() - colors->limitColor1().green();
-    int green = std::max(0.0,std::min(255.0,colors->limitColor1().green() + delta * index));
+    int green = static_cast<int>(std::max(0.0,std::min(255.0,colors->limitColor1().green() + delta * index)));
     delta = colors->limitColor2().blue() - colors->limitColor1().blue();
-    int blue = std::max(0.0,std::min(255.0,colors->limitColor1().blue() + delta * index));
+    int blue = static_cast<int>(std::max(0.0,std::min(255.0,colors->limitColor1().blue() + delta * index)));
     delta = colors->limitColor2().alpha() - colors->limitColor1().alpha();
-    int alpha = std::max(0.0,std::min(255.0,colors->limitColor1().alpha() + delta * index));
+    int alpha = static_cast<int>(std::max(0.0,std::min(255.0,colors->limitColor1().alpha() + delta * index)));
 
 //    if ( red > 255 || green > 255 || blue > 255){
 //        qDebug() << "stop";

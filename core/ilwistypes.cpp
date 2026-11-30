@@ -15,16 +15,14 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
+#include <QVariant>
 #include <bitset>
 #include <cmath>
+#include "ilwis.h"
 #include "kernel.h"
-#include "ilwisdata.h"
-#include "ilwisobject.h"
 #include "ilwistypes.h"
 
 using namespace Ilwis;
-
-const int TypeHelper::_timeUserId = qMetaTypeId<Ilwis::Time>(); 
 
 QString TypeHelper::type2HumanReadable(IlwisTypes t)
 {
@@ -503,89 +501,7 @@ IlwisTypes TypeHelper::name2type(const QString &dname)
 
 IlwisTypes TypeHelper::variant2type(const QVariant &v)
 {
-    QVariant::Type ty = v.type();
-    switch(ty) {
-        case QVariant::Bool:
-            return itUINT8; break;
-        case QVariant::Double:
-            return itDOUBLE; break;
-        case QVariant::Int:
-          return itINT32; break;
-        case QVariant::LongLong:
-        case QVariant::ULongLong:
-            return itINT64; break;
-        case QVariant::UInt:
-            return itUINT32; break;
-        case QVariant::String:
-              return itSTRING; break;
-        case QVariant::Time:
-            return itTIME; break;
-        case QVariant::Date:
-            return itDATE; break;
-        case QVariant::DateTime:
-            return itDATETIME;
-        case QVariant::List:
-            return itCOLLECTION;
-        default:
-        {
-            QString name = v.typeName();
-            if ( name == "Ilwis::RasterCoverage" || name == "Ilwis::IRasterCoverage")
-                return itRASTER;
-            if ( name == "Ilwis::FeatureCoverage" || name == "IIlwis::FeatureCoverage")
-                return itFEATURE;
-            if ( name == "Ilwis::Table" || name == "Ilwis::ITable")
-                return itTABLE;
-            if ( name =="Ilwis::IlwisObject" || name =="Ilwis::IIlwisObject"){
-                return  itILWISOBJECT;
-            }
-            if ( name == "Ilwis::Coverage" || name == "Ilwis::ICoverage")
-                return  itCOVERAGE;
-            if ( name.indexOf("Ilwis::ItemDomain")==0) // contains template construct, so different comparison
-                return  itITEMDOMAIN;
-            if ( name == "Ilwis::NumericDomain" ||  name == "Ilwis::INumericDomain")
-                return  itNUMERICDOMAIN;
-            if ( name == "Ilwis::TextDomain" || name == "Ilwis::ITextDomain")
-                return  itTEXTDOMAIN;
-            if ( name == "Ilwis::ColorDomain" || name == "IIlwis::IColorDomain")
-                return  itCOLORDOMAIN;
-            if ( name == "Ilwis::Domain" || name == "Ilwis::IDomain")
-                return  itDOMAIN;
-            if ( name == "Ilwis::CoordinateSystem" || name == "Ilwis::ICoordinateSystem")
-                return  itCOORDSYSTEM;
-            if ( name == "Ilwis::ConventionalCoordinateSystem" || name == "Ilwis::IConventionalCoordinateSystem")
-                return  itCONVENTIONALCOORDSYSTEM;
-            if ( name == "Ilwis::BoundsOnlyCoordinateSystem" || name == "Ilwis::IBoundsOnlyCoordinateSystem")
-                return  itBOUNDSONLYCSY;
-            if ( name == "Ilwis::GeoReference" || name == "Ilwis::IGeoReference")
-                return  itGEOREF;
-            if ( name == "Ilwis::FlatTable" || name == "Ilwis::IFlatTable")
-                return  itFLATTABLE;
-            if ( name == "Ilwis::AttributeTable" || name == "Ilwis::IAttributeTable")
-                return  itATTRIBUTETABLE;
-            if ( name == "Ilwis::Projection" || name == "Ilwis::IProjection")
-                return  itPROJECTION;
-            if ( name == "Ilwis::Ellipsoid" || name == "Ilwis::IEllipsoid")
-                return  itELLIPSOID;
-            if ( name == "Ilwis::Catalog" || name == "Ilwis::ICatalog")
-                return  itCATALOG;
-            if ( name == "Ilwis::SingleOperation" || name == "Ilwis::ISingleOperation")
-                return  itSINGLEOPERATION;
-            if ( name == "Ilwis::Workflow" || name == "Ilwis::IWorkflow") {
-                return  itWORKFLOW;
-            }
-            if ( name == "Ilwis::Script" || name == "Ilwis::IScript") {
-                return  itSCRIPT;
-            }
-            if ( name == "Ilwis::Model" || name == "Ilwis::IModel") {
-                return  itMODEL;
-            }
-            if ( name == "Ilwis::CombinationMatrix" || name == "Ilwis::ICombinationMatrix") {
-                return  itMODEL;
-            }
-            if ( name == "Ilwis::Representation" ||  name == "Ilwis::IRepresentation")
-                return  itREPRESENTATION;
-        }
-
-    }
-    return itUNKNOWN;
+    // The wrapper's QVariant::type() gives the IlwisTypes code, including the registered
+    // Ilwis object types (Ilwis::IRasterCoverage etc.) by their names.
+    return v.type();
 }

@@ -14,6 +14,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <algorithm>
 #include <functional>
 #include <future>
 #include "kernel.h"
@@ -55,7 +56,7 @@ bool BinaryMath::executeRasterNumber(ExecutionContext *ctx, SymbolTable& symTabl
         PixelIterator iterOut(_outputGC, Box3D<qint32>(box.size()));
 
         double v_in = 0;
-        for_each(iterOut, iterOut.end(), [&](double& v){
+        std::for_each(iterOut, iterOut.end(), [&](double& v){
             if ( (v_in = *iterIn) != rUNDEF) {
                 switch(_operator) {
                 case otPLUS:
@@ -94,7 +95,7 @@ bool BinaryMath::executeRasterRaster(ExecutionContext *ctx, SymbolTable& symTabl
 
         double v_in1 = 0;
         double v_in2 = 0;
-        for_each(iterOut, iterOut.end(), [&](double& v){
+        std::for_each(iterOut, iterOut.end(), [&](double& v){
             v_in1 = *iterIn1;
             v_in2 = *iterIn2;
             if ( v_in1 != rUNDEF && v_in2 != rUNDEF) {

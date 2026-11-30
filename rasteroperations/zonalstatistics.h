@@ -1,3 +1,13 @@
+
+#ifndef ZONALSTATISTICS_H
+#define ZONALSTATISTICS_H
+
+#include <unordered_map>
+#include <utility>
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "operation.h"
+#include "operationmetadata.h"
 #pragma once
 /*IlwisObjects is a framework for analysis, processing and visualization of remote sensing and gis data
 Copyright (C) 2018  52n North
@@ -17,6 +27,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class Table;
+typedef IlwisData<Table> ITable;
 	namespace RasterOperations {
 
 
@@ -82,5 +96,4 @@ namespace Ilwis {
 	}
 }
 
-
-
+#endif // ZONALSTATISTICS_H

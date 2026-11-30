@@ -17,6 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GDALTABLELOADER_H
 #define GDALTABLELOADER_H
 
+
+#include <QVariant>
+#include <vector>
+#include "gdal/ogr_api.h"   // OGRLayerH, OGRFeatureH
+
+namespace Ilwis {
+class Table;
+}
 namespace Ilwis{
 namespace Gdal{
 

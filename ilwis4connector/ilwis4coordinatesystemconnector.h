@@ -14,8 +14,22 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#ifndef ILWIS4COORDINATESYSTEMCONNECTOR_H
+#define ILWIS4COORDINATESYSTEMCONNECTOR_H
+
+#include <QJsonObject>
+#include <QJsonValue>
+#include "connectorinterface.h"
+#include "ilwisdata.h"
+#include "ilwis4connector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+
 
 namespace Ilwis {
+class CoordinateSystem;
+typedef IlwisData<CoordinateSystem> ICoordinateSystem;
 	namespace Ilwis4C {
 
 		class Ilwis4CoordinateSystemConnector : public Ilwis4Connector
@@ -38,5 +52,4 @@ namespace Ilwis {
 	}
 }
 
-
-
+#endif // ILWIS4COORDINATESYSTEMCONNECTOR_H

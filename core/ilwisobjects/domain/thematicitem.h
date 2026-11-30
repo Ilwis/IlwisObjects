@@ -17,8 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef THEMATICITEM_H
 #define THEMATICITEM_H
 
+#include <QSharedPointer>
+#include <QString>
+#include <QStringList>
 #include "kernel_global.h"
-#include "identifieritem.h"
+#include "ilwis.h"            // iUNDEF, IlwisTypes
+#include "identifieritem.h"   // NamedIdentifier (base class)
 
 namespace Ilwis {
 

@@ -18,7 +18,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #define ILWIS3CONNECTOR_H
 
 #include <QScopedPointer>
+#include <QString>
+#include <QUrl>
+#include "ilwisdata.h"
+#include "ilwisobject.h"
+#include "ilwisobjectconnector.h"
+#include "ilwistypes.h"
+#include "inifile.h"
 #include "Ilwis3Connector_global.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwis.h"
 
 
 namespace Ilwis {

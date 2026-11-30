@@ -17,7 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CROSSRASTERS_H
 #define CROSSRASTERS_H
 
+#include <QString>
+#include "box.h"
+#include "ilwisdata.h"
+#include "itemdomain.h"
+#include "operation.h"
+#include "operationmetadata.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class Table;
+typedef IlwisData<Table> ITable;
 namespace RasterOperations {
 
 

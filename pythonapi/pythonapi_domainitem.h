@@ -1,9 +1,10 @@
 #ifndef PYTHONAPI_DOMAINITEM_H
 #define PYTHONAPI_DOMAINITEM_H
 
+#include <memory>
+#include <string>
 #include "pythonapi_object.h"
 #include "pythonapi_pyobject.h"
-#include <memory>
 
 namespace Ilwis{
 class DomainItem;

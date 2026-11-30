@@ -17,6 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWISINTERFACES_H
 #define ILWISINTERFACES_H
 
+#include <QString>
+#include <QVariant>
+#include <memory>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwistypes.h"     // IlwisTypes
+#include "coordinatesystem.h" // ICoordinateSystem() (default arguments)
+
+class QDataStream;
+
 namespace geos{
 namespace geom{
 class Geometry;
@@ -24,6 +34,8 @@ class GeometryFactory;
 }
 }
 namespace Ilwis {
+
+class IOOptions;
 
 class FeatureInterface;
 class SPFeatureI;
@@ -36,7 +48,14 @@ typedef IlwisData<CoordinateSystem> ICoordinateSystem;
 
 typedef IlwisData<FeatureCoverage> IFeatureCoverage;
 typedef std::unique_ptr<geos::geom::Geometry> UPGeometry;
-typedef std::unique_ptr<geos::geom::GeometryFactory> UPGeomFactory;
+// Since GEOS 3.6 a GeometryFactory is made with GeometryFactory::create() and released with its
+// destroy(); its destructor is protected, so std::unique_ptr's default deleter cannot be used.
+// GEOS's own deleter (GeometryFactory::Ptr) needs the complete class; this one only a
+// declaration (defined in featurecoverage.cpp).
+struct KERNELSHARED_EXPORT GeomFactoryDeleter {
+    void operator()(geos::geom::GeometryFactory *factory) const;
+};
+typedef std::unique_ptr<geos::geom::GeometryFactory, GeomFactoryDeleter> UPGeomFactory;
 typedef std::unique_ptr<FeatureAttributeDefinition > UPFeatureAttributeDefinition;
 
 class KERNELSHARED_EXPORT FeatureVariantInterface {

@@ -17,14 +17,24 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GDALPROXY_H
 #define GDALPROXY_H
 
+
 #include <QHash>
 #include <QLibrary>
-
+#include <QString>
+#include <QStringList>
+#include <QUrl>
 #include "gdal/ogr_api.h"
 #include "gdal/gdal.h"
 #include "gdal/cpl_vsi.h"
+#include "kernel.h"          // kernel()->issues() in add()
+#include "issuelogger.h"
+#include "ilwis.h"           // i64UNDEF
+#include "ilwistypes.h"
+#include "box.h"             // Envelope
 
-#include "geometries.h"
+namespace Ilwis {
+class Resource;
+}
 
 namespace Ilwis{
 
@@ -201,7 +211,7 @@ class GDALProxy {
             if (!_isValid)
                 return 0;
 
-            T fp =  (T )(_libgdal.resolve(name.toLocal8Bit()));
+            T fp =  (T )(_libgdal.resolve(name.toStdString().c_str()));
             if ( fp == 0) {
                 kernel()->issues()->log(TR("GDAL-proxy not properly initialized; can't find %1").arg(name));
                 _isValid = false;

@@ -17,9 +17,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MODEL_H
 #define MODEL_H
 
+#include <QString>
+#include <memory>
+#include <vector>
 #include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "ilwisobject.h"        // IlwisObject (base class)
+#include "ilwisdata.h"          // IlwisData
+#include "analysispattern.h"    // AnalysisPattern, UPAnalysisPattern, IWorkflow
 
 namespace Ilwis {
+
+class ApplicationModel;
+typedef std::shared_ptr<ApplicationModel> SPModelApplication;
 
 class KERNELSHARED_EXPORT Model : public IlwisObject
 {

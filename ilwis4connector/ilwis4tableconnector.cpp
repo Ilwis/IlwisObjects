@@ -14,21 +14,30 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QBuffer>
+#include <QFile>
+#include <QFileInfo>
+#include <QIODevice>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
-#include "version.h"
+#include <QList>
+#include <QTextStream>
+#include <QVariant>
+#include <cstddef>
+#include <vector>
+#include "kernelmessages.h"
+#include "ilwistypes.h"
+#include "record.h"
+#include "kernel.h"
 #include "ilwisdata.h"
 #include "connectorinterface.h"
 #include "domain.h"
 #include "datadefinition.h"
 #include "columndefinition.h"
 #include "table.h"
-#include "ilwisobjectconnector.h"
 #include "ilwis4connector.h"
 #include "ilwis4tableconnector.h"
-#include "ilwisobjectconnector.h"
 #include "operationhelper.h"
 #include "factory.h"
 #include "abstractfactory.h"
@@ -36,10 +45,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "qtcsv/include/writer.h"
 #include "qtcsv/include/reader.h"
 #include "qtcsv/include/variantdata.h"
-#include "quazip/quazip.h"
-#include "quazip/quazipfile.h"
-#include "quazip//quazipdir.h"
-#include "connectorfactory.h"
+#include "ziparchive.h"
 
 
 using namespace Ilwis;
@@ -126,16 +132,14 @@ bool Ilwis4TableConnector::storeData(IlwisObject *obj, const IOOptions &options 
 	if (file.open(QIODevice::ReadOnly)) {
 		QString zipPath = path;
 		zipPath.replace(".csv_", ".izip");
-		QuaZip zipfile(zipPath);
-		zipfile.open(QuaZip::mdCreate);
-		QuaZipFile filez(&zipfile);
-		filez.open(QIODevice::WriteOnly, QuaZipNewInfo(_resource.name()));
-
-		QTextStream ts(&file);
-		filez.write(ts.readAll().toUtf8());
-
-		filez.close();
-		zipfile.close();
+		// The CSV as written (UTF-8); it used to go through a QTextStream with the locale's codec
+		// and back to UTF-8, which garbled non-ASCII text.
+		const std::vector<std::byte> csv = file.readAll();
+		file.close();
+		if (!ZipArchive::writeSingleEntry(zipPath, _resource.name(), csv)) {
+			kernel()->issues()->log(TR("Couldn't write file:" + zipPath));
+			return false;
+		}
 		file.remove();
 
 	}
@@ -182,12 +186,12 @@ bool Ilwis4TableConnector::loadData(IlwisObject* obj, const IOOptions& options){
 	QString path = res.url(true).toLocalFile();
 	QString zipPath = path.replace(".ilwis4", ".izip");
 
-	QuaZip zipfile(zipPath);
-	zipfile.open(QuaZip::mdUnzip);
-	QuaZipFile file(&zipfile);
+	std::vector<ZipArchive::Entry> entries;
+	ZipArchive::readEntries(zipPath, entries); // none if the archive cannot be read, as before
 
 	Table *tbl = static_cast<Table *>(obj);
-	for (bool f = zipfile.goToFirstFile(); f; f = zipfile.goToNextFile()) {
+	for (ZipArchive::Entry& entry : entries) {
+		QBuffer file(&entry.data);
 		file.open(QIODevice::ReadOnly);
 		QtCSV::Reader reader;
 		int recCount = 0;

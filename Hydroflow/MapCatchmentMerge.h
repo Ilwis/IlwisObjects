@@ -18,6 +18,31 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MAPCATCHMENTMERGE_H
 #define MAPCATCHMENTMERGE_H
 
+#include <QString>
+#include <map>
+#include <vector>
+#include "ilwis.h"
+#include "georeference.h"
+#include "ilwisdata.h"
+#include "ilwiscoordinate.h"
+#include "itemdomain.h"
+#include "location.h"
+#include "operationmetadata.h"
+#include "pixeliterator.h"
+#include "operation.h"
+
+namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class Table;
+typedef IlwisData<Table> ITable;
+class CoordinateSystem;
+typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+class NamedIdentifierRange;
+}
+
 namespace geos {
 	namespace geom {
 		class Geometery;

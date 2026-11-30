@@ -14,14 +14,13 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QHash>
+#include <QSharedPointer>
 #include <QString>
-#include <typeinfo>
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "range.h"
-#include "domain.h"
-#include "domainitem.h"
-#include "itemdomain.h"
+#include <QVariant>
+#include "ilwis.h"          // iUNDEF
+#include "ilwistypes.h"     // hasType, itDOMAINITEM
+#include "domainitem.h"     // DomainItem::name(), clone()
 #include "itemrange.h"
 
 using namespace Ilwis;
@@ -78,9 +77,12 @@ bool ItemRange::isOrdered() const
 
 void ItemRange::addRange(const ItemRange &range)
 {
+    // by position: item(i) takes a raw value, and the raws of a range need not be 0..count()-1
+    // (e.g. a column's range holds only the items in use), which gave null items and a crash
     for(quint32 i=0; i < range.count(); ++i) {
-        if (!contains(range.item(i)->name()))
-            add(range.item(i)->clone());
+        SPDomainItem it = range.itemByOrder(i);
+        if (it && !contains(it->name()))
+            add(it->clone());
     }
 
 }

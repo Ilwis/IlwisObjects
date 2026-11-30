@@ -17,6 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GEOREFIMPLEMENTATION_H
 #define GEOREFIMPLEMENTATION_H
 
+#include <QString>
+#include "kernel_global.h"
+#include "identity.h"           // Identity (base class)
+#include "size.h"               // Size<>
+#include "box.h"                // Envelope
+#include "coordinatesystem.h"   // ICoordinateSystem (member)
+#include "georeference.h"       // GeoRefInterface (base class)
+
 namespace Ilwis {
 class KERNELSHARED_EXPORT GeoRefImplementation : public GeoRefInterface, public Identity
 {

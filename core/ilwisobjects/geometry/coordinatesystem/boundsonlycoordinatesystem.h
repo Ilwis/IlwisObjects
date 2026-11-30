@@ -17,6 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef BOUNDSONLYCOORDINATESYSTEM_H
 #define BOUNDSONLYCOORDINATESYSTEM_H
 
+#include <QString>
+#include <QVariant>             // Q_DECLARE_METATYPE
+#include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "ilwiscoordinate.h"    // Coordinate, LatLon
+#include "coordinatesystem.h"   // CoordinateSystem (base class), ICoordinateSystem, IlwisData
+
 namespace Ilwis{
 
 class KERNELSHARED_EXPORT BoundsOnlyCoordinateSystem : public CoordinateSystem

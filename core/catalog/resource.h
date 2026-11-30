@@ -17,12 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RESOURCE_H
 #define RESOURCE_H
 
-#include "kernel_global.h"
-#include <QVariant>
+#include <QHash>
+#include <QString>
+#include <QUrl>
 #include <QUrlQuery>
+#include <QVariant>
+#include <map>
+#include "kernel_global.h"
+#include "ilwistypes.h"
+#include "identity.h"
 
+class QDataStream;
 class QSqlRecord;
-class QSqlQuery;
 
 #define INTERNAL_CATALOG QString("ilwis://internalcatalog")
 #define INTERNAL_CATALOG_URL (QUrl(INTERNAL_CATALOG))

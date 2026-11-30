@@ -18,6 +18,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #define IDENTITYINTERFACE_H
 
 #include "kernel_global.h"
+#include <QString>
 
 namespace Ilwis {
 class KERNELSHARED_EXPORT IdentityInterface {

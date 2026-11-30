@@ -15,21 +15,18 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-#include <functional>
-
-#include "kernel.h"
-#include "ilwis.h"
-#include "geometries.h"
-#include "ilwisobject.h"
-#include "ilwisdata.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
+#include <QStringList>
+#include <QVariant>
+#include <map>
+#include "kernelmessages.h"             // ERROR1, ERR_* texts
+#include "ilwis.h"                      // sUNDEF
+#include "ilwistypes.h"                 // hasType, itPROJECTION, itUNKNOWN
+#include "locker.h"
+#include "internaldatabaseconnection.h"
+#include "catalog/resource.h"
+#include "proj4parameters.h"            // Proj4Parameters::lookupDefintion
 #include "projection.h"
 #include "projectionimplementation.h"
-#include "proj4parameters.h"
-#include "box.h"
-#include "coordinatesystem.h"
-#include "conventionalcoordinatesystem.h"
 
 
 using namespace Ilwis;

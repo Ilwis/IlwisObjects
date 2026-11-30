@@ -14,33 +14,39 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QHash>
+#include <QList>
+#include <QPair>
 #include <QRegExp>
-#include <QUrlQuery>
-#include <QSqlQuery>
-#include <QSqlRecord>
 #include <QSqlError>
-#include <QSettings>
-#include <QSqlField>
-#include <QThread>
-#include "identity.h"
+#include <QSqlRecord>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <QUrlQuery>
+#include <QVariant>
+#include <algorithm>
+#include <set>
+#include <vector>
 #include "kernel.h"
+#include "issuelogger.h"
+#include "errorobject.h"
+#include "locker.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "iooptions.h"
 #include "ilwisdata.h"
+#include "ilwisobject.h"
+#include "resource.h"
+#include "internaldatabaseconnection.h"
 #include "oshelper.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "abstractfactory.h"
-#include "connectorfactory.h"
 #include "ilwiscontext.h"
 #include "catalog.h"
-#include "geometries.h"
+#include "box.h"
 #include "coordinatesystem.h"
 #include "coverage.h"
 #include "tranquilizer.h"
-#include "symboltable.h"
-#include "operationExpression.h"
+#include "mastercatalog.h"
 
 
 
@@ -71,7 +77,7 @@ MasterCatalog::~MasterCatalog()
 
 bool MasterCatalog::prepare()
 {
-    QSettings settings("52n","ilwis4");
+    //QSettings settings("52n","ilwis4");
 
     return true;
 }
@@ -254,7 +260,6 @@ bool MasterCatalog::removeItems(const std::vector<Resource> &items){
         }
     }
 
-    emit contentChanged(containers);
 
     return true;
 }
@@ -305,10 +310,6 @@ bool MasterCatalog::addItems(const std::vector<Resource>& items, bool silent)
         containers.insert(resource.container());
     }
     // db.exec("COMMIT TRANSACTION");
-    // dont start sending message when the whole system is starting and dont send when we are not using a UI
-    if ( hasType(context()->runMode() ,rmDESKTOP) && context()->initializationFinished() && containers.size() > 0 && !silent){
-        emit contentChanged(containers);
-    }
 
 
     return true;
@@ -367,11 +368,6 @@ bool MasterCatalog::updateItems(const std::vector<Resource>& iteme, bool silent)
     }
     // db.exec("COMMIT TRANSACTION");
 
-    // dont start sending message when the whole system is starting and dont send when we are not using a UI
-    if ( hasType(context()->runMode() ,rmDESKTOP) && context()->initializationFinished() && containers.size() > 0 && !silent && _noRefresh == false){
-            if ( iteme.size() > 0)
-                emit contentChanged(containers);
-    }
 
     return true;
 

@@ -17,8 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef Ilwis4Connector_H
 #define Ilwis4Connector_H
 
-#include <QNetworkAccessManager>
+#include <QJsonObject>
 #include <QJsonValue> 
+#include <QString>
+#include "connectorinterface.h"
+#include "ilwis.h"
+#include "ilwisobject.h"
+#include "ilwisobjectconnector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwistypes.h"
 
 namespace Ilwis {
 	class DataDefinition;

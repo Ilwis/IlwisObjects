@@ -17,7 +17,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FACTORY_H
 #define FACTORY_H
 
-class QUrl;
+#include <QString>
 
 //TODO: merge with abstractfactory as the split is not useful anymore
 

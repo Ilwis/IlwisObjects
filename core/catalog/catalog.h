@@ -17,14 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CATALOG_H
 #define CATALOG_H
 
-#include <QObject>
-#include <QVector>
+#include <QString>
 #include <QUrl>
-#include <QSharedPointer>
-#include <QFileInfo>
+#include <QVariant>
+#include <vector>
 #include "kernel_global.h"
-#include "kernel.h"
-#include "ilwisdata.h"
+#include "ilwistypes.h"     // IlwisTypes, itUNKNOWN
+#include "ilwisdata.h"      // IIlwisObject
+#include "iooptions.h"      // IOOptions() (default argument)
+#include "resource.h"       // Resource (member)
+#include "ilwisobject.h"    // IlwisObject (base class)
 
 
 
@@ -42,8 +44,6 @@ class CatalogFactory;
  */
 class KERNELSHARED_EXPORT Catalog : public IlwisObject
 {
-    Q_OBJECT
-
 public:
     friend class CatalogConnector;
 
@@ -151,9 +151,6 @@ private:
     std::vector<Resource> _items;
 
     
-signals:
-    
-public slots:
     
 };
 typedef Ilwis::IlwisData<Ilwis::Catalog> ICatalog;

@@ -17,8 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CREATETABLE_H
 #define CREATETABLE_H
 
+#include <QString>
+#include <map>
+#include "ilwisdata.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class Domain;
+typedef IlwisData<Domain> IDomain;
+
 namespace BaseOperations {
 class CreateTable :  public OperationImplementation
 {

@@ -2,6 +2,7 @@
 #define PYTHONAPI_VERTEXITERATOR_H
 
 #include <memory>
+#include <string>
 #include "pythonapi_util.h"
 
 namespace Ilwis{

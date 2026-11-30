@@ -14,16 +14,18 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include "errmessages.h"
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "ilwisdata.h"
+#include "mastercatalog.h"
+#include "kernelmessages.h"
 #include "symboltable.h"
-#include "geometries.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
 #include "commandhandler.h"
 #include "operation.h"
-#include "tranquilizer.h"
-#include "dataformat.h"
 #include "catalog.h"
 #include "ilwiscontext.h"
 #include "saveas.h"

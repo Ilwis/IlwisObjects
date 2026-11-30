@@ -17,7 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CREATEFEATURECOVERAGE_H
 #define CREATEFEATURECOVERAGE_H
 
+#include <QString>
+#include <vector>
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class Table;
+typedef IlwisData<Table> ITable;
+class Domain;
+typedef IlwisData<Domain> IDomain;
+class CoordinateSystem;
+typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+
 namespace BaseOperations {
 class CreateFeatureCoverage :  public OperationImplementation
 {

@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CATALOGCONNECTION_H
 #define CATALOGCONNECTION_H
 
+#include <QString>
+#include "operation.h"
+
 namespace Ilwis {
 namespace Stream {
 

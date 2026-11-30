@@ -18,7 +18,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #define RANGE_H
 
 #include <QSharedPointer>
+#include <QString>
+#include <QVariant>
+#include <map>
 #include "kernel_global.h"
+#include "ilwis.h"          // IlwisTypes, rUNDEF
+
+class QDataStream;
 
 namespace Ilwis {
 

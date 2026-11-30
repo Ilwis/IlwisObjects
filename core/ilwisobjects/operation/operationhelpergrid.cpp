@@ -14,18 +14,32 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QFileInfo>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <algorithm>
+#include <cmath>
+#include <vector>
+#include "kernelmessages.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
 #include "ilwisdata.h"
+#include "ilwisobject.h"
+#include "resource.h"
 #include "datadefinition.h"
-#include "columndefinition.h"
-#include "attributedefinition.h"
-#include "raster.h"
-#include "connectorinterface.h"
-#include "symboltable.h"
+#include "domain.h"
+#include "table.h"
+#include "coverage.h"
+#include "rastercoverage.h"
+#include "grid.h"
+#include "georeference.h"
+#include "coordinatesystem.h"
 #include "conventionalcoordinatesystem.h"
-#include "ilwisoperation.h"
-
-#include <QThread>
+#include "symboltable.h"
+#include "commandhandler.h"
+#include "operationhelper.h"
+#include "operationhelpergrid.h"
 using namespace Ilwis;
 
 ProcessingBoundingBoxes::ProcessingBoundingBoxes(const IRasterCoverage& raster){

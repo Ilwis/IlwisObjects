@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CYLINDSINUSINTERRUPT2_H
 #define CYLINDSINUSINTERRUPT2_H
 
+
+#include <QString>
+#include "projectionimplementationinternal.h"
 namespace Ilwis {
 namespace Internal {
 class CylindSinusInterrupt2 : public ProjectionImplementationInternal

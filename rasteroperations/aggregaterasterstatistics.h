@@ -16,12 +16,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <functional>
 #include <vector>
+#include "ilwisdata.h"
+#include "ilwis.h"
 
 #ifndef AggregateRasterStatistics_H
 #define AggregateRasterStatistics_H
 
+#include "operation.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 	namespace RasterOperations {
 		typedef std::function<double(std::vector<double>&)> StatFunction;
 

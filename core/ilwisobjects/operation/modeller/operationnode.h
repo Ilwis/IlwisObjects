@@ -17,7 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef OPERATIONNODE_H
 #define OPERATIONNODE_H
 
+#include <QString>
+#include <memory>
 #include "kernel_global.h"
+#include "ilwis.h"
+#include "ilwisdata.h"
+#include "operationmetadata.h"
+#include "workflownode.h"
 
 namespace Ilwis {
 

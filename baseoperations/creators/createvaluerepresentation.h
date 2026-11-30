@@ -16,7 +16,18 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
+#include <QColor>
+#include <vector>
+#include "ilwisdata.h"
+#ifndef CREATEVALUEREPRESENTATION_H
+#define CREATEVALUEREPRESENTATION_H
+
+#include "operation.h"
+
 namespace Ilwis {
+class Domain;
+typedef IlwisData<Domain> IDomain;
+
 	namespace BaseOperations {
 
 		class CreateValueRepresentation : public OperationImplementation
@@ -50,5 +61,4 @@ namespace Ilwis {
 	}
 }
 
-
-
+#endif // CREATEVALUEREPRESENTATION_H

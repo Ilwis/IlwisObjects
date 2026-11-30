@@ -17,6 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef WORKFLOWSERIALIZERV1_H
 #define WORKFLOWSERIALIZERV1_H
 
+#include <QDataStream>
+#include <QString>
+#include <memory>
+#include "operationmetadataserializerv1.h"
+
 namespace Ilwis {
 class WorkFlowNode;
 class Workflow;

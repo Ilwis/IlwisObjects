@@ -17,6 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FEATUREITERATOR_H
 #define FEATUREITERATOR_H
 
+#include <QString>
+#include <cstddef>
+#include <iterator>
+#include <vector>
+#include "boost/container/flat_map.hpp"   // _subIterator
+#include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "featurecoverage.h"    // IFeatureCoverage (member), Features, SPFeatureI
+
 namespace Ilwis {
 
 /**
@@ -44,9 +53,15 @@ namespace Ilwis {
  *
  *\sa FeatureCoverage
  */
-class KERNELSHARED_EXPORT FeatureIterator  : public std::iterator<std::random_access_iterator_tag, int>
+class KERNELSHARED_EXPORT FeatureIterator
 {
 public:
+    using iterator_category = std::random_access_iterator_tag;
+    using value_type        = int;
+    using difference_type   = std::ptrdiff_t;
+    using pointer           = int*;
+    using reference         = int&;
+
     enum Flow{fFLAT, fBREADTHFIRST, fDEPTHFIRST};
     /**
      * Constructor for an empty FeatureIterator
@@ -199,8 +214,9 @@ private:
 
     bool atEndOfFeatures();
 };
-}
 
+// In namespace Ilwis so that argument-dependent lookup finds them, as a range-for over an
+// IFeatureCoverage requires.
 inline Ilwis::FeatureIterator begin(const Ilwis::IFeatureCoverage &fcoverage) {
     return Ilwis::FeatureIterator(fcoverage);
 }
@@ -208,6 +224,7 @@ inline Ilwis::FeatureIterator begin(const Ilwis::IFeatureCoverage &fcoverage) {
 inline Ilwis::FeatureIterator end(const Ilwis::IFeatureCoverage &fcoverage) {
     Ilwis::FeatureIterator iter(fcoverage);
     return iter.end();
+}
 }
 
 #endif // FEATUREITERATOR_H

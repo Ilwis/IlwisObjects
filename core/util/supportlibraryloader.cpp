@@ -19,13 +19,23 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QJsonObject>
 #include <QLibrary>
 #include <QDir>
-#include <QLibraryInfo>
+#include <QRegExp>
 #include "kernel.h"
-#include "ilwiscontext.h"
+#include "errorobject.h"
 #include "supportlibraryloader.h"
 #include "oshelper.h"
 
 using namespace Ilwis;
+
+namespace {
+// Whether core is a debug build (replaces QLibraryInfo::isDebugBuild(), which told whether Qt was
+// one): then the debug variants ("dlibrary") of the support libraries are loaded.
+#ifdef QT_DEBUG
+const bool debugBuild = true;
+#else
+const bool debugBuild = false;
+#endif
+}
 
 SupportLibraryLoader::SupportLibraryLoader(const QFileInfo &configPath) : _configLocation(configPath)
 {
@@ -50,10 +60,10 @@ SupportLibraryLoader::SupportLibraryLoader(const QFileInfo &configPath) : _confi
                         QJsonArray libraries = os["libraries"].toArray();
                         for(auto oslibsvalue : libraries){
                             QJsonObject osprops = oslibsvalue.toObject();
-							if (osprops.contains("dlibrary") && QLibraryInfo::isDebugBuild()) {
-								_order[osprops["order"].toDouble()] = osprops["dlibrary"].toString();
+							if (osprops.contains("dlibrary") && debugBuild) {
+                                _order[static_cast<quint32>(osprops["order"].toInt())] = osprops["dlibrary"].toString();
 							}else
-								_order[osprops["order"].toDouble()] = osprops["library"].toString();
+                                _order[static_cast<quint32>(osprops["order"].toInt())] = osprops["library"].toString();
                         }
                         return;
 
@@ -79,7 +89,6 @@ void SupportLibraryLoader::loadLibraries() const{
     std::map<quint32, QString> order;
     QString operatingSystem = OSHelper::operatingSystem();
     QLibrary lib;
-    bool ok = order.size() > 0;
     for(auto name : _order){
         if (operatingSystem == "windows") {
             QFileInfo file;
@@ -89,12 +98,12 @@ void SupportLibraryLoader::loadLibraries() const{
                 QString p = _configLocation.absolutePath() + "/../" + name.second;
                 file = QFileInfo(p);
             }
-            QString path = file.canonicalFilePath();
+            QString path = file.absoluteFilePath();
             lib.setFileName(path);
         } else {
             lib.setFileName(name.second);
         }
-        ok = lib.load();
+        bool ok = lib.load();
         if (!ok) {
             QString path = _configLocation.absoluteFilePath();
             QStringList parts = path.split(QRegExp("\\\\|/"));

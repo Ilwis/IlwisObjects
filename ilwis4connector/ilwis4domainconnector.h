@@ -17,7 +17,20 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef STREAMTABLEDATAINTERFACEV1_H
 #define STREAMTABLEDATAINTERFACEV1_H
 
+#include <QJsonObject>
+#include <QJsonValue>
+#include <QString>
+#include "connectorinterface.h"
+#include "ilwisdata.h"
+#include "ilwis4connector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+
 namespace Ilwis {
+class Domain;
+typedef IlwisData<Domain> IDomain;
+class Range;
 	namespace Ilwis4C {
 
 		class Ilwis4DomainConnector : public Ilwis4Connector

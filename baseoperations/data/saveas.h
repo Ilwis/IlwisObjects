@@ -17,6 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SAVEAS_H
 #define SAVEAS_H
 
+#include <QString>
+#include <QUrl>
+#include "ilwisdata.h"
+#include "operation.h"
+
 
 namespace Ilwis {
 namespace BaseOperations {

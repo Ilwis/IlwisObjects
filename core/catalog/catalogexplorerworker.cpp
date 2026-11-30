@@ -37,7 +37,7 @@ void CatalogExplorerWorker::process(){
             calculatelatLonEnvelopes(query, location.name());
 
         }
-        emit finished();
+        //emit finished();
        return;
 
     } catch(const Ilwis::ErrorObject& ){
@@ -45,5 +45,5 @@ void CatalogExplorerWorker::process(){
     } catch ( const std::exception& ex){
         Ilwis::kernel()->issues()->log(ex.what());
     }
-    emit finished();
+    //emit finished();
 }

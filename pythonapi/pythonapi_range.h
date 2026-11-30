@@ -1,11 +1,14 @@
 #ifndef PYTHONAPI_RANGE_H
 #define PYTHONAPI_RANGE_H
 
-#include "pythonapi_object.h"
-#include<string>
-#include<map>
-#include "pythonapi_rangeiterator.h"
+#include <QColor>
 #include <QSharedPointer>
+#include <memory>
+#include<string>
+#include "ilwistypes.h"
+#include "range.h"
+#include "pythonapi_object.h"
+#include "pythonapi_rangeiterator.h"
 #include "pythonapi_util.h"
 #include "pythonapi_domainitem.h"
 

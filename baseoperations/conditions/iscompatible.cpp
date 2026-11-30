@@ -14,12 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include <vector>
+#include "ilwis.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "ilwisdata.h"
-#include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "kernelmessages.h"
+#include "operationhelper.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "operation.h"
 #include "iscompatible.h"
 
@@ -66,10 +74,10 @@ OperationImplementation::State IsCompatible::prepare(ExecutionContext *ctx,const
         kernel()->issues()->log(TR("Unusable type for compatibility test: ") + _expression.input<QString>(2));
         return sPREPAREFAILED;
     }
-    OperationHelper::check([&] ()->bool { return _object1.prepare(_expression.input<QString>(0), _role); },
+    OperationHelper::check([&] ()->bool { return _object1.prepare(_expression.input<QString>(0), _role, {"mustexist", true}); },
     {ERR_COULD_NOT_LOAD_2,_expression.input<QString>(0), "" } );
 
-    OperationHelper::check([&] ()->bool { return _object2.prepare(_expression.input<QString>(1), _role); },
+    OperationHelper::check([&] ()->bool { return _object2.prepare(_expression.input<QString>(1), _role, {"mustexist", true}); },
     {ERR_COULD_NOT_LOAD_2,_expression.input<QString>(1), "" } );
 
     return sPREPARED;

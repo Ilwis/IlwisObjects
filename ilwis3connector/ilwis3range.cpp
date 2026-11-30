@@ -16,14 +16,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
 #include <QStringList>
+#include "ilwis.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
 #include "kernel.h"
+#include "kernelmessages.h"
 #include "numericrange.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "inifile.h"
+#include "range.h"
 #include "rawconverter.h"
 #include "ilwis3range.h"
 

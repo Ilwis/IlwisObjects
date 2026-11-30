@@ -1,14 +1,16 @@
+#include <QString>
+#include <QStringList>
 #include <cstddef>
-#include "../../core/kernel.h"
-#include "../../core/ilwisobjects/ilwisdata.h"
+#include <memory>
+#include <string>
+#include "ilwistypes.h"
+#include "pythonapi_pyobject.h"
 #include "pythonapi_qtGNUTypedefs.h"
-
 #include "../../core/ilwisobjects/domain/itemrange.h"
 #include "../../core/ilwisobjects/domain/domainitem.h"
 #include "../../core/ilwisobjects/domain/identifieritem.h"
 #include "../../core/ilwisobjects/domain/thematicitem.h"
 #include "../../core/ilwisobjects/domain/interval.h"
-
 #include "pythonapi_range.h"
 #include "pythonapi_error.h"
 #include "pythonapi_domainitem.h"

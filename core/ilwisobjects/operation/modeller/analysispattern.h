@@ -16,7 +16,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #ifndef ANALYSISPATTERN_H
 #define ANALYSISPATTERN_H
+#include <QString>
+#include <QVariant>         // QVariant, QVariantMap
+#include <memory>
 #include "kernel_global.h"
+#include "ilwis.h"          // sUNDEF
+#include "identity.h"       // Identity (base class)
+#include "ilwisdata.h"      // IlwisData (IWorkflow, IModel)
+
+class QDataStream;
 
 #define NEW_ANALYSISPATTERN \
     private: \
@@ -26,14 +34,18 @@ static Ilwis::AnalysisPattern *dummy_analysis;
     AnalysisPattern *classname::dummy_analysis = ModellerFactory::registerAnalysisPattern(#classname, classname::create);
 
 namespace Ilwis {
-class Workfolow;
+class Workflow;
+class IOOptions;
 typedef IlwisData<Workflow> IWorkflow;
 class Model;
 typedef IlwisData<Model> IModel;
 
-class KERNELSHARED_EXPORT AnalysisPattern : public QObject, public Identity
+class KERNELSHARED_EXPORT AnalysisPattern : public Identity
 {
 public:
+    // not copyable (as when it was a QObject); this also keeps IModel's assignment out of the export
+    AnalysisPattern(const AnalysisPattern&) = delete;
+    AnalysisPattern& operator=(const AnalysisPattern&) = delete;
     AnalysisPattern();
     AnalysisPattern(const QString& name, const QString& description=sUNDEF);
 

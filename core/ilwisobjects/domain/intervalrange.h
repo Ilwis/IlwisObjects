@@ -17,8 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef NUMERICITEMRANGE_H
 #define NUMERICITEMRANGE_H
 
+#include <QString>
+#include <QVariant>
+#include <vector>
 #include "kernel_global.h"
-#include "itemrange.h"
+#include "ilwis.h"            // iUNDEF, IlwisTypes
+#include "itemrange.h"        // ItemRange (base class), SPDomainItem, IDomain
+#include "interval.h"         // SPInterval (also numericrange.h)
 
 namespace Ilwis {
 /**

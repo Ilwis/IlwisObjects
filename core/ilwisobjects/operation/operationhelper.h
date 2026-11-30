@@ -17,9 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef OPERATIONHELPER_H
 #define OPERATIONHELPER_H
 
+#include <QString>
+#include <QVariant>
+#include <algorithm>
 #include <functional>
-#include "containerstatistics.h"
+#include <map>
+#include <vector>
+#include "kernel_global.h"
 #include "ilwis.h"
+#include "ilwistypes.h"
+#include "ilwisdata.h"
+#include "errorobject.h"
+#include "containerstatistics.h"
 
 namespace Ilwis {
 

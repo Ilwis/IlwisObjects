@@ -17,7 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CLUSTERRASTER_H
 #define CLUSTERRASTER_H
 
+#include <vector>
+#include "ilwisdata.h"
+#include "itemdomain.h"
+#include "operation.h"
+
 namespace Ilwis {
+class PixelIterator;
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 namespace RasterOperations {
 
 class ClusterRaster : public OperationImplementation

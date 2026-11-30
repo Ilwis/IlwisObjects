@@ -17,11 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MATHHELPER_H
 #define MATHHELPER_H
 
+#include <QString>
+#include <vector>
 #include "kernel_global.h"
+#include "ilwis.h"          // LogicalOperator
 
 namespace Ilwis {
 
 class Coordinate;
+class NumericRange;
 
 struct KERNELSHARED_EXPORT Coefficient{
     Coefficient(double x=0, double y=0) : _x(x), _y(y){}

@@ -17,8 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DISTANCERASTER_H
 #define DISTANCERASTER_H
 
+#include "ilwisdata.h"
+#include "size.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class PixelIterator;
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 namespace RasterOperations {
 
 class DistanceRaster : public OperationImplementation

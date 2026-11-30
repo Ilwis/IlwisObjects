@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GDALOBJECTFACTORY_H
 #define GDALOBJECTFACTORY_H
 
+
+#include "iooptions.h"
+#include "ilwisobjectfactory.h"  // IlwisObjectFactory (base class)
 namespace Ilwis {
 namespace Gdal{
 class GdalObjectFactory : public IlwisObjectFactory

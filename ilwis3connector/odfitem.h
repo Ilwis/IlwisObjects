@@ -17,6 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ODFITEM_H
 #define ODFITEM_H
 
+#include <QHash>
+#include <QString>
+#include <QUrl>
+#include <map>
+#include <unordered_map>
+#include <vector>
+#include "catalog/resource.h"
+#include "ilwistypes.h"
 #include "inifile.h"
 
 namespace Ilwis {

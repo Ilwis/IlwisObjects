@@ -17,7 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef IFFRASTER_H
 #define IFFRASTER_H
 
+#include "ifoperation.h"
+#include "ilwisdata.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 namespace BaseOperations {
 class IffRaster : public IfOperation
 {

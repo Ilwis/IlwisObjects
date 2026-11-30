@@ -1,19 +1,14 @@
+#include <QString>
 #include <QVariant>
-#include <QMetaType>
-#include "pythonapi_qvariant.h"
-
-#include "../../core/ilwis.h"
-#include "../../core/errorobject.h"
-
-#include "pythonapi_pyobject.h"
-
-#include <time.h>
-#include "../../core/kernel.h"
-#include "../../core/util/range.h"
-#include "../../core/ilwisobjects/domain/numericrange.h"
-#include "../../core/util/juliantime.h"
-
 #include <math.h>
+#include <stdexcept>
+#include <string>
+#include <vector>
+#include "pythonapi_qvariant.h"
+#include "../../core/ilwisobjects/ilwisobject.h"
+#include "ilwistypes.h"
+#include "pythonapi_pyobject.h"
+#include "../../core/util/juliantime.h"
 namespace pythonapi{
 
     QVariant* PyObject2QVariant(const PyObject* obj){
@@ -62,24 +57,27 @@ namespace pythonapi{
 
     PyObject* QVariant2PyObject(const QVariant& var){
         bool ok = false;
-        QMetaType::Type t = (QMetaType::Type)var.type();
-        if (t == QMetaType::QString){
-            QByteArray byteArray = var.toString().toUtf8();
-            const char *cString = byteArray.constData();
-            return PyUnicodeFromString(cString);
-        }else if(t == QMetaType::Bool){
+        if (!var.isValid()) // an empty cell, e.g. an attribute with no value (record() raised before)
+            return PyNone();
+        // Qt's type names: the wrapper's type() gives IlwisTypes, which do not tell bool from
+        // uchar or qlonglong from qulonglong.
+        const std::string t = var.typeName();
+        if (t == "QString"){
+            const std::string utf8 = var.toString().toStdString();
+            return PyUnicodeFromString(utf8.c_str());
+        }else if(t == "bool"){
             return PyBoolFromLong(var.toBool());
-        }else if(t == QMetaType::Double){
+        }else if(t == "double"){
             double ret = var.toDouble(&ok);
             if (!ok)
                 throw std::domain_error(QString("Cannot convert '%1' to float").arg(var.toString()).toStdString());
             return PyFloatFromDouble(ret);
-        }else if((t == QMetaType::LongLong) || (t == QMetaType::Long) || (t == QMetaType::ULong) || (t == QMetaType::Int) || (t == QMetaType::UInt)){
+        }else if((t == "qlonglong") || (t == "long") || (t == "ulong") || (t == "int") || (t == "uint")){
             qlonglong ret = var.toLongLong(&ok);
             if (!ok)
                 throw std::domain_error(QString("Cannot convert '%1' to int(qlonglong)").arg(var.toString()).toStdString());
             return PyLongFromLongLong(ret);
-        }else if(t == QMetaType::ULongLong){
+        }else if(t == "qulonglong"){
             qulonglong ret = var.toULongLong(&ok);
             if (!ok)
                 throw std::domain_error(QString("Cannot convert '%1' to int(qulonglong)").arg(var.toString()).toStdString());
@@ -132,7 +130,7 @@ namespace pythonapi{
                 throw std::domain_error(QString("Cannot convert Ilwis::Time object to datetime").toStdString());
             }
         }
-        throw std::domain_error(QString("Cannot convert: %1 of type %2").arg(var.toString()).arg(QMetaType::typeName(t)).toStdString());
+        throw std::domain_error(QString("Cannot convert: %1 of type %2").arg(var.toString()).arg(QString::fromStdString(t)).toStdString());
     }
 
 

@@ -14,25 +14,21 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QtPlugin>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include <QSqlError>
+#include <QPluginLoader>
+#include "issuelogger.h"
 #include "kernel.h"
-#include "symboltable.h"
-#include "operationExpression.h"
+#include "module.h"
 #include "ilwisscriptmodule.h"
-#include "ilwisdata.h"
-#include "operationExpression.h"
-#include "operationmetadata.h"
 #include "commandhandler.h"
 #include "operation.h"
 #include "ilwisscript.h"
 
 using namespace Ilwis;
 
-IlwisScriptModule::IlwisScriptModule(QObject *parent) :
-    Module(parent, "IlwisScript", "iv40","1.0")
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::IlwisScriptModule, Ilwis::Module)
+
+IlwisScriptModule::IlwisScriptModule() :
+    Module("IlwisScript", "iv40","1.0")
 {
 }
 

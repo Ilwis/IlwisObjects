@@ -14,8 +14,6 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QThread>
-#include <QCoreApplication>
 #include <iostream>
 #include "kernel.h"
 #include "ilwiscontext.h"
@@ -38,7 +36,7 @@ ConsoleTranquilizer::~ConsoleTranquilizer()
 // 0..10..20..30..40..50..60..70..80..90..100
 // The output is streamed to the stdout channel
 // Note that when the total is less then 30, the indicator will not reach the 100 mark
-ConsoleTranquilizer::ConsoleTranquilizer(const IOOptions &opt, QObject *parent) : BaseTranquilizer(opt, parent)
+ConsoleTranquilizer::ConsoleTranquilizer(const IOOptions &opt) : BaseTranquilizer(opt)
 {
     _inc = 0.0;
     _next = 0.0;
@@ -101,7 +99,7 @@ void ConsoleTranquilizer::stop(std::chrono::high_resolution_clock::time_point& s
     _count = 0;
     _start = 0.0;
     _end = 0.0;
-    if (! hasType(context()->runMode(), Ilwis::rmNOUI)) {
+    if (! hasType(context()->runMode(), Ilwis::rmSILENT)) {
         std::chrono::duration<double> time_span = std::chrono::duration_cast<std::chrono::duration<double>>(end - start);
         if ( time_span.count() > 0){
             QString res = " in " + QString::number(time_span.count()) + " seconds";
@@ -113,7 +111,7 @@ void ConsoleTranquilizer::stop(std::chrono::high_resolution_clock::time_point& s
 
 Tranquilizer *ConsoleTranquilizer::create(const IOOptions &opt)
 {
-    return new ConsoleTranquilizer(opt, 0);
+    return new ConsoleTranquilizer(opt);
 }
 
 

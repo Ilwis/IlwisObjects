@@ -16,43 +16,42 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QBuffer>
 #include <QColor>
-#include "raster.h"
+#include <QFile>
+#include <QFileInfo>
+#include <QString>
+#include <QUrlQuery>
+#include <cstddef>
+#include <memory>
+#include "ilwistypes.h"
+#include "georeference.h"
+#include "kernel.h"
+#include "ilwis.h"
+#include "kernelmessages.h"
+#include "errmessages.h"
+#include "rastercoverage.h"
 #include "version.h"
 #include "connectorinterface.h"
 #include "mastercatalog.h"
 #include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
 #include "catalogconnector.h"
 #include "streamconnector.h"
 #include "versionedserializer.h"
-#include "table.h"
-#include "basetable.h"
 #include "flattable.h"
 #include "featurecoverage.h"
 #include "numericdomain.h"
-#include "domainitem.h"
-#include "identifieritem.h"
 #include "catalog.h"
-#include "thematicitem.h"
-#include "interval.h"
 #include "coloritem.h"
-#include "identifierrange.h"
-#include "intervalrange.h"
 #include "colorrange.h"
 #include "itemdomain.h"
-#include "coordinatesystem.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
+#include "interval.h"
+#include "intervalrange.h"
+#include "identifieritem.h"
+#include "identifierrange.h"
 #include "projection.h"
-#include "proj4parameters.h"
 #include "conventionalcoordinatesystem.h"
 #include "feature.h"
 #include "factory.h"
 #include "abstractfactory.h"
-#include "rawconverter.h"
-#include "symboltable.h"
-#include "operationmetadata.h"
-#include "location.h"
 #include "workflownode.h"
 #include "workflow.h"
 #include "representation.h"
@@ -60,7 +59,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "analysispattern.h"
 #include "applicationmodel.h"
 #include "combinationmatrix.h"
-#include "representationserializer.h"
 #include "model.h"
 #include "versioneddatastreamfactory.h"
 
@@ -204,8 +202,7 @@ bool StreamConnector::openSource(bool reading){
     QUrl url = _resource.url(true);
     if ( url.scheme() == "http")
     {
-        _bytes.resize(STREAMBLOCKSIZE);
-        _bytes.fill(0);
+        _bytes.assign(STREAMBLOCKSIZE, std::byte{0});
         QBuffer *buf = new QBuffer(&_bytes);
         if (!buf->open(QIODevice::ReadWrite))
             return false;
@@ -292,8 +289,10 @@ void StreamConnector::flush(bool last)
 {
     if ( _resource.url().scheme() == "file") // we dont flush with files; OS does this
         return;
-    QBuffer *buf = static_cast<QBuffer *>(_datasource.get());
-    emit dataAvailable(buf,last);
+    // Under Qt this emitted the IlwisObjectConnector::dataAvailable(buffer, last) signal, received
+    // only by remotedataaccesshandler (Qt networking). The QtWrapper has no signals, so a
+    // non-file stream has no receiver for its blocks.
+    Q_UNUSED(last);
 
 }
 

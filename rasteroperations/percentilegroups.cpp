@@ -14,15 +14,25 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include <cstdlib>
+#include <vector>
+#include "box.h"
+#include "ilwistypes.h"
+#include "errmessages.h"
+#include "ilwis.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "pixeliterator.h"
+#include "kernelmessages.h"
+#include "operationhelper.h"
+#include "operationhelpergrid.h"
+#include "mastercatalog.h"
+#include "size.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
-#include "itemdomain.h"
-#include "interval.h"
-#include "intervalrange.h"
 #include "table.h"
 #include "percentilegroups.h"
 

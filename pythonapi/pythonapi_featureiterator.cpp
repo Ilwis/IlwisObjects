@@ -1,21 +1,9 @@
-#include <iterator>
-
-#include "../../core/kernel.h"
-#include "../../core/ilwisobjects/ilwisdata.h"
-
-#include "../../core/ilwisobjects/coverage/coverage.h"
-#include "../../core/ilwisobjects/domain/numericrange.h"
-#include "../../core/ilwisobjects/domain/numericdomain.h"
-#include "../../core/ilwisobjects/table/columndefinition.h"
-#include "../../core/ilwisobjects/table/table.h"
-#include "../../core/ilwisobjects/table/attributedefinition.h"
-
+#include <string>
 #include "../../core/ilwisobjects/coverage/featurecoverage.h"
 #include "../../core/ilwisobjects/coverage/feature.h"
 #include "../../core/ilwisobjects/coverage/featureiterator.h"
-
 #include "pythonapi_featureiterator.h"
-#include "pythonapi_extension.h"
+#include "pythonapi_feature.h"
 #include "pythonapi_featurecoverage.h"
 #include "pythonapi_error.h"
 

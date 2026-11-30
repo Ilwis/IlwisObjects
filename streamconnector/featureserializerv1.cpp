@@ -14,14 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "coverage.h"
+#include <QString>
+#include <memory>
+#include <vector>
+#include "kernel.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "ilwis.h"
 #include "version.h"
 #include "connectorinterface.h"
 #include "versionedserializer.h"
 #include "table.h"
 #include "featurecoverage.h"
-#include "feature.h"
 #include "featureiterator.h"
+#include "feature.h"
 #include "coverageserializerv1.h"
 #include "factory.h"
 #include "abstractfactory.h"

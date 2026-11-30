@@ -14,29 +14,40 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QFileInfo>
+#include <cassert>
+#include <chrono>
+#include <cstdlib>
+#include <map>
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
+#include "errmessages.h"
+#include "ilwiscoordinate.h"
+#include "ilwis.h"
+#include "geos/geom/Coordinate.h"
+#include "identity.h"
+#include "commandhandler.h"
+#include "ilwistypes.h"
+#include "box.h"
 #include "kernel.h"
 #include "coverage.h"
-#include "raster.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "pixeliterator.h"
 #include "geos/geom/Point.h"
 #include "geos/geom/Polygon.h"
 #include "geos/geom/Geometry.h"
 #include "geos/geom/GeometryFactory.h"
-#include "geos/geom/CoordinateArraySequence.h"
+#include "geos/geom/CoordinateSequence.h"
 #include "geos/geom/LinearRing.h"
-#include "factory.h"
-#include "abstractfactory.h"
 #include "featurefactory.h"
 #include "featurecoverage.h"
 #include "feature.h"
-#include "featureiterator.h"
+#include "catalog/resource.h"
 #include "table.h"
 #include "symboltable.h"
-#include "blockiterator.h"
-#include "itemdomain.h"
-#include "ilwisoperation.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
 #include "operation.h"
@@ -50,21 +61,24 @@ using namespace Ilwis3;
 
 using namespace FeatureOperations;
 
-CoordBuf::CoordBuf() : CoordinateArraySequence() {}
-CoordBuf::CoordBuf(int isz) : CoordinateArraySequence(isz) {}
+// Always XYZ (dimension 3): getAt<geos::geom::Coordinate> is only valid for sequences that store Z.
+CoordBuf::CoordBuf() : CoordinateSequence(0, 3) {}
+CoordBuf::CoordBuf(int isz) : CoordinateSequence(isz, 3) {}
 
-CoordBuf::CoordBuf(const CoordinateSequence* seq) : CoordinateArraySequence() {
+CoordBuf::CoordBuf(const CoordinateSequence* seq) : CoordinateSequence(0, 3) {
 	for (int i = 0; i < seq->size(); ++i) {
-		add(seq->getAt(i));
+		geos::geom::Coordinate c; // z stays NaN if seq has no Z
+		seq->getAt(i, c);
+		add(c);
 	}
 }
 
 Coordinate& CoordBuf::operator[](int i) {
-	return const_cast<Coordinate&>((const Coordinate&)getAt(i));
+	return static_cast<Coordinate&>(getAt<geos::geom::Coordinate>(i));
 }
 
 Coordinate CoordBuf::operator[](int i) const {
-	return (const Coordinate&)getAt(i);
+	return Coordinate(getAt<geos::geom::Coordinate>(i));
 }
 
 void CoordBuf::Size(int sz) {
@@ -75,7 +89,7 @@ void CoordBuf::Size(int sz) {
 	}
 	else if (sz < size()) {
 		for (int i = size() - 1; i >= sz; --i) {
-			deleteAt(i);
+			pop_back();
 		}
 	}
 }
@@ -91,7 +105,9 @@ CoordBuf& CoordBuf::operator=(const CoordBuf& b) {
 CoordBuf& CoordBuf::operator=(const CoordinateSequence* b) {
 	Size(b->size());
 	for (int i = 0; i < b->size(); ++i) {
-		setAt(b->getAt(i), i);
+		geos::geom::Coordinate c; // z stays NaN if b has no Z
+		b->getAt(i, c);
+		setAt(c, i);
 	}
 	return *this;
 }
@@ -281,30 +297,31 @@ bool RasterToPolygon::fFindBoundaries(const Ilwis::IRasterCoverage& mpAreas)
 	return true;
 }
 
-bool RasterToPolygon::appendCoords(geos::geom::CoordinateSequence*& coordsA, geos::geom::CoordinateSequence& coordsB, bool fForward) const
+bool RasterToPolygon::appendCoords(geos::geom::CoordinateSequence& coordsA, const geos::geom::CoordinateSequence& coordsB, bool fForward) const
 {
-	if (fForward ? (coordsA->back() == coordsB.front()) : (coordsA->back() == coordsB.back())) {
-		coordsA->add(&coordsB, false, fForward);
+	// CoordinateXY: compares x and y, as Coordinate's operator== did, and is valid for any dimension
+	if (fForward ? (coordsA.back<geos::geom::CoordinateXY>() == coordsB.front<geos::geom::CoordinateXY>())
+	             : (coordsA.back<geos::geom::CoordinateXY>() == coordsB.back<geos::geom::CoordinateXY>())) {
+		coordsA.add(coordsB, false, fForward);
 		return true;
 	}
 	else
 		return false;
 }
 
-void RasterToPolygon::autocorrectCoords(std::vector<geos::geom::CoordinateSequence*>& coords) const
+void RasterToPolygon::autocorrectCoords(std::vector<std::unique_ptr<geos::geom::CoordinateSequence>>& coords) const
 {
 	bool fChanged;
 	std::vector<long> openCoords;
 	for (long i = 0; i < coords.size(); ++i) { // mark all open coordinatesequences (back != front)
-		if (coords[i]->back() != coords[i]->front())
+		if (coords[i]->back<geos::geom::CoordinateXY>() != coords[i]->front<geos::geom::CoordinateXY>())
 			openCoords.push_back(i);
 	}
 	do { // link all possible backs to fronts, creating closed coordinatesequences that can become polygons
 		fChanged = false;
 		for (long i = 0; i < openCoords.size(); ++i) {
 			for (long j = i + 1; j < openCoords.size(); ++j) {
-				if (appendCoords(coords[openCoords[i]], *coords[openCoords[j]], true)) {
-					delete coords[openCoords[j]];
+				if (appendCoords(*coords[openCoords[i]], *coords[openCoords[j]], true)) {
 					coords.erase(coords.begin() + openCoords[j]);
 					openCoords.erase(openCoords.begin() + j);
 					for (long k = j; k < openCoords.size(); ++k) // shift all indexes
@@ -313,41 +330,41 @@ void RasterToPolygon::autocorrectCoords(std::vector<geos::geom::CoordinateSequen
 					fChanged = true;
 				}
 			}
-			if (coords[openCoords[i]]->back() == coords[openCoords[i]]->front()) {
+			if (coords[openCoords[i]]->back<geos::geom::CoordinateXY>() == coords[openCoords[i]]->front<geos::geom::CoordinateXY>()) {
 				openCoords.erase(openCoords.begin() + i);
 				i = i - 1;
 			}
 		}
 	} while (fChanged);
 	for (long i = 0; i < openCoords.size(); ++i) { // delete all remaining open coordinatesequences
-		delete coords[openCoords[i]];
 		coords.erase(coords.begin() + openCoords[i]);
 		for (long k = i; k < openCoords.size(); ++k) // shift all indexes
 			openCoords[k] = openCoords[k] - 1;
 	}
 }
 
-std::vector<std::pair<geos::geom::LinearRing*, std::vector<geos::geom::Geometry*>*>> RasterToPolygon::makePolys(std::vector<geos::geom::CoordinateSequence*>& coords, geos::geom::GeometryFactory* fact) const
+std::vector<std::unique_ptr<geos::geom::Polygon>> RasterToPolygon::makePolys(std::vector<std::unique_ptr<geos::geom::CoordinateSequence>>& coords, const geos::geom::GeometryFactory* fact) const
 {
-	std::vector<std::pair<geos::geom::LinearRing*, std::vector<geos::geom::Geometry*>*>> result;
+	std::vector<std::unique_ptr<geos::geom::Polygon>> result;
 	CachedRelation relation;
 
-	// CoordSequence to Polygons
-	std::vector<geos::geom::Polygon*> rings;
-	for (std::vector<geos::geom::CoordinateSequence*>::iterator coordsN = coords.begin(); coordsN != coords.end(); ++coordsN)
-		rings.push_back(fact->createPolygon(new geos::geom::LinearRing(*coordsN, fact), 0));
+	// CoordSequence to Polygons (the rings take over the sequences)
+	std::vector<std::unique_ptr<geos::geom::Polygon>> rings;
+	for (std::unique_ptr<geos::geom::CoordinateSequence>& coordsN : coords)
+		rings.push_back(fact->createPolygon(fact->createLinearRing(std::move(coordsN))));
+	coords.clear();
 
 	std::multimap<long, geos::geom::Polygon*> levels;
 	long iMaxDepth = 0;
 
 	// find the winding level of each ring
 	for (long i = 0; i < rings.size(); ++i) {
-		geos::geom::Polygon* ringI = rings[i];
+		geos::geom::Polygon* ringI = rings[i].get();
 		long iDepth = 0;
 		for (long j = 0; j < rings.size(); ++j) {
 			if (j == i) // test against every other ring, except itself
 				continue;
-			geos::geom::Polygon* ringJ = rings[j];
+			geos::geom::Polygon* ringJ = rings[j].get();
 			if (relation.within(ringI, ringJ))
 				++iDepth;
 		}
@@ -360,29 +377,24 @@ std::vector<std::pair<geos::geom::LinearRing*, std::vector<geos::geom::Geometry*
 		std::pair<std::multimap<long, geos::geom::Polygon*>::iterator, std::multimap<long, geos::geom::Polygon*>::iterator> exteriors = levels.equal_range(iDepth);
 		std::pair<std::multimap<long, geos::geom::Polygon*>::iterator, std::multimap<long, geos::geom::Polygon*>::iterator> holes = levels.equal_range(iDepth + 1);
 		for (std::multimap<long, geos::geom::Polygon*>::iterator exteriorIt = exteriors.first; exteriorIt != exteriors.second; ++exteriorIt) {
-			std::vector<geos::geom::Geometry*>* ringHoles = new std::vector<geos::geom::Geometry*>();
+			std::vector<std::unique_ptr<geos::geom::LinearRing>> ringHoles;
 			for (std::multimap<long, geos::geom::Polygon*>::iterator holeIt = holes.first; holeIt != holes.second; ++holeIt) {
 				if (relation.within(holeIt->second, exteriorIt->second))
-					ringHoles->push_back((geos::geom::Geometry*)holeIt->second->getExteriorRing());
+					ringHoles.push_back(holeIt->second->getExteriorRing()->clone());
 			}
-			result.push_back(std::pair<geos::geom::LinearRing*, std::vector<geos::geom::Geometry*> *>((geos::geom::LinearRing*)exteriorIt->second->getExteriorRing(), ringHoles));
+			result.push_back(fact->createPolygon(exteriorIt->second->getExteriorRing()->clone(), std::move(ringHoles)));
 		}
 	}
 
 	return result;
 }
 
-std::map<long, geos::geom::Geometry*> RasterToPolygon::makeMultiPolys(std::map<long, std::vector<geos::geom::Geometry*>> polygons, geos::geom::GeometryFactory* fact)
+std::map<long, std::unique_ptr<geos::geom::Geometry>> RasterToPolygon::makeMultiPolys(std::map<long, std::vector<std::unique_ptr<geos::geom::Polygon>>>& polygons, const geos::geom::GeometryFactory* fact)
 {
-	std::map<long, geos::geom::Geometry*> multiPolygons;
-	for (std::map<long, std::vector<geos::geom::Geometry*>>::iterator gpol = polygons.begin(); gpol != polygons.end(); ++gpol) {
-		long iRaw = gpol->first;
-		std::vector<geos::geom::Geometry*> polys = gpol->second;
-		geos::geom::Geometry * multiPoly = fact->buildGeometry(polys);
-		multiPolygons[iRaw] = multiPoly;
-		for (std::vector<geos::geom::Geometry*>::iterator pol = polys.begin(); pol != polys.end(); ++pol)
-			delete* pol;
-	}
+	std::map<long, std::unique_ptr<geos::geom::Geometry>> multiPolygons;
+	for (auto& gpol : polygons)
+		multiPolygons[gpol.first] = fact->buildGeometry(std::move(gpol.second));
+	polygons.clear();
 	return multiPolygons;
 }
 
@@ -1019,7 +1031,9 @@ bool RasterToPolygon::execute(ExecutionContext* ctx, SymbolTable& symTable) {
 		}
 
 		ITable tblArnAtt = mapArn->attributeTable();
-		QString sColMap = QFileInfo(_expression.parm(0).value()).baseName();
+		// the column areanumbering made: named after the raster's name, not the expression's text
+		// (which differs e.g. for an internal object from Python; the column was then missing)
+		QString sColMap = QFileInfo(_inputraster->name()).baseName();
 		std::vector<QVariant> columnValues = tblArnAtt->column(sColMap);
 		ITable tblRasAtt = _inputraster->attributeTable();
 		if (tblRasAtt.isValid()) {
@@ -1034,21 +1048,21 @@ bool RasterToPolygon::execute(ExecutionContext* ctx, SymbolTable& symTable) {
 		trq()->inform("Creating Polygons\n");
 		initialize(iNrPol);
 
-		std::map<long, std::vector<geos::geom::Geometry*>> polygons;
-		geos::geom::GeometryFactory* fact = new geos::geom::GeometryFactory();
+		std::map<long, std::vector<std::unique_ptr<geos::geom::Polygon>>> polygons;
+		const geos::geom::GeometryFactory* fact = _outputfeatures->geomfactory().get();
 		i = 0;
 		for (std::map<long, long>::iterator topIter = topStarts.begin(); topIter != topStarts.end(); ++topIter) {
-			std::vector<geos::geom::CoordinateSequence*> coords;
+			std::vector<std::unique_ptr<geos::geom::CoordinateSequence>> coords;
 			long iRaw = topIter->first;
 			long iTopStart = topIter->second;
 			long iTopCurr = iTopStart;
 			trq()->update(1);
 			do {
-				if (coords.size() == 0 || !appendCoords(coords[coords.size() - 1], topologySegments[abs(iTopCurr)], iTopCurr > 0)) {
-					geos::geom::CoordinateSequence* seg = topologySegments[abs(iTopCurr)].clone();
+				if (coords.size() == 0 || !appendCoords(*coords[coords.size() - 1], topologySegments[abs(iTopCurr)], iTopCurr > 0)) {
+					std::unique_ptr<geos::geom::CoordinateSequence> seg = topologySegments[abs(iTopCurr)].clone();
 					if (iTopCurr < 0)
-						geos::geom::CoordinateSequence::reverse(seg);
-					coords.push_back(seg);
+						seg->reverse();
+					coords.push_back(std::move(seg));
 				}
 				iTopCurr = (iTopCurr > 0) ? aiFwl[iTopCurr] : aiBwl[-iTopCurr];
 			} while (iTopCurr != iTopStart);
@@ -1057,24 +1071,20 @@ bool RasterToPolygon::execute(ExecutionContext* ctx, SymbolTable& symTable) {
 
 			iRaw = (iRaw == iUNDEF) ? Ilwis::iUNDEF : (iRaw - 1); // convert back to ilwis4 iraws
 			if (iRaw != Ilwis::iUNDEF)
-				iRaw = columnValues[iRaw].toInt();
+				iRaw = (iRaw >= 0 && iRaw < (long)columnValues.size()) ? columnValues[iRaw].toInt() : Ilwis::iUNDEF;
 
-			std::vector<std::pair<geos::geom::LinearRing*, std::vector<geos::geom::Geometry*>*>> polys = makePolys(coords, fact);
-			for (std::vector<std::pair<geos::geom::LinearRing*, std::vector<geos::geom::Geometry*>*>>::iterator poly = polys.begin(); poly != polys.end(); ++poly) {
-				geos::geom::LinearRing* ring = poly->first;
-				std::vector<geos::geom::Geometry*>* holes = poly->second;
-				geos::geom::Polygon* gpol(fact->createPolygon(ring, holes)); // takes ownership of both ring and holes pointers
-				polygons[iRaw].push_back(gpol);
-			}
+			std::vector<std::unique_ptr<geos::geom::Polygon>> polys = makePolys(coords, fact);
+			for (std::unique_ptr<geos::geom::Polygon>& gpol : polys)
+				polygons[iRaw].push_back(std::move(gpol));
 			++i;
 		}
-		std::map<long, geos::geom::Geometry*> multiPolygons = makeMultiPolys(polygons, fact);
-		for (std::map<long, geos::geom::Geometry*>::iterator mpol = multiPolygons.begin(); mpol != multiPolygons.end(); ++mpol)
+		std::map<long, std::unique_ptr<geos::geom::Geometry>> multiPolygons = makeMultiPolys(polygons, fact);
+		for (auto mpol = multiPolygons.begin(); mpol != multiPolygons.end(); ++mpol)
 		{
 			long iRaw = mpol->first;
 			if (iRaw == Ilwis::iUNDEF)
 				continue;
-			SPFeatureI outfeature = _outputfeatures->newFeature(mpol->second);
+			SPFeatureI outfeature = _outputfeatures->newFeature(mpol->second.release()); // the feature takes ownership
 			if (tblRasAtt.isValid()) {
 				for (int col = 0; col < tblRasAtt->columnCount(); ++col) {
 					// copy attribute value from inputFeature

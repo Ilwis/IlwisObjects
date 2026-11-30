@@ -1,6 +1,8 @@
 #ifndef PYTHONAPI_TABLE_H
 #define PYTHONAPI_TABLE_H
 
+#include <QString>
+#include <string>
 #include "pythonapi_ilwisobject.h"
 #include "pythonapi_columndefinition.h"
 

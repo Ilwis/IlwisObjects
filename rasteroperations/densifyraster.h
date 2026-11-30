@@ -17,8 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MAPDENSIFY_H
 #define MAPDENSIFY_H
 
+#include "ilwisdata.h"
+#include "rasterinterpolator.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 namespace RasterOperations {
 
 class DensifyRaster : public OperationImplementation

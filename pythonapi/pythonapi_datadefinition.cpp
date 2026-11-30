@@ -1,25 +1,21 @@
 #include <QColor>
-#include "../../core/kernel.h"
-#include "../../core/ilwisobjects/ilwisobject.h"
+#include <cstddef>
+#include <regex>
+#include <string>
 #include "../../core/ilwisobjects/ilwisdata.h"
-#include "../../core/ilwisobjects/domain/domainitem.h"
 #include "../../core/ilwisobjects/domain/domain.h"
 #include "../../core/util/range.h"
 #include "../../core/ilwisobjects/domain/identifieritem.h"
 #include "../../core/ilwisobjects/domain/identifierrange.h"
-#include "../../core/ilwisobjects/domain/coloritem.h"
 #include "../../core/ilwisobjects/domain/colorrange.h"
 #include "../../core/ilwisobjects/domain/interval.h"
 #include "../../core/ilwisobjects/domain/intervalrange.h"
 #include "../../core/ilwisobjects/domain/datadefinition.h"
-
 #include "pythonapi_datadefinition.h"
+#include "ilwistypes.h"
 #include "pythonapi_error.h"
-#include "pythonapi_extension.h"
 #include "pythonapi_domain.h"
 #include "pythonapi_range.h"
-
-#include <regex>
 
 using namespace pythonapi;
 

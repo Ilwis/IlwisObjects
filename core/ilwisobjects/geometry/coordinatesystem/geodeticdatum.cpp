@@ -14,20 +14,15 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSharedPointer>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include <QSqlField>
 #include <QSqlError>
-
-#include "kernel.h"
-#include "module.h"
-#include "connectorinterface.h"
-#include "identity.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
+#include <QSqlRecord>
+#include <QString>
+#include <cmath>                            // sin, cos, sqrt, std::abs
+#include <vector>
+#include "kernel.h"                         // kernel()->issues(), TR
+#include "ilwis.h"                          // sUNDEF
+#include "internaldatabaseconnection.h"
+#include "geodeticdatum.h"                  // also ellipsoid.h, identity.h
 
 using namespace Ilwis;
 

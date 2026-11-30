@@ -24,8 +24,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <mutex>
 //#include "ilwis.h"
 #include "errorobject.h"
+#include "kernel.h"        // TR, kernel()->demangle(), kernel()->issues()
 #include "iooptions.h"
 #include "ilwisobject.h"
+#include "juliantime.h"     // Time::now()
 #include "catalog/resource.h"
 #include "mastercatalog.h"
 
@@ -197,6 +199,13 @@ public:
      \param connectorType the connector that should handle this resource. If none is given ("default"), the system will figure it out by it self
      \return bool bool succes of the creation process. Any issues can be found in the issuelogger
     */
+    // true if an object of type objtp can be held by this IlwisData<T>
+    bool fitsClass(IlwisTypes objtp) const
+    {
+        IlwisTypes classtp = class2name();
+        return classtp == itUNKNOWN || classtp == itANY || hasType(objtp, classtp);
+    }
+
     IlwisTypes class2name() const
     {
         auto type = kernel()->demangle(typeid(T).name());
@@ -218,7 +227,9 @@ public:
         quint64 id = IlwisObject::internalname2id(name);
         if ( id != i64UNDEF) { // internal objects are not in the catalog
                 ESPIlwisObject data = mastercatalog()->get(id);
-                if ( data.get() != 0) {
+                // only an object of type T: e.g. ITable::prepare() of a raster's internal name made the
+                // ITable point to the raster
+                if ( data.get() != 0 && fitsClass(data->ilwisType())) {
                     removeCurrent();
                     _implementation = data;
                     return true;
@@ -239,7 +250,9 @@ public:
         if ( options.contains("mustexist"))
             mustExist = options["mustexist"].toBool();
         auto resource = mastercatalog()->name2Resource(name,tp );
-        if (resource.isValid()) {
+        // name2Resource can return a resource of another type (e.g. a raster for an ITable, which
+        // convertcolumndomain then used as a table and crashed): only one that fits T counts as found
+        if (resource.isValid() && fitsClass(resource.ilwisType())) {
             if (!mastercatalog()->isRegistered(resource.id())) {
                 T *data = static_cast<T *>(IlwisObject::create(resource, options));
                 if ( data == 0) {
@@ -262,17 +275,26 @@ public:
             }
             return true;
         } else {
-			if (mustExist && !options.contains("retryexist")) {
-				int isUrl = nme.indexOf("://") > 1;
-				if (isUrl) {
-					QString container = nme.left(nme.lastIndexOf("/"));
-					if (mastercatalog()->addContainer(container)) {
-						auto newoptions = options;
-						newoptions.addOption("retryexist", true);
-						return prepare(nme, tp, newoptions);
+			if (mustExist) {
+				if (!options.contains("retryexist")) {
+					int isUrl = nme.indexOf("://") > 1;
+					if (isUrl) {
+						QString container = nme.left(nme.lastIndexOf("/"));
+						if (mastercatalog()->addContainer(container)) {
+							auto newoptions = options;
+							newoptions.addOption("retryexist", true);
+							return prepare(nme, tp, newoptions);
+						}
+					} else if (tp != itUNKNOWN) {
+						// a bare name can be a file in the working catalog that isn't in the master catalog
+						// yet; Resource(name, tp) resolves it to that file if it exists, otherwise to a new
+						// object in the internal catalog (which must not be created here)
+						Resource resFile(name, tp);
+						if (resFile.url().scheme() == "file")
+							return prepare(resFile, options);
 					}
 				}
-				return false;
+				return false; // also after the retry: an object that must exist is never created here
 			}
             Resource resNew = Resource(name, tp);
             if (options.contains("extendedtype"))

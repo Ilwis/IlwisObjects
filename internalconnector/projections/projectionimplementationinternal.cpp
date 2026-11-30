@@ -15,27 +15,14 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-#include <functional>
 #include <QtMath>
-
-#include "kernel.h"
+#include <cmath>
 #include "ilwis.h"
-#include "geos/geom/Coordinate.h"
-#ifdef Q_OS_WIN
-#include "geos/geom/Coordinate.h"
-#endif
 #include "ilwiscoordinate.h"
-#include "location.h"
-#include "ilwisobject.h"
-#include "ilwisdata.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
+#include "resource.h"
 #include "projection.h"
-#include "box.h"
-#include "coordinatesystem.h"
-#include "proj4parameters.h"
+#include "ellipsoid.h"
 #include "conventionalcoordinatesystem.h"
-#include "projectionimplementation.h"
 #include "projectionimplementationinternal.h"
 
 using namespace Ilwis;

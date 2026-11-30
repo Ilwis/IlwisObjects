@@ -31,7 +31,7 @@ private:
 public:
     ~ConsoleTranquilizer();
 
-    ConsoleTranquilizer(const IOOptions &opt, QObject* parent);
+    ConsoleTranquilizer(const IOOptions &opt);
     void prepare(const QString &title, const QString &description, double end, double start=0);
 
     bool update(double howfar);

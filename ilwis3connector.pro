@@ -10,6 +10,13 @@ TEMPLATE = lib
 DEFINES += ILWIS3CONNECTOR_LIBRARY
 
 include(global.pri)
+
+# QtWrapper test: no Qt; the wrapper classes (built into ilwiscore) stand in for Qt's.
+# global.pri adds Qt modules; without "qt" in CONFIG qmake ignores QT (and runs no moc).
+CONFIG -= qt
+CONFIG += c++17
+INCLUDEPATH += ./core/qtwrapper/include
+
 INCLUDEPATH += ./ilwis3connector
 
 
@@ -78,10 +85,7 @@ unix {
     target.path = /usr/lib
     INSTALLS += target
 }
-win32{
-LIBS += -L../../external/libraries/Debug/ -lquazip
-message($$LIBS)
-}
+# QtWrapper test: quazip (a Qt library) is not used by this connector, so it is no longer linked.
 
 DISTFILES += \
     ilwis3connector/ilwis3connector.json \

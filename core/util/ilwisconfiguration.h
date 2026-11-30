@@ -17,8 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWISCONFIGURATION_H
 #define ILWISCONFIGURATION_H
 
+#include <QString>
 #include <boost/property_tree/ptree.hpp>
 #include <boost/property_tree/json_parser.hpp>
+#include "kernel_global.h"
+#include "ilwis.h"
 
 namespace Ilwis {
 class KERNELSHARED_EXPORT IlwisConfiguration

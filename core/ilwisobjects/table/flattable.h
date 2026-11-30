@@ -17,9 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FLATTABLE_H
 #define FLATTABLE_H
 
+#include <QString>
 #include <QVariant>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwistypes.h"
+#include "ilwisdata.h"
 #include "record.h"
 #include "containerstatistics.h"
+#include "basetable.h"
 
 namespace Ilwis {
 class KERNELSHARED_EXPORT FlatTable : public BaseTable

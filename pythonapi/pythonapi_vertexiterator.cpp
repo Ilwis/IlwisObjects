@@ -1,19 +1,14 @@
-#include "kernel.h"
 
+#include <QString>
+#include <string>
 #include "geos/geom/Geometry.h"
 #include "geos/geom/Coordinate.h"
-
 #include "pythonapi_qtGNUTypedefs.h"
-
-#include "../../core/ilwisobjects/ilwisdata.h"
-#include "../../core/util/location.h"
 #include "../../core/util/ilwiscoordinate.h"
-#include "../../core/util/box.h"
 #include "../../core/ilwisobjects/geometry/coordinatesystem/coordinatesystem.h"
 #include "../../core/ilwisobjects/coverage/geometryhelper.h"
 #include "../../core/ilwisobjects/coverage/feature.h"
 #include "../../core/ilwisobjects/coverage/vertexiterator.h"
-
 #include "pythonapi_error.h"
 #include "pythonapi_geometry.h"
 #include "pythonapi_util.h"

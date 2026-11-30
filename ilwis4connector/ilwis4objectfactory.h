@@ -1,3 +1,9 @@
+
+#ifndef ILWIS4OBJECTFACTORY_H
+#define ILWIS4OBJECTFACTORY_H
+
+#include "ilwisobjectfactory.h"
+#include "iooptions.h"
 #pragma once
 /*IlwisObjects is a framework for analysis, processing and visualization of remote sensing and gis data
 Copyright (C) 2018  52n North
@@ -30,3 +36,4 @@ public:
 }
 }
 
+#endif // ILWIS4OBJECTFACTORY_H

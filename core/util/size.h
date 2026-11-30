@@ -18,7 +18,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #define SIZE_H
 
 #include <QSize>
+#include <QString>
+#include <QStringList>
+#include <QVariant>
 #include "kernel_global.h"
+#include "ilwis.h"          // rUNDEF, sUNDEF
 
 namespace Ilwis {
 

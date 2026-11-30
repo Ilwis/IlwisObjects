@@ -14,18 +14,29 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QSharedPointer>
+#include <QString>
+#include <QVariant>
+#include <vector>
+#include "featureiterator.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "geos/geom/Coordinate.h"
+#include "ilwiscoordinate.h"
+#include "errmessages.h"
+#include "box.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "pixeliterator.h"
+#include "location.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "featurecoverage.h"
+#include "size.h"
 #include "table.h"
 #include "feature.h"
-#include "featureiterator.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
-#include "georefimplementation.h"
-#include "simpelgeoreference.h"
 #include "cornersgeoreference.h"
 #include "pointtoraster.h"
 using namespace Ilwis;
@@ -73,7 +84,8 @@ bool PointToRaster::execute(ExecutionContext *ctx, SymbolTable &symTable)
             continue;
         // get the coordinate of the feature. fortunately points are simple, only one coordinate. Note that we might have multipoints but for
         // the simplicity of the example we ignore that for the moment
-        Coordinate crd(*feature->geometry()->getCoordinate());
+        const geos::geom::CoordinateXY *xy = feature->geometry()->getCoordinate(); // GEOS 3.15: a CoordinateXY
+        Coordinate crd(xy->x, xy->y);
         // if the coordinate system of input and output dont match we need to transform the input coordinate to something that
         // makes sense in the system of the output raster
         if ( needCoordinateTransformation)

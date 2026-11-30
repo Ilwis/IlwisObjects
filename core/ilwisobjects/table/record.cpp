@@ -14,7 +14,13 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QDataStream>
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include <vector>
+#include "ilwistypes.h"
+#include "iooptions.h"
 #include "record.h"
 
 using namespace Ilwis;

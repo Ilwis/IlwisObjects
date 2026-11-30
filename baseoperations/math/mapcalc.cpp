@@ -14,21 +14,26 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
-#include <QThread>
-#include <QCoreApplication>
+#include <QString>
+#include <cstdlib>
+#include <map>
+#include <vector>
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "itemrange.h"
+#include "errorobject.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "operationhelpergrid.h"
+#include "pixeliterator.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
+#include "rastercoverage.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "numericoperation.h"
 #include "domainitem.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
-#include "itemdomain.h"
 #include "table.h"
-#include "basetable.h"
 #include "flattable.h"
 #include "calculatoroperation.h"
 #include "mapcalc.h"
@@ -97,7 +102,7 @@ bool MapCalc::execute(ExecutionContext *ctx, SymbolTable& symTable)
 	 };
 	 std::vector<IRasterCoverage> allRasters;
 	 
-	 for (auto iter_raster : _inputRasters) {
+     for (auto& iter_raster : _inputRasters) {
 		 IRasterCoverage raster = iter_raster.second.raster();
 		 allRasters.push_back(raster);
 	 }

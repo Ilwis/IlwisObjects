@@ -1,12 +1,9 @@
-#include "../../core/kernel.h"
-#include "../../core/ilwisobjects/ilwisdata.h"
-#include "../../core/util/range.h"
-#include "../../core/ilwisobjects/domain/rangeiterator.h"
-#include "../../core/ilwisobjects/domain/itemrange.h"
-
 #include <QSharedPointer>
+#include <string>
+#include "../../core/util/range.h"
+#include "../../core/ilwisobjects/domain/numericrange.h"
+#include "../../core/ilwisobjects/domain/rangeiterator.h"
 #include "../../core/kernel_global.h"
-
 #include "pythonapi_rangeiterator.h"
 #include "pythonapi_range.h"
 #include "pythonapi_error.h"

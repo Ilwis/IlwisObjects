@@ -14,58 +14,56 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QtPlugin>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include <QSqlError>
-#include <QJsonDocument>
+#include <QFile>
 #include <QJsonArray>
+#include <QJsonDocument>
 #include <QJsonObject>
+#include <QJsonValue>
+#include <QPluginLoader>
+#include <QRegExp>
+#include <QSqlError>
+#include <QSqlRecord>
+#include <QString>
+#include <QUrl>
+#include <vector>
 #include "kernel.h"
-#include "geos/geom/Coordinate.h"
-#include "ilwiscoordinate.h"
-#include "location.h"
-#include "internalmodule.h"
-#include "ilwisdata.h"
-#include "range.h"
-#include "connectorinterface.h"
-#include "abstractfactory.h"
+#include "issuelogger.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "juliantime.h"
+#include "resource.h"
+#include "ilwisobject.h"
 #include "connectorfactory.h"
-#include "ilwisobjectfactory.h"
-#include "internalilwisobjectfactory.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
 #include "catalogconnector.h"
-#include "internalrastercoverageconnector.h"
-#include "internalfeaturecoverageconnector.h"
-#include "internaltableconnector.h"
-#include "workflowconnector.h"
-#include "operationmetadataconnector.h"
-#include "projection.h"
-#include "projectionimplementation.h"
-#include "projectionfactory.h"
+#include "mastercatalog.h"
+#include "ilwiscontext.h"
+#include "internaldatabaseconnection.h"
+#include "internalilwisobjectfactory.h"
 #include "internalprjmplfactory.h"
+#include "internalrastercoverageconnector.h"
+#include "internaltableconnector.h"
+#include "internalfeaturecoverageconnector.h"
 #include "internalgeoreferenceconnector.h"
 #include "internaldomain.h"
 #include "internalcoordinatesystemconnector.h"
 #include "internalrepresentation.h"
+#include "workflowconnector.h"
+#include "internalmodelconnector.h"
+#include "operationmetadataconnector.h"
 #include "internalprojectionconnector.h"
 #include "internalellipsoidconnector.h"
 #include "internalscriptconnector.h"
-#include "internalmodelconnector.h"
 #include "internalcombinationmatrixconnector.h"
-#include "ilwiscontext.h"
-
-#include "coverage.h"
-#include "featurecoverage.h"
-#include "feature.h"
+#include "internalmodule.h"
 
 using namespace Ilwis;
 using namespace Internal;
 
-InternalModule::InternalModule(QObject *parent) :
-    Module(parent, "internalconnector", "iv40","1.0")
+// Replaces Qt's Q_PLUGIN_METADATA: the plugin loader in core gets the module through this.
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::Internal::InternalModule, Ilwis::Module)
+
+InternalModule::InternalModule() :
+    Module("internalconnector", "iv40","1.0")
 {
 }
 

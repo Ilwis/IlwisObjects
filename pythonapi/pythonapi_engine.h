@@ -1,6 +1,7 @@
 #ifndef PYTHONAPI_ENGINE_H
 #define PYTHONAPI_ENGINE_H
 
+#include <string>
 #include "pythonapi_object.h"
 
 typedef struct _object PyObject;

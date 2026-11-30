@@ -14,21 +14,13 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "location.h"
-#include "ilwisdata.h"
-#include "size.h"
-#include "geos/geom/Coordinate.h"
-#include "ilwiscoordinate.h"
-#include "box.h"
-#include "georeference.h"
-#include "geos/geom/Geometry.h"
-#include "geos/geom/CoordinateSequence.h"
-#include "ilwiscoordinate.h"
-#include "feature.h"
+#include <algorithm>   // std::unique
+#include <cmath>       // floor, fabs
+#include <iterator>    // std::back_inserter
+#include <vector>
+#include "kernelmessages.h"  // ERROR2, TR, ERR_* texts
 #include "vertexiterator.h"
-#include "coordinatesystem.h"
-#include "bresenham.h"
+#include "bresenham.h"       // also georeference.h, coordinatesystem.h
 
 using namespace Ilwis;
 

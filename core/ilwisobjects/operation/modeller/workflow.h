@@ -17,17 +17,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef WORKFLOW_H
 #define WORKFLOW_H
 
+#include <QString>
+#include <QVariant>
 #include <map>
+#include <memory>
+#include <utility>
+#include <vector>
 #include "kernel_global.h"
+#include "ilwis.h"
+#include "ilwisdata.h"
 #include "operationExpression.h"
+#include "operationmetadata.h"
+#include "workflownode.h"
 
 namespace Ilwis {
 
-class WorkFlowNode;
-class WorkFlowParameter;
 class ExecutionNode;
-
-typedef std::shared_ptr<WorkFlowNode> SPWorkFlowNode;
 
 typedef std::map<SPWorkFlowNode, std::vector<SPWorkFlowNode>>::iterator WorkFlowMIter;
 typedef std::map<SPWorkFlowNode, std::vector<SPWorkFlowNode>>::const_iterator CWorkFlowMIter;

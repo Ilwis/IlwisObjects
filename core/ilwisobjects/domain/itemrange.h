@@ -17,10 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ITEMRANGE_H
 #define ITEMRANGE_H
 
+#include <QHash>
+#include <QSharedPointer>
+#include <QString>
+#include <QVariant>
+#include "kernel_global.h"
+#include "ilwis.h"          // iUNDEF
+#include "range.h"          // Range (base class)
 #include "rangeiterator.h"
 
 namespace Ilwis {
 
+template<class T> class IlwisData;
 class DomainItem;
 class Domain;
 

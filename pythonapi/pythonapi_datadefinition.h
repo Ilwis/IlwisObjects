@@ -2,7 +2,7 @@
 #define PYTHONAPI_DataDefinition_H
 
 #include <memory>
-#include "kernel.h"
+#include <string>
 
 namespace Ilwis{
 class DataDefinition;

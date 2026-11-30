@@ -17,6 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef PLANARCTPGEOREFERENCE_H
 #define PLANARCTPGEOREFERENCE_H
 
+#include <QString>
+#include <vector>
+#include "kernel_global.h"
+#include "location.h"               // Pixeld
+#include "ilwiscoordinate.h"        // Coordinate
+#include "eigen3/Eigen/Core"        // Eigen::Matrix2d, EIGEN_MAKE_ALIGNED_OPERATOR_NEW
+#include "mathhelper.h"             // Coefficient
+#include "ctpgeoreference.h"        // CTPGeoReference (base class)
+
 namespace Ilwis{
 
 

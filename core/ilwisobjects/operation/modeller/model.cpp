@@ -14,16 +14,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <memory>
+#include <vector>
 #include "kernel.h"
-#include "ilwisdata.h"
-#include "operationmetadata.h"
-#include "symboltable.h"
-#include "geos/geom/Coordinate.h"
-#include "location.h"
-#include "ilwiscoordinate.h"
-#include "box.h"
-#include "workflownode.h"
-#include "operationExpression.h"
+#include "issuelogger.h"
+#include "errorobject.h"
+#include "ilwistypes.h"
+#include "resource.h"
 #include "workflow.h"
 #include "analysispattern.h"
 #include "applicationmodel.h"

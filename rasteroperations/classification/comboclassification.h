@@ -17,8 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef APPLYCOMBINATIONMATRIX_H
 #define APPLYCOMBINATIONMATRIX_H
 
+#include <vector>
+#include "box.h"
+#include "combinationmatrix.h"
+#include "ilwisdata.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 namespace RasterOperations {
 
 

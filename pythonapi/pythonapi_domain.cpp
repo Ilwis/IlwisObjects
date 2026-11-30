@@ -1,7 +1,9 @@
-#include "../../core/kernel.h"
+#include <QColor>
+#include <QString>
+#include <memory>
+#include <string>
 #include "../../core/ilwiscontext.h"
 #include "../../core/catalog/catalog.h"
-#include "../../core/ilwisobjects/ilwisobject.h"
 #include "../../core/ilwisobjects/ilwisdata.h"
 #include "../../core/util/range.h"
 #include "../../core/ilwisobjects/domain/domain.h"
@@ -13,13 +15,16 @@
 #include "../../core/ilwisobjects/domain/itemdomain.h"
 #include "../../core/ilwisobjects/domain/identifieritem.h"
 #include "../../core/ilwisobjects/domain/identifierrange.h"
-#include "../../core/ilwisobjects/domain/identifieritem.h"
 #include "../../core/ilwisobjects/domain/thematicitem.h"
 #include "../../core/ilwisobjects/domain/colordomain.h"
+#include "../../core/ilwisobjects/domain/colorrange.h"
 #include "../../core/ilwisobjects/domain/coloritem.h"
 #include "../../core/ilwisobjects/domain/textdomain.h"
-#include "../../core/ilwisobjects/domain/coloritem.h"
-
+#include "pythonapi_ilwisobject.h"
+#include "errorobject.h"
+#include "ilwistypes.h"
+#include "pythonapi_object.h"
+#include "ilwis.h"
 #include "pythonapi_pyobject.h"
 #include "pythonapi_range.h"
 #include "pythonapi_domain.h"
@@ -371,7 +376,7 @@ PyObject *ItemDomain::item(int index, bool labelOnly)
             list = newPyTuple(1);
         else
             list = newPyTuple(4);
-        setTupleItem(list, 0, PyUnicodeFromString(numitem->name().toUtf8()));
+        setTupleItem(list, 0, PyUnicodeFromString(numitem->name().toStdString().c_str()));
         if (!labelOnly){
             setTupleItem(list, 1, PyFloatFromDouble(numitem->range().min()));
             setTupleItem(list, 2, PyFloatFromDouble(numitem->range().max()));
@@ -387,10 +392,10 @@ PyObject *ItemDomain::item(int index, bool labelOnly)
             list = newPyTuple(1);
         else
             list = newPyTuple(3);
-        setTupleItem(list, 0, PyUnicodeFromString(titem->name().toUtf8()));
+        setTupleItem(list, 0, PyUnicodeFromString(titem->name().toStdString().c_str()));
         if(!labelOnly){
-            setTupleItem(list, 1, PyUnicodeFromString(titem->code().toUtf8()));
-            setTupleItem(list, 2, PyUnicodeFromString(titem->description().toUtf8()));
+            setTupleItem(list, 1, PyUnicodeFromString(titem->code().toStdString().c_str()));
+            setTupleItem(list, 2, PyUnicodeFromString(titem->description().toStdString().c_str()));
         }
         return list;
     }

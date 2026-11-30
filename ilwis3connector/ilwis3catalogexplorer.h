@@ -17,6 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWIS3CATALOGCONNECTOR_H
 #define ILWIS3CATALOGCONNECTOR_H
 
+#include <QFileInfo>
+#include <QHash>
+#include <QString>
+#include <QUrl>
+#include <map>
+#include <vector>
+#include "catalogexplorer.h"
+#include "foldercatalogexplorer.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+
 namespace Ilwis {
 
 	class IniFile;

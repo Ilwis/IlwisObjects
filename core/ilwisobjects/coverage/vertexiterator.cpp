@@ -14,18 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <memory>
+#include <vector>
 #include "geos/geom/Geometry.h"
 #include "geos/geom/Coordinate.h"
+#include "geos/geom/CoordinateSequence.h"
 #include "geos/geom/LineString.h"
 #include "geos/geom/Point.h"
 #include "geos/geom/Polygon.h"
-#include "geos/io/ParseException.h"
-#include "coverage.h"
+#include "kernelmessages.h"   // TR
 #include "errorobject.h"
-#include "featurecoverage.h"
-#include "feature.h"
+#include "feature.h"          // SPFeatureI (begin/end overloads)
+#include "geometryhelper.h"   // GeometryHelper::fromWKT
 #include "vertexiterator.h"
-#include "geometryhelper.h"
 
 using namespace Ilwis;
 
@@ -71,7 +73,7 @@ VertexIterator &VertexIterator::operator=(const VertexIterator &iter)
     _linearSize = iter._linearSize;
     _linearPosition = iter._linearPosition;
     if ( iter._internalGeom)
-        _internalGeom.reset(iter._internalGeom->clone());
+        _internalGeom = iter._internalGeom->clone();
     else
         _internalGeom.reset(0);
 
@@ -355,7 +357,8 @@ void VertexIterator::setFromGeometry(geos::geom::Geometry *geom)
         geos::geom::Point *pnt = dynamic_cast<geos::geom::Point *>(geom);
         _coordinates.resize(1);
         _pointCoordinates.resize(1);
-        _pointCoordinates[0] = pnt->getCoordinate();
+        // Point::getCoordinate() gives a CoordinateXY (GEOS 3.12+); the iterator hands out Coordinates
+        _pointCoordinates[0] = &pnt->getCoordinatesRO()->getAt(0);
         _linearSize += 1;
         _pointMode = true;
     } else if ( geom->getGeometryTypeId() == geos::geom::GEOS_MULTIPOINT) {
@@ -363,7 +366,7 @@ void VertexIterator::setFromGeometry(geos::geom::Geometry *geom)
         for(int j =0; j < geom->getNumGeometries(); ++j){
             const geos::geom::Point *pnt = dynamic_cast<const geos::geom::Point *>(geom->getGeometryN(j));
             _pointCoordinates.resize(j+1);
-            _pointCoordinates[j] = pnt->getCoordinate();
+            _pointCoordinates[j] = &pnt->getCoordinatesRO()->getAt(0);
             _linearSize += 1;
         }
         _pointMode = true;
@@ -414,3 +417,12 @@ bool VertexIterator::compatible(const VertexIterator &iter) const
     return true;
 }
 
+Ilwis::VertexIterator begin(const Ilwis::SPFeatureI &feature) {
+    return Ilwis::VertexIterator(feature->geometry());
+}
+
+Ilwis::VertexIterator end(const Ilwis::SPFeatureI &feature) {
+    Ilwis::VertexIterator iter(feature->geometry());
+    iter += Ilwis::ENDVERTEX; //  at the end;
+    return iter;
+}

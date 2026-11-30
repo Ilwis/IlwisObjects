@@ -17,7 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SIMPELGEOREFERENCE_H
 #define SIMPELGEOREFERENCE_H
 
+#include <QString>
+#include <vector>
 #include "kernel_global.h"
+#include "location.h"               // Pixeld
+#include "ilwiscoordinate.h"        // Coordinate
+#include "georefimplementation.h"   // GeoRefImplementation (base class), IGeoReference
 
 namespace Ilwis {
 class GeoRefImplementation;

@@ -1,11 +1,12 @@
 #ifndef PYTHONAPI_UTIL_H
 #define PYTHONAPI_UTIL_H
 
-#include "kernel.h"
-#include "pythonapi_extension.h"
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
 #include "containerstatistics.h"
 #include "pythonapi_pyobject.h"
-#include <memory>
 
 namespace geos {
 namespace geom {

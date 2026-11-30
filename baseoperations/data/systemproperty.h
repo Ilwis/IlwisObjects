@@ -18,6 +18,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
 
+#include <QString>
+#ifndef SYSTEMPROPERTY_H
+#define SYSTEMPROPERTY_H
+
+#include "operation.h"
+
 namespace Ilwis {
 	namespace BaseOperations {
 		class SystemProperty : public OperationImplementation
@@ -40,4 +46,4 @@ namespace Ilwis {
 	}
 }
 
-
+#endif // SYSTEMPROPERTY_H

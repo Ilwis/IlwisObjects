@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SCRIPTSERIALIZER_H
 #define SCRIPTSERIALIZER_H
 
+#include <QDataStream>
+#include <QString>
+#include "versionedserializer.h"
+
 namespace Ilwis {
 namespace Stream {
 class ScriptSerializerV1 : public VersionedSerializer

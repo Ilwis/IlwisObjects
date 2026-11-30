@@ -17,6 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef LOGICALEXPRESSIONPARSER_H
 #define LOGICALEXPRESSIONPARSER_H
 
+#include <QString>
+#include <vector>
+#include "ilwis.h"        // LogicalOperator, sUNDEF
+#include "ilwistypes.h"   // IlwisTypes, itUNKNOWN
+
 namespace Ilwis {
 
 class LogicalExpressionPart {

@@ -14,22 +14,33 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <iostream>
-#include <fstream>
-#include <QUrl>
 #include <QFileInfo>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <cstddef>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "errorobject.h"
+#include "georeference.h"
+#include "ilwis.h"
 #include "kernel.h"
 #include "ilwisdata.h"
-#include "raster.h"
+#include "kernelmessages.h"
 #include "catalog/resource.h"
-#include "identity.h"
+#include "rastercoverage.h"
 #include "symboltable.h"
 #include "operationhelper.h"
 #include "operationExpression.h"
-#include "operationmetadata.h"
 #include "commandhandler.h"
 #include "table.h"
-#include "basetable.h"
 #include "flattable.h"
 #include "featurecoverage.h"
 #include "feature.h"
@@ -38,7 +49,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "connectorinterface.h"
 #include "factory.h"
 #include "abstractfactory.h"
-#include "connectorfactory.h"
 #include "catalog.h"
 #include "mastercatalog.h"
 #include "ilwiscontext.h"
@@ -46,7 +56,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "combinationmatrix.h"
 #include "dataformat.h"
 #include "representation.h"
-#include "operationhelper.h"
 #include "operation.h"
 #include "ilwisscript.h"
 
@@ -95,7 +104,7 @@ OperationImplementation::State IlwisScript::prepare(ExecutionContext *, const Sy
     if (  exists) {
 
         std::string text;
-        std::ifstream in(inf.absoluteFilePath().toLatin1(), std::ios_base::in);
+        std::ifstream in(std::filesystem::path(inf.absoluteFilePath().toStdU16String()), std::ios_base::in);
         int ignorenCount=0;
         if(in.is_open() && in.good()) {
             while(!in.eof()) {
@@ -123,7 +132,8 @@ OperationImplementation::State IlwisScript::prepare(ExecutionContext *, const Sy
         if ( text[text.size() - 1] != ';')
             text += ';';
         char *buf = new char[text.size()];
-        memcpy(buf,text.toLatin1(), text.size());
+        const std::vector<std::byte> latin1 = text.toLatin1(); // one byte per UTF-16 code unit
+        memcpy(buf, latin1.data(), text.size());
         _buffer.reset( buf );
         _bufferSize = text.size();
         return sPREPARED;

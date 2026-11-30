@@ -14,17 +14,9 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
-#include "kernel.h"
-#include "errorobject.h"
-#include "mastercatalog.h"
-#include "connectorinterface.h"
+#include <QString>
+#include <QVariant>
 #include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "factory.h"
-#include "abstractfactory.h"
-#include "connectorfactory.h"
 
 using namespace Ilwis;
 

@@ -14,19 +14,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include  <stdio.h>
-#include  <stdlib.h>
+#include <QFile>
+#include <QRegExp>
 #include <QString>
 #include <QTextStream>
-#include <QRegExp>
-#include "catalog.h"
-#include "kernel.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "ilwiscontext.h"
+#include  <stdlib.h>
+#include <vector>
+#include "errmessages.h"
+#include "juliantime.h"
+#include "ilwis.h"
+#include "kernelmessages.h"
+#include "oshelper.h"
 #include "inifile.h"
 
 using namespace Ilwis;

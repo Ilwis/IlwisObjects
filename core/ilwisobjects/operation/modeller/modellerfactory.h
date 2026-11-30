@@ -17,15 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MODELLERFACTORY_H
 #define MODELLERFACTORY_H
 
+#include <QString>
+#include <QStringList>
 #include <functional>
-#include "factory.h"
-#include "abstractfactory.h"
+#include <map>
 #include "kernel_global.h"
+#include "abstractfactory.h"
 
 namespace Ilwis {
 
 class AnalysisPattern;
 class ApplicationModel;
+class IOOptions;
 
 typedef std::function<AnalysisPattern *(const QString& name, const QString& description, const IOOptions &options)> CreateAnalysisPattern;
 typedef std::function<ApplicationModel *()> CreateModelApplication;

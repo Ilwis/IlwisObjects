@@ -17,6 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CONTROLPOINT_H
 #define CONTROLPOINT_H
 
+#include "kernel_global.h"
+#include "ilwis.h"                  // rUNDEF
+#include "location.h"               // Pixel, Pixeld
+#include "ilwiscoordinate.h"        // Coordinate (base class), LatLon
+
 namespace Ilwis {
 class KERNELSHARED_EXPORT ControlPoint : public Coordinate{
 public:

@@ -15,14 +15,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include "geos/geom/Coordinate.h"
-#include "geos/geom/CoordinateFilter.h"
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "location.h"
-#include "ilwiscoordinate.h"
-#include "box.h"
-#include "coordinatesystem.h"
-#include "csytransform.h"
+#include "ilwiscoordinate.h"    // Ilwis::Coordinate (coord2coord())
+#include "csytransform.h"       // also coordinatesystem.h
 
 using namespace Ilwis;
 
@@ -37,4 +31,11 @@ CsyTransform::CsyTransform(CoordinateSystem *source, const ICoordinateSystem &ta
 
 void CsyTransform::filter_rw(geos::geom::Coordinate *crd) const {
     *crd = _target->coord2coord(_source, *crd);
+}
+
+void CsyTransform::filter_rw(geos::geom::CoordinateXY *crd) const {
+    // Only x and y are stored in a 2D sequence; z of the transformed coordinate is dropped.
+    const Ilwis::Coordinate result = _target->coord2coord(_source, geos::geom::Coordinate(*crd));
+    crd->x = result.x;
+    crd->y = result.y;
 }

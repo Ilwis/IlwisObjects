@@ -17,6 +17,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWIS3BUF_H
 #define ILWIS3BUF_H
 #include "kernel_global.h"
+#include "ilwis.h"          // iUNDEF, byte
 
 namespace Ilwis {
 	namespace Ilwis3 {

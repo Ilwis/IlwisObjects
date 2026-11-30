@@ -14,17 +14,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QDataStream>
 #include <QString>
-#include <typeinfo>
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "range.h"
-#include "domain.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "itemrange.h"
-#include "identifieritem.h"
-#include "thematicitem.h"
+#include <QStringList>
+#include <QVariant>
+#include <map>
+#include "kernelmessages.h"   // ERROR2, TR, ERR_COULD_NOT_CONVERT_2
+#include "ilwis.h"            // iUNDEF, sUNDEF
+#include "ilwistypes.h"       // hasType, itNAMEDITEM, itINDEXEDITEM, itTHEMATICITEM
+#include "identifieritem.h"   // NamedIdentifier, IndexedIdentifier
+#include "thematicitem.h"     // ThematicItem
+#include "itemdomain.h"       // INamedIdDomain, NamedIdDomain
 #include "identifierrange.h"
 
 using namespace Ilwis;

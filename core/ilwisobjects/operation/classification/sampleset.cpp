@@ -14,16 +14,22 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "raster.h"
+#include <QString>
+#include <vector>
+#include "kernelmessages.h"       // ERROR2, TR, ERR_* texts
+#include "ilwis.h"                // Raw, iUNDEF, rUNDEF
+#include "ilwistypes.h"           // hasType, it...
+#include "rastercoverage.h"       // IRasterCoverage, datadef()
+#include "georeference.h"         // georeference()->isCompatible()
+#include "pixeliterator.h"        // PixelIterator
+#include "domainitem.h"           // DomainItem
+#include "thematicitem.h"         // ThematicItem
+#include "itemdomain.h"           // IItemDomain, ItemDomain<DomainItem>
+#include "numericdomain.h"        // NumericDomain
+#include "operationhelpergrid.h"  // OperationHelperRaster::initialize
 #include "featurespace.h"
-#include "thematicitem.h"
-#include "itemdomain.h"
-#include "numericdomain.h"
 #include "samplestatistics.h"
 #include "sampleset.h"
-#include "ilwisoperation.h"
-#include "operationhelpergrid.h"
 
 using namespace Ilwis;
 

@@ -14,18 +14,21 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QDataStream>
+#include <QString>
+#include <memory>
+#include <vector>
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "errorobject.h"
 #include "kernel.h"
-#include "version.h"
-#include "ilwisdata.h"
+#include "kernelmessages.h"
 #include "connectorinterface.h"
 #include "versionedserializer.h"
 #include "operationmetadataserializerv1.h"
-#include "symboltable.h"
 #include "commandhandler.h"
 #include "operationmetadata.h"
-#include "geos/geom/Coordinate.h"
 #include "location.h"
-#include "ilwiscoordinate.h"
 #include "box.h"
 #include "workflownode.h"
 #include "junctionNode.h"
@@ -34,9 +37,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "rangenode.h"
 #include "rangejunctionnode.h"
 #include "workflowserializerv1.h"
-#include "ilwisobjectconnector.h"
 #include "streamconnector.h"
 #include "workflow.h"
+#include "workflowparameter.h"
 
 using namespace Ilwis;
 using namespace Stream;

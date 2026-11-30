@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GEOREFCONNECTOR_H
 #define GEOREFCONNECTOR_H
 
+#include <QString>
+#include "connectorinterface.h"
+#include "ilwis3connector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+#include "inifile.h"
+
 namespace Ilwis {
+class GeoReference;
 namespace Ilwis3 {
 class GeorefConnector : public Ilwis3Connector
 {

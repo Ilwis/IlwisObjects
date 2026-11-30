@@ -17,6 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COLUMN_H
 #define COLUMN_H
 
+#include <QString>
+#include "kernel_global.h"
+#include "identity.h"        // Identity (base class)
+#include "domain.h"          // IDomain
+#include "datadefinition.h"  // DataDefinition (member)
+
 namespace Ilwis {
 /**
  * A ColumnDefinition Defines the values  in the column of a Table. These values have a domain and a range.

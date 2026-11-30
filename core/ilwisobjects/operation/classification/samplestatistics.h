@@ -17,6 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SAMPLESTATISTICS_H
 #define SAMPLESTATISTICS_H
 
+#include <memory>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwis.h"            // Raw
+#include "ilwisdata.h"        // IlwisData (IRasterCoverage, IThematicDomain)
+#include "thematicitem.h"     // ThematicItem
+#include "identifierrange.h"  // ThematicRange (ItemDomain<ThematicItem> members)
+#include "itemdomain.h"       // ItemDomain (IThematicDomain member of the exported SampleSum's base)
+
 namespace Ilwis {
 
 class RasterCoverage;

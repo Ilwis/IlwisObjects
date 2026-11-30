@@ -17,6 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWIS3CATALOGFILEEXPLORER_H
 #define ILWIS3CATALOGFILEEXPLORER_H
 
+#include <QFileInfo>
+#include <QString>
+#include <QUrl>
+#include <vector>
+#include "catalogexplorer.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+
 
 namespace Ilwis{
 namespace Ilwis3{

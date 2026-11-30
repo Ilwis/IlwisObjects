@@ -17,20 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef BASELAYER_H
 #define BASELAYER_H
 
-#include "kernel.h"
+#include <QString>
+#include <QVariant>         // QVariant, Q_DECLARE_METATYPE
+#include <map>
 #include "kernel_global.h"
-#include "geos/geom/Geometry.h"
-#include "geometries.h"
-#include "ilwisobject.h"
-#include "ilwisdata.h"
-#include "domain.h"
-#include "datadefinition.h"
-#include "columndefinition.h"
-#include "attributedefinition.h"
-#include "coordinatesystem.h"
-#include "connectorinterface.h"
-#include "containerstatistics.h"
-#include "commandhandler.h"
+#include "ilwis.h"          // sUNDEF
+#include "ilwisobject.h"    // IlwisObject (base class), IOOptions
+#include "ilwisdata.h"      // IlwisData
+#include "ilwiscoordinate.h"// Coordinate
+#include "box.h"            // Envelope (member)
+#include "coordinatesystem.h" // ICoordinateSystem (member)
 
 namespace Ilwis {
 

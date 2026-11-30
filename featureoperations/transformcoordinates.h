@@ -17,6 +17,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TRANSFORMCOORDINATES_H
 #define TRANSFORMCOORDINATES_H
 
+#include "operation.h"
+
 namespace Ilwis {
 namespace FeatureOperations {
 

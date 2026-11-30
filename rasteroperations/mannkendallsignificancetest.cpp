@@ -14,14 +14,24 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <iostream>
+#include <QString>
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+#include <numeric>
 #include <tuple>
+#include <vector>
+#include "ilwis.h"
+#include "itemrange.h"
+#include "domainitem.h"
+#include "ilwistypes.h"
+#include "errmessages.h"
 #include "kernel.h"
 #include "ilwisdata.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
 #include "domain.h"
-#include "raster.h"
-#include "basetable.h"
 #include "flattable.h"
 #include "pixeliterator.h"
 #include "operationExpression.h"
@@ -35,6 +45,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "operation.h"
 #include "mannkendallsignificancetest.h"
 #include "boost/math/distributions/normal.hpp"
+#include "table.h"
 
 using namespace Ilwis;
 using namespace RasterOperations;

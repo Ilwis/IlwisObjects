@@ -14,48 +14,34 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QFile>
+#include <QFileInfo>
+#include <QHash>
+#include <QSqlError>
 #include <QSqlQuery>
 #include <QStringList>
-#include <QSqlError>
-#include <QHash>
-#include <fstream>
-
+#include <QTextStream>
+#include <QUrl>
+#include <vector>
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "internaldatabaseconnection.h"
+#include "issuelogger.h"
 #include "kernel.h"
 #include "ilwiscontext.h"
-#include "numericrange.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 //#include "ilwisdata.h"
-#include "raster.h"
 #include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "inifile.h"
-#include "numericdomain.h"
 #include "factory.h"
 #include "abstractfactory.h"
 #include "ilwisobjectfactory.h"
 #include "connectorfactory.h"
 #include "ilwis3connector.h"
 #include "ilwis3objectfactory.h"
-#include "domainconnector.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
-#include "projection.h"
-#include "columndefinition.h"
-#include "table.h"
-#include "containerstatistics.h"
-#include "pixeliterator.h"
-#include "proj4parameters.h"
-#include "conventionalcoordinatesystem.h"
 #include "coordinatesystemconnector.h"
-#include "ellipsoidconnector.h"
-#include "ilwis3projectionconnector.h"
-#include "georefconnector.h"
-#include "rawconverter.h"
-#include "coverageconnector.h"
-#include "ilwisrastercoverageconnector.h"
 #include "odfitem.h"
-#include "tableconnector.h"
 
 using namespace Ilwis;
 using namespace Ilwis3;

@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef AggregateRaster_H
 #define AggregateRaster_H
 
+#include <QString>
+#include <vector>
+#include "box.h"
+#include "containerstatistics.h"
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class GeoReference;
+typedef IlwisData<GeoReference> IGeoReference;
 namespace RasterOperations {
 class AggregateRaster : public OperationImplementation
 {

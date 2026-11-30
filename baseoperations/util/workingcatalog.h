@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef WORKINGCATALOG_H
 #define WORKINGCATALOG_H
 
+#include <QUrl>
+#include "operation.h"
+
 namespace Ilwis {
 namespace BaseOperations {
 class WorkingCatalog : public OperationImplementation

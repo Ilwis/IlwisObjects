@@ -18,6 +18,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #define COLORRANGE_H
 
 #include <QColor>
+#include <QSharedPointer>
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwis.h"          // IlwisTypes, iUNDEF
+#include "range.h"          // Range (base of ContinuousColorRange), QDataStream
+#include "itemrange.h"      // ItemRange (base of ColorPalette), IlwisData
 
 namespace Ilwis{
 

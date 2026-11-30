@@ -14,12 +14,18 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QVariant>
+#include "ilwis.h"
+#include "errmessages.h"
+#include "rastercoverage.h"
+#include "ilwistypes.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
+#include "size.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "gridsize.h"
 
 using namespace Ilwis;
@@ -63,7 +69,7 @@ OperationImplementation *GridSize::create(quint64 metaid, const Ilwis::Operation
 OperationImplementation::State GridSize::prepare(ExecutionContext *ctx, const SymbolTable &st ){
     OperationImplementation::prepare(ctx,st);
     QString raster = _expression.parm(0).value();
-    if (!_inputGC.prepare(raster)) {
+    if (!_inputGC.prepare(raster, {"mustexist", true})) {
         ERROR2(ERR_COULD_NOT_LOAD_2,raster,"");
         return sPREPAREFAILED;
     }

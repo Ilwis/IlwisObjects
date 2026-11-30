@@ -17,8 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CREATERASTERCOVERAGE_H
 #define CREATERASTERCOVERAGE_H
 
+#include <QString>
+#include <vector>
+#include "ilwisdata.h"
+#include "operation.h"
+#include "range.h"
+
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class Domain;
+typedef IlwisData<Domain> IDomain;
+class GeoReference;
+typedef IlwisData<GeoReference> IGeoReference;
+
 namespace BaseOperations {
 class CreateRasterCoverage :  public OperationImplementation
 {

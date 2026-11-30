@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef INTERNALGEOREFERENCECONNECTOR_H
 #define INTERNALGEOREFERENCECONNECTOR_H
 
+
+#include <QString>
+#include "ilwisobjectconnector.h"
 namespace Ilwis {
 namespace Internal {
 class InternalGeoReferenceConnector : public IlwisObjectConnector

@@ -14,24 +14,26 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include <vector>
 #include "kernel.h"
+#include "issuelogger.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
 #include "ilwisdata.h"
+#include "ilwiscoordinate.h"
+#include "connectorinterface.h"
 #include "domain.h"
-#include "range.h"
+#include "domainitem.h"
+#include "itemrange.h"
+#include "numericrange.h"
 #include "datadefinition.h"
 #include "columndefinition.h"
-#include "connectorinterface.h"
-#include "geos/geom/Coordinate.h"
-#include "ilwiscoordinate.h"
-#include "attributedefinition.h"
 #include "table.h"
-#include "selectabletable.h"
-#include "basetable.h"
-#include "domainitem.h"
-#include "itemdomain.h"
 #include "tablemerger.h"
-#include "logicalexpressionparser.h"
-#include "tableselector.h"
+#include "basetable.h"
 
 using namespace Ilwis;
 

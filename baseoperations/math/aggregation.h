@@ -16,7 +16,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #ifndef AGGREGATION_H
 #define AGGREGATION_H
+
+#include <QString>
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "numericoperation.h"
 namespace Ilwis {
+class Table;
+typedef IlwisData<Table> ITable;
+
 namespace BaseOperations{
 class Aggregation : public NumericOperation
 {

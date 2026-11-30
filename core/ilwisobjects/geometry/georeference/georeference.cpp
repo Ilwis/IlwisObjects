@@ -15,17 +15,14 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-
-#include "kernel.h"
-#include "ilwis.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "coordinatesystem.h"
+#include "kernel.h"                         // kernel()->factory<>(), ERROR1, ERROR2
+#include "ilwis.h"                          // sUNDEF
+#include "ilwistypes.h"                     // itGEOREF
+#include "coordinatesystem.h"               // ICoordinateSystem
 #include "georeference.h"
-#include "georefimplementation.h"
-#include "factory.h"
-#include "abstractfactory.h"
-#include "georefimplementationfactory.h"
+#include "georefadapter.h"                  // GeoRefAdapter (_adapter)
+#include "georefimplementation.h"           // GeoRefImplementation (_georefImpl->)
+#include "georefimplementationfactory.h"    // GeoRefImplementationFactory
 
 using namespace Ilwis;
 

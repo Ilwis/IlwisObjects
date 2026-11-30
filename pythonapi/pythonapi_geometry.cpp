@@ -1,39 +1,21 @@
-#include "../../core/kernel.h"
+#include <QString>
+#include <memory>
+#include <string>
 #include "../../core/ilwisobjects/ilwisdata.h"
-
-#include "../../core/util/geometries.h"
 #include "../../core/ilwisobjects/geometry/coordinatesystem/coordinatesystem.h"
-#include "geos/io/ParseException.h"
 #include "../../core/ilwisobjects/coverage/geometryhelper.h"
-
 #include "geos/geom/Geometry.h"
 #include "geos/geom/GeometryFactory.h"
-#include "geos/geom/Coordinate.h"
 #include "geos/io/WKTReader.h"
-#include "geos/io/WKTReader.h"
-#include "../../core/util/location.h"
-#include "../../core/util/ilwiscoordinate.h"
-#include "../../core/util/box.h"
-
-#include "../../core/ilwisobjects/geometry/coordinatesystem/coordinatesystem.h"
-#include "../../core/ilwisobjects/coverage/geometryhelper.h"
-
-
-#include "../../core/ilwisobjects/domain/domain.h"
-#include "../../core/ilwisobjects/domain/datadefinition.h"
-#include "../../core/ilwisobjects/table/columndefinition.h"
-#include "../../core/ilwisobjects/table/table.h"
-
-#include "../../core/ilwisobjects/coverage/coverage.h"
-#include "../../core/ilwisobjects/table/attributedefinition.h"
 #include "../../core/ilwisobjects/coverage/featurecoverage.h"
 #include "../../core/ilwisobjects/coverage/feature.h"
-
 #include "pythonapi_geometry.h"
+#include "pythonapi_coordinatesystem.h"
+#include "ilwistypes.h"
 #include "pythonapi_feature.h"
 #include "pythonapi_error.h"
-#include "pythonapi_pyobject.h"
 #include "pythonapi_qvariant.h"
+#include "pythonapi_util.h"
 #include "pythonapi_vertexiterator.h"
 
 namespace pythonapi{
@@ -110,7 +92,7 @@ void Geometry::fromWKT(const std::string& wkt){
 
 geos::geom::Geometry* Geometry::fromWKTReader(const std::string& wkt) {
     geos::io::WKTReader reader;
-    return reader.read(wkt);
+    return reader.read(wkt).release();
 }
 
 std::string Geometry::toWKT(){
@@ -128,7 +110,7 @@ void Geometry::setCoordinateSystem(const CoordinateSystem &cs){
 }
 
 Geometry* Geometry::transform(const CoordinateSystem &cs){
-    geos::geom::Geometry* copy = this->ptr()->clone();
+    geos::geom::Geometry* copy = this->ptr()->clone().release();
     Ilwis::GeometryHelper::transform(copy,getCsy(), cs.ptr()->as<Ilwis::CoordinateSystem>());
     copy->geometryChangedAction();
     return new Geometry(copy, cs.ptr()->as<Ilwis::CoordinateSystem>());
@@ -212,27 +194,27 @@ bool Geometry::isWithinDistance(const Geometry &geometry, double cDistance) cons
 
 Geometry* Geometry::buffer(double distance) const{
     auto csy = getCsy();
-    return new Geometry(this->ptr()->clone()->buffer(distance), csy);
+    return new Geometry(this->ptr()->buffer(distance).release(), csy);
 }
 
 Geometry* Geometry::convexHull() const{
-    return new Geometry(this->ptr()->clone()->convexHull(), getCsy());
+    return new Geometry(this->ptr()->convexHull().release(), getCsy());
 }
 
 Geometry* Geometry::intersection(const Geometry &geometry) const{
-    return new Geometry(this->ptr()->clone()->intersection(geometry.ptr().get()), getCsy());
+    return new Geometry(this->ptr()->intersection(geometry.ptr().get()).release(), getCsy());
 }
 
 Geometry* Geometry::join(const Geometry &geometry) const{
-    return new Geometry(this->ptr()->clone()->Union(geometry.ptr().get()), getCsy());
+    return new Geometry(this->ptr()->Union(geometry.ptr().get()).release(), getCsy());
 }
 
 Geometry* Geometry::difference(const Geometry &geometry) const{
-    return new Geometry(this->ptr()->clone()->difference(geometry.ptr().get()), getCsy());
+    return new Geometry(this->ptr()->difference(geometry.ptr().get()).release(), getCsy());
 }
 
 Geometry* Geometry::symDifference(const Geometry &geometry) const{
-    return new Geometry(this->ptr()->clone()->symDifference(geometry.ptr().get()), getCsy());
+    return new Geometry(this->ptr()->symDifference(geometry.ptr().get()).release(), getCsy());
 }
 
 const std::unique_ptr<geos::geom::Geometry>& Geometry::ptr() const{

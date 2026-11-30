@@ -17,7 +17,20 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GDALCONNECTOR_H
 #define GDALCONNECTOR_H
 
+
+#include <QString>
+#include <QUrl>
+#include <map>
+#include "ilwistypes.h"
+#include "iooptions.h"
+#include "resource.h"
+#include "ilwisobjectconnector.h"   // IlwisObjectConnector (base class)
+#include "gdalproxy.h"              // GdalHandle, GDAL types
 #include "gdalconnector_global.h"
+
+namespace Ilwis {
+class DataFormat;
+}
 
 namespace Ilwis{
 namespace Gdal {

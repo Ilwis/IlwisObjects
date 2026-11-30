@@ -17,6 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DOMAINMERGER_H
 #define DOMAINMERGER_H
 
+#include <QSharedPointer>
+#include <map>
+#include <memory>
+#include "domain.h"         // IDomain (members)
+
+namespace Ilwis {
+class NamedIdentifierRange;
+}
+
 namespace Ilwis{
 /**
  * The DomainMerger class merges domains, when possible

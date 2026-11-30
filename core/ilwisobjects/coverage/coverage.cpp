@@ -14,9 +14,10 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <map>
+#include "catalog/resource.h"
 #include "coverage.h"
-#include "conventionalcoordinatesystem.h"
-#include "table.h"
 
 using namespace Ilwis;
 

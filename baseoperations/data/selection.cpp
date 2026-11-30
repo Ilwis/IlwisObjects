@@ -14,21 +14,28 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "raster.h"
-#include "georefimplementation.h"
-#include "simpelgeoreference.h"
-#include "cornersgeoreference.h"
+#include <QString>
+#include <QUrl>
+#include <cstdlib>
+#include <vector>
+#include "errmessages.h"
+#include "operation.h"
+#include "ilwis.h"
+#include "box.h"
+#include "location.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "kernel.h"
+#include "operationhelpergrid.h"
+#include "ilwisobject.h"
+#include "operationmetadata.h"
+#include "mastercatalog.h"
+#include "catalog/resource.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "pixeliterator.h"
 #include "table.h"
+#include "record.h"
 #include "domain.h"
-#include "domainitem.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
-#include "itemdomain.h"
-#include "identifieritem.h"
-#include "thematicitem.h"
 #include "selectionbase.h"
 #include "selection.h"
 

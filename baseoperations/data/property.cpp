@@ -14,18 +14,28 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QVariant>
+#include <algorithm>
+#include <vector>
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "georeference.h"
+#include "ilwis.h"
+#include "box.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
+#include "rastercoverage.h"
 #include "table.h"
 #include "featurecoverage.h"
 #include "feature.h"
 #include "coordinatesystem.h"
 #include "ellipsoid.h"
 #include "projection.h"
-#include "proj4parameters.h"
 #include "conventionalcoordinatesystem.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "property.h"
 
 using namespace Ilwis;
@@ -144,7 +154,7 @@ Ilwis::OperationImplementation::State Property::prepare(ExecutionContext *ctx, c
 {
     OperationImplementation::prepare(ctx,st);
     QString objecturl = _expression.parm(0).value();
-    if (!_object.prepare(objecturl)) {
+    if (!_object.prepare(objecturl, {"mustexist", true})) {
         ERROR2(ERR_COULD_NOT_LOAD_2,objecturl,"");
         return sPREPAREFAILED;
     }

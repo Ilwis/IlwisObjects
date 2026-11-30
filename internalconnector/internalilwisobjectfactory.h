@@ -17,9 +17,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef INTERNALOBJECTFACTORY_H
 #define INTERNALOBJECTFACTORY_H
 
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include "kernel.h"                 // kernel()->factory() in createFromResource()
+#include "ilwisdata.h"
+#include "iooptions.h"
+#include "resource.h"
 #include "size.h"
+#include "juliantime.h"             // Time::now() in createFromResource()
+#include "ilwisobject.h"            // IlwisObject::cmINPUT in createFromResource()
+#include "connectorfactory.h"       // ConnectorFactory::createFromResource()
+#include "ilwisobjectfactory.h"     // IlwisObjectFactory (base class)
+
 namespace Ilwis {
 
+class InternalDatabaseConnection;
 class Coverage;
 class GeodeticDatum;
 class GeoReference;

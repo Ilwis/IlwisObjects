@@ -17,8 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef BOX_H
 #define BOX_H
 
+#include <QDataStream>
 #include <QSize>
+#include <QString>
+#include <QVariant>
 #include "size.h"
+#include "ilwiscoordinate.h"
+#include "location.h"
 #include "errmessages.h"
 #include "range.h"
 #include "geos/geom/Geometry.h"
@@ -33,6 +38,9 @@ grid like areas ( e.g. rasters) as world coordinate areas.
  */
 template<class PointType=Coordinate> class Box : public Range{
 public:
+    // the coordinate type of PointType: int for BoundingBox (Box<Pixel>), double for Envelope
+    typedef decltype(PointType::x) CrdType;
+
     enum Dimension{dim0=0, dimX=1, dimY=2, dimZ=4};
 
     Box() {
@@ -137,34 +145,34 @@ public:
                 invalidate();
                 return;
             }
-            this->min_corner().x = p1[0].trimmed().toDouble();
-            this->min_corner().y = p1[1].trimmed().toDouble();
+            this->min_corner().x = static_cast<CrdType>(p1[0].trimmed().toDouble());
+            this->min_corner().y = static_cast<CrdType>(p1[1].trimmed().toDouble());
             if ( p1.size() == 3)
-                this->min_corner().z = p1[2].trimmed().toDouble();
+                this->min_corner().z = static_cast<CrdType>(p1[2].trimmed().toDouble());
 
             QStringList p2 = parts[1].trimmed().split(' ');
             if ( p2.size() < 2) {
                 invalidate();
                 return;
             }
-            this->max_corner().x = p2[0].trimmed().toDouble();
-            this->max_corner().y = p2[1].trimmed().toDouble();
+            this->max_corner().x = static_cast<CrdType>(p2[0].trimmed().toDouble());
+            this->max_corner().y = static_cast<CrdType>(p2[1].trimmed().toDouble());
             if ( p2.size() == 3)
-                this->max_corner().z = p2[2].trimmed().toDouble();
+                this->max_corner().z = static_cast<CrdType>(p2[2].trimmed().toDouble());
         }else { // we assume it is a space seperated list
             QStringList p1 = envelope.split(" ");
             if ( p1.size() == 4){ // 2d case
-                this->min_corner().x = p1[0].trimmed().toDouble();
-                this->min_corner().y = p1[1].trimmed().toDouble();
-                this->max_corner().x = p1[2].trimmed().toDouble();
-                this->max_corner().y = p1[3].trimmed().toDouble();
+                this->min_corner().x = static_cast<CrdType>(p1[0].trimmed().toDouble());
+                this->min_corner().y = static_cast<CrdType>(p1[1].trimmed().toDouble());
+                this->max_corner().x = static_cast<CrdType>(p1[2].trimmed().toDouble());
+                this->max_corner().y = static_cast<CrdType>(p1[3].trimmed().toDouble());
             }else if ( p1.size() == 6){
-                this->min_corner().x = p1[0].trimmed().toDouble();
-                this->min_corner().y = p1[1].trimmed().toDouble();
-                this->min_corner().z = p1[2].trimmed().toDouble();
-                this->max_corner().x = p1[3].trimmed().toDouble();
-                this->max_corner().y = p1[4].trimmed().toDouble();
-                this->max_corner().z = p1[5].trimmed().toDouble();
+                this->min_corner().x = static_cast<CrdType>(p1[0].trimmed().toDouble());
+                this->min_corner().y = static_cast<CrdType>(p1[1].trimmed().toDouble());
+                this->min_corner().z = static_cast<CrdType>(p1[2].trimmed().toDouble());
+                this->max_corner().x = static_cast<CrdType>(p1[3].trimmed().toDouble());
+                this->max_corner().y = static_cast<CrdType>(p1[4].trimmed().toDouble());
+                this->max_corner().z = static_cast<CrdType>(p1[5].trimmed().toDouble());
             }
         }
         normalize();
@@ -199,7 +207,7 @@ public:
     }
 
     template<typename T=quint32> Size<T> size() const {
-        return Size<T>(xlength(), ylength(), zlength());
+        return Size<T>(static_cast<T>(xlength()), static_cast<T>(ylength()), static_cast<T>(zlength()));
     }
 
     PointType center() const{
@@ -218,12 +226,12 @@ public:
 
 
     void invalidate() {
-        this->min_corner().x = this->min_corner().undefined();
-        this->min_corner().y = this->min_corner().undefined();
-        this->min_corner().z = this->min_corner().undefined();
-        this->max_corner().x = this->max_corner().undefined();
-        this->max_corner().y = this->max_corner().undefined();
-        this->max_corner().z = this->max_corner().undefined();
+        this->min_corner().x = static_cast<CrdType>(this->min_corner().undefined());
+        this->min_corner().y = static_cast<CrdType>(this->min_corner().undefined());
+        this->min_corner().z = static_cast<CrdType>(this->min_corner().undefined());
+        this->max_corner().x = static_cast<CrdType>(this->max_corner().undefined());
+        this->max_corner().y = static_cast<CrdType>(this->max_corner().undefined());
+        this->max_corner().z = static_cast<CrdType>(this->max_corner().undefined());
     }
 
     Box<PointType> twoD() const { // convenience method
@@ -718,23 +726,23 @@ private:
             double v1 = pmin.x;
             double v2 = pmax.x;
             std::swap(v1, v2);
-            pmin.x  = v1;
-            pmax.x = v2;
+            pmin.x = static_cast<CrdType>(v1);
+            pmax.x = static_cast<CrdType>(v2);
 
         }
         if ( pmin.y > pmax.y) {
             double v1 = pmin.y;
             double v2 = pmax.y;
             std::swap(v1, v2);
-            pmin.y = v1;
-            pmax.y = v2;
+            pmin.y = static_cast<CrdType>(v1);
+            pmax.y = static_cast<CrdType>(v2);
         }
         if ( pmin.z > pmax.z) {
             double v1 = pmin.z;
             double v2 = pmax.z;
             std::swap(v1, v2);
-            pmin.z = v1;
-            pmax.z = v2;
+            pmin.z = static_cast<CrdType>(v1);
+            pmax.z = static_cast<CrdType>(v2);
         }
 
     }

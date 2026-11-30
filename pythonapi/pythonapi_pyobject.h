@@ -1,18 +1,22 @@
 #ifndef PYTHONAPI_PYOBJECT_H
 #define PYTHONAPI_PYOBJECT_H
+#include <exception>
 #undef HAVE_IEEEFP_H
 #define PY_SSIZE_T_CLEAN
 
-#pragma push_macro("slots")
-#undef slots
-#include "Python.h"
-#pragma pop_macro("slots")
-
-#include "Python.h"
+// As SWIG_PYTHON_INTERPRETER_NO_DEBUG does in ilwisobjects_wrap.cxx: in a Debug build Python.h is
+// read without _DEBUG, so pyconfig.h selects the release python3x.lib and ABI (not python3x_d /
+// Py_DEBUG). (The push/pop of Qt's "slots" macro that was here is not needed without Qt.)
+#if defined(_DEBUG) && defined(SWIG_PYTHON_INTERPRETER_NO_DEBUG)
+# undef _DEBUG
+# include "Python.h" // IWYU pragma: keep
+# define _DEBUG 1
+#else
+# include "Python.h" // IWYU pragma: keep
+#endif
 #define NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION
 
 
-#include <vector>
 #include <string>
 #include <limits>
 
@@ -40,6 +44,7 @@ namespace pythonapi {
     PyObject* PyLongFromUnsignedLongLong(unsigned long long v);
     PyObject* PyUnicodeFromString(const char *u);
     PyObject* PyBoolFromLong(long v);
+    PyObject* PyNone(); // a new reference to None
     PyObject* PyLongFromSize_t(quint32 v);
     bool PyLongCheckExact(const PyObject* obj);
     bool PyFloatCheckExact(const PyObject* obj);

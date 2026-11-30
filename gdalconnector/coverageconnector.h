@@ -17,6 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COVERAGECONNECTOR_H
 #define COVERAGECONNECTOR_H
 
+
+#include "ilwisdata.h"
+#include "gdalconnector.h"  // GdalConnector (base class)
+
+namespace Ilwis {
+class CoordinateSystem;
+typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+}
 namespace Ilwis {
 
 class Coverage;

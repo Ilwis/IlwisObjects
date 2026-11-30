@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef BLOGICAL_H
 #define BLOGICAL_H
 
+#include "ilwisdata.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "operation.h"
+#include "box.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 namespace BaseOperations{
 class BinaryLogical : public OperationImplementation
 {

@@ -14,27 +14,27 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlQuery>
+#include <QRegExp>
 #include <QSqlError>
+#include <QSqlQuery>
 #include <QUrl>
+#include <ctime>
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "internaldatabaseconnection.h"
 #include "kernel.h"
-#include "ilwisdata.h"
-#include "errorobject.h"
-#include "numericrange.h"
-#include "domain.h"
-#include "numericdomain.h"
+#include "kernelmessages.h"
 #include "connectorinterface.h"
 #include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
 #include "catalogconnector.h"
 #include "inifile.h"
-#include "geometries.h"
 #include "coordinatesystem.h"
 #include "ilwis3connector.h"
 #include "catalog.h"
 #include "ilwiscontext.h"
 #include "juliantime.h"
 #include "dataformat.h"
+#include "oshelper.h"
 
 using namespace Ilwis;
 using namespace Ilwis3;

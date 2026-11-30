@@ -17,39 +17,32 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CATALOGVIEW_H
 #define CATALOGVIEW_H
 
-#include <QObject>
-#include <QVector>
-#include <QUrl>
 #include <QSharedPointer>
-#include <QFileInfo>
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <map>
 #include <set>
+#include <vector>
 #include "kernel_global.h"
-#include "identity.h"
+#include "ilwistypes.h"
 #include "catalog/resource.h"
-//#include "connectorinterface.h"
-//#include "catalogconnector.h"
 
 
 namespace Ilwis {
-
-class  CatalogConnector;
-class CatalogFactory;
-
 
 /*!
  The catalog class represents a view on the master-catalog. A catalog query on the master-catalog results in a catalog. The catalog it self doesnt contain any resources. The moment you request which
  resources are in the the catalog, it queries the master-catalog. This means that your view is always upto-date with what the master-catalog knows
  */
-class KERNELSHARED_EXPORT CatalogView : public QObject
+class KERNELSHARED_EXPORT CatalogView
 {
-    Q_OBJECT
-
 public:
 
     /*!
      empty constructor
      */
-    explicit CatalogView(QObject *parent = 0);
+    CatalogView();
     /*!
      copy constructor
      * \param cat
@@ -97,12 +90,6 @@ protected:
     std::set<QString> _activeFilters;
     std::map<quint64, Resource> _fixedItems;
     std::map<IlwisTypes, bool> _filterState;
-
-    
-signals:
-    
-public slots:
-    
 };
 }
 

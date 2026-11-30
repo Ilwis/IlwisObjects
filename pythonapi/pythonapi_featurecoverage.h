@@ -1,6 +1,9 @@
 #ifndef PYTHONAPI_FEATURECOVERAGE_H
 #define PYTHONAPI_FEATURECOVERAGE_H
 
+#include <QString>
+#include <string>
+#include "ilwistypes.h"
 #include "pythonapi_coverage.h"
 #include "pythonapi_feature.h"
 #include "pythonapi_geometry.h"

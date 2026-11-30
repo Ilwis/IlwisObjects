@@ -16,18 +16,20 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
 #include <QStringList>
+#include <QVariant>
 #include <functional>
-#include <future>
-#include <memory>
-#include "coverage.h"
-#include "table.h"
+#include <vector>
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "ilwisobject.h"
+#include "mastercatalog.h"
 #include "featurecoverage.h"
 #include "feature.h"
 #include "symboltable.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
 #include "operation.h"
-#include "operationhelper.h"
 #include "operationhelperfeatures.h"
 #include "featureiterator.h"
 #include "ifoperation.h"
@@ -88,7 +90,7 @@ Ilwis::OperationImplementation::State IfFeature::prepare(ExecutionContext *ctx, 
     OperationImplementation::prepare(ctx,st);
     QString fc = _expression.parm(0).value();
 
-    if (!_inputFC.prepare(fc)) {
+    if (!_inputFC.prepare(fc, {"mustexist", true})) {
         ERROR2(ERR_COULD_NOT_LOAD_2,fc,"");
         return sPREPAREFAILED;
     }

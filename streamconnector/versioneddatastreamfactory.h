@@ -17,8 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef VERSIONEDDATASTREAMFACTORY_H
 #define VERSIONEDDATASTREAMFACTORY_H
 
+#include <QString>
+#include <functional>
+#include <map>
+#include "abstractfactory.h"
+#include "ilwistypes.h"
+
+class QDataStream;
+
 namespace Ilwis {
 namespace Stream {
+
+class VersionedSerializer;
 
 typedef std::function<VersionedSerializer *(QDataStream&, const QString &)> CreateStreamIO;
 

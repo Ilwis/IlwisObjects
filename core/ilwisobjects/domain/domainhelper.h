@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DOMAINFACTORY_H
 #define DOMAINFACTORY_H
 
+#include <QString>
 #include "kernel_global.h"
+#include "juliantime.h"     // Duration("") (default argument)
+
+namespace Ilwis {
+template<class T> class IlwisData;
+class Domain;
+class Range;
+typedef IlwisData<Domain> IDomain;
+}
 
 namespace Ilwis {
     class KERNELSHARED_EXPORT DomainHelper{

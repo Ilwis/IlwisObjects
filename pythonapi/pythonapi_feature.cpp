@@ -1,35 +1,33 @@
-#include "../../core/kernel.h"
-#include "../../core/ilwisobjects/ilwisobject.h"
 
+#include <QString>
+#include <QVariant>
+#include <cstddef>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <vector>
+#include "errorobject.h"
 #include "geos/geom/Geometry.h"
-#include "geos/geom/Coordinate.h"
-#include "../../core/util/location.h"
-#include "../../core/util/ilwiscoordinate.h"
-#include "../../core/util/box.h"
-
 #include "../../core/ilwisobjects/ilwisdata.h"
-
 #include "../../core/ilwisobjects/domain/domain.h"
 #include "../../core/ilwisobjects/domain/datadefinition.h"
 #include "../../core/ilwisobjects/table/columndefinition.h"
 #include "../../core/ilwisobjects/table/table.h"
 #include "../../core/ilwisobjects/table/attributedefinition.h"
-
-#include "../../core/ilwisobjects/coverage/coverage.h"
 #include "../../core/ilwisobjects/geometry/coordinatesystem/coordinatesystem.h"
 #include "../../core/ilwisobjects/coverage/featurecoverage.h"
 #include "../../core/ilwisobjects/coverage/feature.h"
 #include "../../core/ilwisobjects/coverage/geometryhelper.h"
 #include "../../core/ilwisobjects/coverage/vertexiterator.h"
-
 #include "pythonapi_feature.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
 #include "pythonapi_featurecoverage.h"
 #include "pythonapi_columndefinition.h"
-
 #include "pythonapi_qvariant.h"
 #include "pythonapi_pyobject.h"
 #include "pythonapi_vertexiterator.h"
-#include <QVariant>
+#include "record.h"
 
 
 
@@ -75,16 +73,16 @@ Feature Feature::createSubFeature(PyObject* subFeatureIndex, const Geometry &geo
     if(PyFloatCheckExact(subFeatureIndex)){
             double val = PyFloatAsDouble(subFeatureIndex);
             std::string valStr = std::to_string(val);
-            ilwFeat = this->ptr()->createSubFeature(QString::fromStdString(valStr), geom.ptr().get()->clone());
+            ilwFeat = this->ptr()->createSubFeature(QString::fromStdString(valStr), geom.ptr()->clone().release());
     }else if(PyUnicodeCheckExact(subFeatureIndex)){
             std::string val = PyBytesAsString(subFeatureIndex);
-            ilwFeat = this->ptr()->createSubFeature(QString::fromStdString(val), geom.ptr().get()->clone());
+            ilwFeat = this->ptr()->createSubFeature(QString::fromStdString(val), geom.ptr()->clone().release());
     }else if(PyDateTimeCheckExact(subFeatureIndex) || PyDateCheckExact(subFeatureIndex) || PyTimeCheckExact(subFeatureIndex)){
             int year = PyDateTimeGET_YEAR(subFeatureIndex);
             int month = PyDateTimeGET_MONTH(subFeatureIndex);
             int day = PyDateTimeGET_DAY(subFeatureIndex);
             std::string dateStr = std::to_string(year) + std::to_string(month) + std::to_string(day);
-            ilwFeat = this->ptr()->createSubFeature(QString::fromStdString(dateStr), geom.ptr().get()->clone());
+            ilwFeat = this->ptr()->createSubFeature(QString::fromStdString(dateStr), geom.ptr()->clone().release());
     }
     return Feature(ilwFeat, _coverage);
 }
@@ -115,7 +113,7 @@ PyObject* Feature::attribute(std::string name,const QVariant& defaultValue){
         if (coldef.isValid()){
             IlwisTypes type = coldef.datadef().domain<>()->valueType();
             if( (type & itNUMBER) || (type & itDATETIME)){
-                if(var.canConvert(QVariant::Double)){
+                if(var.canConvert<double>()){
                     if(var.toDouble() == Ilwis::rUNDEF){
                         return QVariant2PyObject(defaultValue);
                     }else{
@@ -123,7 +121,7 @@ PyObject* Feature::attribute(std::string name,const QVariant& defaultValue){
                     }
                 }
             }else if((type & itSTRING) || (type & itDOMAINITEM)){
-                if(var.canConvert(QVariant::String)){
+                if(var.canConvert<QString>()){
                     if(var.toString().compare(sUNDEF) == 0){
                         return QVariant2PyObject(defaultValue);
                     }else{
@@ -195,7 +193,7 @@ Geometry* Feature::geometry(){
 }
 
 void Feature::geometry(const Geometry& geom){
-    this->ptr()->geometry(geom.ptr().get()->clone());
+    this->ptr()->geometry(geom.ptr()->clone().release());
 }
 
 IlwisTypes Feature::geometryType(){

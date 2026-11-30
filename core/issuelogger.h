@@ -17,13 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ERRORHANDLING_H
 #define ERRORHANDLING_H
 
-#include <QObject>
 #include <QDateTime>
+#include <QList>
 #include <QQueue>
+#include <QString>
+#include <QVariant>      // Q_DECLARE_METATYPE
 #include <fstream>
-#include <thread>
 #include <map>
 #include <mutex>
+#include <thread>
 #include "kernel_global.h"
 
 class QSqlError;
@@ -39,8 +41,8 @@ namespace Ilwis {
  The philosophy of the error system is that it stays out of the way unless the client wants is.
 
 */
-class KERNELSHARED_EXPORT IssueObject : public QObject {
-    Q_OBJECT
+class KERNELSHARED_EXPORT IssueObject  {
+
 public:
     enum LogMessageFormat{lmFULL, lmREGULAR, lmCODE};
     /*!
@@ -53,8 +55,8 @@ public:
     */
     enum IssueType{itNone=0, itCritical=1, itError=2, itWarning=4, itMessage=8, itDebug=16, itRESULT=32, itExpression=64, itAll=255};
 
-    IssueObject(QObject *parent = 0);
-    IssueObject(const QString& message, int it, quint64 id, QObject *parent=0);
+    IssueObject();
+    IssueObject(const QString& message, int it, quint64 id);
     IssueObject(const IssueObject &issueobj);
     IssueObject &operator =(const IssueObject &issueobj);
 
@@ -84,12 +86,10 @@ private:
     int _itype;
 };
 
-class KERNELSHARED_EXPORT IssueLogger : public QObject
-{
-    Q_OBJECT
+class KERNELSHARED_EXPORT IssueLogger {
 
 public:
-    explicit IssueLogger(QObject *parent=0);
+    explicit IssueLogger();
     ~IssueLogger();
 
     quint64 log(const QString& message, int it=IssueObject::itError);
@@ -109,9 +109,6 @@ public:
     void initLogger(const QString &location = "?");
     QString location() const;
     
-signals:
-    void updateIssues(const IssueObject& issue);
-
 private:
     QString _lastmessage;
     quint32 _repeatCount;

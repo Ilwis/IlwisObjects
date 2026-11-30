@@ -14,15 +14,18 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QStringList>
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "ilwisdata.h"
-#include "geometries.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "projection.h"
 #include "ellipsoid.h"
 #include "geodeticdatum.h"
 #include "coordinatesystem.h"
-#include "proj4parameters.h"
 #include "conventionalcoordinatesystem.h"
+#include "internaldatabaseconnection.h"
 #include "symboltable.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"

@@ -18,6 +18,30 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DRAINAGENETWORKORDERING_H
 #define DRAINAGENETWORKORDERING_H
 
+#include <QString>
+#include <map>
+#include <memory>
+#include <vector>
+#include "georeference.h"
+#include "ilwisdata.h"
+#include "ilwiscoordinate.h"
+#include "itemdomain.h"
+#include "location.h"
+#include "pixeliterator.h"
+#include "operation.h"
+
+namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class Table;
+typedef IlwisData<Table> ITable;
+class CoordinateSystem;
+typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+class NamedIdentifierRange;
+}
+
 namespace geos {
 	namespace geom {
 		class Geometery;
@@ -118,7 +142,7 @@ namespace Ilwis {
 			long FindDrainageIndex(long iDrainageID);
 			void EraseJunction(Pixel pxl);
 			void StoreJunction(Pixel pxl);
-			geos::geom::CoordinateSequence* toCoordinateSequence(std::vector<Coordinate> cv);
+			std::unique_ptr<geos::geom::CoordinateSequence> toCoordinateSequence(std::vector<Coordinate> cv);
 
 			void CleanSegment(IFeatureCoverage smpTo, IFeatureCoverage smpFrom);
 			void StoreSegment(IFeatureCoverage sm, long iSegID, bool fConvert);

@@ -1,36 +1,38 @@
-#include "../../core/kernel.h"
-#include "../../core/ilwiscontext.h"
-#include "../../core/catalog/catalog.h"
-#include "../../core/ilwisobjects/ilwisobject.h"
 
-#include "../../core/util/geometries.h"
+#include <QString>
+#include <memory>
+#include <string>
+#include <vector>
 #include "../../core/util/box.h"
-
 #include "../../core/ilwisobjects/ilwisdata.h"
-
 #include "../../core/ilwisobjects/domain/domain.h"
 #include "../../core/ilwisobjects/domain/datadefinition.h"
 #include "../../core/ilwisobjects/table/columndefinition.h"
 #include "../../core/ilwisobjects/table/table.h"
 #include "../../core/ilwisobjects/geometry/coordinatesystem/coordinatesystem.h"
 #include "../../core/ilwisobjects/table/attributedefinition.h"
-
+#include "errorobject.h"
 #include "geos/geom/Geometry.h"
-#include "geos/geom/CoordinateFilter.h"
-
 #include "../../core/ilwisobjects/coverage/coverage.h"
 #include "../../core/ilwisobjects/coverage/featurecoverage.h"
-#include "../../core/ilwisobjects/coverage/feature.h"
-
 #include "../../core/ilwisobjects/coverage/featureiterator.h"
+#include "../../core/ilwisobjects/coverage/feature.h"
 #include "../../core/ilwisobjects/geometry/coordinatesystem/csytransform.h"
 #include "../../core/ilwisobjects/coverage/geometryhelper.h"
-
 #include "pythonapi_featurecoverage.h"
+#include "pythonapi_coverage.h"
+#include "ilwistypes.h"
+#include "pythonapi_feature.h"
+#include "pythonapi_coordinatesystem.h"
+#include "pythonapi_geometry.h"
+#include "ilwisinterfaces.h"
+#include "pythonapi_object.h"
+#include "pythonapi_table.h"
 #include "pythonapi_domain.h"
 #include "pythonapi_error.h"
 #include "pythonapi_pyobject.h"
 #include "pythonapi_qvariant.h"
+#include "pythonapi_util.h"
 
 using namespace pythonapi;
 
@@ -85,7 +87,7 @@ Feature FeatureCoverage::newFeature(const std::string &wkt)
 }
 
 Feature FeatureCoverage::newFeature(const Geometry &geometry){
-    Ilwis::SPFeatureI ilwFeatureI =this->ptr()->as<Ilwis::FeatureCoverage>()->newFeature(geometry.ptr().get()->clone());
+    Ilwis::SPFeatureI ilwFeatureI =this->ptr()->as<Ilwis::FeatureCoverage>()->newFeature(geometry.ptr()->clone().release());
     return Feature(ilwFeatureI, this);
 }
 

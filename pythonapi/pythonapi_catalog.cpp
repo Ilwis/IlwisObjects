@@ -1,39 +1,37 @@
-#include "../../core/identity.h"
+#include <QString>
+#include <QUrl>
+#include <stdexcept>
+#include <string>
+#include <vector>
 #include "../../core/kernel.h"
 #include "../../core/ilwiscontext.h"
 #include "../../core/catalog/catalog.h"
 #include "../../core/ilwisobjects/ilwisdata.h"
 #include "../../core/catalog/resource.h"
 #include "../../core/catalog/mastercatalog.h"
-
 #include "pythonapi_catalog.h"
-
+#include "pythonapi_ilwisobject.h"
+#include "ilwistypes.h"
+#include "pythonapi_object.h"
+#include "pythonapi_coordinatesystem.h"
+#include "pythonapi_georeference.h"
+#include "georeference.h"
+#include "pythonapi_table.h"
 #include "pythonapi_pyobject.h"
 #include "pythonapi_error.h"
-
 #include "../../core/ilwisobjects/coverage/coverage.h"
-#include "../../core/ilwisobjects/domain/numericrange.h"
 #include "../../core/ilwisobjects/domain/numericdomain.h"
-#include "../../core/ilwisobjects/table/columndefinition.h"
 #include "../../core/ilwisobjects/table/table.h"
-#include "../../core/ilwisobjects/table/attributedefinition.h"
 #include "../../core/ilwisobjects/coverage/featurecoverage.h"
 #include "../../core/ilwisobjects/coverage/feature.h"
 #include "../../core/factory.h"
 #include "../../core/abstractfactory.h"
 #include "../../core/ilwisobjects/coverage/featurefactory.h"
-
 #include "pythonapi_featurecoverage.h"
-
-#include "../../core/ilwisobjects/coverage/raster.h"
 #include "../../core/ilwisobjects/coverage/rastercoverage.h"
 #include "pythonapi_rastercoverage.h"
-
 #include "pythonapi_domain.h"
-
-#include "../../core/ilwisobjects/geometry/coordinatesystem/projection.h"
-#include "../../core/ilwisobjects/geometry/coordinatesystem/ellipsoid.h"
-#include "../../core/ilwisobjects/operation/operationmetadata.h"
+#include "qnamespace.h"
 
 namespace pythonapi {
 

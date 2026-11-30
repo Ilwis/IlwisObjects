@@ -14,19 +14,18 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QFileInfo>
+#include <QPluginLoader>
+#include "ilwistypes.h"
+#include "issuelogger.h"
 #include "kernel.h"
-#include "version.h"
+#include "module.h"
 #include "connectorinterface.h"
 #include "abstractfactory.h"
 #include "ilwisobjectfactory.h"
 #include "connectorfactory.h"
-#include "catalogconnectorfactory.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "netcdfobjectfactory.h"
-#include "connectorinterface.h"
 #include "ilwiscontext.h"
 #include "netcdfmodule.h"
 #include "dataformat.h"
@@ -36,7 +35,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace NetCdf;
 
-NetCdfModule::NetCdfModule(QObject *parent) : Module(parent, "NetCdfModule", "iv40","1.0")
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::NetCdf::NetCdfModule, Ilwis::Module)
+
+NetCdfModule::NetCdfModule() : Module("NetCdfModule", "iv40","1.0")
 {
 
 }
@@ -78,7 +79,7 @@ void NetCdfModule::prepare()
     //outputconnectors
 
     QFileInfo ilw = context()->ilwisFolder();
-    QString path = ilw.canonicalFilePath() + "/extensions/netcdfconnector/resources";
+    QString path = ilw.absoluteFilePath() + "/extensions/netcdfconnector/resources";
     DataFormat::setFormatInfo(path + "/netcdfformats.config","netcdf");
 
     IlwisObject::addTypeFunction(NetCdfModule::ilwisType);

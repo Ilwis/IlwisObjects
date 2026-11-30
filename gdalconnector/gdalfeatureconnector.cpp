@@ -14,41 +14,52 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlQuery>
-#include <QSqlError>
-#include <fstream>
-#include <iterator>
-
-#include "coverage.h"
-#include "geos/geom/CoordinateArraySequence.h"
-#include "geos/geom/Point.h"
-#include "geos/geom/LineString.h"
-#include "geos/geom/LinearRing.h"
-#include "geos/geom/Polygon.h"
-#include "geos/geom/GeometryFactory.h"
-#include "geos/geom/Coordinate.h"
-#include "module.h"
-#include "ilwiscontext.h"
-#include "catalog.h"
-#include "numericdomain.h"
-#include "numericrange.h"
+#include <QFile>
+#include <QFileInfo>
+#include <QString>
+#include <QVariant>
+#include <cmath>
+#include <cstddef>
+#include <memory>
+#include <utility>
+#include <vector>
+#include "errmessages.h"
+#include "iooptions.h"
+#include "gdalconnector/coverageconnector.h"
+#include "connectorinterface.h"
+#include "ilwisobject.h"
+#include "gdal/ogr_api.h"
+#include "gdal/cpl_port.h"
+#include "box.h"
+#include "gdal/ogr_core.h"
+#include "gdalconnector/gdalconnector.h"
+#include "errorobject.h"
+#include "ilwisinterfaces.h"
+#include "geos/geom/Geometry.h"
+#include "kernelmessages.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "juliantime.h"
+#include "catalog/resource.h"
+#include "domain.h"
+#include "datadefinition.h"
+#include "columndefinition.h"
 #include "table.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "textdomain.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
 #include "featurecoverage.h"
 #include "feature.h"
 #include "featureiterator.h"
+#include "geos/geom/Coordinate.h"
+#include "geos/geom/CoordinateSequence.h"
+#include "geos/geom/GeometryFactory.h"
+#include "geos/geom/LineString.h"
+#include "geos/geom/LinearRing.h"
+#include "geos/geom/MultiLineString.h"
+#include "geos/geom/MultiPoint.h"
+#include "geos/geom/MultiPolygon.h"
+#include "geos/geom/GeometryCollection.h"
+#include "geos/geom/Point.h"
+#include "geos/geom/Polygon.h"
 #include "gdalproxy.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "dataformat.h"
-#include "gdalconnector.h"
-#include "coverageconnector.h"
-#include "juliantime.h"
 #include "gdaltableloader.h"
 #include "gdalfeatureconnector.h"
 
@@ -205,18 +216,31 @@ geos::geom::Geometry* GdalFeatureConnector::fillFeature(FeatureCoverage *fcovera
     }else
         return 0;
 }
+namespace {
+// The x and y of the points of an OGR geometry, as an XYZ sequence (z NaN), which is what
+// core keeps (GeometryHelper::toXYZ).
+std::unique_ptr<geos::geom::CoordinateSequence> readCoordinates(OGRGeometryH geometry, int count)
+{
+    auto coords = std::make_unique<geos::geom::CoordinateSequence>(count, true, false);
+    for(int i = 0; i < count; ++i){
+        double x,y,z;
+        gdal()->getPoint(geometry, i,&x,&y,&z);
+        coords->setAt(geos::geom::Coordinate(x,y), i);
+    }
+    return coords;
+}
+}
+
 geos::geom::Geometry* GdalFeatureConnector::fillPoint(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
     double x,y,z;
     gdal()->getPoint(geometry, 0,&x,&y,&z);
+    const UPGeomFactory& factory = fcoverage->geomfactory();
     if (gdal()->getCoordinateDimension(geometry) == 2){
-        Coordinate coord(x,y);
-        return fcoverage->geomfactory()->createPoint(coord);
+        return factory->createPoint(geos::geom::Coordinate(x,y)).release();
     }else if (gdal()->getCoordinateDimension(geometry) == 3){
-        Coordinate coord(x,y,z);
-        const UPGeomFactory& factory = fcoverage->geomfactory();
-        return factory->createPoint(coord);
+        return factory->createPoint(geos::geom::Coordinate(x,y,z)).release();
     }else{
-        return fcoverage->geomfactory()->createPoint();//POINT EMPTY
+        return factory->createPoint(true, false).release(); //POINT EMPTY
     }
 }
 geos::geom::Geometry* GdalFeatureConnector::fillLine(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
@@ -224,13 +248,7 @@ geos::geom::Geometry* GdalFeatureConnector::fillLine(FeatureCoverage *fcoverage,
     if ( count == 0)
         return 0;
 
-    geos::geom::CoordinateArraySequence *vertices = new geos::geom::CoordinateArraySequence(count);
-    for(int i = 0; i < count; ++i){
-        double x,y,z;
-        gdal()->getPoint(geometry, i,&x,&y,&z);
-        vertices->setAt(geos::geom::Coordinate(x,y), i);
-    }
-    return fcoverage->geomfactory()->createLineString(vertices);
+    return fcoverage->geomfactory()->createLineString(readCoordinates(geometry, count)).release();
 }
 
 geos::geom::Geometry* GdalFeatureConnector::fillPolygon(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
@@ -239,95 +257,71 @@ geos::geom::Geometry* GdalFeatureConnector::fillPolygon(FeatureCoverage *fcovera
         int count = gdal()->getPointCount(hSubGeometry);
         if ( count == 0)
             return 0;
+        const UPGeomFactory& factory = fcoverage->geomfactory();
         //OUTER POLYGON
-        geos::geom::CoordinateArraySequence *outer = new geos::geom::CoordinateArraySequence(count);
-        for(int i = 0; i < count; ++i) {
-            double x,y,z;
-            gdal()->getPoint(hSubGeometry, i,&x,&y,&z);
-            outer->setAt(geos::geom::Coordinate(x,y),i);
-        }
-        geos::geom::LinearRing *outerring = fcoverage->geomfactory()->createLinearRing(outer);
-        //INNER POLYGONS
+        std::unique_ptr<geos::geom::LinearRing> outerring = factory->createLinearRing(readCoordinates(hSubGeometry, count));
+        //INNER POLYGONS (an empty ring is left out)
         int subGeomCount = gdal()->getSubGeometryCount(geometry);
-        std::vector<geos::geom::Geometry*> *inners = new std::vector<geos::geom::Geometry*>(subGeomCount - 1);
+        std::vector<std::unique_ptr<geos::geom::LinearRing>> inners;
         for(int j = 1; j < subGeomCount; ++j) {
             hSubGeometry = gdal()->getSubGeometryRef(geometry, j);
             if(hSubGeometry){
                 count = gdal()->getPointCount(hSubGeometry);
                 if(count == 0)
                    continue;
-                geos::geom::CoordinateArraySequence* innerring = new geos::geom::CoordinateArraySequence(count);
-                for(int i = 0; i < count; ++i) {
-                    double x,y,z;
-                    gdal()->getPoint(hSubGeometry, i,&x,&y,&z);
-                    innerring->setAt(geos::geom::Coordinate(x,y), i);
-                }
-                (*inners)[j-1] = fcoverage->geomfactory()->createLinearRing(innerring);
+                inners.push_back(factory->createLinearRing(readCoordinates(hSubGeometry, count)));
             }
         }
-        return fcoverage->geomfactory()->createPolygon(outerring, inners);
+        return factory->createPolygon(std::move(outerring), std::move(inners)).release();
     }else{
         ERROR1("GDAL couldn't find outer ring of a polygon for a record in %1",_fileUrl.toString());
         return 0;
     }
 }
 
-geos::geom::Geometry* GdalFeatureConnector::fillMultiPoint(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
+// The parts of a multi geometry, each made by fill; parts that cannot be made are left out.
+template<typename Fill> static std::vector<std::unique_ptr<geos::geom::Geometry>> fillParts(OGRGeometryH geometry, Fill fill)
+{
+    std::vector<std::unique_ptr<geos::geom::Geometry>> parts;
     int subGeomCount = gdal()->getSubGeometryCount(geometry);
-    if(subGeomCount > 0){
-        std::vector<geos::geom::Geometry *>* multi = new std::vector<geos::geom::Geometry *>();
-        for(int i = 0; i < subGeomCount; ++i) {
-            OGRGeometryH hSubGeometry = gdal()->getSubGeometryRef(geometry, i);
-            if(hSubGeometry){
-                multi->push_back(fillPoint(fcoverage, hSubGeometry));
-            }
+    for(int i = 0; i < subGeomCount; ++i) {
+        OGRGeometryH hSubGeometry = gdal()->getSubGeometryRef(geometry, i);
+        if(hSubGeometry){
+            if (geos::geom::Geometry *part = fill(hSubGeometry))
+                parts.emplace_back(part);
         }
-        return fcoverage->geomfactory()->createMultiPoint(multi);
+    }
+    return parts;
+}
+
+geos::geom::Geometry* GdalFeatureConnector::fillMultiPoint(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
+    if(gdal()->getSubGeometryCount(geometry) > 0){
+        auto parts = fillParts(geometry, [&](OGRGeometryH sub) { return fillPoint(fcoverage, sub); });
+        return fcoverage->geomfactory()->createMultiPoint(std::move(parts)).release();
     }else
         return 0;
 }
 
 geos::geom::Geometry* GdalFeatureConnector::fillMultiLine(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
-    int subGeomCount = gdal()->getSubGeometryCount(geometry);
-    if(subGeomCount > 0){
-        std::vector<geos::geom::Geometry *>* multi = new std::vector<geos::geom::Geometry *>();
-        for(int i = 0; i < subGeomCount; ++i) {
-            OGRGeometryH hSubGeometry = gdal()->getSubGeometryRef(geometry, i);
-            if(hSubGeometry){
-                multi->push_back(fillLine(fcoverage, hSubGeometry));
-            }
-        }
-        return fcoverage->geomfactory()->createMultiLineString(multi);
+    if(gdal()->getSubGeometryCount(geometry) > 0){
+        auto parts = fillParts(geometry, [&](OGRGeometryH sub) { return fillLine(fcoverage, sub); });
+        return fcoverage->geomfactory()->createMultiLineString(std::move(parts)).release();
     }else
         return 0;
 }
 
 geos::geom::Geometry* GdalFeatureConnector::fillMultiPolygon(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
-    int subGeomCount = gdal()->getSubGeometryCount(geometry);
-    if(subGeomCount > 0){
-       std::vector<geos::geom::Geometry *>* multi = new std::vector<geos::geom::Geometry *>();
-        for(int i = 0; i < subGeomCount; ++i) {
-            OGRGeometryH hSubGeometry = gdal()->getSubGeometryRef(geometry, i);
-            if(hSubGeometry){
-                multi->push_back(fillPolygon(fcoverage, hSubGeometry));
-            }
-        }
-        return fcoverage->geomfactory()->createMultiPolygon(multi);
+    if(gdal()->getSubGeometryCount(geometry) > 0){
+        auto parts = fillParts(geometry, [&](OGRGeometryH sub) { return fillPolygon(fcoverage, sub); });
+        return fcoverage->geomfactory()->createMultiPolygon(std::move(parts)).release();
     }else
         return 0;
 }
 
 geos::geom::Geometry* GdalFeatureConnector::fillGeometryCollection(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
-    int subGeomCount = gdal()->getSubGeometryCount(geometry);
-    if(subGeomCount){
-        std::vector<geos::geom::Geometry *>* multi = new std::vector<geos::geom::Geometry *>();
-        for(int i = 0; i < subGeomCount; ++i) {
-            OGRGeometryH hSubGeometry = gdal()->getSubGeometryRef(geometry, i);
-            if(hSubGeometry){
-                multi->push_back(fillFeature(fcoverage, hSubGeometry));
-            }
-        }
-        return fcoverage->geomfactory()->createGeometryCollection(multi);
+    if(gdal()->getSubGeometryCount(geometry)){
+        auto parts = fillParts(geometry, [&](OGRGeometryH sub) { return fillFeature(fcoverage, sub); });
+        return fcoverage->geomfactory()->createGeometryCollection(std::move(parts)).release();
     }else
         return 0;
 }
@@ -336,13 +330,13 @@ geos::geom::Geometry* GdalFeatureConnector::fillGeometryCollection(FeatureCovera
 OGRDataSourceH GdalFeatureConnector::createFileBasedDataSource(const QString& postfix, const QFileInfo& fileinfo) const {
     QString outputname = fileinfo.absolutePath() + "/" + fileinfo.baseName() + postfix + "." + fileinfo.suffix();
     if ( QFileInfo(outputname).exists()){
-        if ( remove(outputname.toLocal8Bit())!= 0){
+        if ( !QFile::remove(outputname)){
             //if(!QFile::remove(outputname)) {
                 ERROR1(ERR_COULDNT_CREATE_OBJECT_FOR_1,outputname);
                 //return 0;
             }
     }
-    OGRDataSourceH datasource = gdal()->createDatasource(_driver, outputname.toLocal8Bit(),0);
+    OGRDataSourceH datasource = gdal()->createDatasource(_driver, outputname.toStdString().c_str(),0);
     if ( datasource == 0) {
         ERROR2(ERR_COULDNT_CREATE_OBJECT_FOR_2, "data source",fileinfo.fileName());
         return 0;
@@ -354,7 +348,7 @@ OGRDataSourceH GdalFeatureConnector::createFileBasedDataSource(const QString& po
 OGRLayerH GdalFeatureConnector::createLayer(const QString& name,OGRwkbGeometryType type,OGRSpatialReferenceH srs, OGRDataSourceH  source ) {
     if ( source == 0)
         return 0;
-    OGRLayerH layer = gdal()->createOgrLayer(source, name.toLocal8Bit(),srs,type, 0);
+    OGRLayerH layer = gdal()->createOgrLayer(source, name.toStdString().c_str(),srs,type, 0);
     if ( layer == 0){
         ERROR2(ERR_COULDNT_CREATE_OBJECT_FOR_2, "layer",name);
         return 0;
@@ -402,7 +396,7 @@ void GdalFeatureConnector::setAttributes(OGRFeatureH hfeature, SPFeatureI& featu
         } else if (hasType(dom->valueType(),itDOUBLE | itFLOAT)) {
             gdal()->setDoubleAttribute(hfeature,index,feature->cell(i).toDouble());
         } else if (hasType(dom->valueType(),itTHEMATICITEM | itNAMEDITEM | itINDEXEDITEM | itNUMERICITEM | itTIMEITEM)) {
-            gdal()->setStringAttribute(hfeature,index,dom->impliedValue(feature->cell(i)).toString().toLocal8Bit());
+            gdal()->setStringAttribute(hfeature,index,dom->impliedValue(feature->cell(i)).toString().toStdString().c_str());
         } else if (hasType(dom->valueType(), itDATETIME)) {
             QVariant v = feature->cell(i);
             if ( QString(v.typeName()).compare("Ilwis::Time") != 0){
@@ -420,7 +414,7 @@ void GdalFeatureConnector::setAttributes(OGRFeatureH hfeature, SPFeatureI& featu
                                              0);//TODO TimeZone??
             }
         } else if (hasType(dom->valueType(),itSTRING)){
-            gdal()->setStringAttribute(hfeature,index,feature->cell(i).toString().toLocal8Bit());
+            gdal()->setStringAttribute(hfeature,index,feature->cell(i).toString().toStdString().c_str());
         }
         ++index;
     }
@@ -458,7 +452,7 @@ bool GdalFeatureConnector::setDataSourceAndLayers(const IFeatureCoverage& featur
     int index = 0;
     for(int i=0; i < tbl->columnCount(); ++i){
         OGRFieldType ogrtype = ilwisType2GdalFieldType(tbl->columndefinition(i).datadef().domain<>()->valueType());
-        OGRFieldDefnH fieldef = gdal()->createAttributeDefintion(tbl->columndefinition(i).name().toLocal8Bit(),ogrtype);
+        OGRFieldDefnH fieldef = gdal()->createAttributeDefintion(tbl->columndefinition(i).name().toStdString().c_str(),ogrtype);
         if ( fieldef == 0){
             WARN2(ERR_INVALID_INIT_FOR_2, TR("data-type"), tbl->columndefinition(i).name());
         }else
@@ -518,85 +512,70 @@ OGRGeometryH GdalFeatureConnector::createFeature(const geos::geom::Geometry* geo
     return hgeom;
 }
 
-OGRGeometryH GdalFeatureConnector::createPoint(const geos::geom::Geometry* geom){
-    OGRGeometryH hpoint = 0;
-    if (geom->getCoordinateDimension() == 2)
-        hpoint = gdal()->createGeometry(wkbPoint);
-    else
-        hpoint = gdal()->createGeometry(wkbPoint25D);
+namespace {
+// A z that was set: features keep XYZ coordinates (GeometryHelper::toXYZ) with z NaN when there is none.
+bool hasRealZ(const geos::geom::Coordinate& crd)
+{
+    return !std::isnan(crd.z) && crd.z != rUNDEF;
+}
 
-    const geos::geom::Coordinate* crd = geom->getCoordinate();
-    if (crd != NULL){
-        Coordinate coord(*crd);
-        if (coord.is3D())
-            gdal()->addPoint(hpoint, coord.x, coord.y, coord.z);
-        else
-            gdal()->addPoint2D(hpoint, coord.x, coord.y);
+// Whether any point of geom has a z, which makes it a 2.5D OGR geometry. GEOS 3.4's
+// getCoordinateDimension() gave this; since 3.12 it is the storage dimension (3 for every feature).
+bool hasRealZ(const geos::geom::Geometry* geom)
+{
+    std::unique_ptr<geos::geom::CoordinateSequence> coords = geom->getCoordinates();
+    geos::geom::Coordinate crd;
+    for (std::size_t i = 0; i < coords->size(); ++i) {
+        coords->getAt(i, crd);
+        if (hasRealZ(crd))
+            return true;
     }
+    return false;
+}
+
+void addPoints(OGRGeometryH hgeom, const geos::geom::CoordinateSequence* coords)
+{
+    if (coords == nullptr)
+        return;
+    geos::geom::Coordinate crd;
+    for (std::size_t i = 0; i < coords->size(); ++i) {
+        coords->getAt(i, crd);
+        if (hasRealZ(crd))
+            gdal()->addPoint(hgeom, crd.x, crd.y, crd.z);
+        else
+            gdal()->addPoint2D(hgeom, crd.x, crd.y);
+    }
+}
+}
+
+OGRGeometryH GdalFeatureConnector::createPoint(const geos::geom::Geometry* geom){
+    OGRGeometryH hpoint = gdal()->createGeometry(hasRealZ(geom) ? wkbPoint25D : wkbPoint);
+    const geos::geom::Point* point = dynamic_cast<const geos::geom::Point *>(geom);
+    if (point && !point->isEmpty())
+        addPoints(hpoint, point->getCoordinatesRO());
     return hpoint;
 }
 
 OGRGeometryH GdalFeatureConnector::createLine(const geos::geom::Geometry* geom){
-    OGRGeometryH hline = 0;
-    if (geom->getCoordinateDimension() == 2){
-        hline = gdal()->createGeometry(wkbLineString);
-    }else{
-        hline = gdal()->createGeometry(wkbLineString25D);
-    }
+    OGRGeometryH hline = gdal()->createGeometry(hasRealZ(geom) ? wkbLineString25D : wkbLineString);
     const geos::geom::LineString* line = dynamic_cast<const geos::geom::LineString*>(geom);
-    if(line){
-        const geos::geom::CoordinateSequence* coords = line->getCoordinatesRO();
-        if (coords != NULL){
-            const std::vector<geos::geom::Coordinate>* vec = coords->toVector();
-            for(auto it = vec->begin(); it != vec->end(); it++) {
-                Coordinate coord = (*it);
-                if (coord.is3D())
-                    gdal()->addPoint(hline, coord.x, coord.y, coord.z);
-                else
-                    gdal()->addPoint2D(hline, coord.x, coord.y);
-            }
-        }
-    }
+    if(line)
+        addPoints(hline, line->getCoordinatesRO());
     return hline;
 }
 
 OGRGeometryH GdalFeatureConnector::createPolygon(const geos::geom::Geometry* geom){
-    OGRGeometryH hpolygon = 0;
-    if (geom->getCoordinateDimension() == 2){
-        hpolygon = gdal()->createGeometry(wkbPolygon);
-    }else{
-        hpolygon = gdal()->createGeometry(wkbPolygon25D);
-    }
+    OGRGeometryH hpolygon = gdal()->createGeometry(hasRealZ(geom) ? wkbPolygon25D : wkbPolygon);
     const geos::geom::Polygon* polygon = dynamic_cast<const geos::geom::Polygon *>(geom);
     if(polygon){
-        OGRGeometryH hring = gdal()->createGeometry(wkbLinearRing);
         //ExteriorRing
-        const geos::geom::CoordinateSequence* coords = polygon->getExteriorRing()->getCoordinatesRO();
-        if (coords != NULL){
-            const std::vector<geos::geom::Coordinate>* vec = coords->toVector();
-            for(auto it = vec->begin(); it != vec->end(); it++) {
-                Coordinate coord = (*it);
-                if (coord.is3D())
-                    gdal()->addPoint(hring, coord.x, coord.y, coord.z);
-                else
-                    gdal()->addPoint2D(hring, coord.x, coord.y);
-            }
-        }
+        OGRGeometryH hring = gdal()->createGeometry(wkbLinearRing);
+        addPoints(hring, polygon->getExteriorRing()->getCoordinatesRO());
         gdal()->addGeometryDirectly(hpolygon, hring);
         //InteriorRings
-        for(int hole=0; hole < polygon->getNumInteriorRing(); ++hole){
+        for(std::size_t hole=0; hole < polygon->getNumInteriorRing(); ++hole){
             hring = gdal()->createGeometry(wkbLinearRing);
-            const geos::geom::CoordinateSequence* coords = polygon->getInteriorRingN(hole)->getCoordinatesRO();
-            if (coords != NULL){
-                const std::vector<geos::geom::Coordinate>* vec = coords->toVector();
-                for(auto it = vec->begin(); it != vec->end(); it++) {
-                    Coordinate coord = (*it);
-                    if (coord.is3D())
-                        gdal()->addPoint(hring, coord.x, coord.y, coord.z);
-                    else
-                        gdal()->addPoint2D(hring, coord.x, coord.y);
-                }
-            }
+            addPoints(hring, polygon->getInteriorRingN(hole)->getCoordinatesRO());
             gdal()->addGeometryDirectly(hpolygon, hring);
         }
     }
@@ -651,7 +630,7 @@ OGRGeometryH GdalFeatureConnector::createGeometryCollection(const geos::geom::Ge
 bool GdalFeatureConnector::loadDriver()
 {
 
-    _driver = gdal()->getDriverByName(_gdalShortName.toLocal8Bit());
+    _driver = gdal()->getDriverByName(_gdalShortName.toStdString().c_str());
     if ( !_driver ) {
         return ERROR2(ERR_COULD_NOT_LOAD_2, "data-source", _fileUrl.toString());
     }
@@ -685,7 +664,14 @@ bool GdalFeatureConnector::store(IlwisObject *obj, const IOOptions&   )
         SPFeatureI feature = *fiter;
         IlwisTypes geomType = feature->geometryType();
         if ( geomType != 0){
-            OGRLayerH lyr = datasources[ilwisType2Index(geomType)]._layers[0];
+            // only layers for the coverage's featureTypes() were made; a feature of another type must
+            // not index an empty _layers
+            std::vector<OGRLayerH>& layers = datasources[ilwisType2Index(geomType)]._layers;
+            if ( layers.empty()){
+                ERROR2(ERR_COULD_NOT_ALLOCATE_2, TR("layer for ") + IlwisObject::type2Name(geomType), _fileUrl.toString());
+                continue;
+            }
+            OGRLayerH lyr = layers[0];
             OGRFeatureH hfeature = gdal()->createFeature(gdal()->getLayerDef(lyr));
             if (hfeature) {
                 setAttributes(hfeature, feature, validAttributes, defs);

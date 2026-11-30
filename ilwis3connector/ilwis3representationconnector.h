@@ -17,7 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWIS3REPRESENTATIONCONNECTOR_H
 #define ILWIS3REPRESENTATIONCONNECTOR_H
 
+#include <QString>
+#include "connectorinterface.h"
+#include "ilwis3connector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+
 namespace Ilwis {
+class Representation;
 namespace Ilwis3 {
 class Ilwis3RepresentationConnector : public Ilwis3Connector
 {

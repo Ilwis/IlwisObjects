@@ -17,6 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef VERTEXITERATOR_H
 #define VERTEXITERATOR_H
 
+#include <QString>
+#include <cstddef>
+#include <iterator>
+#include <memory>
+#include <vector>
+#include "kernel_global.h"
+
 namespace geos{
 namespace geom {
 class LineString;
@@ -37,9 +44,15 @@ struct VertexCoords{
     const geos::geom::CoordinateSequence * _crds;
     bool _isInterior = false;
 };
-class KERNELSHARED_EXPORT VertexIterator : public std::iterator<std::random_access_iterator_tag, geos::geom::Coordinate>
+class KERNELSHARED_EXPORT VertexIterator
 {
 public:
+    using iterator_category = std::random_access_iterator_tag;
+    using value_type        = geos::geom::Coordinate;
+    using difference_type   = std::ptrdiff_t;
+    using pointer           = geos::geom::Coordinate*;
+    using reference         = geos::geom::Coordinate&;
+
     VertexIterator();
     VertexIterator(geos::geom::Geometry *geom);
     VertexIterator(const UPGeometry &geom);
@@ -106,15 +119,9 @@ inline Ilwis::VertexIterator end(const std::unique_ptr<geos::geom::Geometry> &ge
     return iter;
 }
 
-inline Ilwis::VertexIterator begin(const Ilwis::SPFeatureI &feature) {
-    return Ilwis::VertexIterator(feature->geometry());
-}
-
-inline Ilwis::VertexIterator end(const Ilwis::SPFeatureI &feature) {
-    Ilwis::VertexIterator iter(feature->geometry());
-    iter += Ilwis::ENDVERTEX; //  at the end;
-    return iter;
-}
+// defined in vertexiterator.cpp, so this header doesn't need SPFeatureI (feature.h) to be complete
+KERNELSHARED_EXPORT Ilwis::VertexIterator begin(const Ilwis::SPFeatureI &feature);
+KERNELSHARED_EXPORT Ilwis::VertexIterator end(const Ilwis::SPFeatureI &feature);
 inline Ilwis::VertexIterator begin(const Ilwis::VertexIterator &iter) {
     Ilwis::VertexIterator iterNew(iter);
     return iterNew - Ilwis::ENDVERTEX;

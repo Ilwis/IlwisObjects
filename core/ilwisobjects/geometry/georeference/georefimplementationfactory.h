@@ -17,6 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GEOREFIMPLEMENTATIONFACTORY_H
 #define GEOREFIMPLEMENTATIONFACTORY_H
 
+#include <QString>
+#include <functional>
+#include <map>
+#include "kernel_global.h"
+#include "abstractfactory.h"
+
 namespace Ilwis {
 
 class GeoRefImplementation;

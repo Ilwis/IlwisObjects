@@ -14,13 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "raster.h"
+#include <algorithm>
+#include <functional>
+#include "errmessages.h"
+#include "ilwis.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "identity.h"
+#include "operationhelpergrid.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "operationmetadata.h"
+#include "rastercoverage.h"
 #include "table.h"
 #include "featurecoverage.h"
 #include "feature.h"
 #include "featureiterator.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "pixeliterator.h"
 #include "mastercatalog.h"
 #include "assignment.h"
@@ -46,7 +56,7 @@ bool Assignment::assignFeatureCoverage(ExecutionContext *ctx) {
     IFeatureCoverage outputFC = _outputObj.as<FeatureCoverage>();
     IFeatureCoverage inputFC = _inputObj.as<FeatureCoverage>();
     FeatureIterator iterIn(inputFC);
-    for_each(iterIn, iterIn.end(), [&](SPFeatureI feature){
+    std::for_each(iterIn, iterIn.end(), [&](SPFeatureI feature){
         outputFC->newFeatureFrom(feature);
     });
 

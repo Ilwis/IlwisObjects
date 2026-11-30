@@ -14,22 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <algorithm>
+#include <map>
+#include <utility>
+#include <vector>
 #include "kernel.h"
+#include "ilwis.h"
+#include "resource.h"
 #include "ilwisdata.h"
 #include "domain.h"
 #include "range.h"
+#include "numericrange.h"
+#include "itemrange.h"
+#include "identifierrange.h"
 #include "datadefinition.h"
 #include "columndefinition.h"
-#include "connectorinterface.h"
 #include "table.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "itemrange.h"
-#include "identifieritem.h"
-#include "itemdomain.h"
-#include "thematicitem.h"
-#include "identifierrange.h"
-#include "basetable.h"
 #include "flattable.h"
 #include "tablemerger.h"
 
@@ -244,17 +245,29 @@ bool TableMerger::mergeTableData(const ITable &sourceTable1, ITable &targetTable
 	return true;
 }
 
+// the ranges of type T of both columns; def1's range stands in when def2 has none of that type
+template<typename T> static std::pair<QSharedPointer<T>, QSharedPointer<T>> bothRanges(const ColumnDefinition &def1, const ColumnDefinition &def2) {
+    QSharedPointer<T> r1 = def1.datadef().range<T>();
+    QSharedPointer<T> r2 = def2.datadef().range<T>();
+    return std::make_pair(r1, r2 ? r2 : r1);
+}
+
 ColumnDefinition TableMerger::mergeColumnDefinitions(const ColumnDefinition &def1, const ColumnDefinition &def2, RenumberMap *renumberer) {
     Range *rng = 0;
 
+    // the ranges of both columns (def1's twice before, so def2's values were left out)
     if ( hasType(def1.datadef().domain<>()->valueType(),itNUMBER)){
-        rng = NumericRange::merge(def1.datadef().range<NumericRange>(), def1.datadef().range<NumericRange>());
+        auto r = bothRanges<NumericRange>(def1, def2);
+        if (r.first) rng = NumericRange::merge(r.first, r.second);
     } else if (def1.datadef().domain<>()->valueType() == itINDEXEDITEM ) {
-        rng = IndexedIdentifierRange::merge(def1.datadef().range<IndexedIdentifierRange>(), def1.datadef().range<IndexedIdentifierRange>());
+        auto r = bothRanges<IndexedIdentifierRange>(def1, def2);
+        if (r.first) rng = IndexedIdentifierRange::merge(r.first, r.second);
     } else if (def1.datadef().domain<>()->valueType() == itNAMEDITEM ) {
-        rng = NamedIdentifierRange::merge(def1.datadef().range<NamedIdentifierRange>(), def1.datadef().range<NamedIdentifierRange>(), renumberer);
+        auto r = bothRanges<NamedIdentifierRange>(def1, def2);
+        if (r.first) rng = NamedIdentifierRange::merge(r.first, r.second, renumberer);
     } else if (def1.datadef().domain<>()->valueType() == itTHEMATICITEM ) {
-        rng = ThematicRange::merge(def1.datadef().range<ThematicRange>(), def1.datadef().range<ThematicRange>(), renumberer);
+        auto r = bothRanges<ThematicRange>(def1, def2);
+        if (r.first) rng = ThematicRange::merge(r.first, r.second, renumberer);
     }
 
     QString colname = def1.name() + "_" + def2.name();

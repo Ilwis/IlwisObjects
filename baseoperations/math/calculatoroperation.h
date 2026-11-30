@@ -17,7 +17,23 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CALCULATOROPERATION_H
 #define CALCULATOROPERATION_H
 
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <map>
+#include <set>
+#include <unordered_map>
+#include <vector>
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "numericoperation.h"
+
 namespace Ilwis {
+class DataDefinition;
+class PixelIterator;
+class Domain;
+typedef IlwisData<Domain> IDomain;
+
 namespace BaseOperations{
 
 

@@ -14,14 +14,22 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <memory>
+#include <utility>
+#include <vector>
+#include "box.h"
 #include "coverage.h"
-#include "numericrange.h"
-#include "numericdomain.h"
+#include "errmessages.h"
+#include "ilwiscoordinate.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
+#include "catalog/resource.h"
 #include "table.h"
-#include "geos/geom/CoordinateArraySequence.h"
-#include "geos/geom/LinearRing.h"
+#include "geos/geom/CoordinateSequence.h"
 #include "geos/geom/Polygon.h"
 #include "geos/geom/GeometryFactory.h"
 #include "factory.h"
@@ -29,10 +37,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "featurefactory.h"
 #include "featurecoverage.h"
 #include "feature.h"
-#include "featureiterator.h"
 #include "symboltable.h"
 #include "operationExpression.h"
-#include "operationmetadata.h"
 #include "operation.h"
 #include "gridding.h"
 
@@ -60,15 +66,15 @@ bool Gridding::execute(ExecutionContext *ctx, SymbolTable &symTable)
             Coordinate c2(_top +std::vector<double>{_cellXSize * (fx+1), _cellYSize * fy });
             Coordinate c3(_top + std::vector<double>{_cellXSize * (fx+1), _cellYSize * (fy+1) });
             Coordinate c4(_top + std::vector<double>{_cellXSize * fx, _cellYSize * (fy+1) });
-            geos::geom::CoordinateSequence *coords = new geos::geom::CoordinateArraySequence();
+            auto coords = std::make_unique<geos::geom::CoordinateSequence>();
             coords->add(c1);
             coords->add(c2);
             coords->add(c3);
             coords->add(c4);
             coords->add(c1);
-            geos::geom::LinearRing *outer = _outfeatures->geomfactory()->createLinearRing(coords);
-            geos::geom::Geometry *pol = _outfeatures->geomfactory()->createPolygon(outer, 0);
-            _outfeatures->newFeature(pol);
+            std::unique_ptr<geos::geom::Polygon> pol = _outfeatures->geomfactory()->createPolygon(
+                _outfeatures->geomfactory()->createLinearRing(std::move(coords)));
+            _outfeatures->newFeature(pol.release()); // the feature takes ownership
         }
     }
     _outfeatures->setAttributes(_attTable);

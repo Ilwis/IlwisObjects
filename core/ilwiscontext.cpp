@@ -14,23 +14,22 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QCoreApplication>
 #include <QDir>
-#include <QDesktopServices>
-#include <QJsonDocument>
-#include <QLibrary>
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "errorobject.h"
-#include "abstractfactory.h"
-#include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "catalog.h"
+#include <QFileInfo>
+#include <QStandardPaths>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <QVariant>
+#include <qtwrapperapplication.h>
+#include <algorithm>
+#include <cstdio>
 #include "ilwiscontext.h"
+#include "catalog.h"
 #include "mastercatalog.h"
-#include "mastercatalogcache.h"
+#include "catalog/resource.h"
+#include "locker.h"
+#include "oshelper.h"
 
 Ilwis::IlwisContext *Ilwis::IlwisContext::_context = 0;
 
@@ -97,7 +96,7 @@ QString IlwisContext::setCacheLocation(const QString loc){
         cacheDir.mkpath(locat);
     }
     QStringList files = cacheDir.entryList(QStringList() << "gridblock*.*" << "osm*.png", QDir::Files);
-    for(QString file : files)
+    for(QString& file : files)
         cacheDir.remove(file);
 
     return locat;
@@ -122,7 +121,7 @@ QString Ilwis::IlwisContext::setInternalCatalog(const QString& loc)
     }
     _persistentInternalCatalog = QUrl::fromLocalFile(datalocation);
     auto files = localDir.entryList(QStringList() << "*", QDir::Files);
-    for(QString file : files)
+    for(QString& file : files)
         localDir.remove(file);
     return datalocation;
 }
@@ -133,12 +132,12 @@ void IlwisContext::init(const QString &ilwisDir)
         this->_ilwisDir = QFileInfo(ilwisDir);
         if (!this->_ilwisDir.isDir()) {
             printf("User-supplied Ilwis directory '%s' not found\n",this->_ilwisDir.filePath().toStdString().c_str());
-            this->_ilwisDir = QFileInfo(qApp->applicationDirPath());
-        } else
-            qApp->addLibraryPath(this->_ilwisDir.absolutePath() + "/plugins"); // also inform Qt where its "plugins" folder is installed, so that it doesn't use the hardcoded qt_plugpath inside Qt5Core.dll
+            this->_ilwisDir = QFileInfo(qtwrapper::applicationDirPath());
+        }
     } else
-        this->_ilwisDir = QFileInfo(qApp->applicationDirPath());
+        this->_ilwisDir = QFileInfo(qtwrapper::applicationDirPath());
 
+    auto s = _ilwisDir.absoluteFilePath().toStdString();
     QString loc = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation);
 
     QString configfile = loc + "/" + "ilwis.config";
@@ -281,6 +280,11 @@ int IlwisContext::runMode() const
 void IlwisContext::runMode(int mode)
 {
     _runMode = mode;
+}
+
+bool IlwisContext::isMainThread() const
+{
+    return std::this_thread::get_id() == _mainThreadId;
 }
 
 bool IlwisContext::initializationFinished() const

@@ -14,28 +14,15 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
-#include <QSqlQuery>
-#include <QSqlRecord>
 #include <QSqlField>
-#include <QSqlError>
-#include <QStringList>
-
-#include "kernel.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "factory.h"
-#include "abstractfactory.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
-#include "projection.h"
-#include "ilwisobjectfactory.h"
-#include "projectionimplementation.h"
-#include "projectionfactory.h"
-#include "prjmplfactoryproj4.h"
-#include "proj_api.h"
+#include <QSqlRecord>
+#include <QString>
+#include <QVariant>
+#include "ilwis.h"
+#include "resource.h"
+#include "internaldatabaseconnection.h"
 #include "prjimplproj4.h"
-#include "proj4parameters.h"
+#include "prjmplfactoryproj4.h"
 
 using namespace Ilwis;
 

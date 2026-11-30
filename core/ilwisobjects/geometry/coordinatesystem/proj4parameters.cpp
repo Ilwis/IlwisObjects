@@ -1,9 +1,9 @@
-#include <QHash>
+#include <QRegExp>
 #include <QString>
 #include <QStringList>
-#include <QDebug>
-#include "ilwis.h"
-#include "kernel_global.h"
+#include <map>
+#include <utility>              // std::pair
+#include "ilwis.h"              // sUNDEF
 #include "proj4parameters.h"
 
 std::multimap<quint32, Proj4Def> Proj4Parameters::_lookup;

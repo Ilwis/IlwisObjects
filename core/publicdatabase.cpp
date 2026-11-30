@@ -14,22 +14,27 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlDatabase>
-#include <QSqlQuery>
-#include <QSqlError>
-#include <QSqlRecord>
+#include <QDataStream>
 #include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
-#include <functional>
+#include <QJsonValue>
+#include <QString>
+#include <QStringList>
+#include <QTextStream>
+#include <QUrl>
+#include <map>
+#include "publicdatabase.h"
 #include "kernel.h"
 #include "ilwiscontext.h"
 #include "errorobject.h"
-#include "publicdatabase.h"
+#include "internaldatabaseconnection.h"
 #include "proj4parameters.h"
-#include "version.h"
-#include "geometries.h"
+#include "ilwiscoordinate.h"
+#include "box.h"
 
 using namespace Ilwis;
 
@@ -306,12 +311,12 @@ void PublicDatabase::insertItemDomains(QSqlQuery& itemdomaintable) {
     exts << "*.json" << "*.JSON";
     QDir classificationdir(path);
     QFileInfoList files = classificationdir.entryInfoList(exts, QDir::Files);
-    bool ok = itemdomaintable.prepare("INSERT INTO itemdomain VALUES(\
+    itemdomaintable.prepare("INSERT INTO itemdomain VALUES(\
                                       :code,:name,:theme,:domaintype,:description )" );
     QSqlQuery domainitemstable(*this);
     QSqlQuery codetable(*this);
-    ok = domainitemstable.prepare("INSERT INTO domainitems VALUES(:code,:itemcode,:itemname,:itemdescription)");
-    for( auto file : files){
+    domainitemstable.prepare("INSERT INTO domainitems VALUES(:code,:itemcode,:itemname,:itemdescription)");
+    for( const auto& file : files){
         QFile jsonfile;
         jsonfile.setFileName(file.absoluteFilePath());
         if (jsonfile.open(QIODevice::ReadOnly)) {
@@ -329,7 +334,7 @@ void PublicDatabase::insertItemDomains(QSqlQuery& itemdomaintable) {
                 itemdomaintable.bindValue(":code", code);
                 itemdomaintable.bindValue(":domaintype", dtype);
                 itemdomaintable.bindValue(":description", descr);
-                ok = itemdomaintable.exec();
+                bool ok = itemdomaintable.exec();
                 if (!ok) {
                     kernel()->issues()->logSql(itemdomaintable.lastError());
                     return;
@@ -339,7 +344,7 @@ void PublicDatabase::insertItemDomains(QSqlQuery& itemdomaintable) {
                 QJsonValue items = obj.value("items");
                 if ( items.isArray()){
                     QJsonArray itemarray = items.toArray();
-                    for(auto jvalue : itemarray) {
+                    for(const auto& jvalue : itemarray) {
                         QJsonObject item = jvalue.toObject();
                         QString itemcode = item["code"].toString();
                         QString itemname = item["name"].toString();
@@ -368,7 +373,7 @@ void PublicDatabase::insertProj4Epsg(QSqlQuery& sqlPublic) {
     if ( !info.exists())
         return;
 
-    QFile inifile(info.canonicalFilePath());
+    QFile inifile(info.absoluteFilePath());
     if (!inifile.open(QIODevice::ReadOnly | QIODevice::Text))
         return;
     QTextStream textfile(&inifile);
@@ -376,32 +381,34 @@ void PublicDatabase::insertProj4Epsg(QSqlQuery& sqlPublic) {
     QString text = textfile.readAll();
 
     QStringList lines = text.split("\n");
-    bool ok = sqlPublic.prepare("INSERT INTO projectedcsy VALUES(\
+    sqlPublic.prepare("INSERT INTO projectedcsy VALUES(\
                                 :code,:name,:proj_params )" );
             QString line, name;
     int i = 0;
     while( i < lines.size()) {
         line = lines[i];
-        if ( line[0] == '#' && name == "")
-            name = line.right(line.size() - 2);
-        else if ( line[0] == '<') {
-            int index = line.indexOf('>');
-            QString epgsTxt = "epsg:" + line.mid(1,index - 1);
-            QString projTxt = line.mid(index + 2, line.size() - 4 - index);
-            projTxt = projTxt.trimmed();
-            sqlPublic.bindValue(":code", epgsTxt);
-            sqlPublic.bindValue(":name", name);
-            sqlPublic.bindValue(":proj_params", projTxt);
-            ok = sqlPublic.exec();
-            if (!ok) {
-                kernel()->issues()->logSql(sqlPublic.lastError());
-                return;
+        if ( line != "") {
+            if ( line[0] == '#' && name == "")
+                name = line.right(line.size() - 2);
+            else if ( line[0] == '<') {
+                int index = line.indexOf('>');
+                QString epgsTxt = "epsg:" + line.mid(1,index - 1);
+                QString projTxt = line.mid(index + 2, line.size() - 4 - index);
+                projTxt = projTxt.trimmed();
+                sqlPublic.bindValue(":code", epgsTxt);
+                sqlPublic.bindValue(":name", name);
+                sqlPublic.bindValue(":proj_params", projTxt);
+                bool ok = sqlPublic.exec();
+                if (!ok) {
+                    kernel()->issues()->logSql(sqlPublic.lastError());
+                    return;
+                }
+                Proj4Parameters::add2lookup(name,projTxt,epgsTxt);
+                name = "";
+            } else if ( line[0] == '#') { // comment line, skip it, next line will be empty
+                ++i;
+                name = "";
             }
-            Proj4Parameters::add2lookup(name,projTxt,epgsTxt);
-            name = "";
-        } else if ( line[0] == '#') { // comment line, skip it, next line will be empty
-            ++i;
-            name = "";
         }
         ++i;
 

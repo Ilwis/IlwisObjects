@@ -17,8 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MAPCALC_H
 #define MAPCALC_H
 
+#include <QString>
+#include <map>
+#include <vector>
+#include "calculatoroperation.h"
+#include "ilwisdata.h"
+#include "pixeliterator.h"
+
 
 namespace Ilwis {
+class DataDefinition;
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class Domain;
+typedef IlwisData<Domain> IDomain;
+
 class ProcessingBoundingBoxes;
 namespace BaseOperations{
 class MapCalc : public CalculatorOperation

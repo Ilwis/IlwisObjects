@@ -17,10 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef OPERATIONHELPERRASTER_H
 #define OPERATIONHELPERRASTER_H
 
+#include <QThread>                // QThread::idealThreadCount() (in execute())
+#include <functional>
+#include <future>
+#include <map>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwistypes.h"       // IlwisTypes
+#include "box.h"              // BoundingBox
+#include "ilwisdata.h"        // IIlwisObject
+#include "rastercoverage.h"   // IRasterCoverage
+#include "pixeliterator.h"    // PixelIterator (in execute())
+#include "commandhandler.h"   // ExecutionContext (ctx->_threaded in execute())
+
 namespace Ilwis {
 
-
-class Parameter;
 
 class KERNELSHARED_EXPORT ProcessingBoundingBoxes{
 public:

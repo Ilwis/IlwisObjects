@@ -17,6 +17,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GDALFEATURETABLECONNECTOR_H
 #define GDALFEATURETABLECONNECTOR_H
 
+
+#include "gdalconnector.h"  // GdalConnector (base class)
 namespace Ilwis{
     namespace Gdal {
 

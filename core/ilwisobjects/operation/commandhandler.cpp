@@ -14,24 +14,27 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QObject>
-#include <QVector>
-#include <QString>
-#include <QSqlQuery>
+#include <QScopedPointer>
 #include <QSqlRecord>
-#include <QSqlField>
-#include <QSqlError>
-#include <QUrlQuery>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <algorithm>
 #include <iostream>
+#include <map>
 #include "kernel.h"
-#include "ilwisdata.h"
+#include "issuelogger.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "identity.h"
+#include "resource.h"
 #include "symboltable.h"
 #include "operationExpression.h"
-#include "operationmetadata.h"
-#include "commandhandler.h"
 #include "operation.h"
 #include "operationhelper.h"
 #include "mastercatalog.h"
+#include "internaldatabaseconnection.h"
+#include "commandhandler.h"
 
 
 //----------------------------------
@@ -88,7 +91,7 @@ void ExecutionContext::addOutput(SymbolTable &tbl, const QVariant &var, const QS
 
 Ilwis::CommandHandler* Ilwis::commandhandler() {
     if (Ilwis::CommandHandler::_commandHandler == 0) {
-        Ilwis::CommandHandler::_commandHandler = new Ilwis::CommandHandler(kernel()->parent());
+        Ilwis::CommandHandler::_commandHandler = new Ilwis::CommandHandler();
         //Ilwis::CommandHandler::_context->init();
 
     }
@@ -97,8 +100,7 @@ Ilwis::CommandHandler* Ilwis::commandhandler() {
 
 
 //-------------------------------------------------------
-CommandHandler::CommandHandler(QObject *parent) :
-    QObject(parent)
+CommandHandler::CommandHandler()
 {
 }
 

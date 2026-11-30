@@ -14,19 +14,21 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QtPlugin>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include <QSqlError>
+#include <QPluginLoader>
+#include <QString>
 #include "kernel.h"
+#include "issuelogger.h"
+#include "module.h"
 #include "hydroflow_module.h"
 
 
 using namespace Ilwis;
 using namespace Hydroflow;
 
-Hydroflow_module::Hydroflow_module(QObject *parent) :
-    Module(parent, "Hydroflow", "iv40","1.0")
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::Hydroflow::Hydroflow_module, Ilwis::Module)
+
+Hydroflow_module::Hydroflow_module() :
+    Module("Hydroflow", "iv40","1.0")
 {
 }
 

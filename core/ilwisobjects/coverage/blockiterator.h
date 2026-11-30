@@ -17,16 +17,32 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef BLOCKITERATOR_H
 #define BLOCKITERATOR_H
 
+#include <QString>
+#include <cstddef>
+#include <iterator>
+#include <vector>
+#include "kernel_global.h"
 #include "ilwis.h"
-#include "boost/geometry.hpp"
+#include "size.h"
+#include "location.h"
+#include "box.h"
+#include "rastercoverage.h"
+#include "pixeliterator.h"
+//#include "boost/geometry.hpp"
 
 namespace Ilwis {
 
 class BlockIterator;
 class GridBlock;
 
-class KERNELSHARED_EXPORT CellIterator : public std::iterator<std::random_access_iterator_tag, double> {
+class KERNELSHARED_EXPORT CellIterator {
 public:
+    using iterator_category = std::random_access_iterator_tag;
+    using value_type        = double;
+    using difference_type   = std::ptrdiff_t;
+    using pointer           = double*;
+    using reference         = double&;
+
     friend bool KERNELSHARED_EXPORT operator==(const CellIterator& iter1, const CellIterator& iter2);
 
     CellIterator(GridBlock *bl, bool end);

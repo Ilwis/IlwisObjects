@@ -14,29 +14,33 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QFile>
+#include <QFileInfo>
+#include <QIODevice>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
-#include "version.h"
+#include <vector>
+#include "columndefinition.h"
+#include "georeference.h"
+#include "rastercoverage.h"
+#include "ilwistypes.h"
+#include "containerstatistics.h"
+#include "ilwis.h"
+#include "kernel.h"
 #include "ilwisdata.h"
 #include "connectorinterface.h"
 #include "domain.h"
 #include "datadefinition.h"
-#include "columndefinition.h"
 #include "factory.h"
 #include "abstractfactory.h"
 #include "ilwisobjectfactory.h"
 #include "connectorfactory.h"
 #include "table.h"
-#include "raster.h"
-#include "ilwisobjectconnector.h"
 #include "ilwis4connector.h"
 #include "ilwis4rasterconnector.h"
-#include "ilwis4coordinatesystemconnector.h"
 #include "ilwis4georefconnector.h"
 #include "ilwis4domainconnector.h"
-#include "ilwis4tableconnector.h"
 
 
 

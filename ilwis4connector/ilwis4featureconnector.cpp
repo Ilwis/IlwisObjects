@@ -14,13 +14,19 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QDataStream>
+#include <QFile>
+#include <QFileInfo>
+#include <QIODevice>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
-#include <QDataStream>
-#include "version.h"
-#include "ilwisdata.h"
+#include <QTextStream>
+#include <cstddef>
+#include <vector>
+#include "ilwistypes.h"
+#include "kernel.h"
+#include "kernelmessages.h"
 #include "coverage.h"
 #include "connectorinterface.h"
 #include "domain.h"
@@ -28,14 +34,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "columndefinition.h"
 #include "table.h"
 #include "coordinatesystem.h"
-
 #include "featurecoverage.h"
 #include "feature.h"
-#include "featureiterator.h"
-#include "ilwisobjectconnector.h"
 #include "ilwis4connector.h"
 #include "ilwis4featureconnector.h"
-#include "ilwisobjectconnector.h"
 #include "ilwis4tableconnector.h"
 #include "ilwis4domainconnector.h"
 #include "ilwis4coordinatesystemconnector.h"
@@ -43,9 +45,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "abstractfactory.h"
 #include "ilwisobjectfactory.h"
 #include "connectorfactory.h"
-#include "quazip/quazip.h"
-#include "quazip/quazipfile.h"
-#include "quazip//quazipdir.h"
+#include "ziparchive.h"
 
 
 using namespace Ilwis;
@@ -155,16 +155,14 @@ bool Ilwis4FeatureConnector::storeData(IlwisObject *obj, const IOOptions &option
 	if (file.open(QIODevice::ReadOnly)) {
 		QString zipPath = localPath;
 		zipPath.replace(".geojson", ".zip");
-		QuaZip zipfile(zipPath);
-		zipfile.open(QuaZip::mdCreate);
-		QuaZipFile filez(&zipfile);
-		filez.open(QIODevice::WriteOnly, QuaZipNewInfo(res.name()));
-
-		QTextStream ts(&file);
-		filez.write(ts.readAll().toUtf8());
-
-		filez.close();
-		zipfile.close();
+		// The GeoJSON as GDAL wrote it (UTF-8); it used to go through a QTextStream with the
+		// locale's codec and back to UTF-8, which garbled non-ASCII text.
+		const std::vector<std::byte> geojson = file.readAll();
+		file.close();
+		if (!ZipArchive::writeSingleEntry(zipPath, res.name(), geojson)) {
+			kernel()->issues()->log(TR("Couldn't write file:" + zipPath));
+			return false;
+		}
 		file.remove();
 
 	}

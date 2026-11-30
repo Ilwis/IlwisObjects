@@ -14,10 +14,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QVariant>
+#include "ilwis.h"
+#include "errmessages.h"
+#include "rastercoverage.h"
+#include "ilwistypes.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "rasvalue.h"
 
 using namespace Ilwis;
@@ -81,7 +88,7 @@ quint64 RasValue::createMetadata()
     OperationResource operation({"ilwis://operations/rastervalue"});
     operation.setSyntax("rasvalue(inputgridcoverage,x,y,[,z])");
     operation.setDescription(TR("returns the value at pixel location x,y (optional z)"));
-    operation.setInParameterCount({3|4});
+    operation.setInParameterCount({3,4});
     operation.addInParameter(0,itRASTER , TR("input rastercoverage"),TR("input rastercoverage with any domain"));
     operation.addInParameter(1,itINTEGER, TR("column"), TR("column number in the grid"));
     operation.addInParameter(2,itINTEGER, TR("row"), TR("row number in the grid"));

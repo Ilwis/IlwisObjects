@@ -17,7 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TIME_H
 #define TIME_H
 
+#include <QString>
+#include <QVariant>         // QVariant (return values), Q_DECLARE_METATYPE
+#include <ctime>            // time_t
 #include "kernel_global.h"
+#include "ilwis.h"          // iUNDEF
+#include "ilwistypes.h"     // IlwisTypes, itDATETIME, itTIME, itUNKNOWN
+#include "numericrange.h"   // NumericRange (base of TimeInterval), Range
+
+class QDataStream;
+class QDate;
+class QDateTime;
+class QTime;
 
 namespace Ilwis {
 

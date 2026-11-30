@@ -17,11 +17,36 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SELECTIONBASE_H
 #define SELECTIONBASE_H
 
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <memory>
+#include <vector>
+#include "ilwis.h"            // LogicalOperator
+#include "ilwistypes.h"       // IlwisTypes
+#include "ilwisdata.h"        // IlwisData, IIlwisObject
+#include "ilwisinterfaces.h"  // UPGeomFactory
+#include "box.h"              // Envelope, BoundingBox, Pixel
+#include "location.h"
+#include "operation.h"        // OperationImplementation
+
+namespace geos {
+namespace geom {
+class Geometry;
+class Point;
+}
+}
+
 namespace Ilwis {
 
 class SPFeatureI;
 class RasterCoverage;
 typedef IlwisData<RasterCoverage> IRasterCoverage;
+class Coverage;
+typedef IlwisData<Coverage> ICoverage;
+class Table;
+typedef IlwisData<Table> ITable;
+class OperationExpression;
 
 namespace BaseOperations {
 
@@ -32,7 +57,9 @@ class SelectionBase : public OperationImplementation
 public:
     SelectionBase();
 
-    geos::geom::Point *pixel2point(const Pixel &pix);
+    // Pixel pix as a point in the input raster's coordinates (georeference()->pixel2Coord); empty
+    // if the input is not a raster.
+    std::unique_ptr<geos::geom::Point> pixel2point(const Pixel &pix);
 protected:
     struct ExpressionPart{
 
@@ -64,7 +91,7 @@ protected:
     IIlwisObject _outputObj;
     ITable _attTable;
     ITable _inputAttributeTable;
-    static std::unique_ptr<geos::geom::GeometryFactory> _geomfactory;
+    static UPGeomFactory _geomfactory;
 
     SelectionBase(quint64 metaid, const Ilwis::OperationExpression &expr);
     bool parseSelector(QString select, const Ilwis::ICoverage &coverage);

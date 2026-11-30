@@ -14,30 +14,27 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlQuery>
-#include <QSqlError>
-#include <QString>
-#include <QUrl>
 #include <QFileInfo>
-#include <QDir>
-#include <QVector>
-#include "identity.h"
-#include "kernel.h"
-#include "catalog/resource.h"
-#include "mastercatalog.h"
-#include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
-#include "catalogconnector.h"
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <map>
+#include <vector>
+#include "errmessages.h"
+#include "iooptions.h"
+#include "ilwistypes.h"
 #include "catalogexplorer.h"
-#include "connectorinterface.h"
-#include "abstractfactory.h"
-#include "connectorfactory.h"
-#include "catalog.h"
+#include "kernel.h"
+#include "issuelogger.h"
+#include "kernelmessages.h"
+#include "catalog/resource.h"
+#include "juliantime.h"
+#include "mastercatalog.h"
 #include "dataformat.h"
-#include "gdalmodule.h"
+#include "internaldatabaseconnection.h"
+#include "connectorfactory.h"
 #include "gdalproxy.h"
 #include "gdalitem.h"
-#include "mastercatalog.h"
 #include "gdalcatalogfileexplorer.h"
 
 using namespace Ilwis;

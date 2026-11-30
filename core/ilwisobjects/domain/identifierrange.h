@@ -17,10 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef IDENTIFIERRANGE_H
 #define IDENTIFIERRANGE_H
 
+#include <QSharedPointer>
+#include <QString>
+#include <QVariant>
+#include <algorithm>          // std::max (addItems())
+#include <map>
+#include <vector>
 #include "kernel_global.h"
-#include <QVector>
-#include <unordered_map>
-#include "itemrange.h"
+#include "ilwistypes.h"       // IlwisTypes
+#include "itemrange.h"        // ItemRange (base class), SPDomainItem, IDomain
+#include "identifieritem.h"   // SPNamedIdentifier, SPIndexedIdentifier
 
 namespace Ilwis {
 
@@ -364,7 +370,7 @@ protected:
             items->add(nr1->itemByOrder(i)->clone());
         }
         for(int i=0; i < nr2->count(); ++i)    {
-            SPDomainItem item = nr2->item(i);
+            SPDomainItem item = nr2->itemByOrder(i);   // by position, as for nr1 (item() takes a raw)
             if (!items->contains(item->name())) {
                 QSharedPointer<T> newid((T*)item->clone());
                 if ( rnm)

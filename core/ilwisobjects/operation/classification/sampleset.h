@@ -17,6 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SAMPLESET_H
 #define SAMPLESET_H
 
+#include <QString>
+#include <map>
+#include <memory>
+#include "kernel_global.h"
+#include "ilwis.h"            // Raw
+#include "identity.h"         // Identity (base class)
+#include "location.h"         // Pixel
+#include "samplestatistics.h" // IRasterCoverage, IThematicDomain
+
 namespace Ilwis {
 
 class SampleStatistics;

@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef POLYGONTORASTER_H
 #define POLYGONTORASTER_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class GeoReference;
+typedef IlwisData<GeoReference> IGeoReference;
 namespace RasterOperations {
 
 class PolygonToRaster : public OperationImplementation

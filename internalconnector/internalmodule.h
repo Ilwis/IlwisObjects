@@ -17,24 +17,20 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWIS3MODULE_H
 #define ILWIS3MODULE_H
 
-#include <QObject>
+#include <QString>
+#include "ilwistypes.h"
 #include "module.h"
-#include "kernel.h"
-#include "factory.h"
-#include "abstractfactory.h"
 
 namespace Ilwis {
-class InternalDatabaseConnectionQSqlQuery;
+class InternalDatabaseConnection;
 
 namespace Internal {
 
+// Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in internalmodule.cpp.
 class InternalModule : public Module
 {
-    Q_OBJECT
-    Q_INTERFACES(Ilwis::Module)
-
 public:
-    explicit InternalModule(QObject *parent = 0);
+    InternalModule();
 
     QString getInterfaceVersion() const;
     QString name() const;
@@ -46,8 +42,6 @@ private:
     bool createPcs(InternalDatabaseConnection &db);
     bool createItems(InternalDatabaseConnection &db, const QString &sqltable, const QString &folder, IlwisTypes type, const QString internalname="");
 	bool loadSpectralLibrary();
-
-    Q_PLUGIN_METADATA(IID "n52.ilwis.internalconnector" FILE  "internalconnector.json")
 
     static IlwisTypes ilwisType(const QString &name);
 };

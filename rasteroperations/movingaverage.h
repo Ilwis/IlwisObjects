@@ -17,11 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MOVINGAVERAGE_H
 #define MOVINGAVERAGE_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "operation.h"
+
 
 #define EPS10 1.0e-10
 #define EPS20 1.0e-20
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class GeoReference;
+typedef IlwisData<GeoReference> IGeoReference;
 namespace RasterOperations {
 class MovingAverage : public OperationImplementation
 {

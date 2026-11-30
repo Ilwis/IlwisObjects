@@ -1,8 +1,8 @@
 #ifndef PYTHONAPI_QVARIANT_H
 #define PYTHONAPI_QVARIANT_H
 
-#include "pythonapi_object.h"
-#include <memory>
+#include <QtGlobal>
+#include <vector>
 
 //Qt typedefs
 typedef unsigned int uint;

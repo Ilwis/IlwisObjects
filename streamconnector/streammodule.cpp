@@ -14,7 +14,12 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QFileInfo>
+#include <QPluginLoader>
+#include "ilwistypes.h"
+#include "issuelogger.h"
 #include "kernel.h"
+#include "module.h"
 #include "version.h"
 #include "connectorinterface.h"
 #include "abstractfactory.h"
@@ -23,18 +28,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "catalogconnectorfactory.h"
 #include "mastercatalog.h"
 #include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
 #include "catalogconnector.h"
 #include "streamobjectfactory.h"
 #include "streamconnector.h"
-#include "connectorinterface.h"
 #include "ilwiscontext.h"
 #include "streammodule.h"
 #include "versioneddatastreamfactory.h"
 #include "versionedserializer.h"
 #include "coordinatesystemserializerv1.h"
 #include "domainserializerv1.h"
-#include "coverageserializerv1.h"
 #include "featureserializerv1.h"
 #include "tableserializerv1.h"
 #include "projectionserializerv1.h"
@@ -53,7 +55,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace Stream;
 
-StreamModule::StreamModule(QObject *parent) : Module(parent, "StreamModule", "iv40","1.0")
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::Stream::StreamModule, Ilwis::Module)
+
+StreamModule::StreamModule() : Module("StreamModule", "iv40","1.0")
 {
 
 }
@@ -137,7 +141,7 @@ void StreamModule::prepare()
 	cfactory->addCreator("representation", "stream", StreamConnector::create);
 
     QFileInfo ilw = context()->ilwisFolder();
-    QString path = ilw.canonicalFilePath() + "/extensions/streamconnector/resources";
+    QString path = ilw.absoluteFilePath() + "/extensions/streamconnector/resources";
     DataFormat::setFormatInfo(path + "/streamformats.config","stream");
 
     IlwisObject::addTypeFunction(StreamModule::ilwisType);

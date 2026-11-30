@@ -14,26 +14,31 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QFileInfo>
 #include <QString>
-#include <QHash>
-#include <QUrl>
-#include <QLibrary>
 #include <QStringList>
+#include <QUrl>
+#include <cstddef>
+#include <map>
+#include "gdal/gdal.h"
+#include "gdal/ogr_api.h"
+#include "gdal/cpl_port.h"
+#include "gdal/ogr_core.h"
+#include "box.h"
 #include "kernel.h"
-#include "ilwisdata.h"
-#include "domain.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "qnamespace.h"
 #include "catalog/resource.h"
+#include "oshelper.h"
+#include "size.h"
+#include "mastercatalog.h"
+#include "domain.h"
+#include "georeference.h"
+#include "proj4parameters.h"
 #include "gdalproxy.h"
 #include "gdalitem.h"
-#include "proj4parameters.h"
-#include "mastercatalog.h"
-#include "size.h"
-#include "raster.h"
 
 
 using namespace Ilwis;
@@ -310,7 +315,7 @@ int GDALItems::handleComplexDataSet(void *handle){
         gdalitem.code(info._internalName);
         gdalitem.name(info._shortName, false);
         gdalitem.dimensions(info._dimensions.toString());
-        GDALDatasetH handle = gdal()->open(gdalitem.code().toLocal8Bit(), GA_ReadOnly);
+        GDALDatasetH handle = gdal()->open(gdalitem.code().toStdString().c_str(), GA_ReadOnly);
         GdalHandle ihandle(handle,GdalHandle::etGDALDatasetH);
 		QString code;
         addCsy(&ihandle,gdalitem.code(),normalizedUrl,code, false);

@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TEXT2OUTPUT_H
 #define TEXT2OUTPUT_H
 
+#include <QString>
+#include "operation.h"
+
 namespace Ilwis {
 namespace BaseOperations {
 class Text2Output : public OperationImplementation

@@ -14,13 +14,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <cmath>
+#include <cstdlib>
+#include "ilwis.h"
+#include "datadefinition.h"
 #include "kernel.h"
-#include "raster.h"
-#include "symboltable.h"
-#include "ilwisoperation.h"
-#include "pixeliterator.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "mastercatalog.h"
 #include "unarymath.h"
 #include "unarymathrasterandnumber.h"
 #include "unarymathtable.h"
@@ -117,7 +118,7 @@ quint64 ArcsineCoverage::createMetadata() {
 double arccosine(double v){
     if ( v < -1 || v > 1 || v == rUNDEF)
         return rUNDEF;
-    return asin(v);
+    return acos(v);
 }
 
 REGISTER_OPERATION(ArccosineCoverage)
@@ -138,7 +139,7 @@ quint64 ArccosineCoverage::createMetadata() {
 double arctan(double v){
     if ( v == rUNDEF)
         return rUNDEF;
-    return arctan(v);
+    return atan(v);
 }
 REGISTER_OPERATION(ArcTangentCoverage)
 ArcTangentCoverage::ArcTangentCoverage(quint64 metaid,const Ilwis::OperationExpression& expr) : UnaryMathRasterAndNumber(metaid, expr, "value", arctan)

@@ -17,7 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CREATENUMERICDOMAIN_H
 #define CREATENUMERICDOMAIN_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class Domain;
+typedef IlwisData<Domain> IDomain;
+
 namespace BaseOperations {
 
 class CreateNumericDomain :  public OperationImplementation

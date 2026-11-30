@@ -3,11 +3,11 @@
  * GEOS - Geometry Engine Open Source
  * http://geos.osgeo.org
  *
- * Copyright (C) 2012  Sandro Santilli <strk@keybit.net>
+ * Copyright (C) 2012  Sandro Santilli <strk@kbt.io>
  *
  * This is free software; you can redistribute and/or modify it under
  * the terms of the GNU Lesser General Public Licence as published
- * by the Free Software Foundation. 
+ * by the Free Software Foundation.
  * See the COPYING file for more information.
  *
  **********************************************************************
@@ -16,57 +16,75 @@
  *
  **********************************************************************/
 
-#ifndef GEOS_NODING_GEOMETRYNODER_H
-#define GEOS_NODING_GEOMETRYNODER_H
+#pragma once
 
 #include <geos/export.h>
 #include <geos/noding/SegmentString.h> // for NonConstVect
 
-#include <memory> // for auto_ptr
+#include <memory> // for unique_ptr
 
 // Forward declarations
 namespace geos {
-	namespace geom {
-    class Geometry;
-  }
-	namespace noding {
-		class Noder;
-	}
+namespace algorithm {
+class CircularArcIntersector;
+}
+namespace geom {
+class Geometry;
+}
+namespace noding {
+class ArcIntersectionAdder;
+class Noder;
+}
 }
 
 namespace geos {
 namespace noding { // geos.noding
 
-class GEOS_DLL GeometryNoder
-{
+class GEOS_DLL GeometryNoder {
 public:
 
-  static std::auto_ptr<geom::Geometry> node(const geom::Geometry& geom);
+    static std::unique_ptr<geom::Geometry> node(const geom::Geometry& geom);
 
-  GeometryNoder(const geom::Geometry& g);
+    static std::unique_ptr<geom::Geometry> node(const geom::Geometry& geom1, const geom::Geometry& geom2);
 
-  std::auto_ptr<geom::Geometry> getNoded();
+    GeometryNoder(const geom::Geometry& g);
+
+    GeometryNoder(const geom::Geometry& g1, const geom::Geometry& g2);
+
+    ~GeometryNoder();
+
+    std::unique_ptr<geom::Geometry> getNoded();
+
+    void setOnlyFirstGeomEdges(bool onlyFirstGeomEdges);
+
+    void setPreserveCompoundCurves(bool preserve);
+
+    // Declare type as noncopyable
+    GeometryNoder(GeometryNoder const&) = delete;
+    GeometryNoder& operator=(GeometryNoder const&) = delete;
 
 private:
 
-  const geom::Geometry& argGeom;
+    bool isInResult(const PathString& ps) const;
 
-  SegmentString::NonConstVect lineList;
+    const geom::Geometry* argGeom1;
+    const geom::Geometry* argGeom2;
+    const bool argGeomHasCurves;
+    bool argGeomHasCompoundCurves;
+    bool onlyFirstGeomEdges;
+    bool preserveCompoundCurves;
 
-  static void extractSegmentStrings(const geom::Geometry& g,
-                                    SegmentString::NonConstVect& to);
+    std::unique_ptr<Noder> noder;
+    std::unique_ptr<algorithm::CircularArcIntersector> m_cai;
+    std::unique_ptr<ArcIntersectionAdder> m_aia;
 
-  Noder& getNoder();
+    void extractPathStrings(const geom::Geometry& g, std::vector<std::unique_ptr<PathString>>& to);
 
-  std::auto_ptr<Noder> noder;
+    Noder& getNoder();
 
-  std::auto_ptr<geom::Geometry> toGeometry(SegmentString::NonConstVect& noded);
+    std::unique_ptr<geom::Geometry> toGeometry(std::vector<std::unique_ptr<PathString>>& noded) const;
 
-  GeometryNoder(GeometryNoder const&); /*= delete*/
-  GeometryNoder& operator=(GeometryNoder const&); /*= delete*/
 };
 
 } // namespace geos.noding
 } // namespace geos
-
-#endif // GEOS_NODING_NODER_H

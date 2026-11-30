@@ -1,6 +1,8 @@
 #ifndef PYTHONAPI_FEATUREITERATOR_H
 #define PYTHONAPI_FEATUREITERATOR_H
 
+#include <memory>
+#include <string>
 #include "pythonapi_feature.h"
 
 namespace Ilwis {

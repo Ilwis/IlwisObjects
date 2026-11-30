@@ -14,30 +14,19 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QtPlugin>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include <QSqlError>
-#include "coverage.h"
-#include "symboltable.h"
-#include "operationExpression.h"
+#include <QFileInfo>
+#include <QPluginLoader>
+#include "module.h"
+#include "kernel.h"
+#include "ilwistypes.h"
+#include "issuelogger.h"
+#include "mastercatalog.h"
 #include "connectorinterface.h"
 #include "abstractfactory.h"
 #include "ilwisobjectfactory.h"
 #include "ilwis4objectfactory.h"
 #include "connectorfactory.h"
 #include "iwis4connectormodule.h"
-#include "table.h"
-#include "feature.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
-#include "operationExpression.h"
-#include "operationmetadata.h"
-#include "operation.h"
-#include "ilwisobjectconnector.h"
-#include "ilwis4connector.h"
 #include "ilwis4tableconnector.h"
 #include "ilwis4domainconnector.h"
 #include "ilwis4rasterconnector.h"
@@ -54,8 +43,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace Ilwis4C;
 
-Ilwis4ConnectorModule::Ilwis4ConnectorModule(QObject *parent) : 
-    Module(parent, "Ilwis4ConnectorModule", "iv40","1.0")
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::Ilwis4C::Ilwis4ConnectorModule, Ilwis::Module)
+
+Ilwis4ConnectorModule::Ilwis4ConnectorModule() :
+    Module("Ilwis4ConnectorModule", "iv40","1.0")
 {
 }
 
@@ -99,7 +90,7 @@ void Ilwis4ConnectorModule::prepare()
 
 
 	QFileInfo ilw = context()->ilwisFolder();
-	QString path = ilw.canonicalFilePath() + "/extensions/ilwis4connector/resources";
+	QString path = ilw.absoluteFilePath() + "/extensions/ilwis4connector/resources";
 	DataFormat::setFormatInfo(path + "/ilwis4formats.config", "ilwis4");
 
 	kernel()->issues()->log("Loaded Ilwis4 connector module", IssueObject::itMessage);

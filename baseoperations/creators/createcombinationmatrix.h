@@ -17,8 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CREATECOMBINATIONMATRIX_H
 #define CREATECOMBINATIONMATRIX_H
 
+#include <QStringList>
+#include <vector>
+#include "ilwisdata.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class Domain;
+typedef IlwisData<Domain> IDomain;
+
 namespace BaseOperations {
 
 class CreateCombinationMatrix :  public OperationImplementation

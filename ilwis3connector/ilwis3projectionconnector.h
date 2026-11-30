@@ -17,6 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef PROJECTIONCONNECTOR_H
 #define PROJECTIONCONNECTOR_H
 
+#include <QString>
+#include "iooptions.h"
+#include "ilwisobject.h"
+#include "connectorinterface.h"
+#include "projection.h"
+#include "ilwis3connector.h"
+#include "catalog/resource.h"
+
 namespace Ilwis {
 namespace Ilwis3 {
 class ProjectionConnector : public Ilwis3Connector

@@ -17,7 +17,26 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TABLECONNECTOR_H
 #define TABLECONNECTOR_H
 
+#include <QHash>
+#include <QString>
+#include <vector>
+#include "ilwisdata.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+#include "connectorinterface.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "rawconverter.h"
+#include "ilwis3connector.h"
+#include "catalog/resource.h"
+
 namespace Ilwis {
+class Table;
+class Table;
+typedef IlwisData<Table> ITable;
+class Domain;
+typedef IlwisData<Domain> IDomain;
+class ColumnDefinition;
 namespace Ilwis3{
 
 class RawConverter;

@@ -17,6 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RASTERFILTER_H
 #define RASTERFILTER_H
 
+#include <QSize>
+#include <QString>
+#include <QStringList>
+#include <vector>
+#include "kernel_global.h"
+
 namespace Ilwis {
 
 class GridBlock;

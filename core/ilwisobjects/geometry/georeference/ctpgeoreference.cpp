@@ -15,16 +15,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-
-#include "kernel.h"
-#include "ilwis.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "coordinatesystem.h"
-#include "controlpoint.h"
-#include "georeference.h"
-#include "georefimplementation.h"
-#include "ctpgeoreference.h"
+#include "ilwis.h"              // iUNDEF
+#include "ctpgeoreference.h"    // also controlpoint.h, georefimplementation.h
 
 using namespace Ilwis;
 

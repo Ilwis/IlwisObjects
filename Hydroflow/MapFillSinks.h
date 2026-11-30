@@ -18,7 +18,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MAPFILLSINKS_H
 #define MAPFILLSINKS_H
 
+#include <deque>
+#include <vector>
+#include "ilwisdata.h"
+#include "location.h"
+#include "pixeliterator.h"
+#include "operation.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
     namespace Hydroflow {
 
         class MapFillSinks : public OperationImplementation

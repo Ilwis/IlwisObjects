@@ -14,13 +14,12 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <memory>
+#include "ilwistypes.h"
+#include "ilwis.h"
 #include "kernel.h"
 #include "version.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "symboltable.h"
-#include "operationmetadata.h"
-#include "location.h"
 #include "workflownode.h"
 #include "workflow.h"
 #include "analysispattern.h"

@@ -14,6 +14,12 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <QStringList>
+#include <memory>
+#include <vector>
+#include "ilwistypes.h"
+#include "ilwis.h"
 #include "kernel.h"
 #include "ilwisdata.h"
 #include "version.h"
@@ -24,7 +30,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "domain.h"
 #include "datadefinition.h"
 #include "versioneddatastreamfactory.h"
-#include "ilwisobjectconnector.h"
 #include "representation.h"
 #include "streamconnector.h"
 #include "operationhelper.h"

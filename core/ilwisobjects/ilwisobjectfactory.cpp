@@ -15,12 +15,14 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
+#include <QUrl>
+#include <vector>
 #include "kernel.h"
-#include "abstractfactory.h"
-#include "mastercatalog.h"
-#include "connectorinterface.h"
+#include "issuelogger.h"
+#include "iooptions.h"
+#include "resource.h"
+#include "ilwisobject.h"
 #include "ilwisobjectconnector.h"
-#include "connectorfactory.h"
 #include "ilwisobjectfactory.h"
 
 using namespace Ilwis;

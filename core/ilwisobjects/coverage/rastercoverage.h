@@ -17,12 +17,26 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RASTERLAYER_H
 #define RASTERLAYER_H
 
-#include "kernel.h"
-#include "size.h"
-#include "location.h"
-#include "coverage.h"
-#include "georeference.h"
-#include "grid.h"
+#include <QString>
+#include <QVariant>
+#include <map>
+#include <memory>
+#include <unordered_map>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwis.h"          // PIXVALUETYPE, Raw, PIXELVALUE, rUNDEF, sUNDEF
+#include "size.h"           // Size<>
+#include "location.h"       // Pixeld
+#include "box.h"            // BoundingBox (default arguments)
+#include "coverage.h"       // Coverage (base)
+#include "datadefinition.h" // DataDefinition (members), IRepresentation
+#include "containerstatistics.h" // NumericStatistics
+#include "attributedefinition.h" // SubFeatureDefinition (RasterStackDefinition member)
+#include "table.h"          // ITable (member)
+#include "georeference.h"   // IGeoReference (member)
+#include "grid.h"           // Grid, UPGrid (pix2value() calls _grid->value())
+
+class QJsonObject;
 
 namespace Ilwis {
 

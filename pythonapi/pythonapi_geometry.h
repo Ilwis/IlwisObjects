@@ -1,10 +1,12 @@
 #ifndef PYTHONAPI_GEOMETRY_H
 #define PYTHONAPI_GEOMETRY_H
 
+#include <QVariant>
+#include <memory>
+#include <string>
 #include "pythonapi_object.h"
 #include "pythonapi_coordinatesystem.h"
-
-#include <memory>
+#include "pythonapi_util.h"
 
 namespace geos {
 namespace geom {

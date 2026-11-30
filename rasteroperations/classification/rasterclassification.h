@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RASTERCLASSIFICATION_H
 #define RASTERCLASSIFICATION_H
 
+#include <QString>
+#include <memory>
+#include "classification/sampleset.h"
+#include "ilwisdata.h"
+#include "operation.h"
+#include "operationmetadata.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 namespace RasterOperations {
 
 class Classifier;

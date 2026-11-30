@@ -1,8 +1,9 @@
 #ifndef PYTHONAPI_RANGEITERATOR_H
 #define PYTHONAPI_RANGEITERATOR_H
 
-#include "pythonapi_qtGNUTypedefs.h"
 #include <memory>
+#include <string>
+#include "pythonapi_qtGNUTypedefs.h"
 
 namespace Ilwis{
     template<typename OutputType, typename RangeType> class RangeIterator;

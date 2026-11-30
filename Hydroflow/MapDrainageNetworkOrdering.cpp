@@ -15,36 +15,49 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <cstdlib>
+#include <memory>
+#include <utility>
+#include <vector>
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "errmessages.h"
+#include "ilwisobject.h"
+#include "box.h"
+#include "containerstatistics.h"
 #include "kernel.h"
-#include "raster.h"
-
+#include "operationExpression.h"
+#include "operation.h"
+#include "kernelmessages.h"
+#include "operationhelpergrid.h"
+#include "mastercatalog.h"
+#include "location.h"
+#include "numericrange.h"
+#include "catalog/resource.h"
 #include "symboltable.h"
 #include "columndefinition.h"
-#include "basetable.h"
 #include "flattable.h"
-#include "domainitem.h"
 #include "itemdomain.h"
 #include "identifieritem.h"
 #include "identifierrange.h"
-#include "ilwisoperation.h"
 #include "ilwiscoordinate.h"
-#include "blockiterator.h"
 #include "pixeliterator.h"
 #include "featurecoverage.h"
+#include "featureiterator.h"
 #include "table.h"
 #include "feature.h"
-#include "featureiterator.h"
 #include "conventionalcoordinatesystem.h"
 #include "geos/geom/CoordinateSequence.h"
-#include "geos/geom/CoordinateSequenceFactory.h"
 #include "geos/geom/GeometryFactory.h"
 #include "geos/geom/LineString.h"
 #include "coordinatedomain.h"
 #include "ellipsoid.h"
 #include "thematicitem.h"
-
 #include "MapDrainageNetworkOrdering.h"
 
 using namespace Ilwis;
@@ -449,9 +462,9 @@ void DrainageNetworkOrdering::PatchSegment(IFeatureCoverage sm, long iSegID)
 		{
 			if (lsidmap[ls_geom] == iSegID)
 			{
-				geos::geom::CoordinateSequence* crdbuf1 = ls_geom->getCoordinates();
+				std::unique_ptr<geos::geom::CoordinateSequence> crdbuf1 = ls_geom->getCoordinates();
 	
-				geos::geom::CoordinateSequence* crdbufnew = crdbuf1->clone();
+				std::unique_ptr<geos::geom::CoordinateSequence> crdbufnew = crdbuf1->clone();
 
 				for (int i = 0; i < m_vStreamLink.size(); ++i)
 				{
@@ -463,7 +476,7 @@ void DrainageNetworkOrdering::PatchSegment(IFeatureCoverage sm, long iSegID)
 
 				usedIdCount--;
 				lsidmap[ls_geom] = usedIdCount; // ls_geom is "marked" to be deleted / cleaned up
-				geos::geom::Geometry* geometry = sm->geomfactory()->createLineString(crdbufnew);
+				geos::geom::Geometry* geometry = sm->geomfactory()->createLineString(std::move(crdbufnew)).release();
 				lsidmap[geometry] = iSegID; // geometry takes over the iSegID
 				tmpFeatureFlags[flg] = true;
 
@@ -508,8 +521,7 @@ void DrainageNetworkOrdering::StoreSegment(IFeatureCoverage sm, long iSegID, boo
 
 	if (m_vStreamLink.size() > 0)
 	{
-		geos::geom::CoordinateSequence* cl1 = toCoordinateSequence(coordsPts);
-		geos::geom::Geometry* geometry = sm->geomfactory()->createLineString(cl1);
+		geos::geom::Geometry* geometry = sm->geomfactory()->createLineString(toCoordinateSequence(coordsPts)).release();
 		lsidmap[geometry] = iSegID;
 
 		if (geometry->isValid())
@@ -555,10 +567,10 @@ void DrainageNetworkOrdering::CleanSegment(IFeatureCoverage smpTo, IFeatureCover
 	for (std::vector< const geos::geom::Geometry* >::iterator geomPtr = geomarr.begin();
 		geomPtr < geomarr.end(); ++geomPtr)
 	{
-		geos::geom::CoordinateSequence* crdbuf1 = (*geomPtr)->getCoordinates();
-		geos::geom::CoordinateSequence* crdbufnew = crdbuf1->clone();
+		std::unique_ptr<geos::geom::CoordinateSequence> crdbuf1 = (*geomPtr)->getCoordinates();
+		std::unique_ptr<geos::geom::CoordinateSequence> crdbufnew = crdbuf1->clone();
 
-		geos::geom::Geometry* geometry = smpTo->geomfactory()->createLineString(crdbufnew);
+		geos::geom::Geometry* geometry = smpTo->geomfactory()->createLineString(std::move(crdbufnew)).release();
 		lsidmap[geometry] = lsidmap[*geomPtr];
 
 		if (geometry->isValid())
@@ -572,25 +584,14 @@ void DrainageNetworkOrdering::CleanSegment(IFeatureCoverage smpTo, IFeatureCover
 }
 
 
-geos::geom::CoordinateSequence*
+std::unique_ptr<geos::geom::CoordinateSequence>
 DrainageNetworkOrdering::toCoordinateSequence(std::vector<Coordinate> cv)
 {
-	const geos::geom::CoordinateSequenceFactory* csf =
-		_outputfeatures->geomfactory()->getCoordinateSequenceFactory();
-
-	// Create a new Coordinate::Vect for feeding it to 
-	// the CoordinateSequenceFactory
-	Coordinate::Vect* vect = new Coordinate::Vect();
-
-	size_t n = cv.size();
-	vect->reserve(n); // avoid multiple reallocs
-
-	for (size_t i = 0; i < n; ++i)
-	{
-		vect->push_back((cv[i])); // Coordinate copy
-	}
-
-	return csf->create(vect); // takes ownership of the vector
+	auto seq = std::make_unique<geos::geom::CoordinateSequence>(0, std::size_t(3)); // XYZ
+	seq->reserve(cv.size());
+	for (const Coordinate& c : cv)
+		seq->add(c);
+	return seq;
 
 }
 

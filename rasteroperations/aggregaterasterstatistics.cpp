@@ -13,15 +13,29 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
+#include <QVariant>
+#include <algorithm>
+#include <cmath>
 #include <functional>
-#include <future>
+#include <numeric>
+#include <vector>
+#include "ilwis.h"
+#include "box.h"
+#include "containerstatistics.h"
+#include "ilwistypes.h"
+#include "errmessages.h"
+#include "datadefinition.h"
+#include "errorobject.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operation.h"
+#include "operationExpression.h"
+#include "location.h"
+#include "pixeliterator.h"
+#include "operationhelper.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "operationhelpergrid.h"
-#include "geometryhelper.h"
-#include "aggregaterasterstatistics.h"
 #include "aggregaterasterstatistics.h"
 
 using namespace Ilwis;

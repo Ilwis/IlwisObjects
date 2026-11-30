@@ -17,7 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DOMAINDATA_H
 #define DOMAINDATA_H
 
+#include <QSharedPointer>
+#include <QString>
+#include <QVariant>
+#include <map>
 #include "kernel_global.h"
+#include "ilwisdata.h"      // IlwisData (IDomain)
+#include "ilwisobject.h"    // IlwisObject
 
 namespace Ilwis {
 

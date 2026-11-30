@@ -17,7 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWIS3OBJECTFACTORY_H
 #define ILWIS3OBJECTFACTORY_H
 
+#include <QHash>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <vector>
+#include "abstractfactory.h"
+#include "ilwisobjectfactory.h"
+#include "iooptions.h"
+#include "ilwistypes.h"
+
 namespace Ilwis {
+class InternalDatabaseConnection;
 class Ilwis3ObjectFactory : public IlwisObjectFactory
 {
 public:

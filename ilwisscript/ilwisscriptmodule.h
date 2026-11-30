@@ -14,33 +14,24 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#ifndef CALCULATORMODULE_H
-#define CALCULATORMODULE_H
+#ifndef ILWISSCRIPTMODULE_H
+#define ILWISSCRIPTMODULE_H
 
-#include <QObject>
-#include <QLibrary>
+#include <QString>
 #include "module.h"
-#include "kernel.h"
 
 namespace Ilwis {
 
+// Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in ilwisscriptmodule.cpp.
 class IlwisScriptModule  : public Module{
-    Q_OBJECT
-    Q_INTERFACES(Ilwis::Module)
 public:
-    explicit IlwisScriptModule(QObject *parent = 0);
+    IlwisScriptModule();
 
     QString getInterfaceVersion() const;
     QString name() const;
     QString version() const;
     void prepare();
-
-    Q_PLUGIN_METADATA(IID "n52.ilwis.ilwisscript" FILE  "ilwisscript.json")
-
-
-signals:
-
 };
 }
 
-#endif // CALCULATOR_H
+#endif // ILWISSCRIPTMODULE_H

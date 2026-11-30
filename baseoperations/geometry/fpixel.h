@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FPixel_H
 #define FPixel_H
 
+#include "operation.h"
+#include "location.h"
+
 namespace Ilwis {
 namespace BaseOperations {
 class FPixel : public OperationImplementation

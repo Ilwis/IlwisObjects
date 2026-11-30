@@ -18,6 +18,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #define Point_H
 
 #include <QSize>
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <cmath>
+#include <cstdlib>
+#include <vector>
+#include "ilwis.h"
 
 namespace Ilwis {
 
@@ -30,14 +37,14 @@ public:
     /*!
      default constructor
      */
-    Location() : x(undefined()), y(undefined()), z(undefined()){
+    Location() : x(static_cast<CrdType>(undefined())), y(static_cast<CrdType>(undefined())), z(static_cast<CrdType>(undefined())){
     }
     /*!
      constructs a 2D point from 2 values. The values must not be undefined() else the point remains not valid
      * \param d1 first value
      * \param d2 second value
      */
-    Location(CrdType d1, CrdType d2, CrdType d3=Location::undefined())  : x(d1), y(d2), z(d3){
+    Location(CrdType d1, CrdType d2, CrdType d3=static_cast<CrdType>(Location::undefined()))  : x(d1), y(d2), z(d3){
     }
 
     template<typename U> Location(const Location<U>& p) {
@@ -46,9 +53,9 @@ public:
             this->y =(CrdType)p.y;
             this->z =(CrdType)p.z;
         } else{
-            this->x =undefined();
-            this->y =undefined();
-            this->z = undefined();
+            this->x = static_cast<CrdType>(undefined());
+            this->y = static_cast<CrdType>(undefined());
+            this->z = static_cast<CrdType>(undefined());
 
         }
     }
@@ -59,9 +66,9 @@ public:
             this->y =p.y;
             this->z =p.z;
         } else{
-            this->x =undefined();
-            this->y =undefined();
-            this->z = undefined();
+            this->x = static_cast<CrdType>(undefined());
+            this->y = static_cast<CrdType>(undefined());
+            this->z = static_cast<CrdType>(undefined());
 
         }
     }
@@ -69,15 +76,15 @@ public:
 	Location(const QString& ssize) {
 		QStringList parts = ssize.split(" ");
 		if (parts.size() >= 2) {
-			this->x = parts[0].toDouble();
-			this->y = parts[1].toDouble();
+			this->x = static_cast<CrdType>(parts[0].toDouble());
+			this->y = static_cast<CrdType>(parts[1].toDouble());
 			if (parts.size() == 3)
-				this->z = parts[2].toDouble();
+				this->z = static_cast<CrdType>(parts[2].toDouble());
 		}
 	}
 
     Location(Location<CrdType>&& crd) : x(crd.x), y(crd.y), z(crd.z){
-        crd.x = crd.y = this->undefined();
+        crd.x = crd.y = static_cast<CrdType>(this->undefined());
     }
 
 
@@ -313,7 +320,7 @@ public:
 template<typename CrdType>
 std::vector<CrdType> operator-(const Ilwis::Location<CrdType>& p1, const Ilwis::Location<CrdType>& p2) {
     if (!(p1.isValid() && p2.isValid()))
-        return std::vector<int>();
+        return std::vector<CrdType>();
     std::vector<CrdType> v(3,0);
     v[0] = p1.x - p2.x;
     v[1] = p1.y - p2.y ;
@@ -327,10 +334,10 @@ Ilwis::Location<CrdType> operator+(const Ilwis::Location<CrdType>& p1, const std
     if (p1.isValid() == false ||  vec.size() < 2 )
         return Ilwis::Location<CrdType>();
     Ilwis::Location<CrdType> p3(p1);
-    p3.x = p1.x + vec[0];
-    p3.y = p1.y + vec[1] ;
+    p3.x = static_cast<CrdType>(p1.x + vec[0]);
+    p3.y = static_cast<CrdType>(p1.y + vec[1]);
     if ( vec.size() >= 3 && p1.z != p1.undefined())
-        p3.z  = p1.z + vec[2];
+        p3.z = static_cast<CrdType>(p1.z + vec[2]);
 
     return p3;
 }
@@ -352,19 +359,19 @@ Ilwis::Location<CrdType> operator-(const Ilwis::Location<CrdType>& p1, const std
     if (p1.isValid() == false ||  vec.size() < 2 )
         return Ilwis::Location<CrdType>();
     Ilwis::Location<CrdType> p3(p1);
-    p3.x = p1.x - vec[0];
-    p3.y = p1.y - vec[1] ;
+    p3.x = static_cast<CrdType>(p1.x - vec[0]);
+    p3.y = static_cast<CrdType>(p1.y - vec[1]);
 
     if ( vec.size() >= 3 && p1.z != p1.undefined())
-        p3.z = p1.z - vec[2];
+        p3.z = static_cast<CrdType>(p1.z - vec[2]);
     return p3;
 }
 
 template<typename CrdType>
 Ilwis::Location<CrdType> operator*(const Ilwis::Location<CrdType>& p1, double v) {
-    Ilwis::Location<CrdType> p3(p1.x * v, p1.y * v) ;
+    Ilwis::Location<CrdType> p3(static_cast<CrdType>(p1.x * v), static_cast<CrdType>(p1.y * v));
     if ( p1.z != p1.undefined())
-        p3.z = p1.z * v;
+        p3.z = static_cast<CrdType>(p1.z * v);
     return p3;
 }
 
@@ -372,9 +379,9 @@ template<typename CrdType>
 Ilwis::Location<CrdType> operator/(const Ilwis::Location<CrdType>& p1, double v) {
     if (!p1.isValid() || v == 0)
         return Ilwis::Location<CrdType>();
-    Ilwis::Location<CrdType> p3(p1.x / v, p1.y / v) ;
+    Ilwis::Location<CrdType> p3(static_cast<CrdType>(p1.x / v), static_cast<CrdType>(p1.y / v));
     if ( p1.z != p1.undefined())
-        p3.z = p1.z / v;
+        p3.z = static_cast<CrdType>(p1.z / v);
     return p3;
 }
 

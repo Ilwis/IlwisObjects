@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef UNARYMATH_H
 #define UNARYMATH_H
 
+#include <QString>
+#include <functional>
+#include "operation.h"
+
 namespace Ilwis {
 namespace BaseOperations{
 

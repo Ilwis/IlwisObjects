@@ -17,7 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef PLUS_H
 #define PLUS_H
 
+#include "operation.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 namespace BaseOperations{
 class BinaryMath : public OperationImplementation
 {

@@ -17,33 +17,30 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
 
-#include <QObject>
-#include <QLibrary>
+#ifndef IWIS4CONNECTORMODULE_H
+#define IWIS4CONNECTORMODULE_H
+
+#include <QString>
+#include "ilwistypes.h"
 #include "module.h"
-#include "kernel.h"
 
 namespace Ilwis {
 namespace Ilwis4C {
 
+// Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in iwis4connectormodule.cpp.
 class Ilwis4ConnectorModule  : public Module{
-    Q_OBJECT
-    Q_INTERFACES(Ilwis::Module)
 public:
-    explicit Ilwis4ConnectorModule(QObject *parent = 0);
+    Ilwis4ConnectorModule();
 
     QString getInterfaceVersion() const;
     QString name() const;
     QString version() const;
     void prepare();
 	IlwisTypes ilwisType(const QString &name);
-
-    Q_PLUGIN_METADATA(IID "n52.ilwis.Ilwis4ConnectorModule" FILE  "ilwis4connector.json")
-
-
-signals:
-
 };
 }
 }
+
+#endif // IWIS4CONNECTORMODULE_H
 
 

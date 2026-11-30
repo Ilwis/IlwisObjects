@@ -1,9 +1,9 @@
 #ifndef PYTHONAPI_BOOLEANOBJECT_H
 #define PYTHONAPI_BOOLEANOBJECT_H
 
-#include <memory>
+#include <string>
+#include "ilwistypes.h"
 #include "pythonapi_ilwisobject.h"
-#include "pythonapi_util.h"
 
 namespace pythonapi {
 

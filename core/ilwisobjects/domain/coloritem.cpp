@@ -16,14 +16,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QColor>
 #include <QString>
-#include <QSharedPointer>
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "range.h"
-#include "itemrange.h"
-#include "domainitem.h"
-#include "datadefinition.h"
-#include "colorrange.h"
+#include "ilwis.h"          // sUNDEF
+#include "ilwistypes.h"     // itPALETTECOLOR
+#include "colorrange.h"     // ColorPalette (createRange())
 #include "coloritem.h"
 
 using namespace Ilwis;

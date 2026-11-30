@@ -17,8 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COLORDOMAIN_H
 #define COLORDOMAIN_H
 
-#include "domain.h"
-#include "colorrange.h"
+#include <QSharedPointer>
+#include <QVariant>
+#include "kernel_global.h"
+#include "ilwistypes.h"     // IlwisTypes
+#include "range.h"          // Range
+#include "domain.h"         // Domain (base class), IDomain, Containement
 
 namespace Ilwis {
 class KERNELSHARED_EXPORT ColorDomain : public Domain

@@ -16,7 +16,16 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include "ilwisdata.h"
+#ifndef SETGEOREFERENCE_H
+#define SETGEOREFERENCE_H
+
+#include "operation.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 	class GeoReference;
 	typedef IlwisData<GeoReference> IGeoReference;
 
@@ -43,4 +52,4 @@ namespace Ilwis {
 	}
 }
 
-
+#endif // SETGEOREFERENCE_H

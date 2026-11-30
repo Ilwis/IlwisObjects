@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef STREAMPROJECTIONDATAINTERFACEV1_H
 #define STREAMPROJECTIONDATAINTERFACEV1_H
 
+#include <QDataStream>
+#include <QString>
+#include "versionedserializer.h"
+
 namespace Ilwis {
 namespace Stream {
 

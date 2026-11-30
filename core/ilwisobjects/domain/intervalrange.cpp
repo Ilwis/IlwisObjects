@@ -14,19 +14,18 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QDataStream>
 #include <QString>
-#include <typeinfo>
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "range.h"
-#include "domainitem.h"
-#include "numericrange.h"
-#include "domainitem.h"
-#include "domain.h"
-#include "itemdomain.h"
-#include "interval.h"
-#include "itemrange.h"
-#include "intervalrange.h"
+#include <QStringList>
+#include <QVariant>
+#include <algorithm>          // std::find, std::min, std::max
+#include <map>
+#include <vector>
+#include "kernelmessages.h"   // ERROR1, ERROR2, TR, ERR_* texts
+#include "ilwis.h"            // iUNDEF, rUNDEF, sUNDEF
+#include "ilwistypes.h"       // hasType, itNUMERICITEM
+#include "itemdomain.h"       // IIntervalDomain, IntervalDomain
+#include "intervalrange.h"    // also interval.h, numericrange.h
 
 using namespace Ilwis;
 

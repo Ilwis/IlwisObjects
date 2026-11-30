@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RANGEITERATOR_H
 #define RANGEITERATOR_H
 
+#include <QString>
+#include "range.h"          // Range, iUNDEF
+
 namespace Ilwis {
 template<typename OutputType, typename RangeType> class RangeIterator
 {

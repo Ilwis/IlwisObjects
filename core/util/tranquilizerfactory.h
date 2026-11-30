@@ -17,6 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TRANQUILIZERFACTORY_H
 #define TRANQUILIZERFACTORY_H
 
+#include <functional>
+#include <map>
+#include "kernel_global.h"
+#include "kernel.h"
+#include "iooptions.h"
+#include "abstractfactory.h"
+
 namespace Ilwis {
 
 class Tranquilizer;

@@ -16,7 +16,34 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include "ilwisdata.h"
+#include "ilwis.h"
+#ifndef RASTER2POLYGON_H
+#define RASTER2POLYGON_H
+
+#include <map>
+#include <memory>
+#include <utility>
+#include <vector>
+#include "geos/geom/CoordinateSequence.h" // CoordBuf (base class)
+#include "geos/geom/Geometry.h"           // CachedRelation (within, equalsExact)
+#include "ilwis3buf.h"                    // LongBufExt, ByteBufExt, BufExt
+#include "ilwiscoordinate.h"              // Coordinate
+#include "operation.h"
+
+namespace geos {
+namespace geom {
+class GeometryFactory;
+class Polygon;
+}
+}
+
 namespace Ilwis {
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 	namespace FeatureOperations {
 
 		class CachedRelation
@@ -47,7 +74,8 @@ namespace Ilwis {
 			std::map<std::pair<geos::geom::Geometry*, geos::geom::Geometry*>, bool> cachedWithin;
 		};
 
-		class CoordBuf : public geos::geom::CoordinateArraySequence {
+		// An XYZ coordinate sequence (so that operator[] can hand out Coordinate references).
+		class CoordBuf : public geos::geom::CoordinateSequence {
 		public:
 			int iSize() const { return (int)size(); };
 			CoordBuf();
@@ -123,22 +151,22 @@ namespace Ilwis {
 
 			bool fFindBoundaries(const Ilwis::IRasterCoverage& mpAreas);
 
-			bool appendCoords(geos::geom::CoordinateSequence*& coordsA, geos::geom::CoordinateSequence& coordsB, bool fForward) const;
-			void autocorrectCoords(std::vector<geos::geom::CoordinateSequence*>& coords) const;
-			std::vector<std::pair<geos::geom::LinearRing*, std::vector<geos::geom::Geometry*>*>> makePolys(std::vector<geos::geom::CoordinateSequence*>& coords, geos::geom::GeometryFactory* fact) const;
-			std::map<long, geos::geom::Geometry*> makeMultiPolys(std::map<long, std::vector<geos::geom::Geometry*>> polygons, geos::geom::GeometryFactory* fact);
+			bool appendCoords(geos::geom::CoordinateSequence& coordsA, const geos::geom::CoordinateSequence& coordsB, bool fForward) const;
+			void autocorrectCoords(std::vector<std::unique_ptr<geos::geom::CoordinateSequence>>& coords) const;
+			std::vector<std::unique_ptr<geos::geom::Polygon>> makePolys(std::vector<std::unique_ptr<geos::geom::CoordinateSequence>>& coords, const geos::geom::GeometryFactory* fact) const;
+			std::map<long, std::unique_ptr<geos::geom::Geometry>> makeMultiPolys(std::map<long, std::vector<std::unique_ptr<geos::geom::Polygon>>>& polygons, const geos::geom::GeometryFactory* fact);
 
 			IFeatureCoverage _outputfeatures;
 			IRasterCoverage _inputraster;
 
-			LongBufExt iBufInp;     // rasvec 1.4 var: line
-			LongBufExt iBufInpPrev; // rasvec 1.4 var: last_line
-			ByteBufExt dbBufPrev;   // rasvec 1.4 var: prev
-			ByteBufExt dbBufCurr;   // rasvec 1.4 var: cur
-			ByteBufExt dbBufNext;   // rasvec 1.4 var: next
+			Ilwis3::LongBufExt iBufInp;     // rasvec 1.4 var: line
+			Ilwis3::LongBufExt iBufInpPrev; // rasvec 1.4 var: last_line
+			Ilwis3::ByteBufExt dbBufPrev;   // rasvec 1.4 var: prev
+			Ilwis3::ByteBufExt dbBufCurr;   // rasvec 1.4 var: cur
+			Ilwis3::ByteBufExt dbBufNext;   // rasvec 1.4 var: next
 			bool _fEightCon, _fSmooth;
 			long iSegNr;
-			BufExt<SegBound*> sbHoriz, sbVert;  // rasvec 1.4 vars: segline[RIGHT] and segline[DOWN]
+			Ilwis3::BufExt<SegBound*> sbHoriz, sbVert;  // rasvec 1.4 vars: segline[RIGHT] and segline[DOWN]
 
 			std::vector<long> aiSegNr;
 			long iNrPol, iNrSeg;
@@ -151,3 +179,5 @@ namespace Ilwis {
 		};
 	}
 }
+
+#endif // RASTER2POLYGON_H

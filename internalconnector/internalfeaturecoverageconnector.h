@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef INTERNALFEATURECOVERAGECONNECTOR_H
 #define INTERNALFEATURECOVERAGECONNECTOR_H
 
+
+#include <QString>
+#include "ilwistypes.h"
+#include "ilwisobjectconnector.h"
 namespace Ilwis {
 
 namespace Internal {

@@ -17,7 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TABLEMERGER_H
 #define TABLEMERGER_H
 
+#include <QString>
+#include <map>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwisdata.h"
+#include "range.h"        // RenumberMap
+
 namespace Ilwis {
+class Table;
+typedef IlwisData<Table> ITable;
+class ColumnDefinition;
+
 class KERNELSHARED_EXPORT TableMerger
 {
 public:

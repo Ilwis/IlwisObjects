@@ -14,12 +14,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QThread>
-#include <QCoreApplication>
 #include "kernel.h"
-#include "errorobject.h"
-#include "factory.h"
-#include "abstractfactory.h"
 #include "tranquilizerfactory.h"
 #include "tranquilizer.h"
 
@@ -27,7 +22,7 @@ using namespace Ilwis;
 
 quint64 BaseTranquilizer::_trqId = 0;
 
-BaseTranquilizer::BaseTranquilizer(const IOOptions &,QObject *parent) : Tranquilizer(parent),
+BaseTranquilizer::BaseTranquilizer(const IOOptions &) : Tranquilizer(),
  _id(i64UNDEF),_start(rUNDEF),_end(rUNDEF), _current(rUNDEF)
 {
 
@@ -50,9 +45,6 @@ void BaseTranquilizer::prepare(const QString &title, const QString &description,
 
 void BaseTranquilizer::stopTranquilizer()
 {
-    if ( QThread::currentThread() != QCoreApplication::instance()->thread()){
-
-    }
 }
 
 void BaseTranquilizer::end(double number)
@@ -83,21 +75,21 @@ TranquilizerWorker::TranquilizerWorker()
 
 void TranquilizerWorker::updateTranquilizer(quint64 id, double amount)
 {
-    emit sendUpdateTranquilizer(id, amount);
+    //emit sendUpdateTranquilizer(id, amount);
 }
 
 void TranquilizerWorker::createTranquilizer(quint64 id, const QString &title, const QString &description, double start, double end)
 {
-    emit sendCreateTranquilizer(id, title, description, start, end);
+    //emit sendCreateTranquilizer(id, title, description, start, end);
 }
 
 void TranquilizerWorker::removeTranquilizer(quint64 id)
 {
-    emit sendRemoveTranquilizer(id);
+    //emit sendRemoveTranquilizer(id);
 }
 
 //-------------------------------------
-Tranquilizer::Tranquilizer(QObject *parent) : QObject(parent)
+Tranquilizer::Tranquilizer()
 {
 
 }
@@ -117,7 +109,7 @@ Tranquilizer *Tranquilizer::create(int mode, const IOOptions& options)
 }
 
 //------------------------------------------------------
-EmptyTranquilizer::EmptyTranquilizer(const IOOptions &opt, QObject *parent) : BaseTranquilizer(opt, parent)
+EmptyTranquilizer::EmptyTranquilizer(const IOOptions &opt) : BaseTranquilizer(opt)
 {
 
 }
@@ -139,5 +131,5 @@ void EmptyTranquilizer::stop(std::chrono::high_resolution_clock::time_point& sta
 
 Tranquilizer *EmptyTranquilizer::create(const IOOptions &opt)
 {
-    return new EmptyTranquilizer(opt,0);
+    return new EmptyTranquilizer(opt);
 }

@@ -14,32 +14,30 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QFileInfo>
+#include <QSharedPointer>
 #include <QString>
 #include <QUrl>
-#include <QFileInfo>
-#include <QDir>
-
+#include "errmessages.h"
+#include "iooptions.h"
+#include "gdalconnector/gdalconnector.h"
+#include "box.h"
+#include "ilwiscoordinate.h"
+#include "gdal/cpl_error.h"
+#include "ilwis.h"
+#include "gdal/gdal.h"
 #include "kernel.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "domain.h"
-#include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "gdalproxy.h"
-#include "dataformat.h"
-#include "gdalconnector.h"
+#include "issuelogger.h"
+#include "kernelmessages.h"
+#include "catalog/resource.h"
+#include "ilwisobject.h"
 #include "coordinatesystem.h"
 #include "georeference.h"
-#include "georefimplementation.h"
-#include "simpelgeoreference.h"
 #include "cornersgeoreference.h"
-#include "eigen3/Eigen/LU"
-#include "mathhelper.h"
 #include "controlpoint.h"
-#include "ctpgeoreference.h"
 #include "planarctpgeoreference.h"
+#include "gdalproxy.h"
+#include "size.h"
 #include "georefconnector.h"
 
 

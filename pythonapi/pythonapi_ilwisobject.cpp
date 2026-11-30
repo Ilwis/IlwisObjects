@@ -1,3 +1,10 @@
+#include <QString>
+#include <algorithm>
+#include <cstddef>
+#include <memory>
+#include <string>
+#include <tuple>
+#include <vector>
 #include "../../core/kernel.h"
 #include "../../core/ilwiscontext.h"
 #include "../../core/catalog/catalog.h"
@@ -5,7 +12,9 @@
 #include "../../core/ilwisobjects/ilwisobject.h"
 #include "../../core/oshelper.h"
 #include "pythonapi_ilwisobject.h"
+#include "ilwistypes.h"
 #include "pythonapi_error.h"
+#include "pythonapi_util.h"
 
 using namespace pythonapi;
 
@@ -202,6 +211,7 @@ IlwisTypes IlwisObject::determineBufferFormat(const Py_buffer &pybuf)
         combos.push_back(std::make_tuple('B', 1, itUINT8));
         combos.push_back(std::make_tuple('h', 2, itINT16));
         combos.push_back(std::make_tuple('H', 2, itUINT16));
+        // 'q'/'Q' (long long) are 8 bytes; numpy's int64 on Windows, where 'l' is 4 bytes
         combos.push_back(std::make_tuple('q', 4, itINT32));
         combos.push_back(std::make_tuple('Q', 4, itUINT32));
         combos.push_back(std::make_tuple('q', 8, itINT64));

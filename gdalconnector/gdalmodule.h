@@ -17,36 +17,24 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GDALMODULE_H
 #define GDALMODULE_H
 
-#include <QObject>
-#include <QLibrary>
+#include <QString>
 #include "module.h"
-#include "kernel.h"
 
 
 namespace Ilwis {
 namespace Gdal {
 
+// Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in gdalmodule.cpp.
 class GdalModule : public Module
 {
 public:
-    Q_OBJECT
-    Q_INTERFACES(Ilwis::Module)
-public:
-    explicit GdalModule(QObject *parent = 0);
+    GdalModule();
     ~GdalModule();
 
     QString getInterfaceVersion() const;
     QString getName() const;
     QString getVersion() const;
-    void getOperations(QVector<ICommandInfo *>& commands) const;
     void prepare();
-
-    Q_PLUGIN_METADATA(IID "n52.ilwis.gdalconnector" FILE  "gdalconnector.json")
-
-private:
-
-
-signals:
 };
 }
 }

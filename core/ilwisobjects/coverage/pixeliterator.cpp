@@ -14,7 +14,6 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "raster.h"
 #include "geos/geom/PrecisionModel.h"
 #include "geos/algorithm/locate/SimplePointInAreaLocator.h"
 #include "geos/geom/Point.h"
@@ -23,7 +22,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 //#include "geos/geom/PrecisionModel.h" // already included in featurecoverage.cpp
 #endif
 #include "geos/geom/GeometryFactory.h"
-#include "tranquilizer.h"
 #include "table.h"
 #include "feature.h"
 #include "pixeliterator.h"
@@ -70,7 +68,18 @@ PixelIterator::PixelIterator(const IRasterCoverage& raster, geos::geom::Geometry
     _box.min_corner().y = std::max(_box.min_corner().y, 0);
     _box.max_corner().x = std::min(_box.max_corner().x, (int)(raster->size().xsize() - 1));
     _box.max_corner().y = std::min(_box.max_corner().y, (int)(raster->size().ysize() - 1));
+    bool outside = _box.min_corner().x > _box.max_corner().x || _box.min_corner().y > _box.max_corner().y;
     init();
+    if ( outside) {
+        // the selection doesn't overlap the raster: an empty iteration, so begin == end() (it started
+        // at a pixel outside the raster before, and the first read crashed)
+        _x = _endx;
+        _y = _endy;
+        _z = _endz;
+        _linearposition = _endposition;
+        _isValid = false;
+        return;
+    }
     Bresenham algo(_raster->georeference());
     VertexIterator iter(selection);
 
@@ -440,9 +449,14 @@ bool PixelIterator::operator>=(const PixelIterator &iter) const
 }
 
 PixelIterator PixelIterator::end() const {
+    // the end state directly, as moveXY() leaves it at the end of the box. Moving a copy by the box
+    // size gave another linear position for a selection (polygon) iterator, so iteration never met
+    // end() and ran on into a nonexistent band (normalizerelativedem crashed)
     PixelIterator iter(*this);
-   //iter += _endposition - _linearposition;
-	iter += _box.size().linearSize();
+    iter._x = _box.min_corner().x; // as moveXY() leaves it when it runs past the last row
+    iter._y = _endy + 1;
+    iter._z = _endz;
+    iter._linearposition = _endposition;
     return iter;
 }
 
@@ -555,8 +569,8 @@ void PixelIterator::cleanUp4PolyBoundaries(const std::vector<Pixel>& selectionPi
     int y = 0;
     int ystart = iUNDEF;
     // getting rid of all unneeded pixels. adjacent pixels are not needed as you can't rasterize between them
-    geos::geom::PrecisionModel *precisionModel = new geos::geom::PrecisionModel(geos::geom::PrecisionModel::FLOATING);
-    geos::geom::GeometryFactory *geometryFactory = new geos::geom::GeometryFactory(precisionModel,-1);
+    const geos::geom::PrecisionModel precisionModel(geos::geom::PrecisionModel::FLOATING);
+    const geos::geom::GeometryFactory::Ptr geometryFactory = geos::geom::GeometryFactory::create(&precisionModel, -1);
 
     for(std::set<qint32> &borders : boundaries){
         borders.insert(_box.min_corner().x);
@@ -591,8 +605,8 @@ void PixelIterator::cleanUp4PolyBoundaries(const std::vector<Pixel>& selectionPi
             PIXVALUETYPE middle = (p.first + p.second - 1) / 2.0;
             Pixeld position (middle + 0.5, y + 0.5); // inspect relationship with the given geometry in the middle between two borders
             Coordinate crd = _raster->georeference()->pixel2Coord(position);
-            geos::geom::Point *pnt = geometryFactory->createPoint(crd);
-            if (selection->contains(pnt)) {
+            const std::unique_ptr<geos::geom::Point> pnt = geometryFactory->createPoint(crd);
+            if (selection->contains(pnt.get())) {
                 if ((cleaned.size() > 0) && (cleaned[cleaned.size() - 1]) == p.first) {
                     cleaned[cleaned.size() - 1] = p.second;
                 } else {
@@ -600,7 +614,6 @@ void PixelIterator::cleanUp4PolyBoundaries(const std::vector<Pixel>& selectionPi
                     cleaned.push_back(p.second);
                 }
             }
-            delete pnt;
         }
 
         _selectionPixels[y].resize(cleaned.size());
@@ -610,8 +623,6 @@ void PixelIterator::cleanUp4PolyBoundaries(const std::vector<Pixel>& selectionPi
         }
         ++y;
     }
-    delete geometryFactory;
-    delete precisionModel;
     if ( ystart != iUNDEF){
         _y = ystart;
         _x =  _selectionPixels[_y][0];

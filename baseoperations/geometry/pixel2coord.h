@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef PIXEL2COORD_H
 #define PIXEL2COORD_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "operation.h"
+#include "location.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 class Pixel2Coord : public OperationImplementation
 {
 public:

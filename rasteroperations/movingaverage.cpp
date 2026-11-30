@@ -14,18 +14,31 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QSharedPointer>
+#include <QString>
+#include <cmath>
+#include <cstdlib>
+#include <vector>
+#include "featureiterator.h"
+#include "ilwiscoordinate.h"
+#include "ilwistypes.h"
+#include "geos/geom/Coordinate.h"
+#include "ilwis.h"
+#include "errmessages.h"
+#include "box.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "pixeliterator.h"
+#include "location.h"
+#include "numericrange.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "featurecoverage.h"
 #include "feature.h"
+#include "size.h"
 #include "table.h"
-#include "featureiterator.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
-#include "georefimplementation.h"
-#include "simpelgeoreference.h"
 #include "cornersgeoreference.h"
 #include "movingaverage.h"
 
@@ -74,7 +87,8 @@ bool MovingAverage::execute(ExecutionContext *ctx, SymbolTable &symTable)
     for(auto feature :  _inputfeatures){
         if ( feature->geometryType() != itPOINT)
             continue;
-        Coordinate crd(*feature->geometry()->getCoordinate());
+        const geos::geom::CoordinateXY *xy = feature->geometry()->getCoordinate(); // GEOS 3.15: a CoordinateXY
+        Coordinate crd(xy->x, xy->y);
         if ( needCoordinateTransformation)
             crd = _outputraster->coordinateSystem()->coord2coord(_inputfeatures->coordinateSystem(), crd);
         if (crd.isValid()) {

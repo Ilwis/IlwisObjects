@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COLORITEM_H
 #define COLORITEM_H
 
+#include <QColor>
+#include <QSharedPointer>
+#include <QString>
+#include "kernel_global.h"
+#include "ilwistypes.h"     // IlwisTypes
+#include "domainitem.h"     // DomainItem (base class)
+
 namespace Ilwis {
+
+class ItemRange;
 
 #define clrUNDEF QColor()
 

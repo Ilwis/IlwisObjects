@@ -18,8 +18,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #define PUBLICDATABASE_H
 
 #include <QSqlDatabase>
-
-class QSqlRecord;
+#include <QSqlError>
+#include <QSqlQuery>
+#include <QSqlRecord>
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <vector>
+#include "kernel_global.h"
 
 namespace Ilwis {
 /*!

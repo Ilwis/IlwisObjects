@@ -1,12 +1,9 @@
 #ifndef PYTHONAPI_ERROR_H
 #define PYTHONAPI_ERROR_H
 
-#include <stdexcept>
+#include <exception>
+#include <string>
 #include <typeinfo>
-
-#include "pythonapi_qtGNUTypedefs.h"
-
-#include <QByteArray>
 
 //predeclaration of PyObject from object.h
 typedef struct _object PyObject;
@@ -57,10 +54,11 @@ namespace pythonapi{
     };
 
     //can retrieve Ilwis::ErrorObject::message() or std::exception::what()
-    const QByteArray get_err_message(std::exception& e);
-    //returns typeid(Ilwis::ErrorObject) to compare in translate_Exception_type
-    const std::type_info& ilwisErrorObject_type_info();
-    const std::type_info& ilwisFeatureCreationError_type_info();
+    std::string get_err_message(std::exception& e);
+    //true if e is an Ilwis::ErrorObject / Ilwis::FeatureCreationError or a subclass of it,
+    //for translate_Exception_type
+    bool isIlwisErrorObject(const std::exception& e);
+    bool isIlwisFeatureCreationError(const std::exception& e);
 
 }
 

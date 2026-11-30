@@ -17,9 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef StreamCatalogExplorer_H
 #define StreamCatalogExplorer_H
 
-#include <QNetworkAccessManager>
+#include <QFileInfo>
+#include <QString>
+#include <QUrl>
+#include <vector>
+#include "catalogexplorer.h"
+#include "ilwistypes.h"
+
 
 namespace Ilwis {
+class IlwisObject;
+
 namespace Stream {
 class StreamCatalogExplorer : public CatalogExplorer
 {

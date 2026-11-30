@@ -14,16 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QRegExp>
 #include <QString>
-#include <functional>
-#include <future>
-#include <memory>
+#include <QVariant>
+#include <utility>
+#include <vector>
+#include "ilwis.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "ilwisdata.h"
-#include "ilwisobject.h"
-#include "domain.h"
-#include "datadefinition.h"
 #include "columndefinition.h"
+#include "kernelmessages.h"
+#include "catalog/resource.h"
+#include "mastercatalog.h"
 #include "table.h"
 #include "tablemerger.h"
 #include "symboltable.h"
@@ -31,7 +35,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "operationmetadata.h"
 #include "commandhandler.h"
 #include "operation.h"
-#include "tranquilizer.h"
 #include "selectiontable.h"
 
 using namespace Ilwis;

@@ -17,8 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef UNARYMATHTABLE_H
 #define UNARYMATHTABLE_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "catalog/resource.h"
+#include "unarymath.h"
+
 
 namespace Ilwis {
+class Table;
+typedef IlwisData<Table> ITable;
+
 namespace BaseOperations{
 
 class UnaryMathTable : public UnaryMath

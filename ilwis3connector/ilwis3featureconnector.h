@@ -17,12 +17,38 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FEATURECONNECTOR_H
 #define FEATURECONNECTOR_H
 
+#include <QString>
+#include <fstream>
+#include <map>
+#include <memory>
+#include <vector>
+#include "connectorinterface.h"
+#include "containerstatistics.h"
+#include "geos/geom/Coordinate.h"
+#include "ilwisdata.h"
+#include "ilwisinterfaces.h"
+#include "coverageconnector.h"
+#include "catalog/resource.h"
+#include "ilwisobject.h"
+#include "ilwistypes.h"
+
 namespace geos {
     namespace geom{
     class Polygon;
     }
 }
+namespace geos {
+namespace geom {
+class CoordinateSequence;
+class Geometry;
+class LinearRing;
+class LineString;
+class Point;
+}
+}
 namespace Ilwis {
+class Table;
+typedef IlwisData<Table> ITable;
 
 class FeatureCoverage;
 
@@ -52,8 +78,8 @@ private:
     bool loadBinaryPolygons30(FeatureCoverage *fcoverage, ITable &tbl);
     bool loadBinaryPolygons37(FeatureCoverage *fcoverage, ITable& tbl);
     //bool readRing(QDataStream &stream,boost::geometry::model::ring<Coordinate2d>& ring);
-    geos::geom::CoordinateArraySequence *readRing(QDataStream &stream, double &outerArea);
-    bool getRings(Ilwis::FeatureCoverage *fcoverage, qint32 startIndex, const BinaryIlwis3Table &topTable, const BinaryIlwis3Table& polTable, std::vector<geos::geom::LinearRing *> *rings);
+    std::unique_ptr<geos::geom::CoordinateSequence> readRing(QDataStream &stream, double &outerArea);
+    bool getRings(Ilwis::FeatureCoverage *fcoverage, qint32 startIndex, const BinaryIlwis3Table &topTable, const BinaryIlwis3Table& polTable, std::vector<std::unique_ptr<geos::geom::LinearRing>> &rings);
     bool isForwardStartDirection(const BinaryIlwis3Table &topTable, qint32 colForward, qint32 colBackward, qint32 colCoords, long index);
 
     void writeCoords(std::ofstream &output_file, const std::vector<geos::geom::Coordinate>* coords, bool singleton=false);
@@ -68,7 +94,8 @@ private:
 
     void storeColumn(const QString &colName, const QString &domName, const QString &domInfo, const QString &storeType);
 
-    void writeCoord(std::ofstream& output_file, const geos::geom::Coordinate& crd) {
+    // Only x and y are written; CoordinateXY so that Point::getCoordinate() (GEOS 3.15) can be passed.
+    void writeCoord(std::ofstream& output_file, const geos::geom::CoordinateXY& crd) {
         double x = crd.x;
         double y = crd.y;
         output_file.write((char *)&x, 8);
@@ -77,7 +104,7 @@ private:
     void writeLine(const geos::geom::LineString *line, std::ofstream &output_file, long raw);
     void writePolygon(const geos::geom::Polygon *polygon, std::ofstream &output_file, double raw);
     void writePoint(const geos::geom::Point *point, std::ofstream &output_file, long raw);
-    void addFeatures(map<quint32, vector<geos::geom::Geometry *> > &geometries, FeatureCoverage *fcoverage, const std::vector<double>& featureValues, IlwisTypes tp);
+    void addFeatures(map<quint32, vector<std::unique_ptr<geos::geom::Geometry>> > &geometries, FeatureCoverage *fcoverage, const std::vector<double>& featureValues, IlwisTypes tp);
     bool storeBinaryDataTable(IlwisObject *obj, IlwisTypes tp, const QString &baseName);
     void storeSegment(const UPGeometry &geom, const FeatureCoverage *fcov, std::ofstream &output_file, double &raw);
     void storePolygon(const UPGeometry &geom, const FeatureCoverage *fcov, std::ofstream &output_file, double &raw);

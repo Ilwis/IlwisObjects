@@ -14,21 +14,11 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <climits>
+#include <cmath>
+#include <cstdlib>
+#include "ilwistypes.h"
 #include "ilwis.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "coordinatesystem.h"
-#include "georeference.h"
-#include "georefimplementation.h"
-#include "factory.h"
-#include "abstractfactory.h"
-#include "coordinatesystem.h"
-#include "georeference.h"
-#include "simpelgeoreference.h"
-#include "cornersgeoreference.h"
-#include "controlpoint.h"
-#include "ctpgeoreference.h"
 #include "mathhelper.h"
 #include "rawconverter.h"
 

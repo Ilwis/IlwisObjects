@@ -14,30 +14,24 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
+#include <QSqlError>
+#include <QSqlField>
 #include <QSqlQuery>
 #include <QSqlRecord>
-#include <QSqlField>
-#include <QSqlError>
 #include <QStringList>
-
+#include <QUrl>
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "internaldatabaseconnection.h"
 #include "kernel.h"
-#include "geos/geom/Coordinate.h"
-#include "location.h"
-#include "ilwiscoordinate.h"
+#include "kernelmessages.h"
 #include "connectorinterface.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "inifile.h"
 #include "factory.h"
 #include "abstractfactory.h"
 #include "ilwisobjectfactory.h"
-#include "ilwisdata.h"
 #include "ilwis3connector.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
 #include "projection.h"
 #include "ilwis3projectionconnector.h"
 

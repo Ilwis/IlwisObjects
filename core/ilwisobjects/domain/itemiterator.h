@@ -17,12 +17,23 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ITEMITERATOR_H
 #define ITEMITERATOR_H
 
+#include <cstddef>
+#include <iterator>
+#include "kernel_global.h"
+#include "itemrange.h"      // ItemRange (_range-> calls), IlwisData
+
 namespace Ilwis {
 template<class C> class ItemDomain;
 
-template<typename T> class ItemIterator : public std::iterator<std::random_access_iterator_tag, T>
+template<typename T> class ItemIterator
 {
 public:
+    using iterator_category = std::random_access_iterator_tag;
+    using value_type        = T;
+    using difference_type   = std::ptrdiff_t;
+    using pointer           = T*;
+    using reference         = T&;
+
 
     /**
      * Constructor for an empty ItemIterator

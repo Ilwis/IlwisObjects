@@ -14,24 +14,31 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <cstddef>
+#include <exception>
+#include <iostream>
+#include <map>
+#include <ostream>
+#include <string>
+#include <vector>
+#include "georeference.h"
+#include "coordinatesystem.h"
+#include "rastercoverage.h"
+#include "ilwis.h"
+#include "grid.h"
 #include "kernel.h"
-#include "version.h"
-#include "ilwisdata.h"
+#include "size.h"
 #include "connectorinterface.h"
 #include "domain.h"
 #include "datadefinition.h"
-#include "columndefinition.h"
 #include "factory.h"
 #include "abstractfactory.h"
 #include "ilwisobjectfactory.h"
-#include "connectorfactory.h"
 #include "table.h"
-#include "raster.h"
 #include "ilwisobjectconnector.h"
 #include "netcdfrasterconnector.h"
-#include "catalogexplorer.h"
 #include "netcdfcatalogconnector.h"
-#include "ilwisobjectconnector.h"
 #include "ncFile.h"
 
 
@@ -119,7 +126,7 @@ template<class T> void NetCdfRasterConnector::getValues(const std::vector<size_t
     }catch(netCDF::exceptions::NcException& e)
     {
       e.what();
-      std::cout<<"FAILURE*************************************"<<endl;
+      std::cout<<"FAILURE*************************************"<<std::endl;
     }
 }
 void NetCdfRasterConnector::getValue(const std::vector<size_t>& index, const std::vector<size_t>& count, int maxX, int maxY,  bool xy, netCDF::NcVar& var, std::vector<double>& values){

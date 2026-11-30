@@ -14,18 +14,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <algorithm>
+#include <vector>
+#include "ilwis.h"
+#include "ilwistypes.h"
 #include "kernel.h"
-#include "raster.h"
-#include "table.h"
-#include "featurecoverage.h"
-#include "feature.h"
-#include "coordinatesystem.h"
-#include "ellipsoid.h"
-#include "projection.h"
-#include "proj4parameters.h"
-#include "conventionalcoordinatesystem.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "ilwiscontext.h"
 #include "catalog.h"
 #include "systemproperty.h"

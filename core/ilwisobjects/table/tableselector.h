@@ -17,7 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TABLESELECTOR_H
 #define TABLESELECTOR_H
 
+#include <QString>
+#include <QVariant>
+#include <vector>
+#include "kernel_global.h"
+
 namespace Ilwis {
+class Table;
+class ColumnDefinition;
+class LogicalExpressionPart;
+
 class TableSelector
 {
     friend class SelectableTable;

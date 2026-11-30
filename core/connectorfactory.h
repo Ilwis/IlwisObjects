@@ -17,13 +17,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CONNECTORFACTORY_H
 #define CONNECTORFACTORY_H
 
-#include "kernel_global.h"
-#include <QScopedPointer>
 #include <QHash>
+#include <QList>
+#include <QString>
+#include <functional>
+#include <map>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwis.h"
+#include "kernel.h"
+#include "iooptions.h"
+#include "catalog/resource.h"
+#include "abstractfactory.h"
+#include "connectorinterface.h"
 
 namespace Ilwis {
 
-class ConnectorInterface;
 class CatalogExplorer;
 
 typedef std::function<Ilwis::CatalogExplorer*(const Ilwis::Resource &resource,const IOOptions& options)> createCatalogExplorer;

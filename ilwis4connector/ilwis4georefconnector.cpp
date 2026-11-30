@@ -14,27 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QFile>
+#include <QFileInfo>
+#include <QIODevice>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
-#include "version.h"
-#include "ilwisdata.h"
+#include <QSharedPointer>
+#include "ilwiscoordinate.h"
+#include "kernel.h"
+#include "location.h"
 #include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
 #include "ilwis4connector.h"
-#include "ilwisobjectconnector.h"
-#include "geometries.h"
 #include "coordinatesystem.h"
-#include "conventionalcoordinatesystem.h"
 #include "georeference.h"
-#include "georefimplementation.h"
-#include "simpelgeoreference.h"
 #include "cornersgeoreference.h"
 #include "controlpoint.h"
 #include "ctpgeoreference.h"
-#include "boundsonlycoordinatesystem.h"
-#include "eigen3/Eigen/LU"
 #include "mathhelper.h"
 #include "planarctpgeoreference.h"
 #include "undeterminedgeoreference.h"

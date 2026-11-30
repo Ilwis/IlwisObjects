@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef STREAMELLIPSOIDDATAINTERFACEV1_H
 #define STREAMELLIPSOIDDATAINTERFACEV1_H
 
+#include <QDataStream>
+#include <QString>
+#include "versionedserializer.h"
+
 namespace Ilwis {
 namespace Stream {
 class EllipsoidSerializerV1 : public VersionedSerializer

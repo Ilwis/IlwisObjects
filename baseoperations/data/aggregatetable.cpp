@@ -14,14 +14,22 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QHash>
 #include <QString>
 #include <QStringList>
-#include <functional>
-#include <future>
-#include <memory>
-#include <QHash>
+#include <QVariant>
+#include <algorithm>
+#include <map>
+#include <vector>
 #include "coverage.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "ilwis.h"
+#include "kernel.h"
+#include "mastercatalog.h"
 #include "table.h"
+#include "columndefinition.h"
 #include "symboltable.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
@@ -204,7 +212,7 @@ Ilwis::OperationImplementation::State AggregateTable::prepare(ExecutionContext *
     std::vector<QString> methods={"sum" ,"average" ,"maximum" ,"minimum" ,"predominant","last","first"};
     QString aggregateColumn = _expression.input<QString>(1);
     if ( (_aggregateColumn = _inputTable->columnIndex(aggregateColumn)) == iUNDEF){
-        kernel()->issues()->log(TR("Non existing aggregation column ") + _aggregateColumn);
+        kernel()->issues()->log(TR("Non existing aggregation column ") + aggregateColumn);
         return sPREPAREFAILED;
     }
     _aggregationMehtod = _expression.input<QString>(2);

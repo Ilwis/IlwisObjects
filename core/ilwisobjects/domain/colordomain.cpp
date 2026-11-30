@@ -14,20 +14,11 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QColor>
 #include <QSharedPointer>
-#include "kernel.h"
-#include "ilwisdata.h"
+#include <QVariant>
+#include "ilwistypes.h"     // itCOLOR, itPALETTECOLOR, itCOLORDOMAIN
 #include "range.h"
-#include "ilwisobject.h"
-#include "ilwisdata.h"
-#include "domain.h"
-#include "datadefinition.h"
-#include "itemrange.h"
-#include "domainitem.h"
-#include "coloritem.h"
-#include "colorrange.h"
-
+#include "colorrange.h"     // ColorPalette, ContinuousColorRange
 #include "colordomain.h"
 
 using namespace Ilwis;

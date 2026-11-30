@@ -15,25 +15,22 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-#include <functional>
-
+#include <QStringList>
+#include <QVariant>
+#include <QtMath>
+#include <map>
 #include "kernel.h"
+#include "issuelogger.h"
 #include "ilwis.h"
-#include "geos/geom/Coordinate.h"
 #include "ilwiscoordinate.h"
-#include "location.h"
-#include "ilwisobject.h"
-#include "ilwisdata.h"
+#include "resource.h"
 #include "ellipsoid.h"
 #include "geodeticdatum.h"
 #include "projection.h"
-#include "projectionimplementation.h"
+#include "conventionalcoordinatesystem.h"
+#include "proj4parameters.h"
 #include "proj_api.h"
 #include "prjimplproj4.h"
-#include "proj4parameters.h"
-#include "box.h"
-#include "coordinatesystem.h"
-#include "conventionalcoordinatesystem.h"
 
 
 using namespace Ilwis;
@@ -96,7 +93,7 @@ void ProjectionImplementationProj4::setParameter(Projection::ProjectionParamValu
         _pjBase = 0;
     }
 
-    _pjBase = pj_init_plus(_targetDef.toLatin1());
+    _pjBase = pj_init_plus(_targetDef.toStdString().c_str());
 }
 
 void Ilwis::ProjectionImplementationProj4::setEllipsoid(const Ilwis::IEllipsoid & ell)
@@ -109,8 +106,8 @@ ProjectionImplementationProj4::ProjectionImplementationProj4(const Resource &res
     _outputIsLatLon = cd == "latlong" || cd == "longlat";
     _targetDef = QString("+proj=%1").arg(cd);
     QString latlon = QString("+proj=latlong %1").arg(getEllips(_targetDef));
-    _pjLatlon =  pj_init_plus(latlon.toLatin1());
-    _pjBase = pj_init_plus(_targetDef.toLatin1());
+    _pjLatlon =  pj_init_plus(latlon.toStdString().c_str());
+    _pjBase = pj_init_plus(_targetDef.toStdString().c_str());
     fillParameters(cd);
 }
 
@@ -119,8 +116,8 @@ ProjectionImplementationProj4::ProjectionImplementationProj4(const QString &proj
     _outputIsLatLon = proj4def.indexOf("latlong") != -1 || proj4def.indexOf("longlat") != -1;
     _targetDef = proj4def;
     QString latlon = QString("+proj=latlong %1").arg(getEllips(_targetDef));
-    _pjLatlon =  pj_init_plus(latlon.toLatin1());
-    _pjBase = pj_init_plus(_targetDef.toLatin1());
+    _pjLatlon =  pj_init_plus(latlon.toStdString().c_str());
+    _pjBase = pj_init_plus(_targetDef.toStdString().c_str());
     fillParameters(proj4def);
 }
 
@@ -228,7 +225,7 @@ bool ProjectionImplementationProj4::prepare(const QString &parms)
             _pjBase = 0;
         }
 
-        _pjBase = pj_init_plus(_targetDef.toLatin1());
+        _pjBase = pj_init_plus(_targetDef.toStdString().c_str());
         return true;
     }
     else if ( _coordinateSystem != 0) {
@@ -244,7 +241,7 @@ bool ProjectionImplementationProj4::prepare(const QString &parms)
             _pjBase = 0;
         }
 
-        _pjBase = pj_init_plus(_targetDef.toLatin1());
+        _pjBase = pj_init_plus(_targetDef.toStdString().c_str());
         return true;
     }
     return ERROR1(ERR_NO_INITIALIZED_1,"Projection");
@@ -313,9 +310,9 @@ void ProjectionImplementationProj4::copyTo(ProjectionImplementation *prj)
     ProjectionImplementation::copyTo(prj);
     ProjectionImplementationProj4 *prjimpl = static_cast<ProjectionImplementationProj4 *>(prj);
     prjimpl->_outputIsLatLon = _outputIsLatLon;
-    prjimpl->_pjBase = pj_init_plus(_targetDef.toLatin1());
+    prjimpl->_pjBase = pj_init_plus(_targetDef.toStdString().c_str());
     QString latlon = QString("+proj=latlong %1").arg(getEllips(_targetDef));
-    prjimpl->_pjLatlon =  pj_init_plus(latlon.toLatin1());
+    prjimpl->_pjLatlon =  pj_init_plus(latlon.toStdString().c_str());
     prjimpl->_targetDef = _targetDef;
 }
 

@@ -17,14 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef BASETABLE_H
 #define BASETABLE_H
 
-#include <QSqlDatabase>
-#include <unordered_map>
-#include "boost/container/flat_map.hpp"
+#include <QString>
+#include <QVariant>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwistypes.h"
+#include "iooptions.h"
+#include "columndefinition.h"
 #include "attributedefinition.h"
 #include "selectabletable.h"
-#include "table.h"
-
-#include "kernel_global.h"
 
 namespace Ilwis {
 

@@ -14,35 +14,26 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#ifndef _H
-#define _H
+#ifndef FEATUREOPERATIONSMODULE_H
+#define FEATUREOPERATIONSMODULE_H
 
-#include <QObject>
-#include <QLibrary>
+#include <QString>
 #include "module.h"
-#include "kernel.h"
 
 namespace Ilwis {
 namespace FeatureOperations {
 
+// Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in featureoperationsmodule.cpp.
 class FeatureOperationsModule  : public Module{
-    Q_OBJECT
-    Q_INTERFACES(Ilwis::Module)
 public:
-    explicit FeatureOperationsModule(QObject *parent = 0);
+    FeatureOperationsModule();
 
     QString getInterfaceVersion() const;
     QString name() const;
     QString version() const;
     void prepare();
-
-    Q_PLUGIN_METADATA(IID "n52.ilwis.featureoperations" FILE  "featureoperations.json")
-
-
-signals:
-
 };
 }
 }
 
-#endif // _H
+#endif // FEATUREOPERATIONSMODULE_H

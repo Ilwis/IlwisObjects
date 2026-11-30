@@ -19,10 +19,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <functional>
 #include <map>
+#include "kernel_global.h"
+#include "abstractfactory.h"
 
 namespace Ilwis {
 class FeatureInterface;
 class FeatureCoverage;
+template<class T> class IlwisData;
 
 typedef IlwisData<FeatureCoverage> IFeatureCoverage;
 

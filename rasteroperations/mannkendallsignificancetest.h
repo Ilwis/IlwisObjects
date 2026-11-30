@@ -1,5 +1,14 @@
+
+#ifndef MANNKENDALLSIGNIFICANCETEST_H
+#define MANNKENDALLSIGNIFICANCETEST_H
+
+
+#include <tuple>
+#include <vector>
+#include "ilwisdata.h"
 #pragma once
-#include "core/ilwisobjects/operation/operation.h"
+#include "itemdomain.h"
+#include "operation.h"
 
 namespace Ilwis {
 	struct ExecutionContext;
@@ -38,3 +47,4 @@ namespace Ilwis {
 	}
 }
 
+#endif // MANNKENDALLSIGNIFICANCETEST_H

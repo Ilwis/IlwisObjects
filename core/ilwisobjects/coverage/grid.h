@@ -17,19 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef Grid_H
 #define Grid_H
 
-#include <list>
+#include <map>
+#include <memory>
 #include <mutex>
-#include <QDir>
-#include <QTemporaryFile>
-#include <iostream>
-#include "kernel.h"
-#include "errorobject.h"
-#include "size.h"
-#include "location.h"
+#include <vector>
+#include "kernel_global.h"
+#include "ilwis.h"          // PIXVALUETYPE, iUNDEF, i64UNDEF
+#include "size.h"           // Size<>
+#include "location.h"       // Pixel
+
+class QFile;
 
 namespace Ilwis {
 
 class RasterCoverage;
+class Grid;
 class IOOptions;
 
 struct GridBlockNrPair {
@@ -104,7 +106,7 @@ public:
 
     void clear();
 
-    PIXVALUETYPE& value(quint32 block, int offset, int threadIndex = 0);
+    PIXVALUETYPE& value(quint64 block, quint64 offset, int threadIndex = 0);
     PIXVALUETYPE value(const Pixel& pix, int threadIndex = 0) ;
     void setValue(quint32 block, int offset, PIXVALUETYPE v );
 

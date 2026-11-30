@@ -15,15 +15,25 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QColor>
+#include <QFileInfo>
+#include <QUrlQuery>
+#include <QVariant>
+#include <algorithm>
+#include <cmath>
+#include <fstream>
+#include <map>
+#include <utility>
+#include <vector>
+#include "intervalrange.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "kernelmessages.h"
+#include "ilwis.h"
+#include "publicdatabase.h"
 #include "kernel.h"
-#include "geos/geom/Coordinate.h"
 #include "connectorinterface.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "inifile.h"
-#include "ilwisdata.h"
 #include "domainitem.h"
 #include "domain.h"
 #include "itemdomain.h"
@@ -35,20 +45,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "colordomain.h"
 #include "itemrange.h"
 #include "identifierrange.h"
-#include "rawconverter.h"
 #include "ilwis3connector.h"
 #include "numericdomain.h"
 #include "binaryilwis3table.h"
 #include "ilwis3range.h"
 #include "textdomain.h"
 #include "interval.h"
-#include "intervalrange.h"
 #include "domainconnector.h"
 //#include "coordinatesystem.h"
 //#include "coverage.h"
 #include "coordinatedomain.h"
-
-#include <QUrlQuery>
 
 using namespace Ilwis;
 using namespace Ilwis3;
@@ -98,7 +104,7 @@ bool DomainConnector::handleItemDomains(IlwisObject* data) {
         return true;
     }
     bool hasDataFile = _odf->value("TableStore","Col1") == "Ord";
-    if ( (domtype == "DomainUniqueID" || domtype ==  "DomainIdentifier") && !hasDataFile)
+    if ( (domtype == "DomainUniqueID" || domtype ==  "DomainIdentifier" || domtype == "DomainClass") && !hasDataFile)
     { // no table found? internal domain
         return handleIdDomain(data);
     }

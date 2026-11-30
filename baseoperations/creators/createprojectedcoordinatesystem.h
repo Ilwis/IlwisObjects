@@ -17,8 +17,20 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CREATEPROJECTEDCOORDINATESYSTEM_H
 #define CREATEPROJECTEDCOORDINATESYSTEM_H
 
+#include <QString>
+#include <map>
+#include <vector>
+#include "ilwisdata.h"
+#include "operation.h"
+#include "box.h"
+
 
 namespace Ilwis {
+class Projection;
+typedef IlwisData<Projection> IProjection;
+class Ellipsoid;
+typedef IlwisData<Ellipsoid> IEllipsoid;
+
 namespace BaseOperations {
 class CreateProjectedCoordinateSystem :  public OperationImplementation
 {

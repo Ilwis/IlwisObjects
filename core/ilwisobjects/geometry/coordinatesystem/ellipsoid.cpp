@@ -14,16 +14,13 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QString>
-#include <QSqlQuery>
 #include <QSqlRecord>
-#include <QSqlField>
-
-#include "kernel.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "ilwiscontext.h"
-#include "catalog/resource.h"
+#include <QString>
+#include <cmath>                            // sin, cos, tan, atan, atan2, sqrt, abs
+#include <map>
+#include "ilwis.h"                          // rUNDEF, sUNDEF, M_PI, EPS6, EPS12, EPS15
+#include "ilwistypes.h"                     // itELLIPSOID
+#include "internaldatabaseconnection.h"
 #include "ellipsoid.h"
 
 using namespace Ilwis;

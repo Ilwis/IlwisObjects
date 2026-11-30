@@ -14,29 +14,32 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QString>
+#include <QColor>
 #include <QFile>
-
+#include <QIODevice>
+#include <QList>
+#include <QString>
+#include <QVariant>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <ios>
+#include <vector>
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
 #include "kernel.h"
-#include "geos/geom/Coordinate.h"
 #include "ilwiscoordinate.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
+#include "locker.h"
+#include "kernelmessages.h"
 #include "inifile.h"
-#include "ilwisdata.h"
-#include "domain.h"
-#include "ilwis3connector.h"
-#include "ilwiscontext.h"
-#include "catalog.h"
 #include "domain.h"
 #include "datadefinition.h"
 #include "numericrange.h"
 #include "rawconverter.h"
 #include "binaryilwis3table.h"
-#include <QColor>
 
 
 using namespace Ilwis ;
@@ -58,8 +61,8 @@ BinaryIlwis3Table::~BinaryIlwis3Table(){
                 vector<Coordinate> *coords = ( vector<Coordinate> *)(*(uintptr_t *)p);
                 delete coords;
             }
-            else if	( info._type == itSTRING) {
-                //delete p;
+            else if	( info._type == itSTRING) { // the slot holds the QString * made by readData()
+                delete (QString *)(*(uintptr_t *)p);
             }
         }
     }
@@ -207,8 +210,10 @@ void BinaryIlwis3Table::readData(char *memblock) {
                 posFile += info._fieldSize;
             } else if ( info._type == itSTRING) {
                 QString * str = readString(memblock + posFile);
-                 *(uintptr_t *)p = *(uintptr_t *)str;
-                 posFile+= str->size() + 1;
+                // The slot (sizeof(uintptr_t)) keeps the pointer; the table owns the QString. (It used to
+                // keep a bitwise copy of the QString object, which only fitted Qt 5's one-pointer QString.)
+                *(uintptr_t *)p = (uintptr_t)str;
+                posFile+= str->size() + 1;
             } else if ( info._type == itBINARY) {
                 qint32 cnt = 0;
                 *(uintptr_t  *)p = (uintptr_t)readCoordList(memblock + posFile, cnt);
@@ -274,7 +279,8 @@ bool BinaryIlwis3Table::get(quint32 row, quint32 column, QString& s) const {
         return false;
     const  ColumnInfo& field = _columnInfo.at(column);
     char *p = moveTo(row,  field);
-    s = *(QString *)p;
+    const QString *str = (const QString *)(*(uintptr_t *)p); // see readData()
+    s = str ? *str : QString();
 
 
     return true;
@@ -346,7 +352,7 @@ inline char *BinaryIlwis3Table::moveTo(int row, const  ColumnInfo& fld) const{
 
 bool BinaryIlwis3Table::openOutput(const QString& basename, std::ofstream& output_file) {
     QFileInfo inf(basename);
-    output_file.open(basename.toLatin1(),ios_base::out | ios_base::binary | ios_base::trunc);
+    output_file.open(std::filesystem::path(basename.toStdU16String()),ios_base::out | ios_base::binary | ios_base::trunc);
     if ( !output_file.is_open())
         return ERROR1(ERR_COULD_NOT_OPEN_WRITING_1,basename);
     char header[128];
@@ -418,14 +424,14 @@ void BinaryIlwis3Table::storeRecord(std::ofstream& output_file, const std::vecto
 
             if ( tp == itTEXTDOMAIN) {
                 QString s = rec[x].value<QString>();
-                QByteArray bytes = s.toLocal8Bit();
-                const char * ptr = bytes.data();
+                const std::vector<std::byte> bytes = s.toLocal8Bit();
+                const char * ptr = reinterpret_cast<const char *>(bytes.data());
                 output_file.write(ptr, s.size());
                 char c = 0;
                 output_file.write(&c, 1);
 
             } else if ( tp == itCOORDDOMAIN) {
-                if ( rec[x].type() == QMetaType::QVariantList) {
+                if ( rec[x].typeName() == "QVariantList") {
                     const QList<QVariant> points = rec[x].toList();
                     qint32 size = points.size();
                     output_file.write((char *)&size, 4);

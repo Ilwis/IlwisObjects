@@ -5,8 +5,8 @@
 #include <QFile>
 #include <QDir>
 #include <QTextStream>
-#include <QCoreApplication>
 #include <QDebug>
+#include <qtwrapperapplication.h> // QCoreApplication::applicationPid() without QCoreApplication
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 10, 0))
     #include <QRandomGenerator>
 #endif
@@ -179,7 +179,7 @@ bool WriterPrivate::writeToIODevice(
 QString WriterPrivate::getTempFileName()
 {
     QString nameTemplate = QDir::tempPath() + "/qtcsv_" +
-        QString::number(QCoreApplication::applicationPid()) + "_%1.csv";
+        QString::number(qtwrapper::applicationPid()) + "_%1.csv";
 
     for (int counter = 0; counter < std::numeric_limits<int>::max(); ++counter)
     {

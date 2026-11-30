@@ -14,28 +14,25 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <QVariant>
+#include <cstddef>
+#include <vector>
+#include "iooptions.h"
+#include "gdalconnector/gdalconnector.h"
+#include "ilwistypes.h"
+#include "gdal/ogr_api.h"
 #include "kernel.h"
-#include "ilwisdata.h"
-#include "gdalproxy.h"
-#include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "dataformat.h"
-#include "gdalconnector.h"
-#include "gdalfeaturetableconnector.h"
-#include "domain.h"
-#include "datadefinition.h"
-#include "columndefinition.h"
-#include "coverage.h"
-#include "attributedefinition.h"
-#include "featurecoverage.h"
-#include "featureiterator.h"
-#include "feature.h"
-#include "basetable.h"
+#include "errorobject.h"
+#include "catalog/resource.h"
+#include "ilwisobject.h"
+#include "table.h"
 #include "flattable.h"
 #include "attributetable.h"
+#include "featurecoverage.h"
+#include "gdalproxy.h"
 #include "gdaltableloader.h"
+#include "gdalfeaturetableconnector.h"
 
 using namespace Ilwis;
 using namespace Gdal;

@@ -14,24 +14,31 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "domain.h"
-#include "table.h"
-#include "raster.h"
-#include "featurecoverage.h"
-#include "symboltable.h"
-#include "ilwisoperation.h"
-#include "workflownode.h"
+#include <QFileInfo>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <algorithm>
+#include <iterator>
+#include <map>
+#include <memory>
+#include <set>
+#include <vector>
+#include "kernelmessages.h"
+#include "errorobject.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "mastercatalog.h"
+#include "operationmetadata.h"
+#include "operation.h"
+#include "operationhelper.h"
 #include "conditionNode.h"
 #include "junctionNode.h"
 #include "rangenode.h"
-#include "executionnode.h"
 #include "rangejunctionnode.h"
+#include "executionnode.h"
 #include "workflowimplementation.h"
-#include "modeller/workflow.h"
+#include "workflow.h"
 
 using namespace Ilwis;
 

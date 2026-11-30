@@ -14,38 +14,32 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#ifndef StreamMODULE_H
-#define StreamMODULE_H
+#ifndef STREAMMODULE_H
+#define STREAMMODULE_H
 
-#include <QObject>
-#include <QLibrary>
-#include "kernel.h"
+#include <QString>
+#include "ilwistypes.h"
+#include "module.h"
 
 namespace Ilwis {
 namespace Stream {
+
+// Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in streammodule.cpp.
 class StreamModule : public Module
 {
 public:
-    Q_OBJECT
-    Q_INTERFACES(Ilwis::Module)
-public:
-    explicit StreamModule(QObject *parent = 0);
+    StreamModule();
     virtual ~StreamModule();
 
     QString getInterfaceVersion() const;
     QString getName() const;
     QString getVersion() const;
-    void getOperations(QVector<ICommandInfo *>& ) const{}
     void prepare();
-
-    Q_PLUGIN_METADATA(IID "n52.ilwis.streamconnector" FILE  "streamconnector.json")
 
 private:
     static IlwisTypes ilwisType(const QString &name);
-
-signals:
 };
 }
 }
 
-#endif // StreamMODULE_H
+#endif // STREAMMODULE_H

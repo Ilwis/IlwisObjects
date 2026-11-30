@@ -2,7 +2,8 @@
 #define PYTHONAPI_COLUMNDEFINITION_H
 
 #include <memory>
-#include "kernel.h"
+#include <string>
+#include "ilwistypes.h"
 
 namespace Ilwis {
 class ColumnDefinition;

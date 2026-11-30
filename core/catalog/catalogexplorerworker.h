@@ -17,7 +17,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CATALOGEXPLORERWORKER_H
 #define CATALOGEXPLORERWORKER_H
 
-#include <QObject>
 #include <memory>
 
 #include "kernel.h"
@@ -35,17 +34,14 @@ class IOOptions;
 typedef std::shared_ptr<CatalogExplorer> SPCatalogExplorer;
 
 }
-class CatalogExplorerWorker : public QObject, private Ilwis::Adjustments {
-    Q_OBJECT
+class CatalogExplorerWorker : private Ilwis::Adjustments {
 
 public:
     CatalogExplorerWorker(std::vector<std::pair<Ilwis::SPCatalogExplorer, Ilwis::IOOptions>> explorers) : _explorers(explorers){}
 
-public slots:
     void process();
 
 
-signals:
     void finished();
     void updateContainer();
 

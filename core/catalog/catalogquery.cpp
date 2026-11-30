@@ -14,10 +14,13 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QHash>
 #include <QString>
+#include <cmath>
 #include <queue>
+#include <vector>
 #include "ilwis.h"
-#include "iooptions.h"
+#include "ilwistypes.h"
 #include "ilwisobject.h"
 #include "catalogquery.h"
 

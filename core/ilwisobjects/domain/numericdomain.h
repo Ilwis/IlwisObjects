@@ -17,8 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef VALUEDOMAINDATA_H
 #define VALUEDOMAINDATA_H
 
+#include <QString>
+#include <QVariant>
 #include "kernel_global.h"
-#include "domain.h"
+#include "ilwis.h"          // rUNDEF, IlwisTypes
+#include "domain.h"         // Domain (base class)
+#include "numericrange.h"   // SPNumericRange (member), SPRange
 
 namespace Ilwis {
 
@@ -122,6 +126,7 @@ public:
 protected:
     SPRange getRange() const;
 private:
+    void rangePrivate(Range *vr);
     long significantDigits(double m1);
 
     SPNumericRange _range;

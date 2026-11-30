@@ -14,23 +14,33 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QFileInfo>
+#include <QHash>
+#include <QStringList>
+#include <QUrl>
+#include <QVariant>
+#include <map>
+#include <set>
+#include <unordered_map>
+#include <vector>
+#include "ilwistypes.h"
+#include "issuelogger.h"
+#include "errorobject.h"
 #include "kernel.h"
-#include "ilwisdata.h"
 #include "connectorinterface.h"
+#include "kernelmessages.h"
 #include "mastercatalog.h"
 #include "ilwisobjectconnector.h"
 #include "catalogconnector.h"
 #include "inifile.h"
-#include "ilwisobjectconnector.h"
-#include "ilwis3connector.h"
 #include "abstractfactory.h"
 #include "connectorfactory.h"
 #include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "catalog.h"
 #include "odfitem.h"
 #include "ilwiscontext.h"
 #include "dataformat.h"
+#include "oshelper.h"
 #include "tranquilizer.h"
 #include "mastercatalogcache.h"
 #include "foldercatalogexplorer.h"
@@ -50,7 +60,7 @@ Ilwis3CatalogExplorer::Ilwis3CatalogExplorer(const Resource &resource, const IOO
 }
 
 inline uint qHash(const QFileInfo& inf ){
-    return ::qHash(inf.canonicalFilePath());
+    return ::qHash(inf.absoluteFilePath());
 }
 
 

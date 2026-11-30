@@ -14,48 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QtPlugin>
-#include <QSqlQuery>
-#include <QSqlError>
-#include <QUrl>
 #include <QFileInfo>
+#include <QPluginLoader>
 #include <QSize>
-#include <fstream>
-
+#include <QUrl>
+#include "ilwistypes.h"
+#include "issuelogger.h"
 #include "kernel.h"
-
-#include "geos/geom/CoordinateArraySequence.h"
-#include "geos/geom/Point.h"
-#include "geos/geom/LineString.h"
-#include "geos/geom/LinearRing.h"
-
-#include "raster.h"
+#include "module.h"
 #include "connectorinterface.h"
-#include "numericrange.h"
-#include "ilwisobjectconnector.h"
-#include "catalogconnector.h"
-#include "factory.h"
-#include "inifile.h"
 #include "ilwis3connector.h"
-#include "columndefinition.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
-#include "projection.h"
-#include "table.h"
-#include "pixeliterator.h"
-#include "abstractfactory.h"
 #include "connectorfactory.h"
 #include "ilwis3module.h"
 #include "ilwisobjectfactory.h"
 #include "ilwis3objectfactory.h"
-#include "catalog.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "foldercatalogexplorer.h"
-#include "ilwis3catalogexplorer.h"
-#include "rawconverter.h"
-#include "ilwisobjectconnector.h"
-#include "ilwis3connector.h"
 #include "ellipsoidconnector.h"
 #include "coordinatesystemconnector.h"
 #include "georefconnector.h"
@@ -64,19 +36,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "domainconnector.h"
 #include "tableconnector.h"
 #include "ilwis3projectionconnector.h"
-#include "domainconnector.h"
 #include "ilwiscontext.h"
 #include "dataformat.h"
 #include "ilwis3featureconnector.h"
-#include "representation.h"
 #include "ilwis3representationconnector.h"
 
 
 using namespace Ilwis;
 using namespace Ilwis3;
 
-Ilwis3Module::Ilwis3Module(QObject *parent) :
-    Module(parent, "IlwisModule", "iv40","1.0")
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::Ilwis3::Ilwis3Module, Ilwis::Module)
+
+Ilwis3Module::Ilwis3Module() :
+    Module("IlwisModule", "iv40","1.0")
 {
 }
 
@@ -120,7 +92,7 @@ void Ilwis3Module::prepare()
     IlwisObject::addTypeFunction(Ilwis3Connector::ilwisType);
 
     QFileInfo ilw = context()->ilwisFolder();
-    QString path = ilw.canonicalFilePath() + "/extensions/ilwis3connector/resources";
+    QString path = ilw.absoluteFilePath() + "/extensions/ilwis3connector/resources";
     DataFormat::setFormatInfo(path + "/ilwis3formats.config","ilwis3");
 
     kernel()->issues()->log("Loaded module Ilwis3 connector",IssueObject::itMessage);
@@ -138,11 +110,3 @@ QString Ilwis3Module::version() const
     return "1.0";
 }
 
-void Ilwis3Module::getOperations(QVector<ICommandInfo *> &) const{
-}
-
-
-
-
-
-//Q_EXPORT_PLUGIN2(Ilwis3Connector, Ilwis::Ilwis3::Ilwis3Module)

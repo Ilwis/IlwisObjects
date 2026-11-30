@@ -14,15 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
+#include <chrono>
+#include <vector>
 #include "kernel.h"
-#include "ilwisdata.h"
+#include "issuelogger.h"
+#include "errorobject.h"
+#include "ilwis.h"
 #include "ilwisobject.h"
-#include "operationmetadata.h"
-#include "symboltable.h"
-#include "operationExpression.h"
-#include "connectorinterface.h"
-#include "commandhandler.h"
+#include "resource.h"
 #include "ilwiscontext.h"
+#include "tranquilizer.h"
+#include "operationmetadata.h"
+#include "operationExpression.h"
+#include "commandhandler.h"
 #include "operation.h"
 
 using namespace Ilwis;

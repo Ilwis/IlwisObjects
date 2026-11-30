@@ -59,7 +59,7 @@ std::vector<QUrl> FolderCatalogExplorer::loadFolders(const Resource& source, con
 	if (location.toString() == "file://") { // root will only contain drives (folders)
 		QFileInfoList drives = QDir::drives();
 		foreach(const auto& drive, drives) {
-			QDir dir(drive.canonicalFilePath());
+            QDir dir(drive.absoluteFilePath());
 			fileList.append(dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot));
 		}
 

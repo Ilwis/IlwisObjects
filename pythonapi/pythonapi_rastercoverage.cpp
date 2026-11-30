@@ -1,27 +1,38 @@
 //#include "numpy/arrayobject.h"
 
-#include "../../core/kernel.h"
-#include "../../core/ilwiscontext.h"
-#include "../../core/catalog/catalog.h"
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include <cstddef>
+#include <cstdlib>
+#include <memory>
+#include <string>
+#include <vector>
 #include "../../core/ilwisobjects/ilwisobject.h"
-
 #include "../../core/ilwisobjects/ilwisdata.h"
 #include "../../core/ilwisobjects/domain/domain.h"
 #include "../../core/ilwisobjects/domain/datadefinition.h"
-#include "../../core/ilwisobjects/table/columndefinition.h"
 #include "../../core/ilwisobjects/table/table.h"
-
-#include "../../core/ilwisobjects/coverage/raster.h"
 #include "../../core/ilwisobjects/coverage/coverage.h"
-
 #include "../../core/ilwisobjects/coverage/rastercoverage.h"
 #include "../../core/ilwisobjects/coverage/pixeliterator.h"
 #include "../../core/ilwisobjects/coverage/geometryhelper.h"
-
 #include "../../core/ilwisobjects/operation/operationoverloads.h"
-
-
+#include "../../core/ilwisobjects/operation/symboltable.h"
+#include "../../core/ilwisobjects/operation/commandhandler.h"
 #include "pythonapi_rastercoverage.h"
+#include "pythonapi_coverage.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "pythonapi_pixeliterator.h"
+#include "pythonapi_ilwisobject.h"
+#include "pythonapi_object.h"
+#include "pythonapi_coordinatesystem.h"
+#include "pythonapi_georeference.h"
+#include "geos/geom/Envelope.h"
+#include "box.h"
+#include "identity.h"
+#include "pythonapi_table.h"
 #include "pythonapi_engine.h"
 #include "pythonapi_error.h"
 #include "pythonapi_datadefinition.h"
@@ -29,8 +40,9 @@
 #include "pythonapi_pyobject.h"
 #include "pythonapi_geometry.h"
 #include "pythonapi_domain.h"
+#include "pythonapi_util.h"
+#include "size.h"
 
-#include <QFloat16>
 
 using namespace pythonapi;
 
@@ -584,10 +596,10 @@ PixelIterator RasterCoverage::end(){
 
 PixelIterator RasterCoverage::band(PyObject *pyTrackIndex){
     QVariant qIndex = resolveIndex(pyTrackIndex);
-    if((QMetaType::Type)qIndex.type() == QMetaType::Double){
+    if(qIndex.type() == itDOUBLE){
          Ilwis::PixelIterator* ilwIter = new Ilwis::PixelIterator(this->ptr()->as<Ilwis::RasterCoverage>()->band(qIndex.toDouble()));
         return PixelIterator(ilwIter);
-    } else if((QMetaType::Type)qIndex.type() == QMetaType::QString){
+    } else if(qIndex.type() == itSTRING){
          Ilwis::PixelIterator* ilwIter = new Ilwis::PixelIterator(this->ptr()->as<Ilwis::RasterCoverage>()->band(qIndex.toString()));
         return PixelIterator(ilwIter);
     }
@@ -597,11 +609,11 @@ PixelIterator RasterCoverage::band(PyObject *pyTrackIndex){
 
 void RasterCoverage::addBand(PyObject* pyTrackIndex, PixelIterator* pyIter){
     QVariant qIndex = resolveIndex(pyTrackIndex);
-    if((QMetaType::Type)qIndex.type() == QMetaType::Double){
+    if(qIndex.type() == itDOUBLE){
         //if (qIndex.toDouble() != rUNDEF)
         //    this->_ilwisObject->as<Ilwis::RasterCoverage>()->stackDefinitionRef().insert(qIndex.toDouble());
         this->_ilwisObject->as<Ilwis::RasterCoverage>()->band(qIndex.toDouble(), pyIter->ptr());
-    } else if((QMetaType::Type)qIndex.type() == QMetaType::QString){
+    } else if(qIndex.type() == itSTRING){
         //if (qIndex.toString() != sUNDEF)
         //   this->_ilwisObject->as<Ilwis::RasterCoverage>()->stackDefinitionRef().insert(qIndex.toString());
         this->_ilwisObject->as<Ilwis::RasterCoverage>()->band(qIndex.toString(), pyIter->ptr());
@@ -612,9 +624,9 @@ void RasterCoverage::addBand(PyObject* pyTrackIndex, PixelIterator* pyIter){
 
 void RasterCoverage::setBandDefinition(PyObject *pyTrackIndex, const DataDefinition &datdef){
     QVariant qIndex = resolveIndex(pyTrackIndex);
-    if((QMetaType::Type)qIndex.type() == QMetaType::Double){
+    if(qIndex.type() == itDOUBLE){
         this->_ilwisObject->as<Ilwis::RasterCoverage>()->setBandDefinition(qIndex.toDouble(), datdef.ptr());
-    } else if((QMetaType::Type)qIndex.type() == QMetaType::QString){
+    } else if(qIndex.type() == itSTRING){
         this->_ilwisObject->as<Ilwis::RasterCoverage>()->setBandDefinition(qIndex.toString(), datdef.ptr());
     } else{
         throw InvalidObject("The index is not included in the definition.");

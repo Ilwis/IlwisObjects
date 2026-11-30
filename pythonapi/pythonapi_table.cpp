@@ -1,22 +1,27 @@
-#include "../../core/kernel.h"
-#include "../../core/ilwiscontext.h"
-#include "../../core/catalog/catalog.h"
+#include <QString>
+#include <cstddef>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <vector>
 #include "../../core/ilwisobjects/ilwisdata.h"
-#include "../../core/ilwisobjects/ilwisobject.h"
-
 #include "../../core/ilwisobjects/domain/domain.h"
 #include "../../core/ilwisobjects/domain/datadefinition.h"
 #include "../../core/ilwisobjects/table/columndefinition.h"
 #include "../../core/ilwisobjects/table/table.h"
-#include "../../core/ilwisobjects/table/basetable.h"
-
+#include "../../core/ilwisobjects/table/record.h"
 #include "pythonapi_table.h"
-
+#include "pythonapi_ilwisobject.h"
+#include "ilwistypes.h"
+#include "errorobject.h"
+#include "ilwis.h"
+#include "pythonapi_object.h"
 #include "pythonapi_pyobject.h"
 #include "pythonapi_feature.h"
 #include "pythonapi_qvariant.h"
 #include "pythonapi_error.h"
 #include "pythonapi_columndefinition.h"
+#include "pythonapi_util.h"
 
 namespace pythonapi {
 

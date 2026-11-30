@@ -14,30 +14,28 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <QVariant>
+#include <memory>
+#include <vector>
+#include "featureiterator.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
 #include "kernel.h"
 #include "coverage.h"
-#include "geos/geom/Point.h"
-#include "geos/geom/GeometryFactory.h"
 #include "geos/operation/polygonize/Polygonizer.h"
-#include "factory.h"
-#include "abstractfactory.h"
 #include "featurefactory.h"
 #include "featurecoverage.h"
 #include "feature.h"
-#include "featureiterator.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "table.h"
 #include "symboltable.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
 #include "operation.h"
 #include "operationhelperfeatures.h"
-#include "itemdomain.h"
-#include "identifieritem.h"
 #include "geometryhelper.h"
-#include "geos/geom/LineString.h"
-#include "geos/geom/LinearRing.h"
 #include "geos/geom/Polygon.h"
 #include "polygon2line.h"
 #include "line2polygon.h"
@@ -71,11 +69,10 @@ bool Line2Polygon::execute(ExecutionContext *ctx, SymbolTable &symTable)
             polygonizer.add(geom.get());
         }
     }
-    std::vector<geos::geom::Polygon *> *polygons = polygonizer.getPolygons();
-    for(geos::geom::Polygon *polygon : *polygons){
-        _outputfeatures->newFeature(polygon);
+    std::vector<std::unique_ptr<geos::geom::Polygon>> polygons = polygonizer.getPolygons();
+    for(std::unique_ptr<geos::geom::Polygon>& polygon : polygons){
+        _outputfeatures->newFeature(polygon.release()); // the feature takes ownership
     }
-    delete polygons;
 
     _outputfeatures->setAttributes(_inputfeatures->attributeTable()->copyTable());
 
@@ -101,7 +98,7 @@ Ilwis::OperationImplementation::State Line2Polygon::prepare(ExecutionContext *ct
     QString features = _expression.parm(0).value();
     QString outputName = _expression.parm(0,false).value();
 
-    if (!_inputfeatures.prepare(features, itFEATURE)) {
+    if (!_inputfeatures.prepare(features, itFEATURE, {"mustexist", true})) {
 
         ERROR2(ERR_COULD_NOT_LOAD_2,features,"");
         return sPREPAREFAILED;

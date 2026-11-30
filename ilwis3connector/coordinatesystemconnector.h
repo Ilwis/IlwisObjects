@@ -17,7 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COORDINATESYSTEMCONNECTOR_H
 #define COORDINATESYSTEMCONNECTOR_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+#include "ilwisobjectconnector.h"
+#include "connectorinterface.h"
+#include "projection.h"
+#include "ilwis3connector.h"
+#include "catalog/resource.h"
+
 namespace Ilwis {
+class GeodeticDatum;
+class Ellipsoid;
+typedef IlwisData<Ellipsoid> IEllipsoid;
+class ConventionalCoordinateSystem;
 namespace Ilwis3{
 class CoordinateSystemConnector : public Ilwis3Connector
 {

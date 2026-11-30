@@ -16,14 +16,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
 #include <QStringList>
-#include <functional>
-#include <future>
-#include <memory>
+#include <QVariant>
+#include <algorithm>
+#include <set>
+#include <vector>
 #include "coverage.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "mastercatalog.h"
+#include "kernel.h"
+#include "issuelogger.h"
+#include "rastercoverage.h"
+#include "kernelmessages.h"
 #include "table.h"
 #include "featurecoverage.h"
 #include "feature.h"
-#include "raster.h"
 #include "symboltable.h"
 #include "operationExpression.h"
 #include "operationmetadata.h"
@@ -37,8 +45,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "thematicitem.h"
 #include "operationhelper.h"
 #include "identifierrange.h"
-#include "feature.h"
-#include "featurecoverage.h"
 #include "convertcolumndomain.h"
 
 using namespace Ilwis;

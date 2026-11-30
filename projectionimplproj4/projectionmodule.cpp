@@ -14,30 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QtPlugin>
-#include <QSqlQuery>
-
+#include <QPluginLoader>
 #include "kernel.h"
-#include "ilwis.h"
-#include "geos/geom/Coordinate.h"
-#include "ilwiscoordinate.h"
-#include "location.h"
-#include "projectionmodule.h"
+#include "issuelogger.h"
 #include "factory.h"
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
-#include "projection.h"
-#include "abstractfactory.h"
-#include "ilwisobjectfactory.h"
-#include "projectionfactory.h"
 #include "prjmplfactoryproj4.h"
+#include "projectionmodule.h"
 
 using namespace Ilwis;
 
-ProjectionModule::ProjectionModule(QObject *parent) :
-    Module(parent, "projectionimplproj4", "iv40","1.0")
+// Replaces Qt's Q_PLUGIN_METADATA: the plugin loader in core gets the module through this.
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::ProjectionModule, Ilwis::Module)
+
+ProjectionModule::ProjectionModule() :
+    Module("projectionimplproj4", "iv40","1.0")
 {
 }
 

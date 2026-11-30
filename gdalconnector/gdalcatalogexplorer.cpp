@@ -14,33 +14,36 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QString>
-#include <QUrl>
 #include <QFileInfo>
-#include <QDir>
-#include <QVector>
-#include "identity.h"
+#include <QHash>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <algorithm>
+#include <iterator>
+#include <map>
+#include <set>
+#include <vector>
+#include "catalogexplorer.h"
+#include "errmessages.h"
+#include "iooptions.h"
+#include "ilwistypes.h"
 #include "kernel.h"
+#include "issuelogger.h"
+#include "errorobject.h"
+#include "ilwiscontext.h"
+#include "kernelmessages.h"
 #include "catalog/resource.h"
 #include "mastercatalog.h"
-#include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
-#include "catalogconnector.h"
-#include "catalogexplorer.h"
-#include "connectorinterface.h"
-#include "abstractfactory.h"
-#include "connectorfactory.h"
-#include "foldercatalogexplorer.h"
-#include "catalog.h"
-#include "dataformat.h"
-#include "gdalmodule.h"
-#include "gdalproxy.h"
-#include "tranquilizer.h"
-#include "gdalcatalogexplorer.h"
 #include "mastercatalogcache.h"
+#include "tranquilizer.h"
+#include "dataformat.h"
+#include "connectorfactory.h"
+#include "catalogconnector.h"
+#include "foldercatalogexplorer.h"
+#include "gdalproxy.h"
 #include "gdalitem.h"
-#include "ilwiscontext.h"
-#include "mastercatalog.h"
+#include "gdalcatalogexplorer.h"
 
 using namespace Ilwis;
 using namespace Gdal;
@@ -57,7 +60,7 @@ GdalCatalogExplorer::GdalCatalogExplorer(const Ilwis::Resource &resource, const 
 }
 
 inline uint qHash(const QFileInfo& inf ){
-    return ::qHash(inf.canonicalFilePath());
+    return ::qHash(inf.absoluteFilePath());
 }
 
 std::vector<Resource> GdalCatalogExplorer::loadItems(const IOOptions &)

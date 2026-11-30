@@ -14,26 +14,32 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <qapplication.h>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
-#include "raster.h"
-#include "version.h"
-#include "connectorinterface.h"
-#include "symboltable.h"
-#include "table.h"
-#include "pixeliterator.h"
-#include "itemrange.h"
-#include "tranquilizer.h"
-#include "ilwiscontext.h"
-#include "containerstatistics.h"
-#include "itemdomain.h"
-#include "domainitem.h"
-#include "operationhelpergrid.h"
-#include "representation.h"
-#include "interval.h"
-#include "itemiterator.h"
+#include <QJsonValue>
+#include <QString>
+#include <QVariant>
+#include <map>
+#include <memory>
+#include <unordered_map>
+#include <vector>
+#include "kernel.h"                 // TR, ERRORn
+#include "locker.h"
+#include "version.h"                // Version::interfaceVersion42
+#include "ilwiscontext.h"           // context()
+#include "mastercatalog.h"          // mastercatalog()
+#include "connectorinterface.h"     // connector()->loadData()
+#include "table.h"                  // ITable members
+#include "columndefinition.h"       // ColumnDefinition
+#include "containerstatistics.h"    // NumericStatistics
+#include "pixeliterator.h"          // PixelIterator
+#include "tranquilizer.h"           // Tranquilizer
+#include "operationhelpergrid.h"    // OperationHelperRaster
+#include "rastercoverage.h"
 
 using namespace Ilwis;
 
@@ -465,7 +471,7 @@ NumericStatistics &RasterCoverage::statistics(const QString& attribute, int mode
         if (!histogramCalculated(attribute, mode, bins)) {
             if (!loadHistograms(attribute, mode, bins)) {
                 std::unique_ptr<Tranquilizer> trq;
-                bool inWorkerThread = QThread::currentThread() != QCoreApplication::instance()->thread();
+                bool inWorkerThread = !context()->isMainThread();
                 if (inWorkerThread) {
                     trq.reset(Tranquilizer::create(context()->runMode()));
                     trq->prepare("Raster values", "calculating statistics of layers", size().linearSize());
@@ -1051,7 +1057,7 @@ NumericRange RasterCoverage::calcMinMax(bool force) const
             return NumericRange(rng->min(), rng->max(), rng->resolution());
     }
     std::unique_ptr<Tranquilizer> trq;
-    bool inWorkerThread = QThread::currentThread() != QCoreApplication::instance()->thread();
+    bool inWorkerThread = !context()->isMainThread();
     if (inWorkerThread) {
         trq.reset(Tranquilizer::create(context()->runMode()));
         trq->prepare("Raster values", "calculating statistics of layers", size().zsize());

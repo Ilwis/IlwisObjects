@@ -14,31 +14,37 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QRegExp>
-#include <QFileInfo>
-#include <QUrl>
-#include <QStringList>
 #include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QHash>
+#include <QRegExp>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <map>
+#include <unordered_map>
+#include <vector>
+#include "errmessages.h"
+#include "inifile.h"
+#include "ilwistypes.h"
+#include "juliantime.h"
+#include "ilwis.h"
 #include "kernel.h"
 #include "connectorinterface.h"
+#include "kernelmessages.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "geometries.h"
-#include "identity.h"
 #include "catalog/resource.h"
-#include "catalog.h"
-#include "ilwiscontext.h"
 #include "odfitem.h"
 #include "ilwis3connector.h"
+#include "oshelper.h"
+#include "qnamespace.h"
 
 const QString Ilwis::Ilwis3::ODFItem::systemObjectNames="value;image;image;min1to1;nilto1;count;distance;ndvi;percentage;none;latlonwgs84;latlon;bool;byte;color;colorcmp";
 
 using namespace Ilwis;
 using namespace Ilwis3;
 
-#include <typeinfo>
 
 ODFItem::ODFItem(const IniFile &file, std::unordered_map<QString, IniFile> *knownInis) : Resource(QUrl::fromLocalFile(file.fileInfo().absoluteFilePath()),itANY),
     _ini(file),
@@ -48,11 +54,11 @@ ODFItem::ODFItem(const IniFile &file, std::unordered_map<QString, IniFile> *know
     name(_ini.fileInfo().fileName(), false);
     createTime(Time(_ini.fileInfo().created()));
     modifiedTime(Time(_ini.fileInfo().lastModified()));
-    addContainer(QUrl::fromLocalFile(_ini.fileInfo().canonicalPath()));
+    addContainer(QUrl::fromLocalFile(_ini.fileInfo().absolutePath()));
     if (_ini.fileInfo().suffix() == "mpr"){
         QString mpl = _ini.value("Collection","Item0");
         if( mpl != sUNDEF){
-            QString internalPath = _ini.fileInfo().canonicalPath() + "/" + mpl;
+            QString internalPath = _ini.fileInfo().absolutePath() + "/" + mpl;
             if ( QFile::exists(internalPath)) {
                 addContainer(QUrl::fromLocalFile(internalPath));
                 QUrl newUrl = OSHelper::createFileUrlFromParts(internalPath, "/" + _ini.fileInfo().fileName());
@@ -226,7 +232,7 @@ bool ODFItem::setFileId(const QHash<QString, Resource> &names, const QString& va
             return true;
         }
     }
-    QString completeName =  (value.contains(QRegExp("\\\\|/"))) ? value : _ini.fileInfo().canonicalPath() + "/" + value;
+    QString completeName =  (value.contains(QRegExp("\\\\|/"))) ? value : _ini.fileInfo().absolutePath() + "/" + value;
     QHash<QString, Resource>::const_iterator iter = names.find(completeName.toLower());
     if (iter != names.end()){
 		outResource = iter.value();

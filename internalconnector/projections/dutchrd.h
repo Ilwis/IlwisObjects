@@ -17,6 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DUTCHRD_H
 #define DUTCHRD_H
 
+
+#include <QString>
+#include "projectionimplementationinternal.h"
+
+namespace Ilwis {
+class ConventionalCoordinateSystem;
+}
 namespace Ilwis {
 namespace Internal {
 class DutchRD : public ProjectionImplementationInternal

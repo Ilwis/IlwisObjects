@@ -15,18 +15,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-#include <QSharedPointer>
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "range.h"
-#include "domain.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "numericrange.h"
-#include "itemrange.h"
-#include "identifieritem.h"
-#include "thematicitem.h"
-#include "juliantime.h"
+#include "ilwistypes.h"         // itNUMERICITEM
+#include "juliantime.h"         // TimeInterval
 #include "timeintervalitem.h"
 
 using namespace Ilwis;

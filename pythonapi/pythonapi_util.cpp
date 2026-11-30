@@ -1,22 +1,14 @@
-#include "../../core/kernel.h"
-#include "../../core/ilwisobjects/ilwisdata.h"
 
-#include "geos/geom/Point.h"
-#include "geos/geom/LineString.h"
-#include "geos/geom/LinearRing.h"
-#include "geos/geom/Polygon.h"
-#include "geos/geom/Coordinate.h"
+#include <QString>
+#include <string>
 #include "geos/geom/Envelope.h"
-
 #include "../../core/util/location.h"
 #include "../../core/util/ilwiscoordinate.h"
 #include "../../core/util/box.h"
-#include "../../core/util/location.h"
-#include "../../core/util/containerstatistics.h"
 #include "../../core/iooptions.h"
-
-
 #include "pythonapi_util.h"
+#include "ilwis.h"
+#include "pythonapi_pyobject.h"
 #include "pythonapi_qvariant.h"
 #include "pythonapi_error.h"
 

@@ -18,8 +18,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #define ICONNECTOR_H
 
 #include "kernel_global.h"
+#include <QString>
 #include <QVariant>
-#include <QExplicitlySharedDataPointer>
+#include "ilwis.h"
+#include "iooptions.h"
 
 namespace Ilwis {
 

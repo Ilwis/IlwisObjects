@@ -17,7 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef STRINGCOLUMN2ITEMCOLUMN_H
 #define STRINGCOLUMN2ITEMCOLUMN_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "ilwistypes.h"
+#include "operation.h"
+
 namespace Ilwis {
+class Table;
+typedef IlwisData<Table> ITable;
+
 namespace BaseOperations {
 
 class ConvertColumnDomain :  public OperationImplementation

@@ -14,13 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include "ilwistypes.h"
+#include "ilwisobject.h"
+#include "ilwis.h"
+#include "errmessages.h"
+#include "datadefinition.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "operationhelpergrid.h"
+#include "mastercatalog.h"
+#include "location.h"
+#include "kernelmessages.h"
+#include "numericrange.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
-#include "blockiterator.h"
 #include "pixeliterator.h"
 #include "MapDrainageNetworkExtraction.h"
 

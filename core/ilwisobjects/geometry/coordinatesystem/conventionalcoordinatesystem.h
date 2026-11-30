@@ -17,7 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COORDINATESYSTEMVIALATLON_H
 #define COORDINATESYSTEMVIALATLON_H
 
+#include <QString>
+#include <QVariant>             // Q_DECLARE_METATYPE
+#include <memory>
 #include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "ilwiscoordinate.h"    // Coordinate, LatLon
+#include "coordinatesystem.h"   // CoordinateSystem (base class), ICoordinateSystem, IlwisData, IOOptions
 
 class Proj4Parameters;
 

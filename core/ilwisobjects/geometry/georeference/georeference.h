@@ -17,12 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GEOREFERENCE_H
 #define GEOREFERENCE_H
 
+#include <QScopedPointer>
+#include <QSharedPointer>
+#include <QString>
 #include "kernel_global.h"
-#include "georefadapter.h"
+#include "ilwistypes.h"  // IlwisTypes
+#include "ilwisdata.h"   // IlwisData
+#include "ilwisobject.h" // IlwisObject
+#include "location.h"    // Pixel, Pixeld
+#include "size.h"        // Size<>
+#include "box.h"         // Envelope, BoundingBox
 
 namespace Ilwis {
 
 class GeoRefImplementation;
+class GeoRefAdapter;
 class CoordinateSystem;
 typedef IlwisData<CoordinateSystem> ICoordinateSystem;
 class GeoRefImplementation;

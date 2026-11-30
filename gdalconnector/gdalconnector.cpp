@@ -14,20 +14,34 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "gdalproxy.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
+#include <QFileInfo>
+#include <QRegExp>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <cstddef>
+#include <map>
+#include <vector>
+#include "errmessages.h"
+#include "iooptions.h"
 #include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "dataformat.h"
-#include "gdalconnector.h"
-#include "gdalitem.h"
-#include "catalog.h"
+#include "ilwistypes.h"
+#include "gdal/gdal.h"
+#include "gdal/ogr_core.h"
+#include "gdal/ogr_api.h"
+#include "kernel.h"
+#include "issuelogger.h"
 #include "ilwiscontext.h"
+#include "qnamespace.h"
+#include "kernelmessages.h"
+#include "catalog/resource.h"
+#include "ilwisobject.h"
+#include "mastercatalog.h"
+#include "catalog.h"
 #include "dataformat.h"
+#include "gdalproxy.h"
+#include "gdalitem.h"
+#include "gdalconnector.h"
 
 using namespace Ilwis;
 using namespace Gdal;
@@ -83,7 +97,7 @@ IlwisTypes GdalConnector::ilwisType(const QString &name)
         if ( context()->workingCatalog().isValid() )
             filename = context()->workingCatalog()->filesystemLocation().toLocalFile() + "/" + name;
     }
-    if ( gdal()->identifyDriver(filename.toLocal8Bit(), 0) != 0)
+    if ( gdal()->identifyDriver(filename.toStdString().c_str(), 0) != 0)
         return itRASTER;
 
     return itUNKNOWN; //TODO: add table formats here
@@ -287,7 +301,7 @@ QString GdalConnector::constructOutputName(GDALDriverH hdriver) const
 OGRLayerH GdalConnector::getLayerHandle() const{
     int layer = 0;
     QFileInfo inf(sourceRef().toLocalFile());
-    OGRLayerH hLayer = gdal()->getLayerByName(_handle->handle(), inf.fileName().toLatin1());
+    OGRLayerH hLayer = gdal()->getLayerByName(_handle->handle(), inf.fileName().toStdString().c_str());
     if ( !hLayer) // so this was not a gdal container connector url, then the one layer per source case
          hLayer = gdal()->getLayer(_handle->handle(), layer);
     return hLayer;

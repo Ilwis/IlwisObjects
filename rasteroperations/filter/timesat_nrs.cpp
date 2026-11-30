@@ -14,20 +14,28 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <QVariant>
 #include <algorithm>
+#include <chrono>
 #include <cmath>
+#include <iterator>
 #include <vector>
-#include "kernel.h"
-#include "factory.h"
-#include "abstractfactory.h"
-#include "tranquilizerfactory.h"
-#include "raster.h"
-#include "ilwisoperation.h"
-#include "ilwiscontext.h"
-#include "rasterinterpolator.h"
 #include "eigen3/Eigen/LU"
+#include "commandhandler.h"
+#include "ilwistypes.h"
+#include "errmessages.h"
+#include "containerstatistics.h"
+#include "kernel.h"
+#include "operation.h"
+#include "operationExpression.h"
+#include "symboltable.h"
+#include "kernelmessages.h"
+#include "operationhelpergrid.h"
+#include "qnamespace.h"
+#include "rastercoverage.h"
+#include "mastercatalog.h"
+#include "tranquilizerfactory.h"
 #include "eigen3/Eigen/Dense"
 #include "timesat_nrs.h"
 

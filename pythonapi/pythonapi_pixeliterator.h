@@ -1,6 +1,8 @@
 #ifndef PYTHONAPI_PIXELITERATOR_H
 #define PYTHONAPI_PIXELITERATOR_H
 
+#include <memory>
+#include <string>
 namespace Ilwis {
     class PixelIterator;
 }

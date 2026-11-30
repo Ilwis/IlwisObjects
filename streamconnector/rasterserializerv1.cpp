@@ -14,20 +14,29 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "raster.h"
+#include <QDebug>
+#include <QString>
+#include <QStringList>
+#include <memory>
+#include <vector>
+#include "box.h"
+#include "ilwis.h"
+#include "kernel.h"
+#include "ilwistypes.h"
+#include "containerstatistics.h"
+#include "kernelmessages.h"
+#include "rastercoverage.h"
+#include "size.h"
 #include "version.h"
 #include "connectorinterface.h"
 #include "versionedserializer.h"
 #include "domain.h"
 #include "table.h"
-#include "basetable.h"
-#include "flattable.h"
 #include "pixeliterator.h"
 #include "grid.h"
 #include "factory.h"
 #include "abstractfactory.h"
 #include "versioneddatastreamfactory.h"
-#include "ilwisobjectconnector.h"
 #include "streamconnector.h"
 #include "coverageserializerv1.h"
 #include "rawconverter.h"

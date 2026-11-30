@@ -17,8 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ADDRASTERBAND_H
 #define ADDRASTERBAND_H
 
+#include <QString>
+#include <utility>
+#include <vector>
+#include "ilwisdata.h"
+#include "operation.h"
+#include "rastercoverage.h"
+
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 namespace BaseOperations{
 class AddRasterBand  : public OperationImplementation
 {

@@ -1,0 +1,134 @@
+Info: creating stash file D:\projects\io_qt_wrapper\qtwrapper\build\gdalconnector-Debug\.qmake.stash
+Project MESSAGE: xcopy /s /q /y /i D:\projects\io_qt_wrapper\external\libraries\gdalconnector\*.* D:\projects\io_qt_wrapper\output\msvcx64_\debug\bin\extensions\gdalconnector
+Project MESSAGE: xcopy /s /q /y /i D:\projects\io_qt_wrapper\external\libraries\gdalconnector\*.* D:\projects\io_qt_wrapper\output\msvcx64_\debug\bin\extensions\gdalconnector
+Project MESSAGE: xcopy /s /q /y /i D:\projects\io_qt_wrapper\external\libraries\gdalconnector\*.* D:\projects\io_qt_wrapper\output\msvcx64_\release\bin\extensions\gdalconnector
+	cl -c -nologo -Zc:wchar_t -FS -Zc:rvalueCast -Zc:inline -Zc:strictStrings -Zc:throwingNew -permissive- -Zc:__cplusplus -Zc:externConstexpr -wd4267 -Zi -MDd -std:c++17 -utf-8 -W3 -w34100 -w34189 -w44456 -w44457 -w44458 -wd4577 -wd4467 -EHsc /Fd..\..\..\temp\generated\objectfiles\msvcx64_gdalconnector\debug\gdalconnector.vc.pdb -DUNICODE -D_UNICODE -DWIN32 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -DWIN64 -DGDALCONNECTOR_LIBRARY -DUSE_UNSTABLE_GEOS_CPP_API -D_WINDLL -I..\..\..\qtwrapper -I. -I..\..\core -I..\..\core\ilwisobjects -I..\..\core\ilwisobjects\geometry -I..\..\core\util -I./core/ilwisobjects/geometry/geodeticdatum -I./core/ilwisobjects/geometry/projection -I..\..\core\ilwisobjects\geometry\coordinatesystem -I..\..\core\ilwisobjects\geometry\georeference -I..\..\core\ilwisobjects\coverage -I..\..\core\ilwisobjects\table -I./core/ilwisobjects/operation/model -I..\..\core\ilwisobjects\operation -I..\..\core\ilwisobjects\operation\modeller -I./core/ilwisobjects/workflow -I..\..\core\ilwisobjects\representation -I..\..\core\catalog -I..\..\core\ilwisobjects\domain -I..\..\core\geos\include -I..\..\..\external\boost -I..\..\..\external -I..\..\core\qtwrapper\include -I./include -IC:\Qt6\6.9.1\msvc2022_64\mkspecs\win32-msvc -Fo..\..\..\temp\generated\objectfiles\msvcx64_gdalconnector\debug\ @C:\Users\SCHOUW~1\AppData\Local\Temp\nmBB00.tmp
+coordinatesystemconnector.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+coverageconnector.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+domainconnector.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+gdalcatalogexplorer.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+..\..\gdalconnector\gdalcatalogexplorer.cpp(89): warning C4244: 'argument': conversion from 'unsigned __int64' to 'double', possible loss of data
+gdalcatalogfileexplorer.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+gdalconnector.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+gdalfeatureconnector.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\table\table.h(36): warning C4244: 'initializing': conversion from 'double' to 'quint32', possible loss of data
+..\..\gdalconnector\gdalfeatureconnector.cpp(413): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+..\..\gdalconnector\gdalfeatureconnector.cpp(412): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+..\..\gdalconnector\gdalfeatureconnector.cpp(411): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+..\..\gdalconnector\gdalfeatureconnector.cpp(410): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+..\..\gdalconnector\gdalfeatureconnector.cpp(409): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+..\..\gdalconnector\gdalfeatureconnector.cpp(408): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+gdalfeaturetableconnector.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\table\table.h(36): warning C4244: 'initializing': conversion from 'double' to 'quint32', possible loss of data
+gdalitem.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+gdalmodule.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\table\table.h(36): warning C4244: 'initializing': conversion from 'double' to 'quint32', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(183): warning C4244: '=': conversion from 'double' to 'qint64', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(187): warning C4244: '=': conversion from 'double' to 'qint64', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(596): warning C4244: '+=': conversion from 'double' to 'qint64', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(610): warning C4244: '+=': conversion from 'double' to 'qint64', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(611): warning C4244: '+=': conversion from 'double' to 'qint64', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(618): warning C4244: 'argument': conversion from 'qint64' to 'quint32', possible loss of data
+gdalobjectfactory.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+gdalproxy.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+gdaltableloader.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\table\table.h(36): warning C4244: 'initializing': conversion from 'double' to 'quint32', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+georefconnector.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+gridcoverageconnector.cpp
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(63): warning C4273: 'geos::geom::operator <<': inconsistent dll linkage
+D:\projects\io_qt_wrapper\qtwrapper\core\geos\include\geos/geom/Envelope.h(38): note: see previous definition of 'geos::geom::operator <<'
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\domain\coloritem.h(33): warning C4275: non dll-interface class 'Ilwis::DomainItem' used as base for dll-interface class 'Ilwis::ColorItem'
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\domain\domainitem.h(27): note: see declaration of 'Ilwis::DomainItem'
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\domain\coloritem.h(33): note: see declaration of 'Ilwis::ColorItem'
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\table\table.h(36): warning C4244: 'initializing': conversion from 'double' to 'quint32', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(183): warning C4244: '=': conversion from 'double' to 'qint64', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(187): warning C4244: '=': conversion from 'double' to 'qint64', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(596): warning C4244: '+=': conversion from 'double' to 'qint64', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(610): warning C4244: '+=': conversion from 'double' to 'qint64', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(611): warning C4244: '+=': conversion from 'double' to 'qint64', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\core\ilwisobjects\coverage\pixeliterator.h(618): warning C4244: 'argument': conversion from 'qint64' to 'quint32', possible loss of data
+..\..\gdalconnector\gridcoverageconnector.cpp(276): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+..\..\gdalconnector\gridcoverageconnector.cpp(277): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+..\..\gdalconnector\gridcoverageconnector.cpp(463): warning C4244: 'initializing': conversion from 'double' to 'quint64', possible loss of data
+..\..\gdalconnector\gridcoverageconnector.cpp(467): warning C4244: '=': conversion from 'quint64' to '_Ty', possible loss of data
+        with
+        [
+            _Ty=double
+        ]
+..\..\gdalconnector\gridcoverageconnector.cpp(470): warning C4244: '=': conversion from 'quint64' to '_Ty', possible loss of data
+        with
+        [
+            _Ty=double
+        ]
+..\..\gdalconnector\gridcoverageconnector.cpp(473): warning C4244: '=': conversion from 'quint64' to '_Ty', possible loss of data
+        with
+        [
+            _Ty=double
+        ]
+..\..\gdalconnector\gridcoverageconnector.cpp(475): warning C4244: '=': conversion from 'quint64' to '_Ty', possible loss of data
+        with
+        [
+            _Ty=double
+        ]
+..\..\gdalconnector\gridcoverageconnector.cpp(491): warning C4244: 'argument': conversion from 'quint64' to 'int', possible loss of data
+..\..\gdalconnector\gridcoverageconnector.cpp(490): warning C4244: 'argument': conversion from 'quint64' to 'int', possible loss of data
+..\..\gdalconnector\gridcoverageconnector.cpp(825): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): warning C4244: '=': conversion from 'double' to 'quint8', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): note: the template instantiation context (the oldest one first) is
+..\..\gdalconnector\gridcoverageconnector.cpp(731): note: see reference to function template instantiation 'bool Ilwis::Gdal::RasterCoverageConnector::save<quint8>(Ilwis::RasterCoverage *,GDALDatasetH,GDALDataType)' being compiled
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(131): warning C4244: '=': conversion from 'double' to 'quint8', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(142): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): warning C4244: '=': conversion from 'double' to 'quint16', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): note: the template instantiation context (the oldest one first) is
+..\..\gdalconnector\gridcoverageconnector.cpp(733): note: see reference to function template instantiation 'bool Ilwis::Gdal::RasterCoverageConnector::save<quint16>(Ilwis::RasterCoverage *,GDALDatasetH,GDALDataType)' being compiled
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(131): warning C4244: '=': conversion from 'double' to 'quint16', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): warning C4244: '=': conversion from 'double' to 'qint16', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): note: the template instantiation context (the oldest one first) is
+..\..\gdalconnector\gridcoverageconnector.cpp(735): note: see reference to function template instantiation 'bool Ilwis::Gdal::RasterCoverageConnector::save<qint16>(Ilwis::RasterCoverage *,GDALDatasetH,GDALDataType)' being compiled
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(131): warning C4244: '=': conversion from 'double' to 'qint16', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): warning C4244: '=': conversion from 'double' to 'qint32', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): note: the template instantiation context (the oldest one first) is
+..\..\gdalconnector\gridcoverageconnector.cpp(737): note: see reference to function template instantiation 'bool Ilwis::Gdal::RasterCoverageConnector::save<qint32>(Ilwis::RasterCoverage *,GDALDatasetH,GDALDataType)' being compiled
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(131): warning C4244: '=': conversion from 'double' to 'qint32', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): warning C4244: '=': conversion from 'double' to 'quint32', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): note: the template instantiation context (the oldest one first) is
+..\..\gdalconnector\gridcoverageconnector.cpp(739): note: see reference to function template instantiation 'bool Ilwis::Gdal::RasterCoverageConnector::save<quint32>(Ilwis::RasterCoverage *,GDALDatasetH,GDALDataType)' being compiled
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(131): warning C4244: '=': conversion from 'double' to 'quint32', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(125): note: the template instantiation context (the oldest one first) is
+..\..\gdalconnector\gridcoverageconnector.cpp(741): note: see reference to function template instantiation 'bool Ilwis::Gdal::RasterCoverageConnector::save<float>(Ilwis::RasterCoverage *,GDALDatasetH,GDALDataType)' being compiled
+D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\gridcoverageconnector.h(131): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+Generating Code...
+	xcopy /s /q /y /i D:\projects\io_qt_wrapper\qtwrapper\gdalconnector\resources D:\projects\io_qt_wrapper\output\msvcx64_\debug\bin\extensions\gdalconnector\resources >nul
+	link /NOLOGO /DYNAMICBASE /NXCOMPAT /DEBUG /DLL /SUBSYSTEM:WINDOWS /MANIFEST:embed /OUT:..\..\..\output\msvcx64_\debug\bin\extensions\gdalconnector\gdalconnector.dll @C:\Users\SCHOUW~1\AppData\Local\Temp\nm13EF.tmp
+   Creating library ..\..\..\output\msvcx64_\debug\bin\extensions\gdalconnector\gdalconnector.lib and object ..\..\..\output\msvcx64_\debug\bin\extensions\gdalconnector\gdalconnector.exp
+	xcopy /s /q /y /i D:\projects\io_qt_wrapper\external\libraries\gdalconnector\*.* D:\projects\io_qt_wrapper\output\msvcx64_\debug\bin\extensions\gdalconnector
+2 File(s) copied

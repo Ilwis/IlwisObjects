@@ -17,11 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DOMAINVALUECONNECTOR_H
 #define DOMAINVALUECONNECTOR_H
 
-#include <QSettings>
+#include <QString>
 #include <QUrl>
-//#include "ilwis3connector.h"
+#include "connectorinterface.h"
+#include "ilwis3connector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+#include "ilwistypes.h"
 
 namespace Ilwis {
+class Range;
+class Domain;
 namespace Ilwis3{
 class DomainConnector : public Ilwis3Connector
 {

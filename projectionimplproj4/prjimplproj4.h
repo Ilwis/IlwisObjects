@@ -17,6 +17,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef PROJECTIONIMPLEMENTATIONPROJ4_H
 #define PROJECTIONIMPLEMENTATIONPROJ4_H
 
+
+#include <QString>
+#include <QVariant>
+#include "proj_api.h"                 // projPJ
+#include "ilwiscoordinate.h"           // Coordinate, LatLon
+#include "projection.h"                // Projection::ProjectionParamValue
+#include "projectionimplementation.h"  // ProjectionImplementation (base class)
+
+namespace Ilwis {
+class Resource;
+class Ellipsoid;
+typedef IlwisData<Ellipsoid> IEllipsoid;
+}
 namespace Ilwis {
 class ProjectionImplementationProj4 : public ProjectionImplementation
 {

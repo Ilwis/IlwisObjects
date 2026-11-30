@@ -14,49 +14,63 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QCoreApplication>
+#include <QString>
+#include <exception>
 #include <iostream>
+#include <string>
 #include "kernel.h"
 #include "symboltable.h"
 #include "commandhandler.h"
 #include "ilwiscontext.h"
 #include "catalog.h"
-#include "raster.h"
 #include "errorobject.h"
-#include "operationExpression.h"
-#include "operationmetadata.h"
-#include "operation.h"
-#include "workflownode.h"
-#include "workflow.h"
-
-int main(int argc, char *argv[])
+#include "rastercoverage.h"
+#include "featurecoverage.h"
+#include "featureiterator.h"
+#include "feature.h"
+int main()
 {
     try{
-        QCoreApplication a(argc, argv);
+        // No QCoreApplication: the QtWrapper needs no application object (the ILWIS folder comes
+        // from qtwrapper::applicationDirPath()).
 
-        bool scriptStatementAtBegin = false;
+        //bool scriptStatementAtBegin = false;
 
-        QString expr = "filt{format(gdal, GTiff)}=timesat(\"file:///E:/Projects/EO-Africa/timesat discrepancy/wn_2020.mpl\",4,true,false,true)";
+        QString expr = "mapcalc(\"@1+@2\", \"small9_6.mpr\", \"small9_6.mpr\")";
 
-        if (!scriptStatementAtBegin)
-            expr = "script " + expr;
+      //  if (!scriptStatementAtBegin)
+      //      expr = "script " + expr;
 
 
         std::string err = Ilwis::initIlwis(Ilwis::rmCOMMANDLINE | Ilwis::rmNOUI);
-        {
-        Ilwis::IWorkflow wf;
-        wf.prepare(Ilwis::Resource(itWORKFLOW));
-        }
-        /*Ilwis::ICatalog catalog("file:///E:/Projects/EO-Africa/timesat discrepancy");
+        Ilwis::ICatalog catalog("file:///D:/temp/ilwis3data");
         Ilwis::context()->setWorkingCatalog(catalog);
-        if (err.length() == 0) {
-            Ilwis::ExecutionContext ctx;
-            Ilwis::SymbolTable syms;
-            Ilwis::commandhandler()->execute(expr, &ctx, syms);
-        }
-        else {
-            std::cerr << err;
-        }*/
+
+        auto kk = catalog->itemCount();
+        Ilwis::IRasterCoverage raster("file:///d:/temp/ilwis3data/small9_6.mpr");
+        auto sz = raster->size();
+        auto p = raster->pix2value(Ilwis::Pixel(1,1,0));
+
+        Ilwis::IFeatureCoverage ft("file:///d:/temp/ilwis3data/Landuse.mpa");
+        auto k = ft->featureCount();
+        Ilwis::FeatureIterator iter(ft);
+        auto ft1 = *iter;
+        ++iter;
+        ft1 = *iter;
+
+        Ilwis::IFeatureCoverage ft2("file:///d:/temp/ilwis3data/contour.shp");
+        k = ft2->featureCount();
+        Ilwis::FeatureIterator iter2(ft2);
+        auto fi1 = *iter;
+
+
+        Ilwis::ExecutionContext ctx;
+        Ilwis::SymbolTable syms;
+        Ilwis::commandhandler()->execute(expr, &ctx, syms);
+
+        std::cerr << sz.toString().toStdString();
+        std::cerr << p;
+        std::cerr << k;
 
         Ilwis::exitIlwis();
         return 0;

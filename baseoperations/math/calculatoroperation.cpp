@@ -14,21 +14,31 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
-#include <QThread>
-#include <QCoreApplication>
+#include <QChar>
+#include <QString>
+#include <QStringList>
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+#include <map>
+#include <set>
+#include <stack>
+#include <vector>
+#include "datadefinition.h"
+#include "pixeliterator.h"
+#include "ilwistypes.h"
+#include "errorobject.h"
+#include "ilwis.h"
 #include "kernel.h"
 #include "ilwisdata.h"
 #include "domain.h"
-#include "raster.h"
+#include "operation.h"
+#include "kernelmessages.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "domainitem.h"
 #include "identifieritem.h"
 #include "identifierrange.h"
 #include "itemdomain.h"
-#include "symboltable.h"
 #include "commandhandler.h"
 #include "numericoperation.h"
 #include "calculatoroperation.h"

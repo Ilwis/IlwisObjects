@@ -14,14 +14,11 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QRegExp>
 #include <QString>
-#include <QStringList>
-#include "kernel.h"
-#include "factory.h"
-#include "connectorinterface.h"
-#include "abstractfactory.h"
-#include "catalogexplorer.h"
+#include <vector>
 #include "connectorfactory.h"
+#include "catalogexplorer.h"
 
 
 using namespace Ilwis;

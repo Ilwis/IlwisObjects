@@ -17,9 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef NUMERICVALUERANGE_H
 #define NUMERICVALUERANGE_H
 
+#include <QSharedPointer>
 #include <QString>
-#include "range.h"
-#include "rangeiterator.h"
+#include <QVariant>
+#include "kernel_global.h"
+#include "ilwis.h"          // rUNDEF, EPS7, EPS10, isNumericalUndef, IlwisTypes
+#include "range.h"          // Range (base class)
+#include "rangeiterator.h"  // NumericRangeIterator
+
+class QDataStream;
 
 namespace Ilwis {
 

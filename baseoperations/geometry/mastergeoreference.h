@@ -17,7 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MASTERGEOREFERENCE_H
 #define MASTERGEOREFERENCE_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class GeoReference;
+typedef IlwisData<GeoReference> IGeoReference;
+
 namespace BaseOperations {
 
 class MasterGeoreference : public OperationImplementation

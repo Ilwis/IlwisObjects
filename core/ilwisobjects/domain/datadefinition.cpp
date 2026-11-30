@@ -14,23 +14,12 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QSharedPointer>
 #include <QString>
-#include "module.h"
-#include "kernel.h"
-#include "ilwisobject.h"
-#include "ilwisdata.h"
-#include "domainitem.h"
-#include "domain.h"
-#include "numericdomain.h"
-#include "itemdomain.h"
-#include "range.h"
-#include "numericrange.h"
-#include "identifieritem.h"
-#include "thematicitem.h"
-#include "itemrange.h"
-#include "representation.h"
-#include "containerstatistics.h" 
-#include "datadefinition.h"
+#include "ilwistypes.h"       // itNUMERICDOMAIN, itITEMDOMAIN
+#include "numericrange.h"     // NumericRange, SPNumericRange
+#include "itemrange.h"        // ItemRange, SPItemRange
+#include "datadefinition.h"   // also domain.h, representation.h
 
 using namespace Ilwis;
 

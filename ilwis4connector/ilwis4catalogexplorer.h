@@ -1,3 +1,15 @@
+
+#ifndef ILWIS4CATALOGEXPLORER_H
+#define ILWIS4CATALOGEXPLORER_H
+
+#include <QFileInfo>
+#include <QString>
+#include <QUrl>
+#include <vector>
+#include "catalogexplorer.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwistypes.h"
 #pragma once
 
 /*IlwisObjects is a framework for analysis, processing and visualization of remote sensing and gis data
@@ -17,9 +29,9 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
-#include <QNetworkAccessManager>
 
 namespace Ilwis {
+class IlwisObject;
 	namespace Ilwis4C {
 		class Ilwis4CatalogExplorer : public CatalogExplorer
 		{
@@ -43,4 +55,4 @@ namespace Ilwis {
 	}
 }
 
-
+#endif // ILWIS4CATALOGEXPLORER_H

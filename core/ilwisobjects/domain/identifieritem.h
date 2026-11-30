@@ -17,8 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef IDENTIFIERITEM_H
 #define IDENTIFIERITEM_H
 
+#include <QSharedPointer>
+#include <QString>
 #include "kernel_global.h"
-#include "domainitem.h"
+#include "ilwis.h"          // iUNDEF, IlwisTypes
+#include "domainitem.h"     // DomainItem (base class)
 
 namespace Ilwis{
 

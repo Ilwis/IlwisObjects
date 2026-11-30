@@ -14,17 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QString>
-#include <QFileInfo>
-#include <QVector>
-#include <QUrl>
+#include <QHash>
 #include <QRegExp>
-#include <QStringList>
-#include "kernel.h"
-#include "raster.h"
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include <map>
+#include <vector>
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "ilwisdata.h"
+#include "ilwisobject.h"
+#include "rastercoverage.h"
+#include "domain.h"
 #include "catalog.h"
 #include "ilwiscontext.h"
 #include "mastercatalog.h"
+#include "commandhandler.h"
 #include "symboltable.h"
 
 using namespace Ilwis;
@@ -54,7 +60,7 @@ void SymbolTable::addSymbol(const QString &name, int scope, quint64 tp, const QV
         else if (isIntegerNumerical(v))
             tp = itINT32;
         else {
-            if ( v.type() == QMetaType::QString)
+            if ( v.type() == itSTRING)
                 tp = itSTRING;
             QString typname = v.typeName();
             if ( typname == "Coordinate")
@@ -189,7 +195,7 @@ bool SymbolTable::isString(const QVariant& var) {
 }
 
 bool SymbolTable::isRealNumerical(const QVariant& var)  {
-    bool ok =  var.type() == QMetaType::Float ||  var.type() == QMetaType::Double;
+    bool ok =  var.type() == itFLOAT ||  var.type() == itDOUBLE;
     if ( ok)
         return true;
     var.toDouble(&ok);
@@ -205,12 +211,11 @@ bool SymbolTable::isIndex(int index, const QVariantList& var) {
 }
 
 bool SymbolTable::isIntegerNumerical(const QVariant& var) {
-    QMetaType::Type tp = static_cast<QMetaType::Type>(var.type());
-    bool ok = tp == QMetaType::Int ||  tp == QMetaType::UInt ||
-            tp == QMetaType::LongLong ||  tp == QMetaType::ULongLong ||
-            tp == QMetaType::Long ||  tp == QMetaType::ULong ||
-            tp == QMetaType::Short || tp == QMetaType::UShort ||
-            tp == QMetaType::Char || tp == QMetaType::UChar;
+    IlwisTypes tp = var.type();
+    bool ok = tp == itINT32 ||  tp == itUINT32 ||
+            tp == itINT64 ||  tp == itUINT64 ||
+            tp == itINT16 || tp == itUINT16 ||
+            tp == itINT8 || tp == itUINT8;
     if ( ok)
         return true;
     var.toLongLong(&ok);

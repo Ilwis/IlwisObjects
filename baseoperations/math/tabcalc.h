@@ -17,8 +17,20 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TABCALC_H
 #define TABCALC_H
 
+#include <QString>
+#include <map>
+#include <vector>
+#include "calculatoroperation.h"
+#include "ilwisdata.h"
+
 
 namespace Ilwis {
+class DataDefinition;
+class Table;
+typedef IlwisData<Table> ITable;
+class Domain;
+typedef IlwisData<Domain> IDomain;
+
 namespace BaseOperations{
 class TabCalc : public CalculatorOperation
 {

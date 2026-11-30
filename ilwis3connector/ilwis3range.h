@@ -17,6 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWIS3RANGE_H
 #define ILWIS3RANGE_H
 
+#include <QString>
+#include "inifile.h"
+#include "range.h"
+#include "rawconverter.h"
+
 namespace Ilwis {
 namespace Ilwis3{
 

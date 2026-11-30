@@ -16,10 +16,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #ifndef WORKFLOWINPUTPARAMETER_H
 #define WORKFLOWINPUTPARAMETER_H
+#include <QString>
+#include <memory>
+#include <vector>
 #include "kernel_global.h"
-#include "geos/geom/Coordinate.h"
-#include "location.h"
-#include "ilwiscoordinate.h"
+#include "ilwis.h"
+#include "identity.h"
+#include "ilwisdata.h"
 #include "box.h"
 #include "workflowparameter.h"
 
@@ -28,6 +31,9 @@ namespace Ilwis {
 typedef quint64 NodeId;
 
 class OperationExpression;
+class OperationMetaData;
+typedef IlwisData<OperationMetaData> IOperationMetaData;
+class WorkFlowNode;
 class Workflow;
 typedef IlwisData<Workflow> IWorkflow;
 typedef std::shared_ptr<WorkFlowNode> SPWorkFlowNode;

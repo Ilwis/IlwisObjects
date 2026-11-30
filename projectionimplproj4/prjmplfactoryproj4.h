@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ProjectionImplFactoryProj4PORJ4_H
 #define ProjectionImplFactoryProj4PORJ4_H
 
+
+#include <QString>
+#include "projectionfactory.h"   // ProjectionFactory (base class)
 namespace Ilwis {
 class ProjectionImplFactoryProj4 : public ProjectionFactory
 {

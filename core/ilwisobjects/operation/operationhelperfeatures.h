@@ -17,7 +17,27 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef OPERATIONHELPERFEATURES_H
 #define OPERATIONHELPERFEATURES_H
 
+#include <QVariant>
+#include <cmath>
+#include <functional>
+#include <future>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "ilwisdata.h"
+#include "datadefinition.h"
+#include "columndefinition.h"
+#include "attributedefinition.h"
+#include "domain.h"
+#include "numericrange.h"
+#include "containerstatistics.h"
+#include "table.h"
+#include "featurecoverage.h"
+
 namespace Ilwis {
+
+struct ExecutionContext;
 
 typedef  std::function<bool(const std::vector<quint32>&)> SubSetAsyncFunc;
 

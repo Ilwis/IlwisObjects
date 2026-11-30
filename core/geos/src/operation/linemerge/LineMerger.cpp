@@ -8,7 +8,7 @@
  *
  * This is free software; you can redistribute and/or modify it under
  * the terms of the GNU Lesser General Public Licence as published
- * by the Free Software Foundation. 
+ * by the Free Software Foundation.
  * See the COPYING file for more information.
  *
  **********************************************************************
@@ -23,15 +23,15 @@
 #include <geos/planargraph/DirectedEdge.h>
 #include <geos/planargraph/Edge.h>
 #include <geos/planargraph/Node.h>
-//#include <geos/planargraph/GraphComponent.h>
 #include <geos/geom/GeometryComponentFilter.h>
 #include <geos/geom/LineString.h>
+#include <geos/util.h>
 
 #include <cassert>
 #include <functional>
 #include <vector>
 
-using namespace std;
+
 using namespace geos::planargraph;
 using namespace geos::geom;
 
@@ -39,42 +39,43 @@ using namespace geos::geom;
 #define GEOS_DEBUG 0
 #endif
 
+#if GEOS_DEBUG
+#include <iostream>
+#endif
+
 namespace geos {
 namespace operation { // geos.operation
 namespace linemerge { // geos.operation.linemerge
 
 void
-LineMerger::add(vector<Geometry*> *geometries)
+LineMerger::add(std::vector<const Geometry*>* geometries)
 {
-	for(size_t i=0, n=geometries->size(); i<n; i++) {
-		Geometry *geometry=(*geometries)[i];
-		add(geometry);
-	}
+    for(const Geometry* g : *geometries) {
+        add(g);
+    }
 }
 
-LineMerger::LineMerger():
-	mergedLineStrings(NULL),
-	factory(NULL)
+LineMerger::LineMerger(bool directed):
+    isDirected(directed),
+    factory(nullptr)
 {
 }
 
-LineMerger::~LineMerger()
-{
-	for (size_t i=0, n=edgeStrings.size(); i<n; ++i) {
-		delete edgeStrings[i];
-	}
-}
-
+LineMerger::~LineMerger() = default;
 
 struct LMGeometryComponentFilter: public GeometryComponentFilter {
-	LineMerger *lm;
+    LineMerger* lm;
 
-	LMGeometryComponentFilter(LineMerger *newLm): lm(newLm) {}
+    explicit LMGeometryComponentFilter(LineMerger* newLm): lm(newLm) {}
 
-	void filter(const Geometry *geom) {
-		const LineString *ls = dynamic_cast<const LineString *>(geom);
-		if ( ls ) lm->add(ls);
-	}
+    void
+    filter_ro(const Geometry* geom) override
+    {
+        const Curve* ls = dynamic_cast<const Curve*>(geom);
+        if(ls) {
+            lm->add(ls);
+        }
+    }
 };
 
 
@@ -82,154 +83,177 @@ struct LMGeometryComponentFilter: public GeometryComponentFilter {
  * Adds a Geometry to be processed. May be called multiple times.
  * Any dimension of Geometry may be added; the constituent linework will be
  * extracted.
- */  
+ */
 void
-LineMerger::add(const Geometry *geometry)
+LineMerger::add(const Geometry* geometry)
 {
-	LMGeometryComponentFilter lmgcf(this);
-	geometry->applyComponentFilter(lmgcf);
+    LMGeometryComponentFilter lmgcf(this);
+    geometry->apply_ro(&lmgcf);
 }
 
 void
-LineMerger::add(const LineString *lineString)
+LineMerger::add(const Curve* curve)
 {
-	if (factory==NULL) factory=lineString->getFactory();
-	graph.addEdge(lineString);
+    if(factory == nullptr) {
+        factory = curve->getFactory();
+    }
+    graph.addEdge(curve);
 }
 
 void
 LineMerger::merge()
 {
-	if (mergedLineStrings!=NULL) return;
+    if(!mergedGeometries.empty()) {
+        return;
+    }
 
-	// reset marks (this allows incremental processing)
-	GraphComponent::setMarkedMap(graph.nodeIterator(), graph.nodeEnd(),
-	                                                              false);
-	GraphComponent::setMarked(graph.edgeIterator(), graph.edgeEnd(),
-	                                                              false);
+    // reset marks (this allows incremental processing)
+    GraphComponent::setMarkedMap(graph.nodeIterator(), graph.nodeEnd(),
+                                 false);
+    GraphComponent::setMarked(graph.edgeIterator(), graph.edgeEnd(),
+                              false);
 
-	for (size_t i=0, n=edgeStrings.size(); i<n; ++i) 
-		delete edgeStrings[i];
-	edgeStrings.clear();
+    edgeStrings.clear();
 
-	buildEdgeStringsForObviousStartNodes();
-	buildEdgeStringsForIsolatedLoops();
+    buildEdgeStringsForObviousStartNodes();
+    buildEdgeStringsForIsolatedLoops();
 
-	unsigned numEdgeStrings = edgeStrings.size();
-	mergedLineStrings=new vector<LineString*>(numEdgeStrings);
-	for (size_t i=0; i<numEdgeStrings; ++i)
-	{
-		EdgeString *edgeString=edgeStrings[i];
-		(*mergedLineStrings)[i]=edgeString->toLineString();
-	}    
+    auto numEdgeStrings = edgeStrings.size();
+    mergedGeometries.reserve(numEdgeStrings);
+
+    for(const auto& edgeString : edgeStrings) {
+        mergedGeometries.emplace_back(edgeString->getGeometry());
+    }
 }
 
 void
 LineMerger::buildEdgeStringsForObviousStartNodes()
 {
-	buildEdgeStringsForNonDegree2Nodes();
+    buildEdgeStringsForNonDegree2Nodes();
 }
 
 void
 LineMerger::buildEdgeStringsForIsolatedLoops()
 {
-	buildEdgeStringsForUnprocessedNodes();
-}  
+    buildEdgeStringsForUnprocessedNodes();
+}
 
 void
 LineMerger::buildEdgeStringsForUnprocessedNodes()
 {
 #if GEOS_DEBUG
-	cerr<<__FUNCTION__<<endl;
+    std::cerr << __FUNCTION__ << std::endl;
 #endif
-	typedef std::vector<Node*> Nodes;
-
-	Nodes nodes;
-	graph.getNodes(nodes);
-	for (Nodes::size_type i=0, in=nodes.size(); i<in; ++i) {
-		Node *node=nodes[i];
+    std::vector<Node*> nodes;
+    graph.getNodes(nodes);
+    for(Node* node : nodes) {
 #if GEOS_DEBUG
-		cerr<<"Node "<<i<<": "<<*node<<endl;
+        std::cerr << "Node " << i << ": " << *node << std::endl;
 #endif
-		if (!node->isMarked()) { 
-			assert(node->getDegree()==2);
-			buildEdgeStringsStartingAt(node);
-			node->setMarked(true);
+        if(!node->isMarked()) {
+            assert(node->getDegree() == 2);
+            buildEdgeStringsStartingAt(node);
+            node->setMarked(true);
 #if GEOS_DEBUG
-			cerr<<" setMarked(true) : "<<*node<<endl;
+            std::cerr << " setMarked(true) : " << *node << std::endl;
 #endif
-		}
-	}
+        }
+    }
 }
 
 void
 LineMerger::buildEdgeStringsForNonDegree2Nodes()
 {
 #if GEOS_DEBUG
-	cerr<<__FUNCTION__<<endl;
+    std::cerr << __FUNCTION__ << std::endl;
 #endif
-	typedef std::vector<Node*> Nodes;
+    std::vector<Node*> nodes;
+    graph.getNodes(nodes);
+    for(Node* node : nodes) {
+#if GEOS_DEBUG
+        std::cerr << "Node " << i << ": " << *node << std::endl;
+#endif
+        bool isStartNode = (node->getDegree() != 2);
 
-	Nodes nodes;
-	graph.getNodes(nodes);
-	for (Nodes::size_type i=0, in=nodes.size(); i<in; ++i) {
-		Node *node=nodes[i];
+        // For directed merge a node also has to be processed
+        // if both edges are incoming or outgoing
+        if (!isStartNode && isDirected) {
+            const auto& edges = node->getOutEdges()->getEdges();
+            assert(edges.size() == 2);
+            isStartNode = (edges[0]->getEdgeDirection() == edges[1]->getEdgeDirection());
+        }
+
+        if (isStartNode) {
+            buildEdgeStringsStartingAt(node);
+            node->setMarked(true);
 #if GEOS_DEBUG
-		cerr<<"Node "<<i<<": "<<*node<<endl;
+            std::cerr << " setMarked(true) : " << *node << std::endl;
 #endif
-		if (node->getDegree()!=2) { 
-			buildEdgeStringsStartingAt(node);
-			node->setMarked(true);
-#if GEOS_DEBUG
-			cerr<<" setMarked(true) : "<<*node<<endl;
-#endif
-		}
-	}
+        }
+    }
 }
 
 void
-LineMerger::buildEdgeStringsStartingAt(Node *node)
+LineMerger::buildEdgeStringsStartingAt(Node* node)
 {
-	vector<planargraph::DirectedEdge*> &edges=node->getOutEdges()->getEdges();
-	size_t size = edges.size();
-	for (size_t i=0; i<size; i++)
-	{
-		assert(dynamic_cast<LineMergeDirectedEdge*>(edges[i]));
-		LineMergeDirectedEdge *directedEdge=\
-			static_cast<LineMergeDirectedEdge*> (edges[i]);
-		if (directedEdge->getEdge()->isMarked()) {
-			continue;
-		}
-		edgeStrings.push_back(buildEdgeStringStartingWith(directedEdge));
-	}
+    std::vector<planargraph::DirectedEdge*>& edges = node->getOutEdges()->getEdges();
+
+    for(auto* edge : edges) {
+        LineMergeDirectedEdge* directedEdge =
+                            detail::down_cast<LineMergeDirectedEdge*>(edge);
+        if(isDirected && !directedEdge->getEdgeDirection()) {
+            continue;
+        }
+        if(directedEdge->getEdge()->isMarked()) {
+            continue;
+        }
+        edgeStrings.push_back(buildEdgeStringStartingWith(directedEdge));
+    }
 }
 
-EdgeString*
-LineMerger::buildEdgeStringStartingWith(LineMergeDirectedEdge *start)
-{    
-	EdgeString *edgeString = new EdgeString(factory);
-	LineMergeDirectedEdge *current=start;
-	do {
-		edgeString->add(current);
-		current->getEdge()->setMarked(true);
-		current=current->getNext();      
-	} while (current!=NULL && current!=start);
-	return edgeString;
+std::unique_ptr<EdgeString>
+LineMerger::buildEdgeStringStartingWith(LineMergeDirectedEdge* start) const
+{
+    auto edgeString = std::make_unique<EdgeString>(factory);
+    LineMergeDirectedEdge* current = start;
+    do {
+        edgeString->add(current);
+        current->getEdge()->setMarked(true);
+        current = current->getNext(isDirected);
+    }
+    while(current != nullptr && current != start);
+    return edgeString;
 }
 
 /**
  * Returns the LineStrings built by the merging process.
  */
-vector<LineString*>*
+std::vector<std::unique_ptr<LineString>>
 LineMerger::getMergedLineStrings()
 {
-	merge();
+    merge();
 
-	// Explicitly give ownership to the caller.
-	vector<LineString*>* ret = mergedLineStrings;
-	mergedLineStrings = NULL;
-	return ret;
+    // Explicitly give ownership to the caller.
+    std::vector<std::unique_ptr<LineString>> mergedLineStrings;
+    mergedLineStrings.reserve(mergedGeometries.size());
+    for (auto& geom : mergedGeometries) {
+        if (geom->getGeometryTypeId() == GEOS_LINESTRING || geom->getGeometryTypeId() == GEOS_LINEARRING) {
+            mergedLineStrings.emplace_back(detail::down_cast<LineString*>(geom.release()));
+        }
+    }
+
+    mergedGeometries.clear();
+    return mergedLineStrings;
 }
+
+std::vector<std::unique_ptr<Curve>>
+LineMerger::getMergedCurves()
+{
+    merge();
+
+    return std::move(mergedGeometries);
+}
+
 
 } // namespace geos.operation.linemerge
 } // namespace geos.operation

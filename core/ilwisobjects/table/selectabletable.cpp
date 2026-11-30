@@ -14,16 +14,10 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "domain.h"
-#include "range.h"
-#include "datadefinition.h"
-#include "columndefinition.h"
-#include "table.h"
-#include "logicalexpressionparser.h"
+#include <QString>
+#include <vector>
+#include "resource.h"
 #include "tableselector.h"
-
 #include "selectabletable.h"
 
 using namespace Ilwis;

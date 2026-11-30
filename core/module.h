@@ -17,38 +17,28 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MODULE_H
 #define MODULE_H
 
-#include <QObject>
 #include <QMap>
+#include <QString>
 #include "kernel_global.h"
 
 class QFileInfo;
 
 namespace Ilwis {
 
-class ICommandInfo;
-struct ExecutionContext;
-
-}
-
-namespace Ilwis {
-
-struct ExecutionContext;
-class ICommands;
-class Module;
-
 /*!
   the baseclass for all plugins in Ilwis
 
- All plugins in Ilwis are derived from this class. The QT plugin loader uses this class to identify the plugins
+ All plugins in Ilwis are derived from this class. A plugin exports its Module through
+ QTWRAPPER_PLUGIN_INSTANCE(PluginModuleClass, Ilwis::Module) (see the wrapper's qpluginloader.h);
+ the plugin loader casts what it returns back to Module*.
 
 */
-class KERNELSHARED_EXPORT Module : public QObject
+class KERNELSHARED_EXPORT Module
 {
-    Q_OBJECT
-    //Q_INTERFACES(Ilwis::Module)
 public:
-    explicit Module(QObject *parent, const QString& name, const QString& ivers, const QString& vers);
-    ~Module();
+    Module(const QString& name, const QString& ivers, const QString& vers);
+    // virtual: plugins derive from Module (QObject's destructor used to make it virtual)
+    virtual ~Module();
     /*!
       This method identifies the interface version of the plug-in
 
@@ -95,12 +85,6 @@ private:
     QString _moduleName;
     QString _interfaceVersion;
     QString _version;
-
-
-signals:
-
-public slots:
-
 };
 
 
@@ -114,9 +98,6 @@ private:
     void loadPlugin(const QFileInfo& file);
 };
 }
-
-Q_DECLARE_INTERFACE(Ilwis::Module,
-                    "n52.org.ilwis.plugin.ilwis.moduleinterface/1.0")
 
 
 

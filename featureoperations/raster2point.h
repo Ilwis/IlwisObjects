@@ -17,8 +17,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RASTERTOPOINT_H
 #define RASTERTOPOINT_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class Table;
+typedef IlwisData<Table> ITable;
+class GeoReference;
+typedef IlwisData<GeoReference> IGeoReference;
+class CoordinateSystem;
+typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+
 namespace FeatureOperations {
 
 class RasterToPoint : public OperationImplementation

@@ -14,6 +14,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#ifndef REPRESENTATIONSERIALIZER_H
+#define REPRESENTATIONSERIALIZER_H
+
+#include <QDataStream>
+#include <QString>
+#include "connectorinterface.h"
+#include "iooptions.h"
+#include "versionedserializer.h"
+
+
+
 
 namespace Ilwis {
 	namespace Stream {
@@ -30,5 +41,4 @@ namespace Ilwis {
 	}
 }
 
-
-
+#endif // REPRESENTATIONSERIALIZER_H

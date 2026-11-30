@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef UnaryMathRasterAndNumberOPERATIONS_H
 #define UnaryMathRasterAndNumberOPERATIONS_H
 
+#include "numericrange.h"
+#include "unarymathrasterandnumber.h"
+#include "unarymathtable.h"
+
 namespace Ilwis {
 namespace BaseOperations{
 class SineCoverage : public UnaryMathRasterAndNumber

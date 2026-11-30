@@ -17,8 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef POINTTORASTER_H
 #define POINTTORASTER_H
 
+#include <functional>
+#include <vector>
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 	namespace RasterOperations {
 		typedef std::function<bool(double, double)> TestFunction;
 

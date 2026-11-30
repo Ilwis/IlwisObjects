@@ -19,15 +19,29 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 //#include <algorithm>
 //#include <cmath>
 //#include <vector>
+#include <QString>
+#include <QVariant>
+#include <algorithm>
+#include <chrono>
+#include "featureiterator.h"
+#include "commandhandler.h"
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "datadefinition.h"
+#include "ilwis.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operation.h"
+#include "operationExpression.h"
+#include "kernelmessages.h"
+#include "operationhelpergrid.h"
+#include "numericrange.h"
+#include "location.h"
+#include "mastercatalog.h"
 #include "rastercoverage.h"
 #include "featurecoverage.h"
 #include "feature.h"
-#include "ilwisoperation.h"
 #include "pixeliterator.h"
-#include "featureiterator.h"
-#include "vertexiterator.h"
+#include "symboltable.h"
 #include "normalizerelativedem.h"
 
 using namespace Ilwis;
@@ -107,6 +121,10 @@ bool NormalizeRelativeDEM::execute(ExecutionContext *ctx, SymbolTable& symTable)
             PixelIterator iterOut(outputRaster, feature->geometry());
             Pixel begin = iterSel.position();
             PixelIterator iterMax = std::max_element(iterSel, iterSel.end());
+            if (iterMax == iterSel.end()) { // the polygon doesn't overlap the DEM
+                updateTranquilizer(++count, 1);
+                continue;
+            }
             //iterSel[begin];
             double maxHeight = *iterMax;
             //std::transform(iterSel, iterSel.end(), iterOut, [maxHeight](const double d) { if (d == rUNDEF) return d; else return d / maxHeight; });

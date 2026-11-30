@@ -10,6 +10,13 @@ TEMPLATE = lib
 DEFINES += HYDROFLOW_LIBRARY
 
 include(global.pri)
+
+# QtWrapper test: no Qt; the wrapper classes (built into ilwiscore) stand in for Qt's.
+# global.pri adds Qt modules; without "qt" in CONFIG qmake ignores QT (and runs no moc).
+CONFIG -= qt
+CONFIG += c++17
+INCLUDEPATH += ./core/qtwrapper/include
+
 INCLUDEPATH += ./Hydroflow
 INCLDUEPATH += /usr/include
 
@@ -58,8 +65,7 @@ HEADERS += \
 DISTFILES += \
     Hydroflow/hydroflow.json
 
-linux{
+# As the other plugins (was only set for linux, so the Windows build did not link).
 LIBS += -L$$OUTPUTPATH/ -lilwiscore
-}
 
 

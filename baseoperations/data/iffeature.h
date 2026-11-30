@@ -17,7 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef IFFFEATURE_H
 #define IFFFEATURE_H
 
+#include "ifoperation.h"
+#include "ilwisdata.h"
+
 namespace Ilwis {
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+
 namespace BaseOperations {
 class IfFeature : public IfOperation
 {

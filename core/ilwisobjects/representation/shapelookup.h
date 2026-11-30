@@ -19,6 +19,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include "boost/container/flat_map.hpp"
 #include "kernel_global.h"
+#include "ilwis.h"          // Raw
+
+class QDataStream;
 
 //TODO this is meant to be a more or less a port of the IVG stuff of Ilwis 3,
 namespace Ilwis {

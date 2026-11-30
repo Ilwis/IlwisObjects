@@ -17,8 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COPYCOLUMN_H
 #define COPYCOLUMN_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class Table;
+typedef IlwisData<Table> ITable;
+
 namespace BaseOperations {
 class CopyColumn :  public OperationImplementation
 {

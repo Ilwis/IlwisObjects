@@ -15,26 +15,19 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
+#include <QFileInfo>
+#include <QString>
+#include "errmessages.h"
+#include "iooptions.h"
+#include "gdalconnector/gdalconnector.h"
+#include "ilwistypes.h"
 #include "kernel.h"
-#include "connectorinterface.h"
-#include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
-#include "domainitem.h"
-#include "ilwisdata.h"
-#include "domain.h"
-#include "itemdomain.h"
-#include "identifieritem.h"
-#include "thematicitem.h"
-#include "numericrange.h"
-#include "range.h"
-#include "itemrange.h"
-#include "identifierrange.h"
-#include "gdalproxy.h"
-#include "dataformat.h"
-#include "gdalconnector.h"
+#include "issuelogger.h"
+#include "kernelmessages.h"
+#include "catalog/resource.h"
+#include "ilwisobject.h"
 #include "numericdomain.h"
+#include "gdalproxy.h"
 #include "domainconnector.h"
 
 

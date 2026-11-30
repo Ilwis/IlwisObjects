@@ -14,10 +14,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "raster.h"
-#include "connectorinterface.h"
+#include <QString>
+#include <QVariant>
+#include "identity.h"
+#include "ilwisdata.h"
+#include "rastercoverage.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
+#include "commandhandler.h"
+#include "operation.h"
 #include "operationoverloads.h"
 
 using namespace Ilwis;
@@ -37,6 +41,8 @@ IRasterCoverage doRasterOperation(const QString& stmt){
     }
     return IRasterCoverage();
 }
+
+namespace Ilwis {
 
 IRasterCoverage operator+(const IRasterCoverage &raster1, const IRasterCoverage &raster2)
 {
@@ -119,6 +125,8 @@ IRasterCoverage operator*(const IRasterCoverage &raster1, double number)
     QString stmt = QString("script %1=%2 * %3").arg(name).arg(raster1->name()).arg(number);
     return doRasterOperation(stmt);
 }
+
+} // namespace Ilwis
 
 
 Ilwis::IRasterCoverage sin(const Ilwis::IRasterCoverage &raster1)

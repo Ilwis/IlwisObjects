@@ -14,13 +14,13 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "geos/geom/Coordinate.h"
-#include "numericrange.h"
-#include "ilwiscoordinate.h"
+#include <cmath>              // log10, pow, fabs, ::round
+#include <cstdlib>            // abs
 #include "eigen3/Eigen/Dense"
-#include "location.h"
-#include "box.h"
+#include "ilwis.h"            // EPS5, EPS6, sUNDEF
+#include "ilwiscoordinate.h"  // Coordinate
+#include "numericrange.h"     // NumericRange
+#include "box.h"              // Envelope
 #include "mathhelper.h"
 
 

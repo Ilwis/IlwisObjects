@@ -14,22 +14,25 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QVariant>
+#include <algorithm>
+#include <vector>
+#include "ilwistypes.h"
+#include "datadefinition.h"
+#include "containerstatistics.h"
+#include "errmessages.h"
+#include "ilwis.h"
+#include "errorobject.h"
 #include "kernel.h"
-#include "raster.h"
-#include "columndefinition.h"
-#include "basetable.h"
-#include "flattable.h"
-#include "domainitem.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "operationhelper.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "itemdomain.h"
-#include "identifieritem.h"
 #include "thematicitem.h"
-#include "identifierrange.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
 #include "operationhelpergrid.h"
-#include "geometryhelper.h"
 #include "clusterraster.h"
 
 using namespace Ilwis;

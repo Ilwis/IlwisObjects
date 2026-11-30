@@ -14,19 +14,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QFile>
+#include <QFileInfo>
+#include <QIODevice>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
-#include "version.h"
-#include "ilwisdata.h"
-#include "operationmetadata.h"
+#include "kernel.h"
 #include "script.h"
 #include "connectorinterface.h"
-#include "ilwisobjectconnector.h"
 #include "ilwis4connector.h"
 #include "ilwis4scriptconnector.h"
-#include "ilwisobjectconnector.h"
 #include "factory.h"
 #include "abstractfactory.h"
 

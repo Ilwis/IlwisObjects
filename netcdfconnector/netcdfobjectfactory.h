@@ -14,10 +14,16 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#ifndef StreamOBJECTFACTORY_H
-#define StreamOBJECTFACTORY_H
+#ifndef NETCDFOBJECTFACTORY_H
+#define NETCDFOBJECTFACTORY_H
+
+#include "catalog/resource.h"
+#include "ilwisobjectfactory.h"
+#include "iooptions.h"
 
 namespace Ilwis {
+class IlwisObject;
+
 namespace NetCdf {
 
 class NetCdfObjectFactory : public IlwisObjectFactory
@@ -31,4 +37,4 @@ public:
 }
 }
 
-#endif // StreamOBJECTFACTORY_H
+#endif // NETCDFOBJECTFACTORY_H

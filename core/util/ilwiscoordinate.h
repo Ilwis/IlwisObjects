@@ -17,12 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COORDINATE_H
 #define COORDINATE_H
 
+#include <QString>
+#include <vector>
+#include "geos/geom/Coordinate.h"
+#include "kernel_global.h"
 #include "ilwis.h"
 
 namespace geos{
     namespace geom{
     class CoordinateSequence;
-    class Coordinate;
     }
 }
 
@@ -35,7 +38,6 @@ public:
     Coordinate(const Ilwis::Coordinate& crd);
     Coordinate(const std::vector<double> &v);
 	Coordinate(const QString& scrd);
-    Coordinate(const QVector3D& crd);
     virtual ~Coordinate();
 
     static double undefined() { return  rUNDEF; }
@@ -47,7 +49,6 @@ public:
     operator std::vector<double>();
     Ilwis::Coordinate &operator =(const Ilwis::Coordinate &p2);
     Ilwis::Coordinate &operator =(const Ilwis::Coordinate&& p2);
-    Ilwis::Coordinate &operator =(const QVector3D& p2);
     Coordinate &operator +=(const std::vector<double> &vec);
     Coordinate &operator -=(const std::vector<double> &vec);
     double distance(const Coordinate &crd);

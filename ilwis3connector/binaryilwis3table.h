@@ -17,6 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef BINARYILWIS3TABLE_H
 #define BINARYILWIS3TABLE_H
 
+#include <QList>
+#include <QString>
+#include <QVariant>
+#include <iosfwd>
+#include <mutex>
+#include <vector>
+#include "ilwis.h"
+#include "inifile.h"
+#include "rawconverter.h"
+#include "geos/geom/Coordinate.h"
+
 namespace Ilwis {
 
 class DataDefinition;

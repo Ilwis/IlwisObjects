@@ -17,6 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef STREAMFEATUREDATAINTERFACEV1_H
 #define STREAMFEATUREDATAINTERFACEV1_H
 
+#include <QDataStream>
+#include <QString>
+#include "coverageserializerv1.h"
+
 namespace Ilwis {
 namespace Stream {
 

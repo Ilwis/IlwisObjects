@@ -17,7 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SPATIALRELATION_H
 #define SPATIALRELATION_H
 
+#include <functional>
+#include <memory>
+#include <vector>
+#include "geos/geom/Geometry.h" // std::unique_ptr<Geometry> member
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class SPFeatureI;
+
 namespace BaseOperations {
 
 typedef std::function<bool(const geos::geom::Geometry *geom1, const geos::geom::Geometry *geom2)> SpatialRelation;

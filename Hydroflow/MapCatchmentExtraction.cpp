@@ -15,41 +15,46 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QStringList>
+#include <algorithm>
+#include <cmath>
+#include <memory>
+#include <string>
+#include <vector>
+#include "ilwiscoordinate.h"
+#include "ilwis.h"
+#include "identity.h"
+#include "commandhandler.h"
+#include "ilwistypes.h"
+#include "ilwisobject.h"
+#include "containerstatistics.h"
+#include "errmessages.h"
+#include "box.h"
+#include "errorobject.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "operationhelpergrid.h"
+#include "location.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
+#include "numericrange.h"
+#include "catalog/resource.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
-#include "blockiterator.h"
 #include "pixeliterator.h"
 #include "conventionalcoordinatesystem.h"
 #include "ellipsoid.h"
 #include "table.h"
-#include "symboltable.h"
 #include "columndefinition.h"
-#include "basetable.h"
 #include "flattable.h"
-#include "domainitem.h"
 #include "itemdomain.h"
 #include "identifieritem.h"
 #include "identifierrange.h"
-
 #include "featurecoverage.h"
-#include "table.h"
 #include "feature.h"
-#include "featureiterator.h"
-#include "conventionalcoordinatesystem.h"
-#include "geos/geom/CoordinateSequence.h"
-#include "geos/geom/CoordinateSequenceFactory.h"
 #include "geos/geom/GeometryFactory.h"
-#include "geos/geom/LineString.h"
 #include "coordinatedomain.h"
-#include "ellipsoid.h"
-#include "itemdomain.h"
-#include "thematicitem.h"
 #include "geos/geom/Point.h"
-#include "geos/geom/Polygon.h"
 
 //#include "raster2polygon.h"
 
@@ -167,7 +172,7 @@ bool MapCatchmentExtraction::execute(ExecutionContext* ctx, SymbolTable& symTabl
 					if (polygon) {
 						double area = polygon->getArea();
 						double length = polygon->getLength();
-						geos::geom::Point* centroid = polygon->getInteriorPoint();
+						std::unique_ptr<geos::geom::Point> centroid = polygon->getInteriorPoint();
 						Coordinate crd;
 						crd.x = centroid->getX();
 						crd.y = centroid->getY();

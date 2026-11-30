@@ -15,14 +15,16 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-#include <functional>
-#include <future>
-
+#include <QVariant>
+#include <memory>
+#include "errmessages.h"
 #include "geos/geom/Geometry.h"
 #include "geos/operation/buffer/BufferOp.h"
 #include "geos/operation/buffer/BufferParameters.h"
 #include "geos/util/GEOSException.h"
-#include "coverage.h"
+#include "kernelmessages.h"
+#include "ilwistypes.h"
+#include "mastercatalog.h"
 #include "table.h"
 #include "featurecoverage.h"
 #include "feature.h"
@@ -74,9 +76,9 @@ bool Buffer::execute(ExecutionContext *ctx, SymbolTable& symTable)
 
             // CAP_ROUND seems to be the only end cap style working in the geos lib, so
             // we use it explicitly
-            ::geos::geom::Geometry *geomBuffer = newOutputFeature->geometry()->buffer(_distance, GeosBuffer::BufferParameters::DEFAULT_QUADRANT_SEGMENTS, GeosBuffer::BufferParameters::CAP_ROUND);
+            std::unique_ptr<::geos::geom::Geometry> geomBuffer = newOutputFeature->geometry()->buffer(_distance, GeosBuffer::BufferParameters::DEFAULT_QUADRANT_SEGMENTS, GeosBuffer::BufferParameters::CAP_ROUND);
 
-            newOutputFeature->geometry(geomBuffer);
+            newOutputFeature->geometry(geomBuffer.release()); // the feature takes ownership
             auto infeature = *inFeatureIter;
 
             copyAttributeValues(newOutputFeature, infeature);
@@ -116,7 +118,7 @@ OperationImplementation::State Buffer::prepare(ExecutionContext *ctx, const Symb
     // retrieve from output params
     QString outputName = _expression.parm(0,false).value();
 
-    if (!_inputFeatures.prepare(inputFeatureCoverage, itFEATURE)) {
+    if (!_inputFeatures.prepare(inputFeatureCoverage, itFEATURE, {"mustexist", true})) {
         ERROR2(ERR_COULD_NOT_LOAD_2,inputFeatureCoverage,"");
         return sPREPAREFAILED;
     }

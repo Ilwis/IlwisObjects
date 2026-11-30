@@ -17,7 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FEATURESPACE_H
 #define FEATURESPACE_H
 
+#include <functional>         // std::hash
+#include <memory>
 #include <unordered_map>
+#include "kernel_global.h"
+#include "ilwis.h"            // Raw, iUNDEF
+#include "location.h"         // Pixel
 
 namespace std {
 

@@ -18,7 +18,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef MAPFLOWACCEMULATION_H
 #define MAPFLOWACCEMULATION_H
 
+#include "ilwisdata.h"
+#include "location.h"
+#include "pixeliterator.h"
+#include "operation.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
     namespace Hydroflow {
 
         class MapFlowAccumulation : public OperationImplementation

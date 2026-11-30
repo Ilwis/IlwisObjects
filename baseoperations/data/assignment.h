@@ -17,6 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ASSIGNMENT_H
 #define ASSIGNMENT_H
 
+#include <QString>
+#include <QVariant>
+#include "ilwisdata.h"
+#include "identity.h"
+#include "mastercatalog.h"
+#include "operation.h"
+#include "catalog/resource.h"
+
 namespace Ilwis {
 namespace BaseOperations {
 

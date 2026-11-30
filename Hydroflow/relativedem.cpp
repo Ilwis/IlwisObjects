@@ -14,20 +14,25 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
-#include <algorithm>
-#include <cmath>
+#include <QString>
+#include <QVariant>
+#include <chrono>
 #include <vector>
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "box.h"
+#include "ilwis.h"
 #include "kernel.h"
-#include "factory.h"
+#include "kernelmessages.h"
 #include "location.h"
-#include "abstractfactory.h"
+#include "operation.h"
+#include "operationExpression.h"
+#include "operationhelpergrid.h"
+#include "rastercoverage.h"
+#include "pixeliterator.h"
+#include "mastercatalog.h"
 #include "tranquilizerfactory.h"
-#include "raster.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
-#include "ilwiscontext.h"
 #include "relativedem.h"
 
 using namespace Ilwis;

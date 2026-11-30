@@ -17,6 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SELECTION_H
 #define SELECTION_H
 
+#include "box.h"
+#include "selectionbase.h"
+
 
 namespace Ilwis {
 namespace BaseOperations {

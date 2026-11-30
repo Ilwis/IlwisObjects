@@ -1,6 +1,10 @@
 #ifndef PYTHONAPI_COLLECTION_H
 #define PYTHONAPI_COLLECTION_H
 
+#include <string>
+#include <vector>
+#include "pythonapi_object.h"
+
 namespace pythonapi {
     class Collection : public Object {
     friend class Engine;

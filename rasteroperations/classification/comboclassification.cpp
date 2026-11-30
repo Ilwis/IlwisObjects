@@ -14,19 +14,28 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QString>
 #include <functional>
-#include <future>
+#include <vector>
+#include "ilwis.h"
+#include "errmessages.h"
+#include "itemrange.h"
+#include "ilwistypes.h"
+#include "datadefinition.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "operationhelpergrid.h"
+#include "kernelmessages.h"
+#include "pixeliterator.h"
+#include "operationhelper.h"
+#include "mastercatalog.h"
 #include "domainitem.h"
 #include "itemdomain.h"
-#include "identifieritem.h"
-#include "identifierrange.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
-#include "basetable.h"
 #include "flattable.h"
 #include "combinationmatrix.h"
+#include "table.h"
 #include "comboclassification.h"
 
 using namespace Ilwis;

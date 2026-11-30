@@ -14,16 +14,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QPluginLoader>
+#include <QString>
 #include "kernel.h"
+#include "issuelogger.h"
+#include "module.h"
 #include "baseoperationsmodule.h"
 
 
 using namespace Ilwis;
 using namespace BaseOperations;
 
-BaseOperationsModule::BaseOperationsModule(QObject *parent) : Module(parent, "BaseOperations", "iv40","1.0")
+QTWRAPPER_PLUGIN_INSTANCE(Ilwis::BaseOperations::BaseOperationsModule, Ilwis::Module)
+
+BaseOperationsModule::BaseOperationsModule() : Module("BaseOperations", "iv40","1.0")
 {
 }
 

@@ -17,7 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RASVALUE_H
 #define RASVALUE_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+#include "location.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 namespace BaseOperations {
 class RasValue : public OperationImplementation
 {

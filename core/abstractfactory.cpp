@@ -15,12 +15,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-#include <QUrl>
-#include "kernel.h"
-#include "factory.h"
 #include "abstractfactory.h"
-#include "identity.h"
-#include "catalog/resource.h"
 
 using namespace Ilwis;
 

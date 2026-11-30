@@ -16,11 +16,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #ifndef DATAFORMAT_H
 #define DATAFORMAT_H
+#include <QString>
+#include <QVariant>
+#include <map>
 #include "kernel_global.h"
-
-class QSqlQuery;
+#include "ilwis.h"          // sUNDEF
+#include "ilwistypes.h"     // IlwisTypes
 
 namespace Ilwis {
+class InternalDatabaseConnection;
+
 class KERNELSHARED_EXPORT DataFormat
 {
 public:

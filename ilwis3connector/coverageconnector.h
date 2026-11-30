@@ -17,7 +17,23 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COVERAGECONNECTOR_H
 #define COVERAGECONNECTOR_H
 
+#include <QString>
+#include "containerstatistics.h"
+#include "ilwisdata.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "inifile.h"
+#include "rawconverter.h"
+#include "ilwis3connector.h"
+#include "catalog/resource.h"
+
 namespace Ilwis {
+class DataDefinition;
+class Coverage;
+class Table;
+typedef IlwisData<Table> ITable;
 namespace Ilwis3{
 
 class TableConnector;

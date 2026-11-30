@@ -14,17 +14,10 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "location.h"
-#include "itemdomain.h"
-#include "raster.h"
-#include "pixeliterator.h"
-#include "samplestatistics.h"
-#include "domainitem.h"
-#include "identifieritem.h"
-#include "thematicitem.h"
-#include "sampleset.h"
+#include "ilwis.h"              // Raw, isNumericalUndef
+#include "pixeliterator.h"      // PixelIterator
+#include "samplestatistics.h"   // SampleCell, SampleStatistics::at()
+#include "sampleset.h"          // SampleSet::statistics(), sampleRaster()
 #include "featurespace.h"
 
 using namespace Ilwis;

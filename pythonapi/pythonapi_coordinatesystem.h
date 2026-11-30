@@ -1,8 +1,9 @@
 #ifndef PYTHONAPI_COORDINATESYSTEM_H
 #define PYTHONAPI_COORDINATESYSTEM_H
 
+#include <QString>
+#include <string>
 #include "pythonapi_ilwisobject.h"
-#include "pythonapi_util.h"
 
 namespace Ilwis{
     class CoordinateSystem;

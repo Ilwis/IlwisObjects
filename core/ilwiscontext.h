@@ -17,8 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWISCONTEXT_H
 #define ILWISCONTEXT_H
 
+#include <QFileInfo>
+#include <QString>
+#include <QUrl>
+#include <mutex>
+#include <thread>
+#include <vector>
 #include "kernel_global.h"
-#include <QThreadStorage>
+#include "ilwis.h"
+#include "kernel.h"
 #include "ilwisconfiguration.h"
 #include "ilwisdata.h"
 
@@ -60,6 +67,9 @@ public:
     void runMode(int mode);
     bool initializationFinished() const;
     void initializationFinished(bool yesno);
+    // true when called on the thread that created the context (the first context() call, normally
+    // initIlwis() on the application's main thread); replaces the QCoreApplication thread check
+    bool isMainThread() const;
     QString setCacheLocation(const QString loc="");
     QString setInternalCatalog(const QString &loc="");
 
@@ -81,6 +91,7 @@ private:
     QString _currentUser;
     int _runMode = rmDESKTOP;
     bool _initializationFinished = false;
+    const std::thread::id _mainThreadId = std::this_thread::get_id();
     mutable std::mutex _lock;
 };
 

@@ -14,20 +14,29 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QString>
+#include <QVariant>
+#include <map>
+#include <vector>
+#include "featureiterator.h"
+#include "ilwistypes.h"
+#include "ilwiscoordinate.h"
+#include "ilwis.h"
+#include "errmessages.h"
+#include "box.h"
 #include "kernel.h"
-#include "raster.h"
+#include "operationExpression.h"
+#include "operation.h"
+#include "location.h"
+#include "kernelmessages.h"
+#include "mastercatalog.h"
 #include "rastercoverage.h"
 #include "featurecoverage.h"
 #include "feature.h"
 #include "table.h"
 #include "pixeliterator.h"
-#include "featureiterator.h"
 #include "symboltable.h"
 #include "attributetable.h"
-#include "ilwisoperation.h"
-#include "geos/geom/Envelope.h"
 #include "bresenham.h"
 #include "vertexiterator.h"
 #include "polygontoraster.h"

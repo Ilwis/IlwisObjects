@@ -17,7 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef NUMERICITEM_H
 #define NUMERICITEM_H
 
-#include "thematicitem.h"
+#include <QSharedPointer>
+#include <QString>
+#include "kernel_global.h"
+#include "ilwistypes.h"       // IlwisTypes
+#include "numericrange.h"     // NumericRange (member)
+#include "thematicitem.h"     // ThematicItem (base class)
 
 namespace Ilwis {
 

@@ -16,7 +16,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#ifndef PARSESTACKDEFINITION_H
+#define PARSESTACKDEFINITION_H
+
+#include <QString>
+#include <vector>
+#include "ilwisdata.h"
+
 namespace Ilwis {
+class Domain;
+typedef IlwisData<Domain> IDomain;
+
 	namespace BaseOperations {
 		class ParseStackDefinition
 		{
@@ -32,3 +42,4 @@ namespace Ilwis {
 	}
 }
 
+#endif // PARSESTACKDEFINITION_H

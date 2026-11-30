@@ -3,6 +3,7 @@
 
 #include "qtcsv_global.h"
 #include <QList>
+#include <QString>
 #include <QTextCodec>
 
 class QIODevice;

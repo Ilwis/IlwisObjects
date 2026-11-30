@@ -14,13 +14,12 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
-#include "kernel.h"
-#include "connectorinterface.h"
-#include "ilwisobject.h"
-#include "ilwisdata.h"
-#include "numericrange.h"
-#include "numericdomain.h"
+#include <QString>
+#include <QVariant>
+#include <cmath>              // std::abs
+#include "kernelmessages.h"   // ERROR2, ERR_INVALID_PROPERTY_FOR_2
+#include "ilwistypes.h"       // hasType, itNUMBER, itNUMERICDOMAIN, ...
+#include "numericdomain.h"    // also domain.h, numericrange.h
 
 using namespace Ilwis;
 
@@ -31,34 +30,37 @@ NumericDomain::NumericDomain()
 
 NumericDomain::NumericDomain(const Resource& resource) : Domain(resource) {
     if ( hasType(resource.extendedType(), itINT8))
-        range(new NumericRange(-127, 128,1));
+        rangePrivate(new NumericRange(-127, 128,1));
     else if (hasType(resource.extendedType(), itUINT8)){
-        range(new NumericRange(0, 255,1));
+        rangePrivate(new NumericRange(0, 255,1));
     } else if (hasType(resource.extendedType(), itINT16)){
-        range(new NumericRange(-32768, 32768,1));
+        rangePrivate(new NumericRange(-32768, 32768,1));
     } else if (hasType(resource.extendedType(), itUINT16)){
-        range(new NumericRange(0, 65536,1));
+        rangePrivate(new NumericRange(0, 65536,1));
     } else if (hasType(resource.extendedType(), itINT32)){
-        range(new NumericRange(-2147483648.0, 2147483648.0,1));
+        rangePrivate(new NumericRange(-2147483648.0, 2147483648.0,1));
     }else if (hasType(resource.extendedType(), itUINT32)){
-        range(new NumericRange(0, 4294967296,1));
+        rangePrivate(new NumericRange(0, 4294967296,1));
     }else if (hasType(resource.extendedType(), itINT64)){
-        range(new NumericRange(-9223372036854775807LL, 9223372036854775807LL,1));
+        rangePrivate(new NumericRange(-9223372036854775807LL, 9223372036854775807LL,1));
     }else if (hasType(resource.extendedType(), itINT64)){
-        range(new NumericRange(0, 18446744073709551615ULL,1));
+        rangePrivate(new NumericRange(0, 18446744073709551615ULL,1));
     }else if (hasType(resource.extendedType(), itFLOAT)){
-        range(new NumericRange(-1e38, 1e38));
+        rangePrivate(new NumericRange(-1e38, 1e38));
     }else {
-        range(new NumericRange(-1e300, 1e300));
+        rangePrivate(new NumericRange(-1e300, 1e300));
     }
 }
 
 NumericDomain::NumericDomain(NumericRange *r)
 {
-    range(r);
+    rangePrivate(r);
 }
 
-void NumericDomain::range(Range *vr)
+void NumericDomain::range(Range *vr){
+    rangePrivate(vr);
+}
+void NumericDomain::rangePrivate(Range *vr)
 {
     if ( isReadOnly())
         return;

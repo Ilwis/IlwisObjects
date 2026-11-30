@@ -54,6 +54,27 @@
 %newobject pythonapi::Engine::_do; // hint to swig that ilwis.do() returns objects that should be garbage-collected
 %newobject pythonapi::Collection::_getitem;
 
+// An iterator's __iter__ must return the iterator object itself. The C++ __iter__ returns "this",
+// which SWIG would wrap in a second, non-owning proxy: once the original (owning) proxy is gone,
+// the C++ iterator is deleted under it. Python 3.12+ list comprehensions call iter() on the
+// iterator again, so "[f for f in featurecoverage]" crashed.
+%feature("shadow") pythonapi::FeatureIterator::__iter__ %{
+    def __iter__(self):
+        return self
+%}
+%feature("shadow") pythonapi::PixelIterator::__iter__ %{
+    def __iter__(self):
+        return self
+%}
+%feature("shadow") pythonapi::VertexIterator::__iter__ %{
+    def __iter__(self):
+        return self
+%}
+%feature("shadow") pythonapi::RangeIterator::__iter__ %{
+    def __iter__(self):
+        return self
+%}
+
 %init %{
     //init FeatureCreationError for Python
     pythonapi::featureCreationError = PyErr_NewException("_ilwisobjects.FeatureCreationError",NULL,NULL);
@@ -109,7 +130,7 @@ std::string ilwistype2string(quint64 stype)
     try {
         $action
     }catch (std::exception& e) {
-        PyErr_SetString(pythonapi::translate_Exception_type(e),pythonapi::get_err_message(e));
+        PyErr_SetString(pythonapi::translate_Exception_type(e),pythonapi::get_err_message(e).c_str());
         SWIG_fail;
     }
 }
@@ -157,6 +178,8 @@ def object_cast(obj):
 
 %include "pythonapi_engine.h"
 
+// The Python code calls Engine's static methods as Engine._do etc., not as the flat Engine__do:
+// SWIG 4.1+ only generates the flat names with -flatstaticmethod. Works with SWIG 3 and 4.
 %extend pythonapi::Engine {
 %insert("python") %{
     @staticmethod
@@ -180,7 +203,7 @@ def object_cast(obj):
                 arg8 = "'" + arg8 + "'"
             if (type(arg9)==str and len(arg9) > 0):
                 arg9 = "'" + arg9 + "'"
-            obj = Engine__do(str(out),str(operation),str(arg1),str(arg2),str(arg3),str(arg4),str(arg5),str(arg6),str(arg7),str(arg8),str(arg9))
+            obj = Engine._do(str(out),str(operation),str(arg1),str(arg2),str(arg3),str(arg4),str(arg5),str(arg6),str(arg7),str(arg8),str(arg9))
         else:
             raise IlwisException("no operation given!")
         return object_cast(obj)
@@ -206,14 +229,14 @@ def object_cast(obj):
                 arg8 = "'" + arg8 + "'"
             if (type(arg9)==str and len(arg9) > 0):
                 arg9 = "'" + arg9 + "'"
-            obj = Engine__do2(str(out),str(operation),str(arg1),str(arg2),str(arg3),str(arg4),str(arg5),str(arg6),str(arg7),str(arg8),str(arg9))
+            obj = Engine._do2(str(out),str(operation),str(arg1),str(arg2),str(arg3),str(arg4),str(arg5),str(arg6),str(arg7),str(arg8),str(arg9))
         else:
             raise IlwisException("no operation given!")
         return obj
 
     @staticmethod
     def catalogItems(filter):
-        return sorted(Engine__catalogItems(filter), key = str.lower)
+        return sorted(Engine._catalogItems(filter), key = str.lower)
 %}
 }
 
@@ -249,75 +272,41 @@ def __getitem__(self, name):
 
 %include "pythonapi_object.h"
 
-
+// Plain Python properties: SWIG 4 no longer defines __swig_getmethods__/__swig_setmethods__/_newclass
+// (import would fail with a NameError). Works with SWIG 3 and 4.
 %extend pythonapi::SizeTemplate<quint32> {
 %insert("python") %{
-    __swig_getmethods__["xsize"] = xsize
-    __swig_getmethods__["ysize"] = ysize
-    __swig_getmethods__["zsize"] = zsize
-    __swig_setmethods__["xsize"] = setXsize
-    __swig_setmethods__["ysize"] = setYsize
-    __swig_setmethods__["zsize"] = setZsize
-    if _newclass:
-        xsize = property(xsize,setXsize)
-        ysize = property(ysize,setYsize)
-        zsize = property(zsize,setZsize)
+    xsize = property(xsize,setXsize)
+    ysize = property(ysize,setYsize)
+    zsize = property(zsize,setZsize)
 %}
 }
 %extend pythonapi::SizeTemplate<double> {
 %insert("python") %{
-    __swig_getmethods__["xsize"] = xsize
-    __swig_getmethods__["ysize"] = ysize
-    __swig_getmethods__["zsize"] = zsize
-    __swig_setmethods__["xsize"] = setXsize
-    __swig_setmethods__["ysize"] = setYsize
-    __swig_setmethods__["zsize"] = setZsize
-    if _newclass:
-        xsize = property(xsize,setXsize)
-        ysize = property(ysize,setYsize)
-        zsize = property(zsize,setZsize)
+    xsize = property(xsize,setXsize)
+    ysize = property(ysize,setYsize)
+    zsize = property(zsize,setZsize)
 %}
 }
 %extend pythonapi::PixelTemplate<qint32> {//Pixel
 %insert("python") %{
-    __swig_getmethods__["x"] = x
-    __swig_getmethods__["y"] = y
-    __swig_getmethods__["z"] = z
-    __swig_setmethods__["x"] = setX
-    __swig_setmethods__["y"] = setY
-    __swig_setmethods__["z"] = setZ
-    if _newclass:
-        x = property(x,setX)
-        y = property(y,setY)
-        z = property(z,setZ)
+    x = property(x,setX)
+    y = property(y,setY)
+    z = property(z,setZ)
 %}
 }
 %extend pythonapi::PixelTemplate<double> {//PixelD
 %insert("python") %{
-    __swig_getmethods__["x"] = x
-    __swig_getmethods__["y"] = y
-    __swig_getmethods__["z"] = z
-    __swig_setmethods__["x"] = setX
-    __swig_setmethods__["y"] = setY
-    __swig_setmethods__["z"] = setZ
-    if _newclass:
-        x = property(x,setX)
-        y = property(y,setY)
-        z = property(z,setZ)
+    x = property(x,setX)
+    y = property(y,setY)
+    z = property(z,setZ)
 %}
 }
 %extend pythonapi::Coordinate {
 %insert("python") %{
-    __swig_getmethods__["x"] = x
-    __swig_getmethods__["y"] = y
-    __swig_getmethods__["z"] = z
-    __swig_setmethods__["x"] = setX
-    __swig_setmethods__["y"] = setY
-    __swig_setmethods__["z"] = setZ
-    if _newclass:
-        x = property(x,setX)
-        y = property(y,setY)
-        z = property(z,setZ)
+    x = property(x,setX)
+    y = property(y,setY)
+    z = property(z,setZ)
 %}
 }
 
@@ -443,7 +432,7 @@ def __getitem__(self, name):
                 arg8 = "|".join(map(str,arg8))
             if (type(arg9) == list):
                 arg9 = "|".join(map(str,arg9)) 
-            obj = Engine__do(str(out),str(operation),str(arg1),str(arg2),str(arg3),str(arg4),str(arg5),str(arg6),str(arg7),str(arg8),str(arg9))
+            obj = Engine._do(str(out),str(operation),str(arg1),str(arg2),str(arg3),str(arg4),str(arg5),str(arg6),str(arg7),str(arg8),str(arg9))
         else:
             raise IlwisException("no operation given!")
         return object_cast(obj)
@@ -470,7 +459,7 @@ def __getitem__(self, name):
                   arg8 = "'" + arg8 + "'"
               if (type(arg9)==str and len(arg9) > 0):
                   arg9 = "'" + arg9 + "'"
-              obj = Engine__do2(str(out),str(operation),str(arg1),str(arg2),str(arg3),str(arg4),str(arg5),str(arg6),str(arg7),str(arg8),str(arg9))
+              obj = Engine._do2(str(out),str(operation),str(arg1),str(arg2),str(arg3),str(arg4),str(arg5),str(arg6),str(arg7),str(arg8),str(arg9))
           else:
               raise IlwisException("no operation given!")
           return obj
@@ -478,22 +467,22 @@ def __getitem__(self, name):
 
 %pythoncode %{
      def version():
-         return Engine__version()
+         return Engine._version()
 %}
 
 %pythoncode %{
     def catalogItems(filter=0):
-        return Engine__catalogItems(filter)
+        return Engine._catalogItems(filter)
 %}
 
 %pythoncode %{
    def setWorkingCatalog(path):
-       return Engine__setWorkingCatalog(path)
+       return Engine._setWorkingCatalog(path)
 %}
 
 %pythoncode %{
     def setContextProperty(propertyName,path):
-        return Engine__setContextProperty(propertyName,path)
+        return Engine._setContextProperty(propertyName,path)
 %}
 
 %pythoncode %{
@@ -504,12 +493,12 @@ def __getitem__(self, name):
 
 %pythoncode %{
 def operations(query=""):
-    return Engine__operations(query)
+    return Engine._operations(query)
 %}
 
 %pythoncode %{
 def operationMetaData(name, element1 = "syntax", ordinal=-1, element2=""):
-  return Engine__operationMetaData(name, element1, ordinal, element2)
+  return Engine._operationMetaData(name, element1, ordinal, element2)
 %}
 
 %pythoncode %{
@@ -519,14 +508,14 @@ def operationMetaData(name, element1 = "syntax", ordinal=-1, element2=""):
 
 %pythoncode %{
    def showProgress(yesno):
-       return Engine__showProgress(yesno)
+       return Engine._showProgress(yesno)
 %}
 
 %pythoncode %{
         def removeObject(objid):
-            return Engine__removeObject(objid)
+            return Engine._removeObject(objid)
 %}
 %pythoncode %{
     def contextProperty(propertyName):
-        return Engine__contextProperty(propertyName)
+        return Engine._contextProperty(propertyName)
 %}

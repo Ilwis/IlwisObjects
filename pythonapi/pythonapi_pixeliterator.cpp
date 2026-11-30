@@ -1,17 +1,12 @@
-#include "../../core/kernel.h"
-#include "../../core/ilwisobjects/coverage/raster.h"
-#include "../../core/util/tranquilizer.h"
-#include "../../core/ilwisobjects/table/columndefinition.h"
-#include "../../core/ilwisobjects/table/table.h"
-#include "../../core/util/geometries.h"
+#include <string>
 #include "../../core/ilwisobjects/coverage/pixeliterator.h"
 #include "geos/geom/Geometry.h"
-
 #include "pythonapi_pixeliterator.h"
-#include "pythonapi_extension.h"
+#include "pythonapi_geometry.h"
 #include "pythonapi_rastercoverage.h"
 #include "pythonapi_pyobject.h"
 #include "pythonapi_error.h"
+#include "pythonapi_util.h"
 
 namespace pythonapi {
 

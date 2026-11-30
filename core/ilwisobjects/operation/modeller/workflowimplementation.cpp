@@ -14,18 +14,28 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-#include <future>
+#include <QMap>
+#include <QString>
+#include <QVariant>
+#include <map>
+#include <mutex>
+#include <vector>
 #include "kernel.h"
+#include "issuelogger.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
 #include "ilwisdata.h"
-#include "domain.h"
+#include "locker.h"
+#include "resource.h"
 #include "table.h"
-#include "raster.h"
+#include "rastercoverage.h"
 #include "featurecoverage.h"
 #include "symboltable.h"
-#include "ilwisoperation.h"
-#include "workflownode.h"
-#include "modeller/workflow.h"
+#include "commandhandler.h"
+#include "mastercatalog.h"
+#include "operationmetadata.h"
+#include "operationhelper.h"
+#include "workflow.h"
 #include "executionnode.h"
 #include "workflowimplementation.h"
 
@@ -75,13 +85,8 @@ void WorkflowImplementation::initStepMode(ExecutionContext *ctx){
         if (ok)
             _runid = id;
         _stepMode = values["stepmode"].toBool();
-        if (_stepMode) {
-            if (ok) {
-                kernel()->addSyncLock(_runid);
-            }
-            else
-                _stepMode = false;
-        }
+        if (_stepMode && !ok)
+            _stepMode = false;
     }
 }
 
@@ -91,14 +96,6 @@ bool WorkflowImplementation::execute(ExecutionContext *ctx, SymbolTable &symTabl
         if((_prepState = prepare(ctx,symTable)) != sPREPARED)
             return false;
 
-    auto removeLock = [](qint32 runid)->void {
-        if ( runid != iUNDEF){
-            kernel()->removeSyncLock(runid)        ;
-        }
-    };
-
-    connect(this, &WorkflowImplementation::sendMessage, kernel(),&Kernel::acceptMessage);
-    connect(kernel(), &Kernel::sendMessage, this, &WorkflowImplementation::acceptMessage);
     _stopExecution = false;
     _initial = true;
     initStepMode(ctx);
@@ -110,7 +107,6 @@ bool WorkflowImplementation::execute(ExecutionContext *ctx, SymbolTable &symTabl
     clearCalculatedValues();
     for(SPWorkFlowNode node : nodes ) {
         if ( _stopExecution){
-            removeLock(_runid);
             return false;
         }
         FlowContext fcTemp = ExecutionNode::contextSwitch(SPWorkFlowNode(), node);
@@ -121,7 +117,6 @@ bool WorkflowImplementation::execute(ExecutionContext *ctx, SymbolTable &symTabl
         WorkflowIdMapping mapping(_expression, _workflow->parmid2order());
         ExecutionNode& exnode = executionNode(node, mapping);
         if(!exnode.execute(&ctx2, symTable2, this, mapping)){
-            removeLock(_runid);
             return false;
         }
     }
@@ -141,7 +136,6 @@ bool WorkflowImplementation::execute(ExecutionContext *ctx, SymbolTable &symTabl
             ctx->addOutput(symTable, QVariant(value), sUNDEF, itSTRING, Resource());
        }
     }
-    removeLock(_runid);
 
     return true;
 }
@@ -196,21 +190,11 @@ void WorkflowImplementation::wait(const SPWorkFlowNode& node)
     mp["condtionid"] = node->conditionIdOfTest();
 
     if (_stepMode){
-        bool ok;
-
-        emit sendMessage("workflow","lastrunnode",mp);
-
-        if ( !_initial){
-            QWaitCondition& waitc = kernel()->waitcondition(_runid, ok);
-            if ( ok){
-                _syncMutex.lock();
-                waitc.wait(&_syncMutex);
-            }
-        }
+        //emit sendMessage("workflow","lastrunnode",mp);
 
 
     }
-    emit sendMessage("workflow","currentnode",mp);
+    //emit sendMessage("workflow","currentnode",mp);
 }
 
 void WorkflowImplementation::wakeup()
@@ -274,7 +258,7 @@ void WorkflowImplementation::sendData(NodeId nodeId,ExecutionContext *ctx, Symbo
             data.append(opdata);
         }
         generic["results"] = data;
-        emit sendMessage("workflow","outputdata",generic);
+       // emit sendMessage("workflow","outputdata",generic);
     }
 }
 

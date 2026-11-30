@@ -17,8 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ILWISTYPES_H
 #define ILWISTYPES_H
 
+#include <QString>
 #include "kernel_global.h"
-#include <QVariant>
+
+class QVariant;
 
 typedef quint64 IlwisTypes;
 
@@ -122,9 +124,6 @@ public:
     static QString type2names(IlwisTypes t, const QString& seperator="|");
     static IlwisTypes name2type(const QString& name);
     static IlwisTypes variant2type(const QVariant &v);
-
-	static const int _timeUserId;
-
 };
 }
 

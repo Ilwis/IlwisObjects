@@ -16,9 +16,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QList>
+#include <QString>
+#include <cstddef>
+#include <vector>
 #include "ncFile.h"
+#include "ncVar.h"
+#include "catalog/resource.h"
+#include "ilwisdata.h"
+#include "ilwisobjectconnector.h"   // IlwisObjectConnector (base class)
+#include "iooptions.h"
 
 namespace Ilwis {
+    class ConnectorInterface;
+    class IlwisObject;
     class RasterCoverage;
     typedef IlwisData<RasterCoverage> IRasterCoverage;
 

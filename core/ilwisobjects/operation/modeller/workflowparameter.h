@@ -16,7 +16,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #ifndef WORKFLOWPARAMETER_H
 #define WORKFLOWPARAMETER_H
+#include <QString>
+#include <memory>
+#include <utility>
+#include <vector>
 #include "kernel_global.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
+#include "identity.h"
 #include "location.h"
 
 namespace Ilwis {

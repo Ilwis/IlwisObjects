@@ -10,12 +10,36 @@ TEMPLATE = lib
 DEFINES += PYTHONAPI_LIBRARY
 
 include(global.pri)
+
+# QtWrapper test: no Qt; the wrapper classes (built into ilwiscore) stand in for Qt's.
+# global.pri adds Qt modules; without "qt" in CONFIG qmake ignores QT (and runs no moc).
+CONFIG -= qt
+CONFIG += c++17
+INCLUDEPATH += ./core/qtwrapper/include
+
 INCLUDEPATH += ./pythonapi/
-PYMINORVERSION=6
+PYMINORVERSION=13
 win32{
-    PYTHONLOCALDIR=$$clean_path($$PWD/../external/libraries/python/python3$$PYMINORVERSION)
-    LIBS += -L$$PYTHONLOCALDIR/libs -lpython3$$PYMINORVERSION
-    PYTHON_INCLUDE_FILES=../../external/python3/python3$$PYMINORVERSION/include/
+    # The extension is built against the Python installation of PYTHONEXE (the same python makes the
+    # wheel, see below): qmake pythonapi.pro PYTHONEXE=C:/path/to/python.exe (default: python on PATH).
+    # Its headers, import library and version are asked from that python itself.
+    isEmpty(PYTHONEXE): PYTHONEXE = python
+    PYTHONINFO = $$system($$shell_quote($$PYTHONEXE) $$shell_quote($$shell_path($$PWD/pythonapi/python_build_info.py)), lines)
+    PYTHONINFO = $$split(PYTHONINFO, |)  # the paths may contain spaces (C:/Program Files/...)
+    count(PYTHONINFO, 3) {
+        PYTHON_INCLUDE_FILES = $$clean_path($$member(PYTHONINFO, 0))
+        PYTHONLIBDIR = $$clean_path($$member(PYTHONINFO, 1))
+        PYMINORVERSION = $$member(PYTHONINFO, 2)
+    } else {
+        error("pythonapi: could not run $$PYTHONEXE to find the Python headers and libraries; pass PYTHONEXE=<python.exe> to qmake")
+    }
+    !exists($$PYTHON_INCLUDE_FILES/Python.h): error("pythonapi: no Python.h in $$PYTHON_INCLUDE_FILES")
+    !exists($$PYTHONLIBDIR/python3$${PYMINORVERSION}.lib): error("pythonapi: no python3$${PYMINORVERSION}.lib in $$PYTHONLIBDIR")
+    LIBS += $$shell_quote($$shell_path($$PYTHONLIBDIR/python3$${PYMINORVERSION}.lib))
+    message("pythonapi: building against Python 3.$$PYMINORVERSION ($$PYTHONEXE)")
+    # Python 3.6's pyerrors.h otherwise #defines snprintf as _snprintf (for pre-2015 MSVC), which
+    # breaks std::snprintf in boost; MSVC 2015+ has snprintf.
+    DEFINES += HAVE_SNPRINTF
 }
 linux {
     PYMINORVERSION=10
@@ -25,7 +49,6 @@ linux {
 }
 
 INCLUDEPATH += $$PYTHON_INCLUDE_FILES
-QT += core
 
 # The following define makes your compiler emit warnings if you use
 # any feature of Qt which has been marked as deprecated (the exact warnings
@@ -61,7 +84,6 @@ SOURCES += \
     pythonapi/pythonapi_ilwisobject.cpp \
     pythonapi/pythonapi_pixeliterator.cpp \
     pythonapi/pythonapi_pyobject.cpp \
-    pythonapi/pythonapi_qissuelogger.cpp \
     pythonapi/pythonapi_qvariant.cpp \
     pythonapi/pythonapi_range.cpp \
     pythonapi/pythonapi_rangeiterator.cpp \
@@ -94,7 +116,6 @@ HEADERS += \
     pythonapi/pythonapi_object.h \
     pythonapi/pythonapi_pixeliterator.h \
     pythonapi/pythonapi_pyobject.h \
-    pythonapi/pythonapi_qissuelogger.h \
     pythonapi/pythonapi_qtGNUTypedefs.h \
     pythonapi/pythonapi_qvariant.h \
     pythonapi/pythonapi_range.h \
@@ -110,7 +131,9 @@ COPY_FILES = ilwisobjects.py paths.py
 
 linux {
    swig.target = $$PWD/pythonapi/ilwisobjects.py
-    swig.commands = swig3.0 -python -c++ $$PWD/pythonapi/ilwisobjects.i
+    # SWIG 4 ("swig" package; 4.0 on Ubuntu 20.04/22.04): SWIG 3's module needs the imp module,
+    # which Python 3.12+ no longer has
+    swig.commands = swig -python -c++ $$PWD/pythonapi/ilwisobjects.i
     swig.depends = $$PWD/pythonapi/ilwisobjects.i $$PWD/pythonapi/*.h $$PWD/pythonapi/*.cpp
     QMAKE_EXTRA_TARGETS += swig
     PRE_TARGETDEPS += $$PWD/pythonapi/ilwisobjects.py
@@ -127,30 +150,46 @@ linux {
         QMAKE_POST_LINK += sh $$PWD/pythonapi/create_whl.sh$$escape_expand(\n\t)
     }
 
-    #CONFIG(release, debug|release){
-    #    instfiles.path = $$OUTPUTPATHPYTHON/ilwis
-    #    instfiles.files = $$clean_path($$OUTPUTPATH/*)
-    #    INSTALLS += instfiles
-    #}
 }
 win32 {
     PYTHONSCRIPT_DIR=$$OUTPUTPATH/extensions/pythonscript/python/Lib/site-packages/ilwis
     PYTHONSCRIPT_DIR=$$replace(PYTHONSCRIPT_DIR,/,$$DIR_SEPARATOR)
     swig.target = $$LIBPATH/ilwisobjects.py
-    SWIGPATH = $$clean_path($$PWD/../external/programs/swigwin/swig.exe)
+    # SWIG 4: SWIG 3's module needs the imp module, which Python 3.12+ no longer has
+    SWIGPATH = $$clean_path($$PWD/../external/programs/swigwin4/swig.exe)
     SWIGPATH =  $$SWIGPATH -python -c++ -outdir $$LIBPATH -o $$clean_path($$PWD/pythonapi/ilwisobjects_wrap.cxx)  $$clean_path($$PWD/pythonapi/ilwisobjects.i)
     swig.commands = $$SWIGPATH
-    swig.depends = $$clean_path($$PWD/pythonapi/ilwisobjects.i $$PWD/pythonapi/*.h $$PWD/pythonapi/*.cpp)
+    # One path per dependency: clean_path() of the whole list (with wildcards) gave nmake a single
+    # quoted, non-existent file, so the swig target and the link never ran.
+    swig.depends = $$clean_path($$PWD/pythonapi/ilwisobjects.i) $$files($$PWD/pythonapi/pythonapi_*.h)
     QMAKE_EXTRA_TARGETS += swig
     PRE_TARGETDEPS += $$LIBPATH/ilwisobjects.py
-    #next statements are out commented because the windows build will happen ubnder vc, not under qt creator
-   # INSTALLS += installer_script installer
-   # QMAKE_POST_LINK += $$quote(echo f | xcopy /q /y /i $$LIBPATH\\$${TARGET}.$${QMAKE_EXTENSION_SHLIB} $$PYTHONSCRIPT_DIR\\_ilwisobjects.pyd$$escape_expand(\n\t))
-   # QMAKE_POST_LINK += $$quote(copy /y /b $$LIBPATH\\ilwisobjects.py $$PYTHONSCRIPT_DIR\\__init__.py$$escape_expand(\n\t))
+
+    # As the linux section: output/<compiler>/<conf>/ilwispy/ilwis becomes the python package
+    # "ilwis": __init__.py (paths.py + the swig module), _ilwisobjects.pyd (this dll) and a copy of
+    # the whole bin folder (ilwiscore.dll, resources, extensions). Python 3.8+ finds ilwiscore.dll
+    # because it looks for a .pyd's dependencies in the .pyd's own folder.
+    # The release build then makes a wheel of it in output/<compiler>/release/python_whl with
+    # PYTHONEXE (the python built against, see the top), which needs setuptools and wheel installed.
+    OUTPUTPATHPYTHON = $$shell_path($$clean_path($$PWD/../output/$$PREFIX_COMPILER/$$CONF/ilwispy/ilwis))
+    WHEELPATH = $$shell_path($$clean_path($$PWD/../output/$$PREFIX_COMPILER/$$CONF/python_whl))
+    BINPATH = $$shell_path($$OUTPUTPATH)
+    PYTHONAPIDLL = $$shell_path($$clean_path($$DESTDIR/$${TARGET}.$${QMAKE_EXTENSION_SHLIB}))
+    QMAKE_POST_LINK += if not exist $$shell_quote($$OUTPUTPATHPYTHON) mkdir $$shell_quote($$OUTPUTPATHPYTHON) $$escape_expand(\n\t)
+    QMAKE_POST_LINK += copy /y /b $$shell_quote($$shell_path($$PWD/pythonapi/paths.py))+$$shell_quote($$shell_path($$LIBPATH/ilwisobjects.py)) $$shell_quote($$OUTPUTPATHPYTHON\\__init__.py) >nul $$escape_expand(\n\t)
+    QMAKE_POST_LINK += xcopy /s /q /y /i $$shell_quote($$BINPATH) $$shell_quote($$OUTPUTPATHPYTHON) >nul $$escape_expand(\n\t)
+    # link-time files are of no use in the package
+    QMAKE_POST_LINK += del /s /q $$shell_quote($$OUTPUTPATHPYTHON\\*.lib) $$shell_quote($$OUTPUTPATHPYTHON\\*.exp) $$shell_quote($$OUTPUTPATHPYTHON\\*.ilk) >nul 2>nul & ver >nul $$escape_expand(\n\t)
+    QMAKE_POST_LINK += copy /y $$shell_quote($$PYTHONAPIDLL) $$shell_quote($$OUTPUTPATHPYTHON\\_ilwisobjects.pyd) >nul $$escape_expand(\n\t)
+    CONFIG(release, debug|release){
+        QMAKE_POST_LINK += $$shell_quote($$shell_path($$PWD/pythonapi/create_whl_win.bat)) $$shell_quote($$PYTHONEXE) 3.$$PYMINORVERSION $$shell_quote($$OUTPUTPATHPYTHON) $$shell_quote($$WHEELPATH) $$shell_quote($$shell_path($$PWD/core/version.cpp)) $$escape_expand(\n\t)
+    }
 }
 
 DISTFILES += \
     pythonapi/create_whl.sh \
+    pythonapi/create_whl_win.bat \
+    pythonapi/python_build_info.py \
     pythonapi/paths.py \
     pythonapi/setup.py
 

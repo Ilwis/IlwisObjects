@@ -17,7 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef ATTRIBUTEDEFINTION_H
 #define ATTRIBUTEDEFINTION_H
 
+#include <QString>
+#include <QVariant>
+#include <memory>
+#include <vector>
 #include "boost/container/flat_map.hpp"
+#include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "domain.h"             // IDomain
+#include "columndefinition.h"   // ColumnDefinition
+
+class QDataStream;
 
 namespace Ilwis {
 class BaseTable;

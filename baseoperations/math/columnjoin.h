@@ -16,7 +16,20 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #ifndef COLUMNJOIN_H
 #define COLUMNJOIN_H
+
+#include <QString>
+#include <QVariant>
+#include <vector>
+#include "ilwisdata.h"
+#include "ilwis.h"
+#include "numericoperation.h"
 namespace Ilwis {
+class ColumnDefinition;
+class Coverage;
+typedef IlwisData<Coverage> ICoverage;
+class Table;
+typedef IlwisData<Table> ITable;
+
 namespace BaseOperations{
 class ColumnJoin : public NumericOperation
 {

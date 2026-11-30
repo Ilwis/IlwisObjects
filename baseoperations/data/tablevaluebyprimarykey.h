@@ -17,8 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef TABLEVALUEBYPRIMARYKEY_H
 #define TABLEVALUEBYPRIMARYKEY_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "operation.h"
+
 
 namespace Ilwis {
+class Table;
+typedef IlwisData<Table> ITable;
+
 namespace BaseOperations {
 class TableValueByPrimaryKey : public OperationImplementation
 {

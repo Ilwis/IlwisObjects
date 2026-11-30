@@ -14,19 +14,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <functional>
-
-#include "kernel.h"
-#include "ilwis.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "ellipsoid.h"
-#include "geodeticdatum.h"
-#include "projection.h"
-#include "coordinatesystem.h"
-#include "proj4parameters.h"
-#include "conventionalcoordinatesystem.h"
-#include "projectionimplementation.h"
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <map>
+#include "ilwistypes.h"                     // itBOOL, itLATLON, itUNKNOWN
+#include "internaldatabaseconnection.h"
+#include "conventionalcoordinatesystem.h"   // _coordinateSystem->projection()
+#include "projectionimplementation.h"       // also projection.h
 
 using namespace Ilwis;
 

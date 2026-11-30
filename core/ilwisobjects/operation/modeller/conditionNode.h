@@ -17,15 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef WORKFLOWCONDITION_H
 #define WORKFLOWCONDITION_H
 
-#include "ilwis.h"
+#include <QString>
+#include <memory>
+#include <vector>
+#include "kernel_global.h"
+#include "ilwisdata.h"
+#include "workflownode.h"
 
 namespace Ilwis {
-
-class Workflow;
-typedef IlwisData<Workflow> IWorkflow;
-
-class WorkFlowNode;
-typedef std::shared_ptr<WorkFlowNode> SPWorkFlowNode;
 
 class KERNELSHARED_EXPORT WorkFlowCondition : public WorkFlowNode
 {

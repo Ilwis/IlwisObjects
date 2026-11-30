@@ -17,15 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef CATALOGEXPLORER_H
 #define CATALOGEXPLORER_H
 
+#include <QFileInfo>
+#include <QString>
+#include <QUrl>
+#include <vector>
 #include "kernel_global.h"
-#include "kernel.h"
-#include <QObject>
+#include "iooptions.h"
+#include "catalog/resource.h"
 
 namespace Ilwis {
-class KERNELSHARED_EXPORT CatalogExplorer : public QObject
+class KERNELSHARED_EXPORT CatalogExplorer
 {
-    Q_OBJECT
-
 public:
     enum ExplorerType{etIMPLICIT, etEXPLICIT};
     CatalogExplorer();

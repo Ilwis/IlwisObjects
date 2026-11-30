@@ -14,39 +14,38 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <QDir>
+#include <QFileInfo>
+#include <QSharedPointer>
 #include <QString>
 #include <QUrl>
-#include <QFileInfo>
-#include <QDir>
-
+#include <vector>
+#include "errmessages.h"
+#include "ilwistypes.h"
+#include "box.h"
+#include "ilwis.h"
+#include "issuelogger.h"
 #include "kernel.h"
 #include "ilwisdata.h"
-#include "geometries.h"
 #include "connectorinterface.h"
+#include "kernelmessages.h"
+#include "location.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
-#include "catalogconnector.h"
 #include "inifile.h"
 #include "coordinatesystem.h"
 #include "ilwis3connector.h"
-#include "rawconverter.h"
+#include "oshelper.h"
 #include "georeference.h"
-#include "georefimplementation.h"
-#include "simpelgeoreference.h"
 #include "cornersgeoreference.h"
 #include "controlpoint.h"
 #include "ctpgeoreference.h"
-#include "eigen3/Eigen/LU"
 #include "mathhelper.h"
 #include "planarctpgeoreference.h"
 #include "georefconnector.h"
 #include "binaryilwis3table.h"
 #include "factory.h"
-#include "catalog.h"
-#include "ilwiscontext.h"
 #include "abstractfactory.h"
-#include "georefimplementationfactory.h"
+#include "size.h"
 
 using namespace Ilwis;
 using namespace Ilwis3;

@@ -17,7 +17,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef BINARYMATHFEATURE_H
 #define BINARYMATHFEATURE_H
 
+#include "ilwisdata.h"
+#include "operation.h"
+#include "box.h"
+#include "range.h"
+#include "tablemerger.h"
+
 namespace Ilwis {
+class FeatureCoverage;
+typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+class CoordinateSystem;
+typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+
 namespace BaseOperations{
 class BinaryMathFeature : public OperationImplementation
 {

@@ -17,7 +17,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef DATUMDATA_H
 #define DATUMDATA_H
 
+#include <QString>
+#include <vector>
 #include "kernel_global.h"
+#include "ilwis.h"              // sUNDEF
+#include "identity.h"           // Identity (base class)
+#include "ilwiscoordinate.h"    // Coordinate, LatLon
+#include "ellipsoid.h"          // IEllipsoid
 
 namespace Ilwis {
 

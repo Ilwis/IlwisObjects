@@ -14,18 +14,23 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include "kernel.h"
+#include <QFile>
+#include <QFileInfo>
+#include <QIODevice>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
-#include "version.h"
-#include "ilwisdata.h"
-#include "symboltable.h"
+#include <memory>
+#include <vector>
+#include "connectorinterface.h"
+#include "iooptions.h"
+#include "ilwis4connector/ilwis4connector.h"
+#include "ilwisobject.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "kernel.h"
 #include "commandhandler.h"
 #include "operationmetadata.h"
-#include "geos/geom/Coordinate.h"
-#include "location.h"
-#include "ilwiscoordinate.h"
 #include "box.h"
 #include "workflownode.h"
 #include "junctionNode.h"
@@ -33,8 +38,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "conditionNode.h"
 #include "rangenode.h"
 #include "rangejunctionnode.h"
-#include "ilwisobjectconnector.h"
 #include "workflow.h"
+#include "workflowparameter.h"
 #include "ilwis4workflowconnector.h"
 
 

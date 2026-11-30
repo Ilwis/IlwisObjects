@@ -17,28 +17,21 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef RASTERAPPLICATIONSMODULE_H
 #define RASTERAPPLICATIONSMODULE_H
 
-#include <QObject>
+#include <QString>
 #include "module.h"
-#include "kernel.h"
-#include "factory.h"
-#include "abstractfactory.h"
 
 namespace Ilwis {
 namespace BaseOperations {
+// Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in baseoperationsmodule.cpp.
 class BaseOperationsModule : public Module
 {
-    Q_OBJECT
-    Q_INTERFACES(Ilwis::Module)
 public:
-    explicit BaseOperationsModule(QObject *parent = 0);
+    BaseOperationsModule();
 
     QString getInterfaceVersion() const;
     QString name() const;
     QString version() const;
     void prepare();
-
-    Q_PLUGIN_METADATA(IID "n52.ilwis.baseoperations" FILE  "baseoperations.json")
-
 };
 }
 }

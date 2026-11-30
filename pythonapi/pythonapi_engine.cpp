@@ -1,43 +1,37 @@
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
+#include <QString>
+#include <QUrl>
+#include <cstdio>
+#include <string>
+#include <vector>
 #include "../../core/kernel.h"
 #include "../../core/ilwiscontext.h"
 #include "../../core/catalog/catalog.h"
 #include "../../core/version.h"
-
-#include "../../core/ilwisobjects/ilwisdata.h"
-#include "../../core/ilwisobjects/operation/operationmetadata.h"
 #include "../../core/ilwisobjects/operation/symboltable.h"
 #include "../../core/ilwisobjects/operation/commandhandler.h"
-#include "../../core/ilwisobjects/operation/operationExpression.h"
-#include "../../core/ilwisobjects/operation/operation.h"
-
 #include "../../core/ilwisobjects/ilwisobject.h"
-
-#include "../../core/ilwisobjects/domain/domain.h"
-#include "../../core/ilwisobjects/domain/datadefinition.h"
-#include "../../core/ilwisobjects/table/columndefinition.h"
 #include "../../core/ilwisobjects/table/table.h"
-#include "../../core/ilwisobjects/table/attributedefinition.h"
-
-#include "../../core/ilwisobjects/coverage/raster.h"
 #include "../../core/ilwisobjects/coverage/coverage.h"
-
 #include "../../core/ilwisobjects/coverage/rastercoverage.h"
-
-#include "../../core/util/box.h"
-
 #include "../../core/ilwisobjects/coverage/featurecoverage.h"
 #include "../../core/ilwisobjects/coverage/feature.h"
-#include "../../core/kernel.h"
+#include "ilwistypes.h"
+#include "georeference.h"
+#include "mastercatalog.h"
+#include "errorobject.h"
+#include "identity.h"
+#include "boost/algorithm/string.hpp"
+#include "pythonapi_coordinatesystem.h"
+#include "pythonapi_georeference.h"
+#include "ilwis.h"
 #include "workflownode.h"
 #include "conditionNode.h"
 #include "operationExpression.h"
-#include "workflownode.h"
 #include "operationnode.h"
 #include "workflow.h"
-
 #include "pythonapi_object.h"
 #include "pythonapi_engine.h"
 #include "pythonapi_collection.h"
@@ -47,6 +41,7 @@
 #include "pythonapi_catalog.h"
 #include "pythonapi_table.h"
 #include "pythonapi_booleanobject.h"
+#include "qnamespace.h"
 
 using namespace pythonapi;
 
@@ -695,5 +690,11 @@ void Engine::_setContextProperty(const std::string& propName, const std::string&
         Ilwis::context()->setInternalCatalog(QString::fromStdString(value));
     } else if ( propName == "initlogger"){
         Ilwis::kernel()->issues()->initLogger(QString::fromStdString(value));
+    } else if ( propName == "silent"){
+        auto s= boost::algorithm::to_lower_copy(value);
+        if ( s == "true")
+            Ilwis::context()->runMode(Ilwis::context()->runMode() | Ilwis::rmSILENT) ;
+        else
+             Ilwis::context()->runMode(Ilwis::context()->runMode() | ~Ilwis::rmSILENT) ;
     }
 }

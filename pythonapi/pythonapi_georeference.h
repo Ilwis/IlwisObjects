@@ -1,9 +1,11 @@
 #ifndef PYTHONAPI_GEOREFERENCE_H
 #define PYTHONAPI_GEOREFERENCE_H
 
+#include <QString>
+#include <string>
+#include "ilwistypes.h"
 #include "pythonapi_ilwisobject.h"
 #include "pythonapi_coordinatesystem.h"
-#include "pythonapi_util.h"
 
 namespace Ilwis{
     class GeoReference;

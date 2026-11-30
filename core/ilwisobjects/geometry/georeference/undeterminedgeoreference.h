@@ -17,6 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef UNDETERMINEDGEOREFERENCE_H
 #define UNDETERMINEDGEOREFERENCE_H
 
+#include <QString>
+#include "kernel_global.h"
+#include "location.h"               // Pixeld
+#include "ilwiscoordinate.h"        // Coordinate
+#include "georefimplementation.h"   // GeoRefImplementation (base class)
+
 namespace Ilwis {
 
 class KERNELSHARED_EXPORT UndeterminedGeoReference : public GeoRefImplementation

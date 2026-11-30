@@ -14,14 +14,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
-//#include "module.h"
-#include "kernel.h"
-#include "ilwisdata.h"
-#include "geometries.h"
-#include "domain.h"
-#include "coordinatesystem.h"
-#include "coverage.h"
+#include <QSharedPointer>
+#include <QString>
+#include <QVariant>
+#include "ilwistypes.h"         // hasType, itCOVERAGE, itCOORDSYSTEM
+#include "catalog/resource.h"   // Resource::ilwisType()
+#include "ilwiscoordinate.h"    // Coordinate
+#include "box.h"                // Envelope
+#include "coverage.h"           // ICoverage
 #include "coordinatedomain.h"
 
 using namespace Ilwis;

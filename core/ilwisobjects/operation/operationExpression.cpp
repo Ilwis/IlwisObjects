@@ -14,19 +14,31 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QUrl>
-#include <QStandardPaths>
 #include <QDir>
+#include <QFileInfo>
+#include <QRegExp>
+#include <QStandardPaths>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <QVariant>
+#include <algorithm>
+#include <map>
+#include <vector>
 #include "kernel.h"
+#include "issuelogger.h"
+#include "ilwis.h"
+#include "ilwistypes.h"
 #include "ilwisdata.h"
+#include "ilwisobject.h"
+#include "resource.h"
 #include "domain.h"
 #include "catalog.h"
-#include "connectorinterface.h"
-#include "symboltable.h"
 #include "dataformat.h"
 #include "mastercatalog.h"
 #include "ilwiscontext.h"
 #include "operationhelper.h"
+#include "symboltable.h"
 #include "operationExpression.h"
 
 using namespace Ilwis;

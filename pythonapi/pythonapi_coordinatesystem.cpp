@@ -1,21 +1,19 @@
-#include "../../core/kernel.h"
-#include "../../core/ilwiscontext.h"
-#include "../../core/catalog/catalog.h"
+#include <QString>
+#include <memory>
+#include <string>
 #include "../../core/ilwisobjects/ilwisobject.h"
 #include "../../core/ilwisobjects/ilwisdata.h"
-
-#include "../../core/util/geometries.h"
 #include "../../core/ilwisobjects/geometry/coordinatesystem/coordinatesystem.h"
-
-#include "../../core/ilwisobjects/geometry/coordinatesystem/ellipsoid.h"
-#include "../../core/ilwisobjects/geometry/coordinatesystem/geodeticdatum.h"
 #include "../../core/ilwisobjects/geometry/coordinatesystem/projection.h"
-#include "../../core/ilwisobjects/geometry/coordinatesystem/proj4parameters.h"
-
 #include "../../core/ilwisobjects/geometry/coordinatesystem/conventionalcoordinatesystem.h"
-
 #include "pythonapi_coordinatesystem.h"
+#include "ilwistypes.h"
+#include "box.h"
+#include "ilwiscoordinate.h"
 #include "pythonapi_error.h"
+#include "pythonapi_ilwisobject.h"
+#include "pythonapi_util.h"
+#include "pythonapi_object.h"
 
 using namespace pythonapi;
 

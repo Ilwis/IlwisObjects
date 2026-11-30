@@ -14,72 +14,48 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QCoreApplication>
-#include <QSqlQuery>
-#include <QSqlError>
-#include <QDebug>
 #include <QCache>
-#include <QVector>
-#include <QStringList>
-#include <QSqlRecord>
-#include <QUrl>
-#include <QSqlField>
-#include <QThread>
-#include <QDir>
-#include <QJsonDocument>
+#include <QDataStream>
+#include <QDebug>
+#include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
+#include <QJsonDocument>
 #include <QJsonObject>
+#include <QJsonValue>
+#include <QSqlDatabase>
+#include <QSqlField>
+#include <QSqlQuery>
+#include <QSqlRecord>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <chrono>
+#include <cstdlib>
+#include <iostream>
+#include <memory>
 #ifdef COMPILER_GCC
 #include <cxxabi.h>
 #endif
-#include <iostream>
-#include <QException>
-#include <QDesktopServices>
 #include "kernel.h"
-#include "factory.h"
-#include "geometries.h"
-#include "connectorinterface.h"
-#include "abstractfactory.h"
-#include "ilwisobjectfactory.h"
-#include "ilwisdata.h"
+#include "ilwis.h"
 #include "ilwiscontext.h"
+#include "errorobject.h"
+#include "version.h"
+#include "juliantime.h"
+#include "publicdatabase.h"
+#include "internaldatabaseconnection.h"
+#include "mastercatalogcache.h"
 #include "connectorfactory.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
 #include "catalogconnector.h"
-#include "foldercatalogexplorer.h"
+#include "coverage.h"
+#include "featurecoverage.h" // feature.h needs FeatureCoverage complete (used in its templates)
+#include "feature.h"
 #include "featurefactory.h"
 #include "georefimplementationfactory.h"
-#include "module.h"
-#include "mastercatalog.h"
-#include "version.h"
-#include "errorobject.h"
-#include "coverage.h"
-#include "domainitem.h"
-#include "itemdomain.h"
-#include "identifieritem.h"
-#include "thematicitem.h"
-#include "range.h"
-#include "itemrange.h"
-#include "columndefinition.h"
-#include "table.h"
-#include "attributedefinition.h"
-#include "featurecoverage.h"
-#include "feature.h"
-#include "symboltable.h"
-#include "operationmetadata.h"
-#include "operationExpression.h"
-#include "commandhandler.h"
-#include "mastercatalogcache.h"
-#include "operation.h"
-#include "tranquilizer.h"
 #include "tranquilizerfactory.h"
-#include "modeller/workflownode.h"
-#include "modeller/workflow.h"
-#include "modeller/applicationmodel.h"
-#include "modeller/analysispattern.h"
-#include "modeller/model.h"
 #include "modellerfactory.h"
+#include "operationmetadata.h"
 
 Ilwis::Kernel *Ilwis::Kernel::_kernel = 0;
 
@@ -140,8 +116,8 @@ void Ilwis::exitIlwis(){
 }
 
 
-Kernel::Kernel(QObject *parent) :
-    QObject(parent), _version(0)
+Kernel::Kernel() :
+    _version(0)
 {
 }
 
@@ -283,6 +259,33 @@ QString Kernel::demangle(const char *mangled_name)
 
 }
 
+//---------------------------------------------------------------------------
+// forwarding functions behind the macros in kernelmessages.h
+QString Ilwis::translate(const QString& s) {
+    return kernel()->translate(s);
+}
+
+bool Ilwis::issueError(const QString& m, const QString& p1, const QString& p2, const QString& p3, const char* file, int line, const char* func) {
+    return kernel()->message(m, IssueObject::itError, p1, p2, p3, file, line, func);
+}
+
+bool Ilwis::issueWarning(const QString& m, const QString& p1, const QString& p2, const QString& p3, const char* file, int line, const char* func) {
+    return kernel()->message(m, IssueObject::itWarning, p1, p2, p3, file, line, func);
+}
+
+bool Ilwis::issueMessage(const QString& m, const QString& p1, const QString& p2, const QString& p3, const char* file, int line, const char* func) {
+    return kernel()->message(m, IssueObject::itMessage, p1, p2, p3, file, line, func);
+}
+
+bool Ilwis::issueDebug(const QString& m, const QString& p1, const QString& p2, const QString& p3, const char* file, int line, const char* func) {
+    return kernel()->message(m, IssueObject::itDebug, p1, p2, p3, file, line, func);
+}
+
+bool Ilwis::issueCritical(const QString& m, const QString& p1, const QString& p2, const QString& p3, const char* file, int line, const char* func) {
+    return kernel()->message(m, IssueObject::itCritical, p1, p2, p3, file, line, func);
+}
+//---------------------------------------------------------------------------
+
 bool Kernel::message(const QString &message, IssueObject::IssueType tp, const QString p1, const QString p2, const QString p3, const QString& file,  int line, const QString& func)
 {
     QFileInfo inf(file);
@@ -306,21 +309,6 @@ bool Kernel::message(const QString &message, IssueObject::IssueType tp, const QS
     return false;
 }
 
-void Kernel::changeTranquilizer(quint64 id, double amount)
-{
-    emit updateTranquilizer(id, amount);
-}
-
-void Kernel::deleteTranquilizer(quint64 id)
-{
-    emit removeTranquilizer(id);
-}
-
-void Kernel::acceptMessage(const QString &type, const QString &subtype, const QVariantMap &parameters)
-{
-    emit sendMessage(type, subtype, parameters);
-}
-
 void Kernel::startClock(){
      _start_clock = std::chrono::high_resolution_clock::now();
 }
@@ -334,16 +322,6 @@ QString Kernel::endClock(const QString& label){
 	qDebug() << res;
 
 	return res;
-}
-
-/*QNetworkAccessManager &Kernel::network()
-{
-    return _networkmanager;
-}*/
-
-void Kernel::newTranquilizer(quint64 id, const QString &title, const QString &description, qint64 start, qint64 end)
-{
-    emit createTranquilizer(id, title, description, start, end);;
 }
 
 const Module *Kernel::module(const QString &name) const
@@ -365,34 +343,6 @@ void Kernel::loadModulesFromLocation(const QString &location)
     _modules.addModules(location);
 }
 
-void Kernel::addSyncLock(quint32 runid)
-{
-    Locker<std::mutex> locker(_syncLocksGuard);
-    if ( _syncLocks.find(runid) == _syncLocks.end()){
-        _syncLocks[runid];
-    }
-}
-
-void Kernel::removeSyncLock(quint32 runid)
-{
-    Locker<std::mutex> locker(_syncLocksGuard);
-    auto iter = _syncLocks.find(runid);
-    if ( iter != _syncLocks.end()){
-        _syncLocks.erase(iter);
-    }
-}
-
-QWaitCondition &Kernel::waitcondition(quint32 runid, bool &ok)
-{
-    Locker<std::mutex> locker(_syncLocksGuard);
-    auto iter = _syncLocks.find(runid);
-    if ( iter != _syncLocks.end()){
-        ok = true;
-        return (*iter).second;
-    }
-    ok = false;
-    return _dummyWait;
-}
 
 void Kernel::loadAlternateOperationDefintions() {
     QString path = context()->resourcesLocation() + "/alternateoperationdefinitions.json";

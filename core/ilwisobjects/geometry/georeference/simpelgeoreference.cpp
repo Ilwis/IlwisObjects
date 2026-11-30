@@ -15,14 +15,10 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
-
-#include "kernel.h"
-#include "geometries.h"
-#include "ilwisdata.h"
-#include "coordinatesystem.h"
-#include "georeference.h"
-#include "georefimplementation.h"
-#include "simpelgeoreference.h"
+#include <cmath>                    // sqrt, std::abs
+#include <vector>
+#include "ilwis.h"                  // rUNDEF, iUNDEF, EPS6, isNumericalUndef
+#include "simpelgeoreference.h"     // also georefimplementation.h, georeference.h
 
 
 using namespace Ilwis;

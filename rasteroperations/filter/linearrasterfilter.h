@@ -17,7 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef FILTERRASTER_H
 #define FILTERRASTER_H
 
+#include <memory>
+#include "ilwisdata.h"
+#include "rasterfilter.h"
+#include "operation.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
 namespace RasterOperations {
 
 class LinearRasterFilter : public OperationImplementation

@@ -17,6 +17,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef SUPPORTLIBRARYLOADER_H
 #define SUPPORTLIBRARYLOADER_H
 
+#include <QFileInfo>
+#include <QString>
+#include <map>
+#include "kernel_global.h"
+
 namespace Ilwis {
 class KERNELSHARED_EXPORT SupportLibraryLoader
 {

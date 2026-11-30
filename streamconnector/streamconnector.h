@@ -17,7 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef StreamConnector_H
 #define StreamConnector_H
 
-#include <QNetworkAccessManager>
+#include <QIODevice>
+#include <QString>
+#include <cstddef>
+#include <map>
+#include <memory>
+#include <vector>
+#include "ilwisobjectconnector.h"
+#include "ilwistypes.h"
+
 
 namespace Ilwis {
 namespace Stream {
@@ -49,7 +57,7 @@ public:
 private:
     std::unique_ptr<VersionedSerializer> _versionedConnector;
     std::unique_ptr<QIODevice> _datasource;
-    QByteArray _bytes;
+    std::vector<std::byte> _bytes;
 	std::map<IlwisTypes, qint64> _beginDataSection;
 
     bool store(IlwisObject *obj,const IOOptions& options = IOOptions());

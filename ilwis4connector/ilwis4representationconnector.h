@@ -1,3 +1,14 @@
+
+#ifndef ILWIS4REPRESENTATIONCONNECTOR_H
+#define ILWIS4REPRESENTATIONCONNECTOR_H
+
+#include <QJsonObject>
+#include <QJsonValue>
+#include "connectorinterface.h"
+#include "ilwis4connector.h"
+#include "catalog/resource.h"
+#include "iooptions.h"
+#include "ilwisobject.h"
 #pragma once 
 /*IlwisObjects is a framework for analysis, processing and visualization of remote sensing and gis data
 Copyright (C) 2018  52n North
@@ -34,4 +45,4 @@ namespace Ilwis {
 	}
 }
 
-
+#endif // ILWIS4REPRESENTATIONCONNECTOR_H

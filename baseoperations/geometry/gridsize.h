@@ -17,7 +17,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GRIDSIZE_H
 #define GRIDSIZE_H
 
+#include <QString>
+#include "ilwisdata.h"
+#include "operation.h"
+
 namespace Ilwis {
+class RasterCoverage;
+typedef IlwisData<RasterCoverage> IRasterCoverage;
+
 namespace BaseOperations {
 class GridSize : public OperationImplementation
 {

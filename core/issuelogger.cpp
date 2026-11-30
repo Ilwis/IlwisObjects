@@ -14,31 +14,30 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlError>
-#include <QFile>
-#include <QDataStream>
+#include <QDateTime>
 #include <QDir>
-#include <QDataStream>
+#include <QSqlError>
 #include <QStandardPaths>
-#include <QUrl>
+#include <QString>
 #include <fstream>
 #include <iomanip>
-#include <iostream>
+#include <thread>
+#include "issuelogger.h"
+#include "ilwis.h"
 #include "kernel.h"
-#include "ilwisdata.h"
 #include "ilwiscontext.h"
 #include "errorobject.h"
-#include "issuelogger.h"
+#include "locker.h"
 
 using namespace Ilwis;
 
 std::map<std::thread::id, bool> IssueLogger::_silentThreads;
 
-IssueObject::IssueObject(QObject* parent) : QObject(parent)
+IssueObject::IssueObject()
 {
 }
 
-Ilwis::IssueObject::IssueObject(const QString &message, int it, quint64 id, QObject *parent) : QObject(parent)
+Ilwis::IssueObject::IssueObject(const QString &message, int it, quint64 id)
 {
     _message = message;
     _itype = it;
@@ -46,7 +45,7 @@ Ilwis::IssueObject::IssueObject(const QString &message, int it, quint64 id, QObj
     _id = id;
 }
 
-Ilwis::IssueObject::IssueObject(const IssueObject& issueobj) : QObject() {
+Ilwis::IssueObject::IssueObject(const IssueObject& issueobj) {
     _itime = issueobj._itime;
     _message = issueobj._message;
     _id = issueobj._id;
@@ -141,7 +140,7 @@ QString IssueObject::type2String() const{
 }
 
 //---------------------------------------------------------------------------
-IssueLogger::IssueLogger(QObject *parent) : QObject(parent), _repeatCount(0)
+IssueLogger::IssueLogger() : _repeatCount(0)
 {
     initLogger();
 }
@@ -161,8 +160,8 @@ void Ilwis::IssueLogger::initLogger(const QString& location)
         _logFileCode.close();
         _logFileRegular.close();
     }
-    _logFileRegular.open(rlogFilePath.toLatin1());
-    _logFileCode.open(clogFilePath.toLatin1());
+    _logFileRegular.open(rlogFilePath.toStdString().c_str());
+    _logFileCode.open(clogFilePath.toStdString().c_str());
     _path = rlogFilePath;
 }
 
@@ -219,8 +218,6 @@ quint64 IssueLogger::log(const QString &message, int it)
             }
         }
     }
-    emit updateIssues(obj);
-
     _lastmessage = message;
     return _issueId++;
 }

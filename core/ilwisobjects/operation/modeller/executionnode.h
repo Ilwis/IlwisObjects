@@ -17,11 +17,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef EXECUTIONNODE_H
 #define EXECUTIONNODE_H
 
+#include <QString>
+#include <QVariant>
+#include <utility>
+#include <vector>
+#include "symboltable.h"
+#include "workflownode.h"
+
 namespace Ilwis {
 class WorkflowImplementation;
 class WorkflowIdMapping;
-
-struct IdTypePair;
+struct ExecutionContext;
 
 typedef std::pair<IdTypePair, IdTypePair> FlowContext;
 

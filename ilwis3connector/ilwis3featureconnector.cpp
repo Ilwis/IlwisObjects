@@ -14,37 +14,56 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-#include <QSqlQuery>
+#include <QFile>
+#include <QIODevice>
+#include <QScopedPointer>
 #include <QSqlError>
+#include <QSqlQuery>
+#include <QVariant>
+#include <algorithm>
+#include <cstddef>
+#include <cstdlib>
+#include <cstring>
+#include <filesystem>
 #include <fstream>
-#include <iterator>
-
+#include <ios>
+#include <map>
+#include <memory>
+#include <utility>
+#include <vector>
+#include "box.h"
 #include "coverage.h"
-#include "boost/math/special_functions.hpp"
-#include "geos/geom/CoordinateArraySequence.h"
+#include "errmessages.h"
+#include "errorobject.h"
+#include "geos/geom/CoordinateSequence.h"
+#include "geos/geom/Geometry.h"
+#include "geos/operation/valid/RepeatedPointRemover.h"
 #include "geos/geom/Point.h"
 #include "geos/geom/LineString.h"
 #include "geos/geom/LinearRing.h"
 #include "geos/geom/Polygon.h"
 #include "geos/geom/GeometryFactory.h"
+#include "kernelmessages.h"
+#include "ilwistypes.h"
+#include "ilwis.h"
+#include "kernel.h"
+#include "range.h"
+#include "math/special_functions/sign.hpp"
+#include "issuelogger.h"
 #ifdef Q_OS_WIN
 #include "geos/geom/Coordinate.h"
 #include "geos/geom/Envelope.h"
 #endif
-#include "geos/algorithm/CGAlgorithms.h"
+#include "geos/algorithm/Orientation.h"
 #include "module.h"
 #include "connectorinterface.h"
 #include "mastercatalog.h"
-#include "ilwisobjectconnector.h"
-#include "catalogexplorer.h"
 #include "catalogconnector.h"
 #include "inifile.h"
 #include "ilwiscontext.h"
 #include "catalog.h"
-#include "numericdomain.h"
 #include "numericrange.h"
 #include "table.h"
-#include "domainitem.h"
 #include "itemdomain.h"
 #include "identifieritem.h"
 #include "identifierrange.h"
@@ -56,7 +75,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "rawconverter.h"
 #include "ilwis3connector.h"
 #include "binaryilwis3table.h"
-#include "coordinatedomain.h"
 #include "coverageconnector.h"
 #include "tableconnector.h"
 #include "ilwis3featureconnector.h"
@@ -106,7 +124,7 @@ bool FeatureConnector::loadBinaryPolygons30(FeatureCoverage *fcoverage, ITable& 
     fcoverage->setFeatureCount(itFEATURE, iUNDEF, FeatureInfo::ALLFEATURES); // reset all counts
 
     double v;
-    map<quint32,vector<geos::geom::Geometry *>> polygons;
+    map<quint32,vector<std::unique_ptr<geos::geom::Geometry>>> polygons;
     std::vector<double> featureValues(isNumeric ? nrPolygons : 0);
     for(int i = 0; i < nrPolygons; ++i) {
         polTable.get(i,colArea, v);
@@ -114,17 +132,17 @@ bool FeatureConnector::loadBinaryPolygons30(FeatureCoverage *fcoverage, ITable& 
             continue;
         polTable.get(i,colTopStart,v);
         qint32 index = v;
-        std::vector<geos::geom::LinearRing *> *rings = new std::vector<geos::geom::LinearRing *>();
+        std::vector<std::unique_ptr<geos::geom::LinearRing>> rings;
         if (getRings(fcoverage,index, topTable, polTable, rings)) {
-            if ( rings->size() == 0)
+            if ( rings.size() == 0)
                 continue;
-            geos::geom::LinearRing *outer = rings->front();
-            vector<geos::geom::Geometry *> *inners = new vector<geos::geom::Geometry *>(rings->size() - 1);
-            for(int j=1; j < rings->size(); ++j) {
-                (*inners)[j-1] = rings->at(j);
+            std::unique_ptr<geos::geom::LinearRing> outer = std::move(rings.front());
+            std::vector<std::unique_ptr<geos::geom::LinearRing>> inners;
+            for(int j=1; j < rings.size(); ++j) {
+                inners.push_back(std::move(rings[j]));
             }
 
-            geos::geom::Polygon *pol = fcoverage->geomfactory()->createPolygon(outer, inners);
+            std::unique_ptr<geos::geom::Polygon> pol = fcoverage->geomfactory()->createPolygon(std::move(outer), std::move(inners));
 
             //collect all polygons in a map; the key is either a unique number ( index j) or the raw value from the polygon
             //in this way all polygons with the same raw value will become a multipolygon
@@ -132,7 +150,7 @@ bool FeatureConnector::loadBinaryPolygons30(FeatureCoverage *fcoverage, ITable& 
             polTable.get(i, colValue, value);
             if (value == rUNDEF || value == iILW3UNDEF || value == shILW3UNDEF)
                 continue;
-            polygons[isNumeric ? i + 1 : (quint32)value].push_back(pol);
+            polygons[isNumeric ? i + 1 : (quint32)value].push_back(std::move(pol));
             if ( isNumeric) {
                 featureValues[i] = value;
             }
@@ -142,13 +160,14 @@ bool FeatureConnector::loadBinaryPolygons30(FeatureCoverage *fcoverage, ITable& 
     return true;
 }
 
-bool FeatureConnector::getRings(FeatureCoverage *fcoverage, qint32 startIndex, const BinaryIlwis3Table& topTable, const BinaryIlwis3Table& polTable, std::vector<geos::geom::LinearRing *> *rings ){
+bool FeatureConnector::getRings(FeatureCoverage *fcoverage, qint32 startIndex, const BinaryIlwis3Table& topTable, const BinaryIlwis3Table& polTable, std::vector<std::unique_ptr<geos::geom::LinearRing>> &rings ){
     qint32 row = startIndex;
     qint32 colCoords = topTable.index("Coords");
     qint32 colForward = topTable.index("ForwardLink");
     qint32 colBackward = topTable.index("BackwardLink");
     bool outerIsCCW = true;
-    std::vector<geos::geom::Coordinate> *ring =  new std::vector<geos::geom::Coordinate>();
+    std::vector<geos::geom::Coordinate> ringCoords;
+    std::vector<geos::geom::Coordinate> *ring = &ringCoords;
     bool forward = isForwardStartDirection(topTable,colForward, colBackward, colCoords, row);
     do{
         std::vector<Coordinate> coords;
@@ -178,20 +197,21 @@ bool FeatureConnector::getRings(FeatureCoverage *fcoverage, qint32 startIndex, c
         }
 
         if ( ring->size() > 3 && ring->front() == ring->back()) {
-            ring->shrink_to_fit();
 
-            geos::geom::CoordinateArraySequence * ringIn = new geos::geom::CoordinateArraySequence(ring);
-            ringIn->removeRepeatedPoints();
-            if ( rings->size() == 0)  {
-                outerIsCCW = geos::algorithm::CGAlgorithms::isCCW(ringIn);
+            geos::geom::CoordinateSequence ringSeq(0, 3); // XYZ, as the coordinates read
+            for (const geos::geom::Coordinate& crd : *ring)
+                ringSeq.add(crd);
+            std::unique_ptr<geos::geom::CoordinateSequence> ringIn = geos::operation::valid::RepeatedPointRemover::removeRepeatedPoints(&ringSeq);
+            if ( rings.size() == 0)  {
+                outerIsCCW = geos::algorithm::Orientation::isCCW(ringIn.get());
             }else {
-                bool isCCW = geos::algorithm::CGAlgorithms::isCCW(ringIn);
+                bool isCCW = geos::algorithm::Orientation::isCCW(ringIn.get());
                 if ( outerIsCCW && isCCW){ // holes must have a different turning direction
-                    geos::geom::CoordinateSequence::reverse(ringIn);
+                    ringIn->reverse();
                 }
             }
-            rings->push_back( fcoverage->geomfactory()->createLinearRing(ringIn));
-            ring =  new std::vector<geos::geom::Coordinate>();
+            rings.push_back( fcoverage->geomfactory()->createLinearRing(std::move(ringIn)));
+            ring->clear();
         }
         qint32 oldIndex = row;
         double v;
@@ -259,39 +279,36 @@ bool FeatureConnector::loadBinaryPolygons37(FeatureCoverage *fcoverage, ITable& 
     QDataStream stream(&file);
     int nrPolygons = _odf->value("PolygonMapStore","Polygons").toInt();
     bool isNumeric = _odf->value("BaseMap","Range") != sUNDEF;
-    map<quint32,vector<geos::geom::Geometry *>> polygons;
+    map<quint32,vector<std::unique_ptr<geos::geom::Geometry>>> polygons;
     std::vector<double> featureValues(isNumeric ? nrPolygons : 0);
     fcoverage->setFeatureCount(itFEATURE, iUNDEF, FeatureInfo::ALLFEATURES); // reset all counts
     for(int j=0; j < nrPolygons; ++j) {
         double outerArea = rUNDEF;
-        geos::geom::CoordinateArraySequence *outer = readRing(stream, outerArea);
+        std::unique_ptr<geos::geom::CoordinateSequence> outer = readRing(stream, outerArea);
         if ( !outer)
             return false;
 
-        geos::geom::LinearRing *outerring = fcoverage->geomfactory()->createLinearRing(outer);
+        std::unique_ptr<geos::geom::LinearRing> outerring = fcoverage->geomfactory()->createLinearRing(std::move(outer));
         double value;
 
         quint32 numberOfHoles;
         stream.readRawData((char *)&value, 8);
         stream.readRawData((char *)&numberOfHoles, 4);
-        std::vector<geos::geom::Geometry*> *inners = new std::vector<geos::geom::Geometry*>();
+        std::vector<std::unique_ptr<geos::geom::LinearRing>> inners;
         for(quint32 i=0; i< numberOfHoles;++i){
             auto ring = readRing(stream, outerArea);
             if ( ring){
-                inners->push_back(fcoverage->geomfactory()->createLinearRing(ring));
+                inners.push_back(fcoverage->geomfactory()->createLinearRing(std::move(ring)));
             }
         }
         if (value == rUNDEF) {
-            delete outerring; // this also deletes *outer
-            for (std::vector<geos::geom::Geometry*>::iterator ring = inners->begin(); ring != inners->end(); ++ring)
-                delete *ring;
-            continue;
+            continue; // the rings are deleted with their unique_ptrs
         }
-        geos::geom::Polygon *pol = fcoverage->geomfactory()->createPolygon(outerring, inners);
+        std::unique_ptr<geos::geom::Polygon> pol = fcoverage->geomfactory()->createPolygon(std::move(outerring), std::move(inners));
 
         //collect all polygons in a map; the key is either a unique number ( index j) or the raw value from the polygon
         //in this way all polygons with the same raw value will become a multipolygon
-        polygons[isNumeric ? j + 1 : (quint32)value].push_back(pol);
+        polygons[isNumeric ? j + 1 : (quint32)value].push_back(std::move(pol));
         if ( isNumeric) {
             featureValues[j] = value;
         }
@@ -302,31 +319,27 @@ bool FeatureConnector::loadBinaryPolygons37(FeatureCoverage *fcoverage, ITable& 
     return true;
 }
 
-void  FeatureConnector::addFeatures(map<quint32,vector<geos::geom::Geometry *>>& geometries,FeatureCoverage *fcoverage,const std::vector<double>& featureValues, IlwisTypes tp) {
+void  FeatureConnector::addFeatures(map<quint32,vector<std::unique_ptr<geos::geom::Geometry>>>& geometries,FeatureCoverage *fcoverage,const std::vector<double>& featureValues, IlwisTypes tp) {
     quint32 rec = 0;
     ColumnDefinition& coldef = fcoverage->attributeDefinitionsRef().columndefinitionRef(featureValues.size() > 0 ? FEATUREVALUECOLUMN : COVERAGEKEYCOLUMN);
     coldef.datadef().range(Range::create(coldef.datadef().range<>()->valueType())); // resetting the range to a default state
     for(auto iter = geometries.begin() ; iter != geometries.end(); ++iter) {
-        vector<geos::geom::Geometry *>& geoms1 = (*iter).second;
-        geos::geom::Geometry *geometry = 0;
-        if ( geoms1.size() == 1) {
-            geometry = geoms1[0];
+        vector<std::unique_ptr<geos::geom::Geometry>>& geoms = (*iter).second;
+        std::unique_ptr<geos::geom::Geometry> geometry;
+        if ( geoms.size() == 1) {
+            geometry = std::move(geoms[0]);
         } else {
-            std::vector<geos::geom::Geometry *> *geoms = new std::vector<geos::geom::Geometry *>((*iter).second);
-//            geos::geom::GeometryCollection *multigeom = 0;
+            // the multi geometry takes over the parts
             switch(tp) {
                 case itPOLYGON:
-                    geometry = fcoverage->geomfactory()->createMultiPolygon(geoms); break;
+                    geometry = fcoverage->geomfactory()->createMultiPolygon(std::move(geoms)); break;
                 case itLINE:
-                    geometry = fcoverage->geomfactory()->createMultiLineString(geoms); break;
+                    geometry = fcoverage->geomfactory()->createMultiLineString(std::move(geoms)); break;
                 case itPOINT:
-                    geometry = fcoverage->geomfactory()->createMultiPoint(geoms); break;
+                    geometry = fcoverage->geomfactory()->createMultiPoint(std::move(geoms)); break;
             }
-
-
-//            fcoverage->newFeature({multigeom},false);
         }
-        auto feature = fcoverage->newFeature({geometry},false);
+        auto feature = fcoverage->newFeature(geometry.release(),false); // the feature takes ownership
         if ( featureValues.size() > 0){
             QVariant value(featureValues[rec]);
             feature(FEATUREVALUECOLUMN, value);
@@ -353,18 +366,18 @@ void  FeatureConnector::addFeatures(map<quint32,vector<geos::geom::Geometry *>>&
     }
 }
 
-geos::geom::CoordinateArraySequence* FeatureConnector::readRing(QDataStream& stream, double& outerArea ) {
+std::unique_ptr<geos::geom::CoordinateSequence> FeatureConnector::readRing(QDataStream& stream, double& outerArea ) {
     quint32 numberOfCoords;
 
     if (stream.readRawData((char *)&numberOfCoords, 4) <= 0){
         ERROR1(ERR_COULD_NOT_OPEN_READING_1,"data file");
-        return 0;
+        return nullptr;
     }
     vector<XYZ> pnts(numberOfCoords);
     stream.readRawData((char *)&pnts[0],numberOfCoords*3*8);
     double area = 0;
     double j = numberOfCoords - 1;
-    geos::geom::CoordinateArraySequence *ring = new geos::geom::CoordinateArraySequence(numberOfCoords);
+    auto ring = std::make_unique<geos::geom::CoordinateSequence>(numberOfCoords, std::size_t(3)); // XYZ
     for(quint32 i=0; i < numberOfCoords; ++i) {
         ring->setAt(geos::geom::Coordinate(pnts[i].x, pnts[i].y, pnts[i].z), i);
         area += (pnts[j].x + pnts[i].x) * (pnts[j].y - pnts[i].y);
@@ -372,11 +385,10 @@ geos::geom::CoordinateArraySequence* FeatureConnector::readRing(QDataStream& str
     }
     if ( outerArea !=rUNDEF){
         if ( std::abs(area) < 1e-6){
-            delete ring;
-            return 0;
+            return nullptr;
         }
         if ( boost::math::sign(outerArea) == boost::math::sign(area)){ // inner and outer rings must be in reverse order
-            geos::geom::CoordinateSequence::reverse(ring);
+            ring->reverse();
         }
     }else
         outerArea = area;
@@ -407,21 +419,21 @@ bool FeatureConnector::loadBinarySegments(FeatureCoverage *fcoverage) {
     bool isNumeric = _odf->value("BaseMap","Range") != sUNDEF;
     fcoverage->setFeatureCount(itFEATURE, iUNDEF, FeatureInfo::ALLFEATURES); // reset all counts
 
-    map<quint32,vector<geos::geom::Geometry *>> lines;
+    map<quint32,vector<std::unique_ptr<geos::geom::Geometry>>> lines;
     std::vector<double> featureValues(isNumeric ? mpsTable.rows() : 0);
     double value;
     for(quint32 i= 0; i < mpsTable.rows(); ++i) {
         std::vector<Coordinate > coords;
         mpsTable.get(i,colCoords,coords);
-        geos::geom::CoordinateArraySequence *vertices = new geos::geom::CoordinateArraySequence(coords.size());
+        auto vertices = std::make_unique<geos::geom::CoordinateSequence>(coords.size(), std::size_t(3)); // XYZ
         for(int i=0; i < coords.size(); ++i)
             vertices->setAt(geos::geom::Coordinate(coords[i].x, coords[i].y, coords[i].z), i);
-        geos::geom::LineString *line = fcoverage->geomfactory()->createLineString(vertices);
+        std::unique_ptr<geos::geom::LineString> line = fcoverage->geomfactory()->createLineString(std::move(vertices));
         mpsTable.get(i, colItemId,value);
 
         //collect all lines in a map; the key is either a unique number ( index j) or the raw value from the line
         //in this way all lines with the same raw value will become a multilinestring
-        lines[isNumeric ? i + 1 : (quint32)value].push_back(line);
+        lines[isNumeric ? i + 1 : (quint32)value].push_back(std::move(line));
         if ( isNumeric) {
             featureValues[i] = value;
         }
@@ -450,7 +462,7 @@ bool FeatureConnector::loadBinaryPoints(FeatureCoverage *fcoverage) {
     bool newCase =  coordColumnX == iUNDEF;
     fcoverage->setFeatureCount(itFEATURE, iUNDEF, FeatureInfo::ALLFEATURES); // reset all counts
 
-    map<quint32,vector<geos::geom::Geometry *>> points;
+    map<quint32,vector<std::unique_ptr<geos::geom::Geometry>>> points;
     for(quint32 i= 0; i < mppTable.rows(); ++i) {
         Coordinate c;
         double value;
@@ -463,8 +475,7 @@ bool FeatureConnector::loadBinaryPoints(FeatureCoverage *fcoverage) {
             c = Coordinate(x,y);
         }
         mppTable.get(i, colItemId,value);
-        geos::geom::Point *point = fcoverage->geomfactory()->createPoint(c);
-        points[isNumeric ? i + 1 : (quint32)value].push_back(point);
+        points[isNumeric ? i + 1 : (quint32)value].push_back(fcoverage->geomfactory()->createPoint(c));
         if ( isNumeric) {
             featureValues[i] = value;
         }
@@ -559,33 +570,35 @@ void FeatureConnector::writePolygon(const geos::geom::Polygon* polygon, std::ofs
     if (!polygon)
         return;
 
-    const std::vector<geos::geom::Coordinate>* coords = polygon->getExteriorRing()->getCoordinates()->toVector();
-    writeCoords(output_file, coords);
+    std::vector<geos::geom::Coordinate> coords;
+    polygon->getExteriorRing()->getCoordinatesRO()->toVector(coords);
+    writeCoords(output_file, &coords);
 //    quint32 iraw = raw;
     output_file.write((char *)&raw, sizeof raw);
     quint32 holeCount = polygon->getNumInteriorRing();
     output_file.write((char *)&holeCount, sizeof holeCount);
     for(int i=0; i < holeCount; ++i ) {
-        const std::vector<geos::geom::Coordinate>* coords = polygon->getInteriorRingN(i)->getCoordinates()->toVector();
-        writeCoords(output_file, coords);
+        std::vector<geos::geom::Coordinate> holeCoords;
+        polygon->getInteriorRingN(i)->getCoordinatesRO()->toVector(holeCoords);
+        writeCoords(output_file, &holeCoords);
     }
 }
 
 bool FeatureConnector::storeBinaryDataPolygon(FeatureCoverage *fcov, const QString& baseName) {
     QString filename = baseName + ".mpz#";
 
-    std::ofstream output_file(filename.toLatin1(),ios_base::out | ios_base::binary | ios_base::trunc);
+    std::ofstream output_file(std::filesystem::path(filename.toStdU16String()),ios_base::out | ios_base::binary | ios_base::trunc);
     if ( !output_file.is_open())
         return ERROR1(ERR_COULD_NOT_OPEN_WRITING_1,filename);
     IFeatureCoverage cov;
     cov.set(fcov);
     FeatureIterator iter(cov);
     double raw = 1;
-    for_each(iter, iter.end(), [&](SPFeatureI feature){
+    std::for_each(iter, iter.end(), [&](SPFeatureI feature){
         if ( feature->geometry().get() != 0){
             storePolygon(feature->geometry(), fcov,output_file,raw);
             auto indexes = fcov->attributeDefinitions().indexes();
-            for(auto index : indexes) {
+            for(auto& index : indexes) {
                 auto subfeature = feature[index];
                 if (!subfeature.get()) {
                     continue;
@@ -633,15 +646,16 @@ void FeatureConnector::writeLine(const geos::geom::LineString* line,std::ofstrea
     if (!line)
         return;
     const geos::geom::Envelope *env = line->getEnvelopeInternal();
-    const std::vector<geos::geom::Coordinate>* coords = line->getCoordinatesRO()->toVector();
+    std::vector<geos::geom::Coordinate> coords;
+    line->getCoordinatesRO()->toVector(coords);
     const geos::geom::Coordinate crdmin(env->getMinX(), env->getMinY());
     const geos::geom::Coordinate crdmax(env->getMaxX(), env->getMaxY());
     writeCoord(output_file, crdmin);
     writeCoord(output_file, crdmax);
     int noOfCoordsBytes = (quint32)line->getNumPoints() * 16;
     output_file.write((char *)&noOfCoordsBytes, 4);
-    for(const Coordinate& crd: *coords) {
-        writeCoord(output_file, geos::geom::Coordinate(crd));
+    for(const geos::geom::Coordinate& crd: coords) {
+        writeCoord(output_file, crd);
     }
     long deleted=1;
     output_file.write((char *)&deleted, 4);
@@ -651,7 +665,7 @@ void FeatureConnector::writeLine(const geos::geom::LineString* line,std::ofstrea
 bool FeatureConnector::storeBinaryDataLine(FeatureCoverage *fcov, const QString& baseName) {
     std::ofstream output_file;
     QString filename = baseName + ".mps#";
-    output_file.open(filename.toLatin1(),ios_base::out | ios_base::binary | ios_base::trunc);
+    output_file.open(std::filesystem::path(filename.toStdU16String()),ios_base::out | ios_base::binary | ios_base::trunc);
     if ( !output_file.is_open())
         return ERROR1(ERR_COULD_NOT_OPEN_WRITING_1,baseName);
     char header[128];
@@ -663,10 +677,10 @@ bool FeatureConnector::storeBinaryDataLine(FeatureCoverage *fcov, const QString&
     FeatureIterator iter(cov);
     double raw = 1;
 
-    for_each(iter, iter.end(), [&](SPFeatureI feature){
+    std::for_each(iter, iter.end(), [&](SPFeatureI feature){
         storeSegment(feature->geometry(), fcov,output_file,raw);
         auto indexes = fcov->attributeDefinitions().indexes();
-        for(auto index : indexes) {
+        for(auto& index : indexes) {
             auto subfeature = feature[index];
             if (!subfeature.get()) {
                 continue;
@@ -716,7 +730,7 @@ void FeatureConnector::writePoint(const geos::geom::Point* point,std::ofstream& 
 bool FeatureConnector::storeBinaryDataPoints(FeatureCoverage *fcov, const QString& baseName) {
     std::ofstream output_file;
     QString filename = baseName + ".pt#";
-    output_file.open(filename.toLatin1(),ios_base::out | ios_base::binary | ios_base::trunc);
+    output_file.open(std::filesystem::path(filename.toStdU16String()),ios_base::out | ios_base::binary | ios_base::trunc);
     if ( !output_file.is_open())
         return ERROR1(ERR_COULD_NOT_OPEN_WRITING_1,baseName);
     char header[128];
@@ -728,10 +742,10 @@ bool FeatureConnector::storeBinaryDataPoints(FeatureCoverage *fcov, const QStrin
     FeatureIterator iter(cov);
     double raw = 1;
 
-    for_each(iter, iter.end(), [&](SPFeatureI feature){
+    std::for_each(iter, iter.end(), [&](SPFeatureI feature){
         storePoint(feature->geometry(), fcov,output_file,raw);
         auto indexes = fcov->attributeDefinitions().indexes();
-        for(auto index : indexes) {
+        for(auto& index : indexes) {
             auto subfeature = feature[index];
             if (!subfeature.get()) {
                 continue;

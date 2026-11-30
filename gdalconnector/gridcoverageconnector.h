@@ -17,6 +17,25 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef GRIDCOVERAGECONNECTOR_H
 #define GRIDCOVERAGECONNECTOR_H
 
+
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <map>
+#include <vector>
+#include "kernelmessages.h"     // ERROR1 in save()
+#include "ilwis.h"
+#include "size.h"
+#include "datadefinition.h"
+#include "colorrange.h"       // ColorRangeBase::ColorModel (member)
+#include "grid.h"               // UPGrid
+#include "rastercoverage.h"
+#include "pixeliterator.h"      // PixelIterator in save()
+#include "coverageconnector.h"  // CoverageConnector (base class)
+
+namespace Ilwis {
+class Coverage;
+}
 namespace Ilwis{
 namespace Gdal{
 

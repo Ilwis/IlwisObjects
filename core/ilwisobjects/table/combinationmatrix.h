@@ -17,7 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef COMBINATIONMATRIX_H
 #define COMBINATIONMATRIX_H
 
+#include <QString>
+#include <QVariant>             // Q_DECLARE_METATYPE
+#include <vector>
 #include "kernel_global.h"
+#include "ilwistypes.h"         // IlwisTypes
+#include "ilwisdata.h"          // IlwisData
+#include "ilwisobject.h"        // IlwisObject (base class)
+#include "catalog/resource.h"   // Resource
+#include "datadefinition.h"     // DataDefinition (members)
 
 namespace Ilwis {
 class KERNELSHARED_EXPORT CombinationMatrix : public IlwisObject

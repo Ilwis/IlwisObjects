@@ -1,6 +1,9 @@
 #ifndef PYTHONAPI_DOMAIN_H
 #define PYTHONAPI_DOMAIN_H
 
+#include <QString>
+#include <string>
+#include "ilwistypes.h"
 #include "pythonapi_ilwisobject.h"
 #include "pythonapi_pyobject.h"
 

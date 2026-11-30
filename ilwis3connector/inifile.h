@@ -17,10 +17,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #ifndef INIFILE_H
 #define INIFILE_H
 
-#include <QHash>
-#include <QString>
 #include <QFileInfo>
+#include <QHash>
+#include <QScopedPointer>
+#include <QString>
+#include <QStringList>
+#include <functional>
+#include <memory>
 #include <unordered_map>
+#include <vector>
+#include "juliantime.h"
 
 #if (QT_VERSION < QT_VERSION_CHECK(5, 15, 0))
 namespace std{
