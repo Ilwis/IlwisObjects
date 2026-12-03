@@ -162,8 +162,8 @@ Ilwis::OperationImplementation::State Ilwis::BaseOperations::CreateProjectedCoor
         }
         QStringList parameterNameList = _projection->parameterNameList();
 
-        for(int index = 0; index < parameterNameList.size(); ++index) {
-            bool ok = NumericParameter(parameterNameList[index]);
+        for(const auto& parameterName : parameterNameList) {
+            bool ok = NumericParameter(parameterName);
             if (!ok)
                 return sPREPAREFAILED;
         }

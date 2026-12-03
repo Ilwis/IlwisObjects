@@ -15,6 +15,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
+#include <utility>
 #include "operationExpression.h"
 #include "operation.h"
 #include "unarymath.h"
@@ -24,11 +25,11 @@ using namespace BaseOperations;
 
 UnaryMath::UnaryMath() = default;
 
-UnaryMath::UnaryMath(quint64 metaid, const Ilwis::OperationExpression& expr, const QString &outputdom, UnaryFunction fun) :
+UnaryMath::UnaryMath(quint64 metaid, const Ilwis::OperationExpression& expr, QString outputdom, UnaryFunction fun) :
     OperationImplementation(metaid, expr),
     _case(otSPATIAL),
-    _unaryFun(fun),
-    _outputDomain(outputdom)
+    _unaryFun(std::move(fun)),
+    _outputDomain(std::move(outputdom))
 {
 
 }

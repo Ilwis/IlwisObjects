@@ -106,8 +106,8 @@ bool ParseStackDefinition::parseStackDefintionTimeCase(const QString& stackDef, 
 				return false;
 			stackValueNumbers.resize((mmax - mmin) / res);
 			double val = mmin;
-			for (int i = 0; i < stackValueNumbers.size(); ++i) {
-				stackValueNumbers[i] = val;
+			for (double& stackValueNumber : stackValueNumbers) {
+				stackValueNumber = val;
 				val += res;
 			}
 
@@ -147,8 +147,8 @@ bool ParseStackDefinition::parseStackDefintionNumericCase(const QString& stackDe
 				}
 				items.resize((1 + mmax - mmin) / res);
 				double val = mmin;
-				for (int i = 0; i < items.size(); ++i) {
-					items[i] = val;
+				for (double& item : items) {
+					item = val;
 					val += res;
 				}
 

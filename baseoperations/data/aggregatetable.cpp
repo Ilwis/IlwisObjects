@@ -55,7 +55,7 @@ QVariant AggregateTable::stringCase(IlwisTypes tp, const std::vector<int>& recor
          _aggregationMehtod == "average" ||
          _aggregationMehtod == "minimum" ||
          _aggregationMehtod == "maximum")
-        return hasType(tp, itTEXTDOMAIN) ? QVariant(sUNDEF) : QVariant((const int)iUNDEF);
+        return hasType(tp, itTEXTDOMAIN) ? QVariant(sUNDEF) : QVariant(static_cast<int>(iUNDEF));
 
     std::vector<QVariant> values = _inputTable->column(c);
     std::map<QVariant, int> ordered;
@@ -162,24 +162,24 @@ bool AggregateTable::execute(ExecutionContext *ctx, SymbolTable &symTable)
     initialize(recordsByKey.size());
     int count = 0;
 
-    for(auto iter = recordsByKey.begin(); iter != recordsByKey.end();++iter){
-        std::vector<int>& records = (*iter).second;
-        if (tableValues[(*iter).first].size() == 0)
-            tableValues[(*iter).first].resize(_inputTable->columnCount()) ;
+    for(auto& entry : recordsByKey){
+        std::vector<int>& records = entry.second;
+        if (tableValues[entry.first].size() == 0)
+            tableValues[entry.first].resize(_inputTable->columnCount()) ;
 
         updateTranquilizer(count++, 5);
         for(int c = 0; c < _inputTable->columnCount(); ++c){
             if ( c == _aggregateColumn){
                 if ( types[c] == itTEXTDOMAIN)
-                    tableValues[(*iter).first][c] = (*iter).first;
+                    tableValues[entry.first][c] = entry.first;
                 else
-                    tableValues[(*iter).first][c] = (*iter).first.toDouble();
+                    tableValues[entry.first][c] = entry.first.toDouble();
             }
             else if ( hasType(types[c], itNUMERICDOMAIN)){
-                tableValues[(*iter).first][c] = numericCase(records, c);
+                tableValues[entry.first][c] = numericCase(records, c);
             }
             else if ( hasType(types[c], itITEMDOMAIN | itTEXTDOMAIN)){
-                tableValues[(*iter).first][c] = stringCase(types[c], records, c);
+                tableValues[entry.first][c] = stringCase(types[c], records, c);
             }
         }
     }

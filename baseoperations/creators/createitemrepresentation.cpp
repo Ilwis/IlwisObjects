@@ -103,7 +103,7 @@ Ilwis::OperationImplementation::State CreateItemRepresentation::prepare(Executio
 			return sPREPAREFAILED;
 		}
 		QString color(parts[i + 1]);
-		_items[(quint32)item->raw()] = color;
+		_items[item->raw()] = color;
 	}
 	return sPREPARED;
 

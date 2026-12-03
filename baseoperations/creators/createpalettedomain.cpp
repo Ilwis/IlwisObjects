@@ -58,8 +58,8 @@ bool CreatePaletteDomain::execute(ExecutionContext *ctx, SymbolTable &symTable)
     if ( _parentdomain.isValid())
         colordomain->setParent(_parentdomain);
     ColorPalette *palette = new ColorPalette();
-    for(int i=0; i < _items.size(); ++i){
-        palette->add(new ColorItem(_items[i]));
+    for(const auto& item : _items){
+        palette->add(new ColorItem(item));
     }
     colordomain->range(palette);
 
@@ -94,9 +94,9 @@ Ilwis::OperationImplementation::State CreatePaletteDomain::prepare(ExecutionCont
     items.remove("\"");
     _items = items.split(",");
      if ( _parentdomain.isValid()){
-        for(int i =0; i < _items.size(); ++i){
-            if(!_parentdomain->contains({_items[i]})){
-                kernel()->issues()->log(QString(TR("%1 is not contained in parent domain and thus not allowed")).arg(_items[i]));
+        for(const auto& item : _items){
+            if(!_parentdomain->contains({item})){
+                kernel()->issues()->log(QString(TR("%1 is not contained in parent domain and thus not allowed")).arg(item));
                 return sPREPAREFAILED;
             }
 

@@ -33,7 +33,7 @@ public:
     enum UnaryOperations{uoSIN, uoCOS, uoTAN, uoSQRT, uoASIN, uoACOS, uoATAN, uoLog10, uoLN, uoABS, uoCEIL,
                          uoFLOOR,uoCOSH, uoEXP, uoNEG,uoRND,uoSGN,uoSINH,uoTANH};
     UnaryMath();
-    UnaryMath(quint64 metaid, const Ilwis::OperationExpression &expr, const QString& outputdom, UnaryFunction fun);
+    UnaryMath(quint64 metaid, const Ilwis::OperationExpression &expr, QString outputdom, UnaryFunction fun);
 
 protected:
     OperationType _case;

@@ -76,8 +76,8 @@ bool ColumnJoin::execute(ExecutionContext *ctx, SymbolTable &symTable)
         columns[_outputTable->columndefinition(i).name()] = i;
     }
     int offset = 0;
-    for(int i=0; i < _retainedBaseTableColumns.size(); ++i)
-        if ( _retainedBaseTableColumns[i])
+    for(bool retained : _retainedBaseTableColumns)
+        if ( retained)
             ++offset;
 
     std::vector<QVariant> basevalues = _baseTable->column(_primaryKeyColumn);
@@ -164,8 +164,8 @@ OperationImplementation::State ColumnJoin::prepare(ExecutionContext *ctx, const 
         QStringList columns = _expression.parm(2).value().split(",");
         _retainedBaseTableColumns.resize(_baseTable->columnCount(), false);
         _retainedBaseTableColumns[primKeyIndex] = true;
-        for(int i=0; i < columns.size(); ++i){
-            int index = _baseTable->columnIndex(columns[i].trimmed());
+        for(const auto& column : columns){
+            int index = _baseTable->columnIndex(column.trimmed());
             if ( index != iUNDEF)
                 _retainedBaseTableColumns[index] = true;
         }
@@ -203,8 +203,8 @@ OperationImplementation::State ColumnJoin::prepare(ExecutionContext *ctx, const 
      }else {
          QStringList columns = columnList.split(",");
          _retainedForeignTableColumns.resize(_foreignTable->columnCount(), false);
-         for(int i=0; i < columns.size(); ++i){
-             int index = _foreignTable->columnIndex(columns[i].trimmed());
+         for(const auto& column : columns){
+             int index = _foreignTable->columnIndex(column.trimmed());
              if ( index != iUNDEF && index != primKeyIndex)
                  _retainedForeignTableColumns[index] = true;
          }

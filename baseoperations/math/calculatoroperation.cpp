@@ -746,7 +746,7 @@ PIXVALUETYPE CalculatorOperation::calc(const std::vector<Action>& localActions) 
             case maINT:
             {
                 PIXVALUETYPE v = GetValue(action._values[0],result);
-                calcResult =  (isNumericalUndef(v)) ? PIXVALUEUNDEF : (qlonglong)(v);
+                calcResult =  (isNumericalUndef(v)) ? PIXVALUEUNDEF : static_cast<qlonglong>(v);
                 break;
             }
             case maROUND:
@@ -833,7 +833,7 @@ PIXVALUETYPE CalculatorOperation::calc(const std::vector<Action>& localActions) 
             {
                 PIXVALUETYPE v1 = GetValue(action._values[0],result);
                 PIXVALUETYPE v2 = GetValue(action._values[1],result);
-                if (!(bool)v1 || !(bool)v2)
+                if (!static_cast<bool>(v1) || !static_cast<bool>(v2))
                     calcResult = false;
                 else if (isNumericalUndef(v1) || isNumericalUndef(v2))
                     calcResult = PIXVALUEUNDEF;
@@ -849,11 +849,11 @@ PIXVALUETYPE CalculatorOperation::calc(const std::vector<Action>& localActions) 
                     if (isNumericalUndef(v2))
                         calcResult = PIXVALUEUNDEF;
                     else
-                        calcResult = (bool)v2 ? true : PIXVALUEUNDEF;
+                        calcResult = static_cast<bool>(v2) ? true : PIXVALUEUNDEF;
                 } else if (isNumericalUndef(v2))
-                    calcResult = (bool)v1 ? true : PIXVALUEUNDEF;
+                    calcResult = static_cast<bool>(v1) ? true : PIXVALUEUNDEF;
                 else
-                    calcResult = (bool)v1 || (bool)v2;
+                    calcResult = static_cast<bool>(v1) || static_cast<bool>(v2);
                 break;
             }
             case maIFF:
@@ -863,19 +863,19 @@ PIXVALUETYPE CalculatorOperation::calc(const std::vector<Action>& localActions) 
                 PIXVALUETYPE test = GetValue(action._values[0],result);
                 PIXVALUETYPE v2 = GetValue(action._values[1],result);
                 PIXVALUETYPE v3 = GetValue(action._values[2],result);
-                calcResult = test == PIXVALUEUNDEF ? PIXVALUEUNDEF : ((bool)test ? v2 : v3);
+                calcResult = test == PIXVALUEUNDEF ? PIXVALUEUNDEF : (static_cast<bool>(test) ? v2 : v3);
                 break;
             }
             case maATTRIBUTE:
             {
                 PIXVALUETYPE v1 = GetValue(action._values[0], result);
-                calcResult = action._values[0]._keyMapping.at((quint32)v1);
+                calcResult = action._values[0]._keyMapping.at(static_cast<quint32>(v1));
 
             }
             case maNOT:
             {
                 PIXVALUETYPE v = GetValue(action._values[0], result);
-                calcResult = isNumericalUndef(v) ? PIXVALUEUNDEF : ~(qint64)v;
+                calcResult = isNumericalUndef(v) ? PIXVALUEUNDEF : ~static_cast<qint64>(v);
                 break;
 
             }
@@ -883,7 +883,7 @@ PIXVALUETYPE CalculatorOperation::calc(const std::vector<Action>& localActions) 
             {
                 PIXVALUETYPE v1 = GetValue(action._values[0], result);
                 PIXVALUETYPE v2 = GetValue(action._values[1], result);
-                calcResult = (isNumericalUndef(v1) || isNumericalUndef(v2))? PIXVALUEUNDEF : ((qint64)v1) ^ ((qint64)v2);
+                calcResult = (isNumericalUndef(v1) || isNumericalUndef(v2))? PIXVALUEUNDEF : static_cast<qint64>(v1) ^ static_cast<qint64>(v2);
                 break;
 
             }

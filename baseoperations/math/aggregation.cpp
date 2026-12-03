@@ -82,9 +82,9 @@ bool Aggregation::execute(ExecutionContext *ctx, SymbolTable &symTable)
     std::vector<QVariant> out2(aggregates.size());
 
     int index = 0;
-    for(std::map<QVariant,double>::iterator iter = aggregates.begin(); iter != aggregates.end(); ++iter) {
-        out1[index] = (*iter).first;
-        out2[index] = (*iter).second;
+    for(const auto& aggregate : aggregates) {
+        out1[index] = aggregate.first;
+        out2[index] = aggregate.second;
         ++index;
     }
 

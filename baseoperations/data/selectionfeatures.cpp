@@ -86,8 +86,8 @@ bool SelectionFeatures::execute(ExecutionContext *ctx, SymbolTable &symTable)
        if ( ok){
            SPFeatureI newFeature = outputFC->newFeatureFrom(feature);
            env += Envelope(*feature->geometry()->getEnvelopeInternal());
-           for(int i=0; i < extraAtrrib.size(); ++i){
-               _attTable->setCell(extraAtrrib[i], rec, feature->cell(extraAtrrib[i]));
+           for(int column : extraAtrrib){
+               _attTable->setCell(column, rec, feature->cell(column));
            }
            ++rec;
        }

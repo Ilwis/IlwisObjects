@@ -121,7 +121,7 @@ bool MapCalc::execute(ExecutionContext *ctx, SymbolTable& symTable)
 			rmin = Ilwis::min(rmin, v);
 			rmax = Ilwis::max(rmax, v);
 			if (v != PIXVALUEUNDEF) {
-				isInt &= std::abs((qint64)v - v) < EPS8;
+				isInt &= std::abs(static_cast<qint64>(v) - v) < EPS8;
 			}
 		}
 		NumericRange *range = new NumericRange(rmin, rmax, isInt ? 1 : 0);
@@ -250,18 +250,18 @@ OperationImplementation::State MapCalc::prepare(ExecutionContext *ctx,const Symb
     OperationHelperRaster helper;
     int rasterTemplateIndex = -1;
     quint32 maxSize;
-    for (std::map<int, PixelIterator>::iterator it = _inputRasters.begin(); it != _inputRasters.end(); ++it) {
-        quint32 zsize = (*it).second.raster()->size().zsize();
+    for (const auto& input : _inputRasters) {
+        quint32 zsize = input.second.raster()->size().zsize();
         if (rasterTemplateIndex < 0) {
             maxSize = zsize;
-            rasterTemplateIndex = (*it).first;
+            rasterTemplateIndex = input.first;
         } else if (zsize > 1) {
             if (maxSize != 1) {
                 if (maxSize != zsize)
                     throw ErrorObject(QString("Can't combine maplists of different lengths: %1 and %2").arg(maxSize).arg(zsize));
             } else {
                 maxSize = zsize;
-                rasterTemplateIndex = (*it).first;
+                rasterTemplateIndex = input.first;
             }
         }
     }

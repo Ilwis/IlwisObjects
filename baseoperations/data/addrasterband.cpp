@@ -56,9 +56,9 @@ void AddRasterBand::addBands()
             RasterCoverage::copyBands(_inputRaster,  _outputRaster, i, outIndex,_mergeOptions);
             ++outIndex;
         }
-        for(size_t i=0; i < _bands.size();++i){
-            for (size_t j=0; j < _bands[i]._band->size().zsize(); ++j){
-                RasterCoverage::copyBands(_bands[i]._band,  _outputRaster, j, outIndex,_mergeOptions);
+        for(auto& band : _bands){
+            for (size_t j=0; j < band._band->size().zsize(); ++j){
+                RasterCoverage::copyBands(band._band,  _outputRaster, j, outIndex,_mergeOptions);
                 ++outIndex;
             }
         }
@@ -71,10 +71,10 @@ void AddRasterBand::addBands()
                 RasterCoverage::copyBands(_inputRaster,  _outputRaster, i, outIndex);
                 ++outIndex;
             }
-            for(size_t i=0; i < _bands.size();++i){
-                for (size_t j=0; j < _bands[i]._band->size().zsize(); ++j){
-                    auto indx = mapIndexes(_bands[i]._band, j, _outputRaster);
-                    RasterCoverage::copyBands(_bands[i]._band,  _outputRaster, indx, outIndex);
+            for(auto& band : _bands){
+                for (size_t j=0; j < band._band->size().zsize(); ++j){
+                    auto indx = mapIndexes(band._band, j, _outputRaster);
+                    RasterCoverage::copyBands(band._band,  _outputRaster, indx, outIndex);
                     ++outIndex;
                 }
             }

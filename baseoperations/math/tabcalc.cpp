@@ -44,8 +44,7 @@ TabCalc::TabCalc(quint64 metaid, const Ilwis::OperationExpression &expr) : Calcu
 }
 
 void TabCalc::preFetchColumnValues(){
-    for(int i=0; i < _actions.size(); ++i){
-        Action& action = _actions[i];
+    for(auto& action : _actions){
         for(ParmValue& parm: action._values){
             if ( parm._columName != "") {
                 parm._columnValues = _inputTable->column(parm._columName);

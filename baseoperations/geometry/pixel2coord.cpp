@@ -73,9 +73,9 @@ Ilwis::OperationImplementation::State Pixel2Coord::prepare(ExecutionContext *ctx
         if (!_pixel.isValid()) { // not a variable: the text "pixel(x,y[,z])" or "x y [z]" (e.g. from Python)
             std::vector<double> xyz = OperationHelper::numbersFromText(name);
             if (xyz.size() == 2)
-                _pixel = Pixel(qint32(xyz[0]), qint32(xyz[1]));
+                _pixel = Pixel(static_cast<qint32>(xyz[0]), static_cast<qint32>(xyz[1]));
             else if (xyz.size() == 3)
-                _pixel = Pixel(qint32(xyz[0]), qint32(xyz[1]), qint32(xyz[2]));
+                _pixel = Pixel(static_cast<qint32>(xyz[0]), static_cast<qint32>(xyz[1]), static_cast<qint32>(xyz[2]));
         }
     }
     if ( _expression.parameterCount() == 3) {

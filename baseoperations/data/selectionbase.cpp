@@ -369,8 +369,8 @@ std::vector<int> SelectionBase::organizeAttributes(){
     std::vector<int> extraAtrrib;
     if ( _inputAttributeTable.isValid()){
         for(const auto& epart : _expressionparts){
-            for(int i=0; i < epart._attributes.size();++i){
-                int index = _inputAttributeTable->columnIndex(epart._attributes[i]);
+            for(const auto& attribute : epart._attributes){
+                int index = _inputAttributeTable->columnIndex(attribute);
                 if ( index != iUNDEF){
                     extraAtrrib.push_back(index);
                 }
@@ -382,8 +382,8 @@ std::vector<int> SelectionBase::organizeAttributes(){
             }
         }
         if ( _attTable.isValid()){
-            for(int c = 0; c < extraAtrrib.size(); ++c){
-                _attTable->addColumn( _inputAttributeTable->columndefinition(extraAtrrib[c]));
+            for(int c : extraAtrrib){
+                _attTable->addColumn( _inputAttributeTable->columndefinition(c));
             }
         }
     }

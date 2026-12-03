@@ -56,8 +56,8 @@ bool CreateIdentifierDomain::execute(ExecutionContext *ctx, SymbolTable &symTabl
 
     if ( _parentdomain.isValid())
         nameiddomain->setParent(_parentdomain);
-    for(int i=0; i < _items.size();++i){
-        nameiddomain->addItem(new NamedIdentifier(_items[i]));
+    for(const auto& item : _items){
+        nameiddomain->addItem(new NamedIdentifier(item));
     }
 
     QVariant value;
@@ -91,9 +91,9 @@ Ilwis::OperationImplementation::State CreateIdentifierDomain::prepare(ExecutionC
     items.remove("\"");
     _items = items.split("|");
      if ( _parentdomain.isValid()){
-        for(int i =0; i < _items.size(); ++i){
-            if(!_parentdomain->contains({_items[i]})){
-                kernel()->issues()->log(QString(TR("%1 is not contained in parent domain and thus not allowed")).arg(_items[i]));
+        for(const auto& item : _items){
+            if(!_parentdomain->contains({item})){
+                kernel()->issues()->log(QString(TR("%1 is not contained in parent domain and thus not allowed")).arg(item));
                 return sPREPAREFAILED;
             }
 
