@@ -82,6 +82,8 @@ SOURCES += \
     pythonapi/pythonapi_geometry.cpp \
     pythonapi/pythonapi_georeference.cpp \
     pythonapi/pythonapi_ilwisobject.cpp \
+    pythonapi/pythonapi_locationobject.cpp \
+    pythonapi/pythonapi_valueobject.cpp \
     pythonapi/pythonapi_pixeliterator.cpp \
     pythonapi/pythonapi_pyobject.cpp \
     pythonapi/pythonapi_qvariant.cpp \
@@ -95,6 +97,8 @@ SOURCES += \
 HEADERS += \
     pythonapi/ilwisobjects.i \
     pythonapi/pythonapi_booleanobject.h \
+    pythonapi/pythonapi_locationobject.h \
+    pythonapi/pythonapi_valueobject.h \
     pythonapi/pythonapi_catalog.h \
     pythonapi/pythonapi_collection.h \
     pythonapi/pythonapi_columndefinition.h \
@@ -156,8 +160,10 @@ win32 {
     PYTHONSCRIPT_DIR=$$replace(PYTHONSCRIPT_DIR,/,$$DIR_SEPARATOR)
     swig.target = $$LIBPATH/ilwisobjects.py
     # SWIG 4: SWIG 3's module needs the imp module, which Python 3.12+ no longer has
-    SWIGPATH = $$clean_path($$PWD/../external/programs/swigwin4/swig.exe)
-    SWIGPATH =  $$SWIGPATH -python -c++ -outdir $$LIBPATH -o $$clean_path($$PWD/pythonapi/ilwisobjects_wrap.cxx)  $$clean_path($$PWD/pythonapi/ilwisobjects.i)
+    # Backslashes (shell_path): nmake silently runs nothing for a command whose program path has
+    # forward slashes (D:/.../swig.exe printed, exit code 0, no files), so the module wasn't regenerated.
+    SWIGPATH = $$shell_path($$clean_path($$PWD/../external/programs/swigwin4/swig.exe))
+    SWIGPATH =  $$SWIGPATH -python -c++ -outdir $$shell_path($$LIBPATH) -o $$shell_path($$clean_path($$PWD/pythonapi/ilwisobjects_wrap.cxx))  $$shell_path($$clean_path($$PWD/pythonapi/ilwisobjects.i))
     swig.commands = $$SWIGPATH
     # One path per dependency: clean_path() of the whole list (with wildcards) gave nmake a single
     # quoted, non-existent file, so the swig target and the link never ran.

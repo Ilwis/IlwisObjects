@@ -16,3 +16,8 @@ gradientnorth,linear,3,3,-1 -2 -1 0 0 0 1 2 1, 1, It calculates change in magnit
 gradientsouth,linear,3,3,1 2 1 0 0 0 -1 -2 -1, 1, It calculates change in magnitude of the gradient in South direction for each pixel to extract edges from a two-dimensional image.
 gradientnorheast,linear,3,3,0 -1 -2 1 0 -1 2 1 0, 1, It calculates change in magnitude of the gradient in North-East direction for each pixel to extract edges from a two-dimensional image.
 gradientnorthwest,linear,3,3,-2 -1 0 -1 0 1 0 1 2, 1, It calculates change in magnitude of the gradient in North-West direction for each pixel to extract edges from a two-dimensional image.
+median3x3,rankorder,3,3,4,1,median of the 3x3 neighbourhood: removes noise and keeps edges
+median5x5,rankorder,5,5,12,1,median of the 5x5 neighbourhood: removes noise and keeps edges
+minimum3x3,rankorder,3,3,0,1,smallest value of the 3x3 neighbourhood
+maximum3x3,rankorder,3,3,8,1,largest value of the 3x3 neighbourhood
+median,rankorder,0,0,0,1,user-defined size: the columns and rows are parameters; the rank (0 = smallest) is too and defaults to the median
