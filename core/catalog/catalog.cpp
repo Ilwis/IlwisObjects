@@ -39,18 +39,13 @@ using namespace Ilwis;
 
 const QString Catalog::DEFAULT_WORKSPACE = "ilwis://internalcatalog/workspaces/default";
 
-Catalog::Catalog()
-{
-}
+Catalog::Catalog() = default;
 
 Catalog::Catalog(const Resource &resource) : IlwisObject(resource)
 {
 }
 
-Catalog::~Catalog()
-{
-
-}
+Catalog::~Catalog() = default;
 
 std::vector<Resource> Catalog::items() const
 {

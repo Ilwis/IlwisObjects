@@ -33,7 +33,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class CatalogConnector;
-typedef std::unique_ptr<Ilwis::CatalogConnector> UPCatalogConnector;
+using UPCatalogConnector = std::unique_ptr<Ilwis::CatalogConnector>;
 
 class KERNELSHARED_EXPORT IlwisObjectConnector : public ConnectorInterface
 {

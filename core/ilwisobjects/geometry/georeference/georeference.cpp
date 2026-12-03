@@ -28,9 +28,7 @@ using namespace Ilwis;
 
 
 
-GeoReference::GeoReference()
-{
-}
+GeoReference::GeoReference() = default;
 
 GeoReference::GeoReference(const Resource& resource) : IlwisObject(resource)
 {
@@ -217,7 +215,7 @@ IlwisObject *GeoReference::clone()
         copyTo(grf);
         return grf;
     }
-    return 0;
+    return nullptr;
 }
 
 void GeoReference::copyTo(IlwisObject *obj)

@@ -30,9 +30,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-Representation::Representation()
-{
-}
+Representation::Representation() = default;
 
 Representation::Representation(const Resource &resource) : IlwisObject(resource)
 {
@@ -69,7 +67,7 @@ IlwisData<Representation> Representation::copyWith(const IDomain &dom) const
         // clone the colors and the shapes
         if (colors())
             rpr->colors(colors()->clone());
-        if (shapes().get() != 0) {
+        if (shapes().get() != nullptr) {
             rpr->shapes(shapes()->clone());
         }
     }

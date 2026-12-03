@@ -259,10 +259,7 @@ Resource::Resource(const QSqlRecord &rec) : Identity(rec.value("name").toString(
     changed(false);
 }
 
-Resource::~Resource()
-{
-
-}
+Resource::~Resource() = default;
 QString Resource::code() const
 {
     return Identity::code();

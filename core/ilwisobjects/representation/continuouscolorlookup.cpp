@@ -31,9 +31,7 @@ using namespace Ilwis;
 
 
 
-ContinuousColorLookup::ContinuousColorLookup()
-{
-}
+ContinuousColorLookup::ContinuousColorLookup() = default;
 
 ContinuousColorLookup::ContinuousColorLookup(const QString &definition, const QString& mode) : _relative(mode == "relative")
 {
@@ -126,9 +124,9 @@ QColor ContinuousColorLookup::value2color(double value, const NumericRange& actu
 void ContinuousColorLookup::addGroup(const ValueRange &range, const ContinuousColorRange &colorrange)
 {
 	if (_colorranges.size() == 0) {
-		_colorranges.push_back(std::pair< ValueRange, ContinuousColorRange>(range, colorrange));
+		_colorranges.emplace_back(range, colorrange);
 	}else if (!_colorranges.back().first.overlaps(range)) {
-		_colorranges.push_back(std::pair< ValueRange, ContinuousColorRange>(range, colorrange));
+		_colorranges.emplace_back(range, colorrange);
 	}
 }
 
@@ -292,7 +290,7 @@ void ContinuousColorLookup::addException(const NumericRange& range, const QColor
 			return;
 		}
 	}
-	_exceptions.push_back(std::pair<ValueRange, QColor>(vr, clr));
+	_exceptions.emplace_back(vr, clr);
 }
 
 void ContinuousColorLookup::relative(bool yesno) {

@@ -38,7 +38,7 @@ struct GridBlockNrPair {
     GridBlockNrPair(Grid *grid, quint32 bnr) : _blocknr(bnr), _grid(grid){}
 
     quint32 _blocknr = 0;
-    Grid *_grid = 0;
+    Grid *_grid = nullptr;
 };
 
 inline bool operator==(const GridBlockNrPair& gbp1, const GridBlockNrPair& gbp2){
@@ -47,7 +47,7 @@ inline bool operator==(const GridBlockNrPair& gbp1, const GridBlockNrPair& gbp2)
 
 struct CacheEntry{
     std::vector<GridBlockNrPair> _cacheBlocks;
-    QFile *_cacheFile = 0;
+    QFile *_cacheFile = nullptr;
 };
 
 class GridBlockInternal {
@@ -156,7 +156,7 @@ private:
     quint64 _rasterid;
 };
 
-typedef std::unique_ptr<Grid> UPGrid;
+using UPGrid = std::unique_ptr<Grid>;
 }
 
 

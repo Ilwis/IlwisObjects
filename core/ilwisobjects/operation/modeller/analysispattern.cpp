@@ -23,10 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-AnalysisPattern::AnalysisPattern()
-{
-
-}
+AnalysisPattern::AnalysisPattern() = default;
 
 AnalysisPattern::AnalysisPattern(const QString &name, const QString &description) : Identity(name,i64UNDEF, description)
 {

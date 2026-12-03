@@ -35,8 +35,8 @@ class ItemRange;
 class Representation;
 
 
-typedef IlwisData<Table> ITable;
-typedef IlwisData<Representation> IRepresentation;
+using ITable = IlwisData<Table>;
+using IRepresentation = IlwisData<Representation>;
 /*!
  * \brief The Coverage class
  *
@@ -151,7 +151,7 @@ private:
     Envelope _envelope;
 };
 
-typedef IlwisData<Coverage> ICoverage;
+using ICoverage = IlwisData<Coverage>;
 
 }
 

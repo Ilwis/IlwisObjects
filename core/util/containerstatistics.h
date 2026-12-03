@@ -44,11 +44,11 @@ namespace Ilwis{
 template<typename DataType> class ContainerStatistics
 {
 public:
-    typedef accumulator_set<DataType, stats<tag::mean,tag::min, tag::max, tag::count>> Basic;
-    typedef accumulator_set<DataType, stats<tag::median>> Median;
-    typedef accumulator_set<double, stats<tag::mean, tag::moment<2> > > Variance;
-    typedef accumulator_set<double, stats<tag::mean, tag::moment<3> > > Skew;
-    typedef accumulator_set<int, stats<tag::kurtosis > > Kurtosis;
+    using Basic = accumulator_set<DataType, stats<tag::mean,tag::min, tag::max, tag::count>>;
+    using Median = accumulator_set<DataType, stats<tag::median>>;
+    using Variance = accumulator_set<double, stats<tag::mean, tag::moment<2> > >;
+    using Skew = accumulator_set<double, stats<tag::mean, tag::moment<3> > >;
+    using Kurtosis = accumulator_set<int, stats<tag::kurtosis > >;
 
     struct HistogramBin{
         HistogramBin(DataType limit=0, quint64 count=0) : _limit(limit), _count(count) {}
@@ -242,7 +242,7 @@ public:
                 if (hasType(mode, pKURTOSIS)) {
                     kurt(sample);
                 }
-                if (tranquilizer.get() != 0)
+                if (tranquilizer.get() != nullptr)
                     tranquilizer->update(1);
 
             }
@@ -453,7 +453,7 @@ public:
             }
         }
 };
-typedef ContainerStatistics<double> NumericStatistics;
+using NumericStatistics = ContainerStatistics<double>;
 }
 
 #endif // ContainerStatistics_H

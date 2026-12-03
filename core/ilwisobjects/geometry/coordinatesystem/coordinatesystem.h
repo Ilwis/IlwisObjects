@@ -28,7 +28,7 @@ namespace Ilwis {
 class CoordinateSystem;
 template<class T> class Box;
 
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 
 class KERNELSHARED_EXPORT CoordinateSystem : public IlwisObject
 {

@@ -30,15 +30,7 @@ CellIterator::CellIterator(GridBlock *bl, bool end) :
 
 }
 
-CellIterator &CellIterator::operator=(CellIterator &iter)
-{
-    _block = iter._block;
-    _positionx = iter._positionx;
-    _positiony = iter._positiony;
-    _positionz = iter._positionz;
-
-    return *this;
-}
+CellIterator &CellIterator::operator=(CellIterator &iter) = default;
 
 bool CellIterator::operator<(const CellIterator &iter) const
 {
@@ -106,7 +98,7 @@ bool Ilwis::operator!=(const CellIterator& iter1, const CellIterator& iter2) {
 
 
 //--------------------------------------------------------
-GridBlock::GridBlock() : _iterator(0){
+GridBlock::GridBlock() : _iterator(nullptr){
 
 }
 

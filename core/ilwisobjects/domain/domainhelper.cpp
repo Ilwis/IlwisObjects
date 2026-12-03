@@ -28,9 +28,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-DomainHelper::DomainHelper()
-{
-}
+DomainHelper::DomainHelper() = default;
 
 IDomain DomainHelper::create(Range* range) {
     IDomain domain;

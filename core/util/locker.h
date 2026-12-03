@@ -24,7 +24,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <mutex>
 
-typedef std::map<QThread *, int> LockInfo;
+using LockInfo = std::map<QThread *, int>;
 
 KERNELSHARED_EXPORT void printlockmessage(const QString& prefix, const QString& message, const LockInfo& counts) ;
 namespace Ilwis {

@@ -133,8 +133,8 @@ private:
 
 };
 
-typedef IlwisData<NumericDomain> INumericDomain;
-typedef IlwisData<NumericDomain> ITimeDomain;
+using INumericDomain = IlwisData<NumericDomain>;
+using ITimeDomain = IlwisData<NumericDomain>;
 }
 
 Q_DECLARE_METATYPE(Ilwis::INumericDomain)

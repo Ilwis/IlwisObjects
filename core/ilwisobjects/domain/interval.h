@@ -46,7 +46,7 @@ public:
      */
     Interval(const QString& label, const NumericRange &vr);
 
-    ~Interval() override {}
+    ~Interval() override = default;
 
     //@override
     bool isValid() const override;
@@ -101,7 +101,7 @@ struct CompareNumericItem {
     }
 };
 
-typedef QSharedPointer<Interval> SPInterval;
+using SPInterval = QSharedPointer<Interval>;
 
 }
 

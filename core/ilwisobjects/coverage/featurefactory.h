@@ -27,9 +27,9 @@ class FeatureInterface;
 class FeatureCoverage;
 template<class T> class IlwisData;
 
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
 
-typedef std::function<FeatureInterface *(const IFeatureCoverage& fcoverage, quint8)>  CreateFeature;
+using CreateFeature = std::function<FeatureInterface *(const IFeatureCoverage& fcoverage, quint8)>;
 
 class FeatureFactory : public AbstractFactory
 {

@@ -37,8 +37,7 @@ Module::Module(const QString& name, const QString &ivers, const QString& vers) :
 {
 }
 
-Module::~Module() {
-}
+Module::~Module() = default;
 
 
 QString Module::getInterfaceVersion() const{
@@ -78,7 +77,7 @@ void ModuleMap ::loadPlugin(const QFileInfo& file){
     void *plugin = loader.instance();
     if (plugin)  {
         Module *module = static_cast<Module *>(plugin);
-        if (module != 0) {
+        if (module != nullptr) {
             module->prepare();
             insert(module->name(),module);
 

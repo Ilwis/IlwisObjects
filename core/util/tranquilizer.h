@@ -102,7 +102,7 @@ public:
     static Tranquilizer *create(const IOOptions& opt);
 };
 
-typedef std::unique_ptr<Tranquilizer> UPTranquilizer;
+using UPTranquilizer = std::unique_ptr<Tranquilizer>;
 }
 
 #endif // TRANQUILIZER_H

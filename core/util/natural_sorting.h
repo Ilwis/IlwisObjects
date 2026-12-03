@@ -25,9 +25,8 @@ Calling Methods :
 #include <vector>
 
 
-namespace SI
-{
-	namespace natural
+
+	namespace SI::natural
 	{
 		namespace detail
 		{
@@ -267,7 +266,7 @@ namespace SI
 			std::sort(&container[0], &container[0] + N, compare<ValueType>);
 		}
 
-	}//namespace natural
-}//namespace SI
+	} // namespace SI::natural
+
 
 

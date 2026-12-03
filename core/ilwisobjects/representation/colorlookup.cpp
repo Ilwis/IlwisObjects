@@ -47,7 +47,7 @@ ColorLookUp *ColorLookUp::create(const IDomain &dom, const QString& rprCode)
     }else if ( hasType(dom->ilwisType(),itNUMERICDOMAIN)){
         return new ContinuousColorLookup(dom, rprCode);
     }
-    return 0;
+    return nullptr;
 }
 
 QColor ColorLookUp::string2color(const QString& colorstring)

@@ -25,9 +25,7 @@ using namespace Ilwis;
 
 
 
-ColorDomain::ColorDomain()
-{
-}
+ColorDomain::ColorDomain() = default;
 
 ColorDomain::ColorDomain(const Resource &resource) : Domain(resource)
 {

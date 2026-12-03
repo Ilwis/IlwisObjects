@@ -38,8 +38,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-PublicDatabase::PublicDatabase() {
-}
+PublicDatabase::PublicDatabase() = default;
 
 PublicDatabase::PublicDatabase(const QSqlDatabase &db) : QSqlDatabase(db)
 {
@@ -596,7 +595,7 @@ int PublicDatabase::freeConnectionIndex()  {
 			return index;
 		}
 	}
-	_connection.push_back(QSqlQuery(*this));
+	_connection.emplace_back(*this);
 	_usedConnections.push_back(true);
 	return _usedConnections.size() - 1;
 }

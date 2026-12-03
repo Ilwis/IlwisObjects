@@ -26,7 +26,7 @@ GeoRefImplementation::GeoRefImplementation(const QString &type) : Identity(type)
 
 GeoRefImplementation::~GeoRefImplementation()
 {
-    _csy.set(0);
+    _csy.set(nullptr);
 }
 
 ICoordinateSystem GeoRefImplementation::coordinateSystem() const

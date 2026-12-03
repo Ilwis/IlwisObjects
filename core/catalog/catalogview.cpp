@@ -33,9 +33,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-CatalogView::CatalogView()
-{
-}
+CatalogView::CatalogView() = default;
 
 CatalogView::CatalogView(const Resource &resource){
     filter("basefilter", resource["filter"].toString());
@@ -240,16 +238,7 @@ bool CatalogView::removeActiveFilter(const QString &filterName)
     return false;
 }
 
-CatalogView &CatalogView::operator=(const CatalogView &view)
-{
-    _filters = view._filters;
-    _activeFilters = view._activeFilters;
-    _fixedItems = view._fixedItems;
-    _filterState = view._filterState;
-
-    return *this;
-
-}
+CatalogView &CatalogView::operator=(const CatalogView &view) = default;
 
 QString CatalogView::type() const
 {

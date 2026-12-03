@@ -41,7 +41,7 @@ public:
 
 };
 
-typedef std::shared_ptr<RangeJunctionNode> SPRangeJunctionNode;
+using SPRangeJunctionNode = std::shared_ptr<RangeJunctionNode>;
 }
 
 #endif // RANGEJUNCTIONNODE_H

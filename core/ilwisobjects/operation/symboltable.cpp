@@ -37,10 +37,7 @@ using namespace Ilwis;
 
 quint64 SymbolTable::_symbolid = 0;
 
-SymbolTable::SymbolTable() //:
-    //QHash<QString, Symbol>()
-{
-}
+SymbolTable::SymbolTable() = default;
 
 SymbolTable::~SymbolTable(){
     _symbols.clear();
@@ -255,10 +252,7 @@ Symbol::Symbol(int scope, quint64 tp, const QVariant &v) : _type(tp), _scope(sco
 {
 }
 
-Symbol::~Symbol()
-{
-
-}
+Symbol::~Symbol() = default;
 
 bool Symbol::isValid() const
 {

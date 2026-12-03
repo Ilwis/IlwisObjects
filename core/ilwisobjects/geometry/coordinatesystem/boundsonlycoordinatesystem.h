@@ -42,7 +42,7 @@ public:
     QString toWKT(quint32 spaces=0) const override;
 	bool isCompatibleWith(const IlwisObject *obj, bool strict = false) const override;
 };
-typedef IlwisData<Ilwis::BoundsOnlyCoordinateSystem> IBoundsOnlyCoordinateSystem;
+using IBoundsOnlyCoordinateSystem = IlwisData<Ilwis::BoundsOnlyCoordinateSystem>;
 }
 
 Q_DECLARE_METATYPE(Ilwis::IBoundsOnlyCoordinateSystem);

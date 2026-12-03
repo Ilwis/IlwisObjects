@@ -130,7 +130,7 @@ protected:
 
     bool initLoad() override;
 };
-typedef IlwisData<FlatTable> IFlatTable;
+using IFlatTable = IlwisData<FlatTable>;
 }
 
 Q_DECLARE_METATYPE(Ilwis::IFlatTable)

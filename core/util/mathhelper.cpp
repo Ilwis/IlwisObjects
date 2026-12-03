@@ -28,9 +28,7 @@ using namespace Ilwis;
 
 #define MAXTERMS 10
 
-MathHelper::MathHelper()
-{
-}
+MathHelper::MathHelper() = default;
 
 int MathHelper::findOblique(int iPoints,
               const std::vector<Coordinate> &independent, const std::vector<Coordinate> &dependent, std::vector<Coefficient> &coef, bool useCols)

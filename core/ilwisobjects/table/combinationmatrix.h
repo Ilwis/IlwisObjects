@@ -60,7 +60,7 @@ private:
     void copyTo(IlwisObject *obj);
 };
 
-typedef Ilwis::IlwisData<Ilwis::CombinationMatrix> ICombinationMatrix;
+using ICombinationMatrix = Ilwis::IlwisData<Ilwis::CombinationMatrix>;
 
 }
 Q_DECLARE_METATYPE(Ilwis::ICombinationMatrix);

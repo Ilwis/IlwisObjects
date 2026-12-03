@@ -198,7 +198,7 @@ public:
      * @param rnm empty parameter
      * @return the result of the merging
      */
-    static IndexedIdentifierRange *merge(const QSharedPointer<IndexedIdentifierRange>& nr1, const QSharedPointer<IndexedIdentifierRange>& nr2,RenumberMap *rnm=0);
+    static IndexedIdentifierRange *merge(const QSharedPointer<IndexedIdentifierRange>& nr1, const QSharedPointer<IndexedIdentifierRange>& nr2,RenumberMap *rnm=nullptr);
     static SPDomainItem valueAt(quint32& index, const Ilwis::Range *rng);
     static QString valueAsString(quint32 &index, const Range *rng);
 
@@ -355,7 +355,7 @@ public:
      * @param rnm specification of how to renumber the new range default=0
      * @return the result of the merging
      */
-    static NamedIdentifierRange *merge(const QSharedPointer<NamedIdentifierRange>& nr1, const QSharedPointer<NamedIdentifierRange>& nr2,RenumberMap *rnm=0);
+    static NamedIdentifierRange *merge(const QSharedPointer<NamedIdentifierRange>& nr1, const QSharedPointer<NamedIdentifierRange>& nr2,RenumberMap *rnm=nullptr);
 
     static QString valueAsString(quint32 &index, const Range *rng);
     static SPDomainItem valueAt(quint32 &index, const Range *rng);
@@ -363,7 +363,7 @@ protected:
     template<typename T> static void addItems(ItemRange *items,
                                          const QSharedPointer<NamedIdentifierRange>& nr1,
                                          const QSharedPointer<NamedIdentifierRange>& nr2,
-                                            RenumberMap *rnm=0){
+                                            RenumberMap *rnm=nullptr){
         quint32 maxraw = 0;
         for(int i=0; i < nr1->count(); ++i) {
             maxraw = std::max(nr1->itemByOrder(i)->raw(), maxraw);
@@ -397,7 +397,7 @@ class KERNELSHARED_EXPORT ThematicRange : public NamedIdentifierRange {
 public:
     ThematicRange();
 	ThematicRange(const QString& definition);
-    ~ThematicRange() override {}
+    ~ThematicRange() override = default;
     ThematicRange& operator<<(const QString& itemdef);
     static ThematicRange *merge(const QSharedPointer<ThematicRange> &nr1, const QSharedPointer<ThematicRange> &nr2, Ilwis::RenumberMap *renumberer);
     Range *clone() const override;

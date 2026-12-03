@@ -64,9 +64,7 @@ Parameter::Parameter(const QString &value, IlwisTypes tp, const SymbolTable &sym
         _type = Parameter::determineType(_value, symtab);
 }
 
-Ilwis::Parameter::~Parameter()
-{
-}
+Ilwis::Parameter::~Parameter() = default;
 
 QString Parameter::value() const
 {
@@ -152,7 +150,7 @@ IlwisTypes Parameter::determineType(const QString& value, const SymbolTable &sym
     quint64 id = IlwisObject::internalname2id(unquotedValue);
     if ( id != i64UNDEF){
         ESPIlwisObject obj =  mastercatalog()->get(id);
-        if ( obj.get() != 0) {
+        if ( obj.get() != nullptr) {
             kernel()->issues()->silent(false);
             return obj->ilwisType();
         }
@@ -166,13 +164,9 @@ IlwisTypes Parameter::determineType(const QString& value, const SymbolTable &sym
 
 //----------------------------------------
 
-OperationExpression::OperationExpression()
-{
-}
+OperationExpression::OperationExpression() = default;
 
-Ilwis::OperationExpression::~OperationExpression()
-{
-}
+Ilwis::OperationExpression::~OperationExpression() = default;
 
 OperationExpression::OperationExpression(const QString &e, const SymbolTable &symtab)
 {

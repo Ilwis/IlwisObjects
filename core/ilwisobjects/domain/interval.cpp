@@ -21,9 +21,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-Interval::Interval()
-{
-}
+Interval::Interval() = default;
 
 Interval::Interval(const QString& label, const NumericRange &vr) : ThematicItem({label}), _valuerange(vr)
 {

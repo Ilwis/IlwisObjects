@@ -27,7 +27,7 @@ namespace Ilwis {
 
 class GeoRefImplementation;
 
-typedef std::function<Ilwis::GeoRefImplementation *()> CreateGeoRefImplementation;
+using CreateGeoRefImplementation = std::function<Ilwis::GeoRefImplementation *()>;
 
 class KERNELSHARED_EXPORT GeoRefImplementationFactory : public AbstractFactory
 {

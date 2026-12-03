@@ -22,9 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-IlwisConfiguration::IlwisConfiguration()
-{
-}
+IlwisConfiguration::IlwisConfiguration() = default;
 
 bool IlwisConfiguration::prepare(const QString &configlocation)
 {

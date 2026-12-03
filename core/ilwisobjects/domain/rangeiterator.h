@@ -36,12 +36,7 @@ public:
         _current = iter._current;
     }
 
-    RangeIterator& operator=(const RangeIterator& iter){
-        _range = iter._range;
-        _current = iter._current;
-		
-		return *this;
-    }
+    RangeIterator& operator=(const RangeIterator& iter)= default;
 
     RangeIterator& operator++(){
         ++_current;

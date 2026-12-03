@@ -19,9 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-WorkflowExecutionEngine::WorkflowExecutionEngine()
-{
-}
+WorkflowExecutionEngine::WorkflowExecutionEngine() = default;
 
 WorkflowExecutionEngine::WorkflowExecutionEngine(quint64 metaid, const OperationExpression &expr)
 {
@@ -31,7 +29,7 @@ WorkflowExecutionEngine::WorkflowExecutionEngine(quint64 metaid, const Operation
 OperationImplementation *WorkflowExecutionEngine::create(quint64 metaid, const OperationExpression &expr)
 {
 
-    return 0;
+    return nullptr;
 
 }
 

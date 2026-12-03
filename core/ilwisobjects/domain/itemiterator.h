@@ -92,11 +92,7 @@ public:
      * @param The other ItemIterator
      * @return this iterator with the current and range of the other iterator
      */
-    ItemIterator& operator=(const ItemIterator& iter) {
-        _current = iter._current;
-        _range = iter._range;
-        return *this;
-    }
+    ItemIterator& operator=(const ItemIterator& iter) = default;
 
     /**
      * override of operator++
@@ -201,7 +197,7 @@ public:
             T *obj = static_cast<T *>(_range->itemByOrder(_current).data());
             return obj;
         }
-        return 0;
+        return nullptr;
     }
 
     /**

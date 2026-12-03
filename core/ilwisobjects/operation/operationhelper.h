@@ -34,9 +34,9 @@ namespace Ilwis {
 
 	const QString INPUTISOUTPUTFLAG = "outputisinput";
 
-typedef std::function<bool()> CheckCondtion;
+using CheckCondtion = std::function<bool()>;
 class Domain;
-typedef IlwisData<Domain> IDomain;
+using IDomain = IlwisData<Domain>;
 
 class KERNELSHARED_EXPORT OperationHelper
 {

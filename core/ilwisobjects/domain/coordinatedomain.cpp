@@ -26,9 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-CoordinateDomain::CoordinateDomain()
-{
-}
+CoordinateDomain::CoordinateDomain() = default;
 
 CoordinateDomain::CoordinateDomain(const Resource &resource) : Domain(resource)
 {

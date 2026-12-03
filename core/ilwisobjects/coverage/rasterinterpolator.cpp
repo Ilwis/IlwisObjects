@@ -23,7 +23,7 @@ using namespace Ilwis;
 RasterInterpolator::RasterInterpolator(const IRasterCoverage& raster, int method, int threadIdx) : _gcoverage(raster), _grid(_gcoverage->grid()),_method(method), _threadIndex(threadIdx)  {
 
     _grf = _gcoverage->georeference();
-    _valid = _grf.isValid() && _grid != 0;
+    _valid = _grf.isValid() && _grid != nullptr;
 }
 
 double RasterInterpolator::pix2value(const Pixeld& pix) {

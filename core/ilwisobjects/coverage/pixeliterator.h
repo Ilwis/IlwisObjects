@@ -29,19 +29,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "box.h"              // BoundingBox
 #include "rastercoverage.h"   // IRasterCoverage, Grid
 
-namespace geos{
-namespace geom {
+
+namespace geos::geom {
 class Geometry;
 }
-}
+
 
 namespace Ilwis {
 
-typedef std::unique_ptr<geos::geom::Geometry> UPGeometry;
+using UPGeometry = std::unique_ptr<geos::geom::Geometry>;
 class ProcessingBoundingBoxes;
 
 class Tranquilizer;
-typedef std::shared_ptr<Tranquilizer> SPTranquilizer;
+using SPTranquilizer = std::shared_ptr<Tranquilizer>;
 
 /*!
  * \brief The PixelIterator class an iterator class that iteratos over all the pixels in an grid (or subsection of it)
@@ -94,11 +94,11 @@ typedef std::shared_ptr<Tranquilizer> SPTranquilizer;
  */
 class KERNELSHARED_EXPORT PixelIterator   {
 public:
-	typedef std::random_access_iterator_tag iterator_category;
-    typedef PIXVALUETYPE value_type;
-    typedef ptrdiff_t difference_type;
-    typedef PIXVALUETYPE* pointer;
-    typedef PIXVALUETYPE& reference;
+	using iterator_category = std::random_access_iterator_tag;
+    using value_type = PIXVALUETYPE;
+    using difference_type = ptrdiff_t;
+    using pointer = PIXVALUETYPE*;
+    using reference = PIXVALUETYPE&;
     /*!
      * The possible flows, not all are implemented (yet).<br>
      * atm only xyz works
@@ -514,7 +514,7 @@ public:
 
 protected:
     PixelIterator(quint64 endpos ) :
-        _grid(0),
+        _grid(nullptr),
         _x(0),
         _y(0),
         _z(0),
@@ -540,7 +540,7 @@ protected:
     void copy(const PixelIterator& iter);
 
     IRasterCoverage _raster;
-    Grid *_grid = 0;
+    Grid *_grid = nullptr;
     BoundingBox _box;
     qint64 _x = 0;
     qint64 _y = 0;

@@ -21,9 +21,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-Coverage::Coverage()
-{
-}
+Coverage::Coverage() = default;
 
 Coverage::Coverage(const Resource &resource) : IlwisObject(resource)
 {
@@ -31,7 +29,7 @@ Coverage::Coverage(const Resource &resource) : IlwisObject(resource)
 
 Coverage::~Coverage()
 {
-    _coordinateSystem.set(0);
+    _coordinateSystem.set(nullptr);
 }
 
 bool Coverage::prepare(const IOOptions &options) {

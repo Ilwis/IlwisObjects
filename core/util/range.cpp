@@ -25,9 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-Range::Range()
-{
-}
+Range::Range() = default;
 
 bool Range::isContinuous() const
 {
@@ -72,5 +70,5 @@ Range *Range::create(IlwisTypes types) {
             return new NumericRange();
         }
     }
-    return 0;
+    return nullptr;
 }

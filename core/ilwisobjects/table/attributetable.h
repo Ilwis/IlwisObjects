@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 
 class FeatureCoverage;
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
 
 class KERNELSHARED_EXPORT AttributeTable : public SelectableTable
 {
@@ -98,7 +98,7 @@ private:
     quint32 _level = 0;
 };
 
-typedef IlwisData<AttributeTable> IAttributeTable;
+using IAttributeTable = IlwisData<AttributeTable>;
 }
 
 #endif // ATTRIBUTETABLE_H

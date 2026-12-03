@@ -74,8 +74,7 @@ Ilwis::Coordinate::Coordinate(const std::vector<double>& v)  {
 
 }
 
-Ilwis::Coordinate::~Coordinate() {
-}
+Ilwis::Coordinate::~Coordinate() = default;
 
 /*!
  a point is valid if both its x and y have a valid value;
@@ -418,7 +417,7 @@ QString LatLon::toString(int decimals, bool ) const
           iMin -= 60;
         }
 
-        QString result = QString("%1%2%3\'%4\'\'").arg(iDeg, 3, 10).arg(chardgr).arg(iMin, 2, 10, QLatin1Char('0')).arg(rDeg, 3 + decimals, 'f', decimals, QLatin1Char('0'));
+        QString result = QString(R"(%1%2%3'%4'')").arg(iDeg, 3, 10).arg(chardgr).arg(iMin, 2, 10, QLatin1Char('0')).arg(rDeg, 3 + decimals, 'f', decimals, QLatin1Char('0'));
         return result;
     };
     QString llstring = QString("%1%2,%3%4").arg(toDMS(y)).arg(y>=0?'N':'S').arg(toDMS(x)).arg(x>=0?'E':'W');

@@ -28,7 +28,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwistypes.h"
 #include "kernel_global.h"
 
-typedef std::set<QUrl> UrlSet;
+using UrlSet = std::set<QUrl>;
 
 namespace Ilwis {
 
@@ -38,7 +38,7 @@ class Catalog;
 class IlwisObject;
 class CoordinateSystem;
 
-typedef std::shared_ptr<IlwisObject> ESPIlwisObject;
+using ESPIlwisObject = std::shared_ptr<IlwisObject>;
 /*!
  Master catalog holds references to all discovered data files, operations and to all instantiated ilwis objects
  The master catalog is basically a database and all information about resources that ilwis can handle can be

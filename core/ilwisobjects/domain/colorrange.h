@@ -33,9 +33,9 @@ namespace Ilwis{
 class ColorItem;
 class DomainItem;
 class Domain;
-typedef QSharedPointer<ColorItem> SPColorItem;
-typedef QSharedPointer<DomainItem> SPDomainItem;
-typedef IlwisData<Domain> IDomain;
+using SPColorItem = QSharedPointer<ColorItem>;
+using SPDomainItem = QSharedPointer<DomainItem>;
+using IDomain = IlwisData<Domain>;
 
 struct KERNELSHARED_EXPORT LocalColor {
     quint8 _component1=0;

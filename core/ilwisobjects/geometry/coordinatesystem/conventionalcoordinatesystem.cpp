@@ -41,8 +41,8 @@ ConventionalCoordinateSystem::ConventionalCoordinateSystem(const Resource &resou
 
 ConventionalCoordinateSystem::~ConventionalCoordinateSystem()
 {
-    _projection.set(0);
-    _ellipsoid.set(0);
+    _projection.set(nullptr);
+    _ellipsoid.set(nullptr);
 }
 
 Coordinate ConventionalCoordinateSystem::coord2coord(const ICoordinateSystem &sourceCs, const Coordinate &crdSource) const
@@ -157,7 +157,7 @@ QString ConventionalCoordinateSystem::toWKT(quint32 spaces) const
         datum = _datum->toWKT(spaces * 2);
     else
         datum += "DATUM[\"Unknown Datum" ;
-    QString primm = "PRIMEM[\"Greenwich\",0, AUTHORITY[\"EPSG\",8901\"]]";
+    QString primm = R"(PRIMEM["Greenwich",0, AUTHORITY["EPSG",8901"]])";
     if ( _ellipsoid.isValid()){
         ell = _ellipsoid->toWKT(spaces * 2) + ",";
     }
@@ -322,7 +322,7 @@ bool ConventionalCoordinateSystem::prepare(const QString &parms)
             _ellipsoid->setEllipsoid(6378137.0, 298.257223563);
     }
     if ( proj4.hasDatum()) {
-        _datum.reset(new GeodeticDatum());
+        _datum = std::make_unique<GeodeticDatum>();
         if ( proj4["dx"] != sUNDEF) {
             if (proj4["rx"] != sUNDEF) { // 7 parameter version
                 _datum->set7TransformationParameters(proj4["dx"].toDouble(),

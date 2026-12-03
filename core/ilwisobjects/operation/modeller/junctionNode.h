@@ -41,7 +41,7 @@ public:
 private:
 };
 
-typedef std::shared_ptr<JunctionNode> SPJunctionNode;
+using SPJunctionNode = std::shared_ptr<JunctionNode>;
 }
 
 #endif // JUNCTION_H

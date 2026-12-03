@@ -28,11 +28,11 @@ namespace Ilwis {
 
 class Domain;
 class Representation;
-typedef IlwisData<Domain> IDomain;
-typedef IlwisData<Representation> IRepresentation;
+using IDomain = IlwisData<Domain>;
+using IRepresentation = IlwisData<Representation>;
 
 class NumericRange;
-typedef QSharedPointer<NumericRange> SPNumericRange;
+using SPNumericRange = QSharedPointer<NumericRange>;
 
 class ColorRangeBase;
 
@@ -61,7 +61,7 @@ public:
      * \param dm The Domain of the new DataDefinition
      * \param rng The range of the new DataDefinition
      */
-    DataDefinition(const IDomain& dm, Ilwis::Range *rng=0);
+    DataDefinition(const IDomain& dm, Ilwis::Range *rng=nullptr);
 
     /*!
      * Constructor for an empty DataDefinition

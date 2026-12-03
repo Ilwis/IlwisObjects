@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis{
 
 class Catalog;
-typedef Ilwis::IlwisData<Ilwis::Catalog> ICatalog;
+using ICatalog = Ilwis::IlwisData<Ilwis::Catalog>;
 
 /*!
  * \brief The IlwisContext class A singleton object that can be reached from everywhere in the system that gives access to a number of properties that describe the context of an Ilwis system

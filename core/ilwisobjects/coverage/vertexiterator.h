@@ -24,23 +24,23 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <vector>
 #include "kernel_global.h"
 
-namespace geos{
-namespace geom {
+
+namespace geos::geom {
 class LineString;
 class Geometry;
 class CoordinateSequence;
 class Coordinate;
 }
-}
+
 namespace Ilwis {
 
 const qint32 ENDVERTEX = 100000000;
 
-typedef std::unique_ptr<geos::geom::Geometry> UPGeometry;
+using UPGeometry = std::unique_ptr<geos::geom::Geometry>;
 class SPFeatureI;
 
 struct VertexCoords{
-    VertexCoords(const geos::geom::CoordinateSequence * crds=0, bool isInterior=false) : _crds(crds), _isInterior(isInterior){}
+    VertexCoords(const geos::geom::CoordinateSequence * crds=nullptr, bool isInterior=false) : _crds(crds), _isInterior(isInterior){}
     const geos::geom::CoordinateSequence * _crds;
     bool _isInterior = false;
 };

@@ -43,8 +43,7 @@ Ellipsoid::Ellipsoid(double a, double invf) : IlwisObject()
     setEllipsoid(a, invf);
 }
 
-Ellipsoid::~Ellipsoid() {
-}
+Ellipsoid::~Ellipsoid() = default;
 
 bool Ellipsoid::isSpherical() const {
      return _flattening == 0;

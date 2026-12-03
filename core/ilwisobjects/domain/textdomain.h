@@ -80,7 +80,7 @@ public:
 private:
     QSharedPointer<Range> getRange() const override;
 };
-typedef IlwisData<TextDomain> ITextDomain;
+using ITextDomain = IlwisData<TextDomain>;
 }
 
 #endif // TEXTDOMAIN_H

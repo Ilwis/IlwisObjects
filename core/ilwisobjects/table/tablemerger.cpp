@@ -36,9 +36,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-TableMerger::TableMerger()
-{
-}
+TableMerger::TableMerger() = default;
 
 bool TableMerger::copyColumns(const ITable &tblSource, ITable& tbltarget, int options) {
     int index = 0;
@@ -146,18 +144,18 @@ ITable TableMerger::mergeMetadataTables(const ITable& tbl1, const ITable& tbl2) 
         if ( (coldef2=tbl2->columndefinition(coldef1.name())).isValid() && coldef1.name() != COVERAGEKEYCOLUMN){
             if (coldef1.datadef().isCompatibleWith(coldef2.datadef())){
                 ColumnDefinition defnew = mergeColumnDefinitions(coldef1, coldef2, &(_renumberers[coldef2.name()]));
-                newdefs.push_back(ColumnDefinition(defnew, index));
+                newdefs.emplace_back(defnew, index);
             } else {
                 QString newname = tbl2->name() + "_" + coldef2.name();
                 _columnRenames[coldef2.name()] = newname;
-                newdefs.push_back(ColumnDefinition(coldef1, index));
+                newdefs.emplace_back(coldef1, index);
                 ColumnDefinition defnew(coldef2);
                 defnew.name(newname);
-                newdefs.push_back(ColumnDefinition(defnew, index));
+                newdefs.emplace_back(defnew, index);
 
             }
         }else {
-            newdefs.push_back(ColumnDefinition(coldef1, index));
+            newdefs.emplace_back(coldef1, index);
         }
         ++index;
     }
@@ -174,11 +172,11 @@ ITable TableMerger::mergeMetadataTables(const ITable& tbl1, const ITable& tbl2) 
                 colName =QString("%1_%2").arg(COVERAGEKEYCOLUMN).arg(tbl2->id());
                 _columnRenames[coldef2.name()] = colName;
             }
-            newdefs.push_back(ColumnDefinition(coldef2, index++));
+            newdefs.emplace_back(coldef2, index++);
             newdefs.back().name(colName);
         } else{
             if ( !tbl1->columndefinition(coldef2.name()).isValid()){
-                newdefs.push_back(ColumnDefinition(coldef2, index++));
+                newdefs.emplace_back(coldef2, index++);
             }
         }
     }
@@ -253,7 +251,7 @@ template<typename T> static std::pair<QSharedPointer<T>, QSharedPointer<T>> both
 }
 
 ColumnDefinition TableMerger::mergeColumnDefinitions(const ColumnDefinition &def1, const ColumnDefinition &def2, RenumberMap *renumberer) {
-    Range *rng = 0;
+    Range *rng = nullptr;
 
     // the ranges of both columns (def1's twice before, so def2's values were left out)
     if ( hasType(def1.datadef().domain<>()->valueType(),itNUMBER)){

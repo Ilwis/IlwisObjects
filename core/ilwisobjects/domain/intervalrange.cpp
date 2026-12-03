@@ -29,9 +29,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-IntervalRange::IntervalRange()
-{
-}
+IntervalRange::IntervalRange() = default;
 
 IntervalRange::IntervalRange(const QString& definition) {
 	QStringList parts = definition.split(":");

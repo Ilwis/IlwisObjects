@@ -54,8 +54,8 @@ class Resource;
 class Tranquilizer;
 class OperationResource;
 
-typedef QScopedPointer<Version> SPVersion;
-typedef std::shared_ptr<Tranquilizer> SPTranquilizer;
+using SPVersion = QScopedPointer<Version>;
+using SPTranquilizer = std::shared_ptr<Tranquilizer>;
 
 enum RunMode {rmEMPTY=0, rmDESKTOP=1, rmAPPLICATIONSERVER=2, rmCOMMANDLINE=4, rmNOUI=8, rmTEST = 16, rmSILENT = 32};
 
@@ -168,7 +168,7 @@ public:
         if ( iter != _masterfactory.end())
             return dynamic_cast<T *>(iter.value());
         //this->_issues->log(TR(QString(ERR_NO_INITIALIZED_1).arg(kind)));
-        return 0;
+        return nullptr;
     }
 
     /*!
@@ -196,7 +196,7 @@ public:
                     return dynamic_cast<T *>(iter.value());
             }
         }
-        return 0;
+        return nullptr;
     }
 
 
@@ -240,8 +240,8 @@ KERNELSHARED_EXPORT void exitIlwis();
 }
 
 
-typedef QList<IlwisTypes> IlwTypeList;
-typedef std::set<QUrl> UrlSet;
+using IlwTypeList = QList<IlwisTypes>;
+using UrlSet = std::set<QUrl>;
 
 
 

@@ -49,7 +49,7 @@ private:
     Envelope _internalEnvelope;
 };
 
-typedef IlwisData<CornersGeoReference> ICornersGeoReference;
+using ICornersGeoReference = IlwisData<CornersGeoReference>;
 }
 
 #endif // CORNERSGEOREFERENCE_H

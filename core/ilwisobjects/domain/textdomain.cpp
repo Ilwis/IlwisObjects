@@ -23,9 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "textdomain.h"
 
 using namespace Ilwis;
-TextDomain::TextDomain()
-{
-}
+TextDomain::TextDomain() = default;
 
 TextDomain::TextDomain(const Resource &resource) : Domain(resource)
 {

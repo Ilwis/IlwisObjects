@@ -37,7 +37,7 @@ public:
 
     };
 
-    IOOptions()  {}
+    IOOptions()  = default;
     IOOptions(const QString& key, const QVariant& value) { (*this)[key] = value; }
 	IOOptions(const QVariantMap& other);
 

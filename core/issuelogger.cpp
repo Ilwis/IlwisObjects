@@ -33,9 +33,7 @@ using namespace Ilwis;
 
 std::map<std::thread::id, bool> IssueLogger::_silentThreads;
 
-IssueObject::IssueObject()
-{
-}
+IssueObject::IssueObject() = default;
 
 Ilwis::IssueObject::IssueObject(const QString &message, int it, quint64 id)
 {
@@ -56,18 +54,7 @@ Ilwis::IssueObject::IssueObject(const IssueObject& issueobj) {
     _itype = issueobj._itype;
 }
 
-IssueObject& IssueObject::operator=(const IssueObject& issueobj) {
-    _itime = issueobj._itime;
-    _message = issueobj._message;
-    _id = issueobj._id;
-    _line = issueobj._line;
-    _func = issueobj._func;
-    _file = issueobj._file;
-
-    _itype = issueobj._itype;
-
-    return *this;
-}
+IssueObject& IssueObject::operator=(const IssueObject& issueobj) = default;
 
 QString Ilwis::IssueObject::message() const
 {

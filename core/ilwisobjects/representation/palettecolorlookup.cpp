@@ -37,9 +37,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "palettecolorlookup.h"
 
 using namespace Ilwis;
-PaletteColorLookUp::PaletteColorLookUp(){
-
-}
+PaletteColorLookUp::PaletteColorLookUp()= default;
 
 PaletteColorLookUp::PaletteColorLookUp(const QString &def){
     fromDefinition(def);

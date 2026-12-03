@@ -112,5 +112,5 @@ private:
 };
 }
 
-typedef Ilwis::IlwisData<Ilwis::CoordinateDomain> ICoordinateDomain;
+using ICoordinateDomain = Ilwis::IlwisData<Ilwis::CoordinateDomain>;
 #endif // COORDINATEDOMAIN_H

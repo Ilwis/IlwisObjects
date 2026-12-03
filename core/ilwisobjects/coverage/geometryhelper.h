@@ -41,7 +41,7 @@ namespace Ilwis {
 template<class T> class IlwisData;
 
 class CoordinateSystem;
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 
 class KERNELSHARED_EXPORT GeometryHelper{
     public:
@@ -65,7 +65,7 @@ class KERNELSHARED_EXPORT GeometryHelper{
 
         template<typename PointType> static std::vector<PointType> rotate2d(const PointType &center, const double angle, const std::vector<PointType>& inputPoints)
         {
-            typedef std::complex<double> CPoint;
+            using CPoint = std::complex<double>;
             CPoint about(center.x, center.y);
             std::vector<PointType> outputPoints;
             for(auto p : inputPoints){
@@ -80,7 +80,7 @@ class KERNELSHARED_EXPORT GeometryHelper{
         static std::vector<geos::geom::CoordinateSequence *> geometry2coords(const geos::geom::Geometry *geom);
 };
 
-typedef std::unique_ptr<geos::geom::Geometry> UPGeometry;
+using UPGeometry = std::unique_ptr<geos::geom::Geometry>;
 }
 
 #endif // GEOMETRYHELPER_H

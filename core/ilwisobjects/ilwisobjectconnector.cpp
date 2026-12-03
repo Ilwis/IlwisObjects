@@ -25,10 +25,7 @@ IlwisObjectConnector::IlwisObjectConnector(const Ilwis::Resource &resource, bool
 
 }
 
-IlwisObjectConnector::~IlwisObjectConnector()
-{
-
-}
+IlwisObjectConnector::~IlwisObjectConnector() = default;
 
 IlwisTypes IlwisObjectConnector::type() const
 {

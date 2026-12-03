@@ -147,8 +147,7 @@ Operation& Operation::operator=(const Operation& op){
     return *this;
 }
 
-Operation::~Operation() {
-}
+Operation::~Operation() = default;
 
 SPOperationImplementation& Operation::operator->(){
     if (! _operation.isNull())

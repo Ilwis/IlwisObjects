@@ -30,7 +30,7 @@ namespace Ilwis {
 class Domain;
 class Range;
 
-typedef Ilwis::IlwisData<Ilwis::Domain> IDomain;
+using IDomain = Ilwis::IlwisData<Ilwis::Domain>;
 
 /*!
  * The domain class defines the semantics of the values used in Ilwis maps or tables. Domains range from numeric, to thematic

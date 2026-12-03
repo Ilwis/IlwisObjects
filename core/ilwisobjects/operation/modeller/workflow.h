@@ -34,9 +34,9 @@ namespace Ilwis {
 
 class ExecutionNode;
 
-typedef std::map<SPWorkFlowNode, std::vector<SPWorkFlowNode>>::iterator WorkFlowMIter;
-typedef std::map<SPWorkFlowNode, std::vector<SPWorkFlowNode>>::const_iterator CWorkFlowMIter;
-typedef std::vector<SPWorkFlowNode>::iterator WorkFlowVIter;
+using WorkFlowMIter = std::map<SPWorkFlowNode, std::vector<SPWorkFlowNode>>::iterator;
+using CWorkFlowMIter = std::map<SPWorkFlowNode, std::vector<SPWorkFlowNode>>::const_iterator;
+using WorkFlowVIter = std::vector<SPWorkFlowNode>::iterator;
 
 class WorkflowIdMapping{
 public :
@@ -110,7 +110,7 @@ private:
 
     void reworkInputNames(SPWorkFlowNode &node);
 };
-typedef IlwisData<Workflow> IWorkflow;
+using IWorkflow = IlwisData<Workflow>;
 }
 
 #endif // WORKFLOW_H

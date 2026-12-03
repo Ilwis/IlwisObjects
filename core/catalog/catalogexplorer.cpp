@@ -21,19 +21,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-CatalogExplorer::CatalogExplorer()
-{
-}
+CatalogExplorer::CatalogExplorer() = default;
 
 CatalogExplorer::CatalogExplorer(const Resource &resource, const IOOptions &options) : _resource(resource), _options(options)
 {
 
 }
 
-CatalogExplorer::~CatalogExplorer()
-{
-
-}
+CatalogExplorer::~CatalogExplorer() = default;
 
 Resource CatalogExplorer::source() const
 {

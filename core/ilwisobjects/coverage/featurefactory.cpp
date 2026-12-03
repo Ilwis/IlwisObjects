@@ -41,5 +41,5 @@ CreateFeature FeatureFactory::getCreator(const QString &type)
     auto iter = _featureFactories.find(type);
     if ( iter != _featureFactories.end())
         return (*iter).second;
-    return 0;
+    return nullptr;
 }

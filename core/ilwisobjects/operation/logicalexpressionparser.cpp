@@ -26,9 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-LogicalExpressionParser::LogicalExpressionParser()
-{
-}
+LogicalExpressionParser::LogicalExpressionParser() = default;
 
 LogicalExpressionParser::LogicalExpressionParser(const QString &expr)
 {
@@ -81,7 +79,7 @@ std::vector<LogicalExpressionPart> LogicalExpressionParser::parts() const
 LogicalExpressionPart::LogicalExpressionPart(const QString &ex)
 {
     QString expr = ex.trimmed();
-    typedef std::pair<QString, LogicalOperator> CondP;
+    using CondP = std::pair<QString, LogicalOperator>;
     std::map<QString, LogicalOperator> conditions = {CondP("<=", loLESSEQ),CondP(">=", loGREATEREQ),
                                                      CondP("!=", loNEQ),CondP("==", loEQ),
                                                      CondP("<", loLESS),CondP(">", loGREATER)};

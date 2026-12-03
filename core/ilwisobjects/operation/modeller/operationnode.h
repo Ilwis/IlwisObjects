@@ -47,7 +47,7 @@ private:
     QString _provider;
     bool _isWorkflow = false;
 };
-typedef std::shared_ptr<OperationNode> SPOperationNode;
+using SPOperationNode = std::shared_ptr<OperationNode>;
 }
 
 

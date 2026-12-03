@@ -29,7 +29,7 @@ namespace Ilwis {
 class Tranquilizer;
 
 
-typedef std::function<Tranquilizer *(const IOOptions &options)> CreateTranquilizer;
+using CreateTranquilizer = std::function<Tranquilizer *(const IOOptions &options)>;
 
 class KERNELSHARED_EXPORT TranquilizerFactory : public AbstractFactory
 {

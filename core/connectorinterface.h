@@ -63,7 +63,7 @@ public:
      *A connector is dedicated to one IlwisObject only. If one needs an identical connector for whatever reason one can clone it and reuse it
      * \return a new connector
      */
-    virtual ConnectorInterface* clone() const { return 0; }
+    virtual ConnectorInterface* clone() const { return nullptr; }
 };
 
 /*!
@@ -74,7 +74,7 @@ public:
  */
 class KERNELSHARED_EXPORT ConnectorInterface  : public DataInterface{
 public:
-    virtual ~ConnectorInterface() {}
+    virtual ~ConnectorInterface() = default;
     virtual bool execute(const OperationExpression& , ExecutionContext *) { return false; }
     /*!
      * \brief source returns the resource location were this connector is attached to
@@ -106,7 +106,7 @@ public:
 };
 
 
-typedef ConnectorInterface* (*ConnectorCreate)(const Resource& resource, bool load,const IOOptions& options);
+using ConnectorCreate = ConnectorInterface* (*)(const Resource& resource, bool load,const IOOptions& options);
 }
 
 #endif // ICONNECTOR_H

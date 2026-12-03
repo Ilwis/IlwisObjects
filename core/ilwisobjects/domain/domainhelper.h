@@ -25,7 +25,7 @@ namespace Ilwis {
 template<class T> class IlwisData;
 class Domain;
 class Range;
-typedef IlwisData<Domain> IDomain;
+using IDomain = IlwisData<Domain>;
 }
 
 namespace Ilwis {

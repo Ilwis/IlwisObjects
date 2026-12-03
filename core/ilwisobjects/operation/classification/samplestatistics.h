@@ -31,8 +31,8 @@ namespace Ilwis {
 class RasterCoverage;
 class ThematicItem;
 
-typedef IlwisData<RasterCoverage> IRasterCoverage;
-typedef IlwisData<ItemDomain<ThematicItem>> IThematicDomain;
+using IRasterCoverage = IlwisData<RasterCoverage>;
+using IThematicDomain = IlwisData<ItemDomain<ThematicItem>>;
 
 const int MAXCLASS{250};
 
@@ -132,7 +132,7 @@ private:
     double &valueAt(Raw key, quint32 band, SampleCell::Marker marker);
 };
 
-typedef std::unique_ptr<SampleStatistics> UPSampleStatistics;
+using UPSampleStatistics = std::unique_ptr<SampleStatistics>;
 }
 
 #endif // SAMPLESTATISTICS_H

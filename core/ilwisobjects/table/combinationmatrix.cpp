@@ -22,9 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-CombinationMatrix::CombinationMatrix()
-{
-}
+CombinationMatrix::CombinationMatrix() = default;
 
 CombinationMatrix::CombinationMatrix(const Resource &resource) : IlwisObject(resource)
 {

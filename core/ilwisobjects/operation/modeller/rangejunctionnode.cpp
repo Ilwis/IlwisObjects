@@ -29,10 +29,10 @@ RangeJunctionNode::RangeJunctionNode() : WorkFlowNode("")
 RangeJunctionNode::RangeJunctionNode(quint64 nodeid) : WorkFlowNode("")
 {
     nodeId(nodeid);
-    _inputParameters1.push_back(WorkFlowParameter(RangeNode::rpOUTPUT,id(),"output"));
-    _inputParameters1.push_back(WorkFlowParameter(RangeNode::rpINITIALINPUT,id(),"initialinput"));
-    _inputParameters1.push_back(WorkFlowParameter(RangeNode::rpINPUT,id(),"input"));
-    _inputParameters1.push_back(WorkFlowParameter(RangeNode::rpFINALOUTPUT,id(),"output"));
+    _inputParameters1.emplace_back(RangeNode::rpOUTPUT,id(),"output");
+    _inputParameters1.emplace_back(RangeNode::rpINITIALINPUT,id(),"initialinput");
+    _inputParameters1.emplace_back(RangeNode::rpINPUT,id(),"input");
+    _inputParameters1.emplace_back(RangeNode::rpFINALOUTPUT,id(),"output");
 }
 
 int RangeJunctionNode::inputCount() const

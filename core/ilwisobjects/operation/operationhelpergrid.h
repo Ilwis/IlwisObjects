@@ -48,7 +48,7 @@ private:
     int _maxThreads = 1;
 };
 
-typedef  std::function<bool(const ProcessingBoundingBoxes&, int threadIdx)> BoxedAsyncFunc;
+using BoxedAsyncFunc = std::function<bool(const ProcessingBoundingBoxes&, int threadIdx)>;
 
 class KERNELSHARED_EXPORT OperationHelperRaster
 {

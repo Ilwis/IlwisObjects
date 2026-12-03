@@ -21,9 +21,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-TimeIntervalItem::TimeIntervalItem()
-{
-}
+TimeIntervalItem::TimeIntervalItem() = default;
 
 TimeIntervalItem::TimeIntervalItem(const QString& label, const TimeInterval &vr) : ThematicItem({label}), _valuerange(vr)
 {

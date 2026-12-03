@@ -45,9 +45,7 @@ BaseTable::BaseTable(const Resource& resource) : SelectableTable(resource), _row
 
 }
 
-BaseTable::~BaseTable()
-{
-}
+BaseTable::~BaseTable() = default;
 
 quint32 BaseTable::recordCount() const
 {
@@ -222,7 +220,7 @@ void BaseTable::columnCount(int cnt)
 
 bool BaseTable::merge(const IlwisObject *obj, int options)
 {
-    if (obj == 0 || ! hasType(obj->ilwisType(), itTABLE))
+    if (obj == nullptr || ! hasType(obj->ilwisType(), itTABLE))
         return false;
 
     if ( id() == obj->id())

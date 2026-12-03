@@ -32,10 +32,10 @@ template<class T> class IlwisData;
 class DomainItem;
 class Domain;
 
-typedef IlwisData<Domain> IDomain;
+using IDomain = IlwisData<Domain>;
 
-typedef DomainItem* (*CreateItemFunc)(const QString&);
-typedef QSharedPointer<DomainItem> SPDomainItem;
+using CreateItemFunc = DomainItem* (*)(const QString&);
+using SPDomainItem = QSharedPointer<DomainItem>;
 /**
  * Template for the ItemRange subclasses. A Range decides what kind of values the items on this range can take. a Range is an essential component of Domains
  * because it determines the possible values within a domain
@@ -206,8 +206,8 @@ private:
     static QHash<QString, CreateItemFunc> _createItem;
 };
 
-typedef QSharedPointer<ItemRange> SPItemRange;
-typedef Ilwis::RangeIterator<SPDomainItem, Ilwis::ItemRange> ItemRangeIterator;
+using SPItemRange = QSharedPointer<ItemRange>;
+using ItemRangeIterator = Ilwis::RangeIterator<SPDomainItem, Ilwis::ItemRange>;
 
 inline ItemRangeIterator begin(const Ilwis::ItemRange& rng) {
     return ItemRangeIterator(&rng);

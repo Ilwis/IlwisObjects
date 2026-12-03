@@ -42,10 +42,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-Workflow::Workflow()
-{
-
-}
+Workflow::Workflow() = default;
 
 Workflow::Workflow(const Resource &resource) : OperationMetaData(resource)
 {

@@ -54,7 +54,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 //undefs
 
-typedef unsigned char byte;
+using byte = unsigned char;
 
 const quint8  bUNDEF = 2;
 const short  shUNDEF = std::numeric_limits < qint16 >::max() - 2;
@@ -67,10 +67,10 @@ const float flUNDEF = ((float)std::numeric_limits < float >::max() - 2);
 const qint64 i64UNDEF = std::numeric_limits < qint64 >::max() - 2;
 const double clrUNDEF2 = (std::numeric_limits < quint32 >::max() - 1);
 
-typedef double PIXVALUETYPE;
+using PIXVALUETYPE = double;
 const PIXVALUETYPE PIXVALUEUNDEF = rUNDEF;
-typedef std::vector<std::vector<std::vector<double>>> DoubleVector3D;
-typedef std::vector<std::vector<double>> DoubleVector2D;
+using DoubleVector3D = std::vector<std::vector<std::vector<double>>>;
+using DoubleVector2D = std::vector<std::vector<double>>;
 
 #define sUNDEF "?"
 
@@ -162,7 +162,7 @@ template<class T> T undef() {
     return T();
 }
 
-typedef double Raw; // originally raws were integers and they still are but as the undefineds are doubles; they must fit in there
+using Raw = double; // originally raws were integers and they still are but as the undefineds are doubles; they must fit in there
 
 
 

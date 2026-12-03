@@ -16,10 +16,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include "identityinterface.h"
 
-Ilwis::IdentityInterface::IdentityInterface(){
+Ilwis::IdentityInterface::IdentityInterface()= default;
 
-}
-
-Ilwis::IdentityInterface::~IdentityInterface(){
-
-}
+Ilwis::IdentityInterface::~IdentityInterface()= default;

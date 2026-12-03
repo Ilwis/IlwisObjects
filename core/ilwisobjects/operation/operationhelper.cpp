@@ -46,9 +46,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-OperationHelper::OperationHelper()
-{
-}
+OperationHelper::OperationHelper() = default;
 
 void OperationHelper::initialize(const IIlwisObject &inputObject, Ilwis::IIlwisObject &outputObject, IlwisTypes tp, quint64 what)
 {
@@ -250,7 +248,7 @@ IlwisTypes OperationHelper::determineType(const QString &value)
     quint64 id = IlwisObject::internalname2id(value);
     if ( id != i64UNDEF){
         ESPIlwisObject obj =  mastercatalog()->get(id);
-        if ( obj.get() != 0)
+        if ( obj.get() != nullptr)
             return obj->ilwisType();
     }
     tp = TypeHelper::variant2type(value);

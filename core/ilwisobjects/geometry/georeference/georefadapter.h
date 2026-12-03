@@ -28,7 +28,7 @@ public:
     GeoRefAdapter();
     virtual Pixeld adaptBefore(const Pixeld& inPix) const = 0;
     virtual Pixeld adaptAfter(const Pixeld& inPix) const = 0;
-    virtual ~GeoRefAdapter() {}
+    virtual ~GeoRefAdapter() = default;
 };
 
 class FactorAdapter {

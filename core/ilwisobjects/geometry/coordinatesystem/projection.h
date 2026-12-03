@@ -96,7 +96,7 @@ private:
     static std::map<QString, QString> _projcode2Name;
     void fillProjectionCodes();
 };
-typedef Ilwis::IlwisData<Ilwis::Projection> IProjection;
+using IProjection = Ilwis::IlwisData<Ilwis::Projection>;
 }
 
 Q_DECLARE_METATYPE(Ilwis::IProjection)

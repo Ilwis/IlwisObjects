@@ -22,20 +22,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 
 
-Shape::Shape()
-{
-
-}
+Shape::Shape() = default;
 //----------------------------
-ShapeLookUp::ShapeLookUp()
-{
+ShapeLookUp::ShapeLookUp() = default;
 
-}
-
-ShapeLookUp::~ShapeLookUp()
-{
-
-}
+ShapeLookUp::~ShapeLookUp() = default;
 
 Shape ShapeLookUp::shape(Raw raw)
 {
@@ -47,7 +38,7 @@ Shape ShapeLookUp::shape(Raw raw)
 
 ShapeLookUp *ShapeLookUp::clone() const
 {
-    return 0;
+    return nullptr;
 }
 
 void ShapeLookUp::store(QDataStream& stream) const {

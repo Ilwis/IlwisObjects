@@ -36,9 +36,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-FlatTable::FlatTable()
-{
-}
+FlatTable::FlatTable() = default;
 
 FlatTable::FlatTable(const Resource& resource) : BaseTable(resource){
 
@@ -238,7 +236,7 @@ void FlatTable::column(const QString &nme, const std::vector<QVariant> &vars, qu
             _datagrid[rec++].cell(index, checkInput(var, index));
         }
         else {
-            _datagrid.push_back(std::vector<QVariant>(_attributeDefinition.definitionCount()));
+            _datagrid.emplace_back(std::vector<QVariant>(_attributeDefinition.definitionCount()));
             _datagrid[rec].changed(true);
             _datagrid[rec++].cell(index,checkInput(var,index));
             BaseTable::recordCount((quint32)_datagrid.size());
@@ -282,7 +280,7 @@ void FlatTable::record(quint32 rec, const std::vector<QVariant>& vars, quint32 o
     }
     changed(true);
     if ( rec >=_datagrid.size() ) {
-        _datagrid.push_back(std::vector<QVariant>(_attributeDefinition.definitionCount()));
+        _datagrid.emplace_back(std::vector<QVariant>(_attributeDefinition.definitionCount()));
         _datagrid.back().changed(true);
         // datagrid and recordcount might not have the same size as recordcount is the
         // number of records the metadata says that should be there and datagrid contains the actual
@@ -394,7 +392,7 @@ IlwisObject *FlatTable::clone()
         }
         return tbl;
     }
-    return 0;
+    return nullptr;
 }
 ITable FlatTable::copyTable(const QString &nm)
 {

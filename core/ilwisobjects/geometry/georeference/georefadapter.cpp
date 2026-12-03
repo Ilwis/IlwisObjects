@@ -20,9 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-GeoRefAdapter::GeoRefAdapter()
-{
-}
+GeoRefAdapter::GeoRefAdapter() = default;
 
 //-------------------------------------------------
 FactorAdapter::FactorAdapter(std::vector<double>& offsets, double fac) :

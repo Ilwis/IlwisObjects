@@ -153,7 +153,7 @@ private:
     
     
 };
-typedef Ilwis::IlwisData<Ilwis::Catalog> ICatalog;
+using ICatalog = Ilwis::IlwisData<Ilwis::Catalog>;
 }
 
 

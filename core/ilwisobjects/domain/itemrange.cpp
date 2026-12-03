@@ -57,7 +57,7 @@ DomainItem *ItemRange::create(const QString& type){
     auto iter = _createItem.find(type);
     if ( iter != _createItem.end())
         return iter.value()(type);
-    return 0;
+    return nullptr;
 }
 
 void ItemRange::addCreateItem(const QString& type, CreateItemFunc func){
@@ -67,7 +67,7 @@ void ItemRange::addCreateItem(const QString& type, CreateItemFunc func){
 ItemRange *ItemRange::merge(const QSharedPointer<ItemRange> &nr1, const QSharedPointer<ItemRange> &nr2)
 {
     //TODO:
-    return 0;
+    return nullptr;
 }
 
 bool ItemRange::isOrdered() const

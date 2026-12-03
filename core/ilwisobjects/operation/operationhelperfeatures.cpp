@@ -29,9 +29,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-OperationHelperFeatures::OperationHelperFeatures()
-{
-}
+OperationHelperFeatures::OperationHelperFeatures() = default;
 
 IIlwisObject OperationHelperFeatures::initialize(const IIlwisObject &inputObject, IlwisTypes tp, quint64 what)
 {

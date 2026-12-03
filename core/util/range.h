@@ -28,7 +28,7 @@ class QDataStream;
 
 namespace Ilwis {
 
-typedef std::map<quint64, quint64> RenumberMap;
+using RenumberMap = std::map<quint64, quint64>;
 /*!
  * \brief The Range class base interface for all objects that need to define a range of values.
  *
@@ -40,7 +40,7 @@ class KERNELSHARED_EXPORT Range
 {
 public:
     Range();
-    virtual ~Range() {}
+    virtual ~Range() = default;
 
     /*!
      determines the validity of a range. This method must be implemented by each deravative
@@ -63,7 +63,7 @@ public:
      * \return the new Range
      */
     virtual Range *clone() const = 0;
-    template<typename T> T *merge(const QSharedPointer<T>& range1,const QSharedPointer<T>& range2,RenumberMap *rnm=0){
+    template<typename T> T *merge(const QSharedPointer<T>& range1,const QSharedPointer<T>& range2,RenumberMap *rnm=nullptr){
         T::merge(range1, range2, rnm);
     }
 
@@ -97,7 +97,7 @@ protected:
 
 
 };
-typedef QSharedPointer<Range> SPRange;
+using SPRange = QSharedPointer<Range>;
 }
 
 #endif // RANGE_H

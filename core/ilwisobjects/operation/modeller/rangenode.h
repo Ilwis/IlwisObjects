@@ -28,7 +28,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 
 class RangeTestNode;
-typedef std::shared_ptr<RangeTestNode> SPRangeTestNode;
+using SPRangeTestNode = std::shared_ptr<RangeTestNode>;
 
 class KERNELSHARED_EXPORT RangeNode : public WorkFlowNode
 {
@@ -61,7 +61,7 @@ private:
     QString _rangeDef;
 };
 
-typedef std::shared_ptr<RangeNode> SPLRangeNode;
+using SPLRangeNode = std::shared_ptr<RangeNode>;
 }
 
 #endif // LOOPNODE_H

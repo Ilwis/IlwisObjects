@@ -40,7 +40,7 @@ class Resource;
 class IlwisObject;
 class Time;
 
-typedef IlwisTypes (*IlwisTypeFunction)(const QString& resource);
+using IlwisTypeFunction = IlwisTypes (*)(const QString& resource);
 
 /*!
  *\brief A class that is the baseclass for all Geospatial data classes and their directly supporting classes

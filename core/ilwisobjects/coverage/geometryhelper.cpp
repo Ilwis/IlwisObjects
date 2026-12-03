@@ -78,20 +78,20 @@ geos::geom::Geometry* GeometryHelper::fromWKT(const QString& wkt, const ICoordin
             if ( csy.isValid()){
                 GeometryHelper::setCoordinateSystem(geom, csy.ptr());
             }else
-               GeometryHelper::setCoordinateSystem(geom,0);
+               GeometryHelper::setCoordinateSystem(geom,nullptr);
 
             return geom;
         }
         ERROR2(ERR_NOT_COMPATIBLE2, "WKT", TR("this wkt parser"));
-        return 0;
+        return nullptr;
     } catch (const geos::io::ParseException& ex){
         ERROR0(ex.what());
-        return 0;
+        return nullptr;
     }
 }
 
 IlwisTypes GeometryHelper::geometryType(const geos::geom::Geometry *geom){
-    if ( geom == 0)
+    if ( geom == nullptr)
         return itUNKNOWN;
 
     switch ( geom->getGeometryTypeId()){
@@ -119,10 +119,10 @@ void GeometryHelper::transform(geos::geom::Geometry *geom, const ICoordinateSyst
 
 Ilwis::CoordinateSystem* GeometryHelper::getCoordinateSystem(geos::geom::Geometry *geom){
     if ( geom == nullptr)
-        return 0;
+        return nullptr;
     void *ptr = geom->getUserData();
-    if (ptr == 0)
-        return 0;
+    if (ptr == nullptr)
+        return nullptr;
     return reinterpret_cast<Ilwis::CoordinateSystem *>(ptr);
 }
 

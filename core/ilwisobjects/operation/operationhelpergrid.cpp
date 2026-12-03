@@ -44,7 +44,7 @@ using namespace Ilwis;
 
 ProcessingBoundingBoxes::ProcessingBoundingBoxes(const IRasterCoverage& raster){
     _maxThreads = 1;
-    _boxes[raster->id()].push_back(BoundingBox(raster->size()));
+    _boxes[raster->id()].emplace_back(raster->size());
 }
 void ProcessingBoundingBoxes::sizeBoxesVector(int maxThreads){
     _maxThreads = maxThreads;
@@ -77,9 +77,7 @@ BoundingBox ProcessingBoundingBoxes::box(const IIlwisObject &obj, int threadInde
 }
 
 
-OperationHelperRaster::OperationHelperRaster()
-{
-}
+OperationHelperRaster::OperationHelperRaster() = default;
 
 BoundingBox OperationHelperRaster::initialize(const IRasterCoverage &inputRaster, IRasterCoverage &outputRaster, quint64 what)
 {

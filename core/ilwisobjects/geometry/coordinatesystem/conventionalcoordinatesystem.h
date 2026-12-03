@@ -34,8 +34,8 @@ class Projection;
 class GeodeticDatum;
 
 
-typedef IlwisData<Ellipsoid> IEllipsoid;
-typedef IlwisData<Projection> IProjection;
+using IEllipsoid = IlwisData<Ellipsoid>;
+using IProjection = IlwisData<Projection>;
 
 
 class KERNELSHARED_EXPORT ConventionalCoordinateSystem : public CoordinateSystem
@@ -80,7 +80,7 @@ private:
     QString _unit;
 };
 
-typedef IlwisData<ConventionalCoordinateSystem> IConventionalCoordinateSystem;
+using IConventionalCoordinateSystem = IlwisData<ConventionalCoordinateSystem>;
 
 }
 Q_DECLARE_METATYPE(Ilwis::IConventionalCoordinateSystem);

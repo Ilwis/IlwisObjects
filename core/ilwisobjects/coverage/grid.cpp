@@ -39,10 +39,7 @@ GridBlockInternal::GridBlockInternal(Grid *parentGrid, quint32 blocknr,quint32 l
     _parentGrid = parentGrid;
 }
 
-GridBlockInternal::~GridBlockInternal()
-{
-
-}
+GridBlockInternal::~GridBlockInternal() = default;
 
 Size<> GridBlockInternal::size() const
 {
@@ -225,7 +222,7 @@ Grid *Grid::clone(quint64 newRasterId, quint32 index1, quint32 index2)
     Locker<> lock(_mutex);
     if ( index2 < index1){
         ERROR2(ERR_INVALID_INIT_FOR_2,TR("grid limits"),TR("clone grid"));
-        return 0;
+        return nullptr;
     }
     quint32 start = index1 == iUNDEF ? 0 : index1;
     quint32 end = index2 == iUNDEF ? (quint32)_blocks.size() / _blocksPerBand : index2 + 1;
@@ -272,7 +269,7 @@ void Grid::clear() {
         if (  _cache[i]._cacheFile){
             _cache[i]._cacheFile->remove();
             delete _cache[i]._cacheFile;
-            _cache[i]._cacheFile = 0;
+            _cache[i]._cacheFile = nullptr;
         }
     }
     _cache = std::vector<CacheEntry >();
@@ -341,7 +338,7 @@ char *Grid::blockAsMemory(quint32 block) {
     }
     Locker<> lock(_mutex);
     if(!update(block, true))
-        return 0;
+        return nullptr;
     GridBlockInternal *du = _blocks[block];
     char * p = du->blockAsMemory();
     return p;
@@ -563,7 +560,7 @@ void Grid::prepare4Operation(int nThreads) {
     }
     for (std::size_t idx = 1; idx < _cache[0]._cacheBlocks.size(); ++idx) {
             int threadIdx = (int)((nThreads * (double)(_cache[0]._cacheBlocks[idx]._blocknr) / _blocksPerBand) + 1);
-           _cache[threadIdx]._cacheBlocks.push_back({ _cache[0]._cacheBlocks[idx]._grid, _cache[0]._cacheBlocks[idx]._blocknr });
+           _cache[threadIdx]._cacheBlocks.emplace_back( _cache[0]._cacheBlocks[idx]._grid, _cache[0]._cacheBlocks[idx]._blocknr );
 	}
 	_maxCacheBlocks = std::max(1, 1 + (int)_maxCacheBlocks / nThreads);
 }
@@ -573,7 +570,7 @@ void Grid::unprepare4Operation() {
         if (_cache[i]._cacheFile) {
             _cache[i]._cacheFile->remove();
             delete _cache[i]._cacheFile;
-            _cache[i]._cacheFile = 0;
+            _cache[i]._cacheFile = nullptr;
         }
     }
 	_cache.resize(1);

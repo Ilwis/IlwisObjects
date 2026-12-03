@@ -201,8 +201,8 @@ private:
     QString _name;
 };
 
-typedef QSharedPointer<NamedIdentifier> SPNamedIdentifier;
-typedef QSharedPointer<IndexedIdentifier> SPIndexedIdentifier;
+using SPNamedIdentifier = QSharedPointer<NamedIdentifier>;
+using SPIndexedIdentifier = QSharedPointer<IndexedIdentifier>;
 }
 
 #endif // IDENTIFIERITEM_H

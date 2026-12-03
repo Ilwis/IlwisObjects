@@ -23,7 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-DataDefinition::DataDefinition() : _range(0)
+DataDefinition::DataDefinition() : _range(nullptr)
 {
 }
 
@@ -43,7 +43,7 @@ DataDefinition::DataDefinition(const IDomain &dm, Range *rng)
 
 DataDefinition::~DataDefinition()
 {
-    _domain.set(0);
+    _domain.set(nullptr);
 }
 
 DataDefinition &DataDefinition::operator =(const DataDefinition &def)
@@ -52,7 +52,7 @@ DataDefinition &DataDefinition::operator =(const DataDefinition &def)
     if ( !def.range().isNull())
         _range.reset(def.range()->clone());
     else
-        _range.reset(0);
+        _range.reset(nullptr);
 	_representation = def._representation;
 	_statistics = def._statistics;
 

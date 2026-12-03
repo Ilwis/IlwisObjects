@@ -57,7 +57,7 @@ private:
     QColor _color;
 };
 
-typedef QSharedPointer<ColorItem> SPColorItem;
+using SPColorItem = QSharedPointer<ColorItem>;
 
 
 }

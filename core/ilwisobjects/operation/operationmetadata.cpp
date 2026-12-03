@@ -32,17 +32,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-OperationMetaData::OperationMetaData()
-{
-}
+OperationMetaData::OperationMetaData() = default;
 
 OperationMetaData::OperationMetaData(const Resource &resource) : IlwisObject(resource)
 {
 }
 
-OperationMetaData::~OperationMetaData()
-{
-}
+OperationMetaData::~OperationMetaData() = default;
 
 bool OperationMetaData::prepare(const IOOptions&opt)
 {
@@ -111,7 +107,7 @@ void OperationMetaData::parmfromResource(int n, const QString& base)
 void OperationMetaData::parametersFromSyntax(QStringList &required, QStringList &optional)
 {
 
-    QRegExp argumentsrx("^.*\\((.*)\\)(\\s*)?$");
+    QRegExp argumentsrx(R"(^.*\((.*)\)(\s*)?$)");
     int argIdx = argumentsrx.indexIn(resource()["syntax"].toString());
     QString arguments =  argIdx != -1 ? argumentsrx.cap(1) : "";
 
@@ -119,11 +115,11 @@ void OperationMetaData::parametersFromSyntax(QStringList &required, QStringList 
     int reqIdx = requiredrx.indexIn(arguments);
     QString requireds = reqIdx != -1 ? requiredrx.cap(1) : arguments;
 
-    QRegExp optionalsrx("^.*\\[(.*)\\](\\s*)?$");
+    QRegExp optionalsrx(R"(^.*\[(.*)\](\s*)?$)");
     int optIdx = optionalsrx.indexIn(arguments);
     QString optionals = optIdx != -1 ? optionalsrx.cap(1) : "";
 
-    QRegExp commaWithWhiteSpaces("(\\s*,\\s*|\\s*$)");
+    QRegExp commaWithWhiteSpaces(R"((\s*,\s*|\s*$))");
     required << requireds.split(commaWithWhiteSpaces, QString::SkipEmptyParts);
     optional << optionals.split(commaWithWhiteSpaces, QString::SkipEmptyParts);
 }
@@ -360,10 +356,7 @@ OperationParameter::OperationParameter(OperationParameter::ParameterKind kind, c
 
 //-------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------
-OperationResource::OperationResource()
-{
-
-}
+OperationResource::OperationResource() = default;
 
 OperationResource::OperationResource(const Resource &resource) : Resource(resource)
 {

@@ -92,7 +92,7 @@ protected:
     boost::container::flat_map<QString, quint32> _subFeature2Index;
 };
 
-typedef std::unique_ptr<FeatureAttributeDefinition > UPFeatureAttributeDefinition;
+using UPFeatureAttributeDefinition = std::unique_ptr<FeatureAttributeDefinition >;
 
 class KERNELSHARED_EXPORT FeatureAttributeDefinition : public SubFeatureDefinition, public AttributeDefinition {
 public:

@@ -27,7 +27,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class NumericRange;
-typedef QSharedPointer<NumericRange> SPNumericRange;
+using SPNumericRange = QSharedPointer<NumericRange>;
 
 class KERNELSHARED_EXPORT NumericOperation : public OperationImplementation
 {

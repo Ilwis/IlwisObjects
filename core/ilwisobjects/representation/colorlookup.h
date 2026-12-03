@@ -30,7 +30,7 @@ class QDataStream;
 namespace Ilwis {
 
 class Domain;
-typedef IlwisData<Domain> IDomain;
+using IDomain = IlwisData<Domain>;
 
 
 class NumericRange;

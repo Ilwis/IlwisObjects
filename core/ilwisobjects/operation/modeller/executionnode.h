@@ -29,7 +29,7 @@ class WorkflowImplementation;
 class WorkflowIdMapping;
 struct ExecutionContext;
 
-typedef std::pair<IdTypePair, IdTypePair> FlowContext;
+using FlowContext = std::pair<IdTypePair, IdTypePair>;
 
 class ExecutionNode
 {

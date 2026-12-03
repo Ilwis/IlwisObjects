@@ -34,7 +34,7 @@ class OperationImplementation;
 class Parameter;
 class Resource;
 
-typedef std::function<OperationImplementation *(quint64 metaid, const OperationExpression&)> CreateOperation;
+using CreateOperation = std::function<OperationImplementation *(quint64 metaid, const OperationExpression&)>;
 
 struct KERNELSHARED_EXPORT ExecutionContext {
     void clear(bool resultsOnly=false);

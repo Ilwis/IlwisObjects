@@ -33,7 +33,7 @@ namespace Ilwis {
 class GeoRefImplementation;
 class GeoRefAdapter;
 class CoordinateSystem;
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 class GeoRefImplementation;
 
 class GeoRefInterface {
@@ -87,7 +87,7 @@ public:
         return sptr;
     }
     template<typename GrfT> bool grfType() const {
-        return dynamic_cast<GrfT *>(_georefImpl.data()) != 0;
+        return dynamic_cast<GrfT *>(_georefImpl.data()) != nullptr;
     }
 
 	QString grfType() const;
@@ -107,7 +107,7 @@ private:
 
 };
 
-typedef IlwisData<GeoReference> IGeoReference;
+using IGeoReference = IlwisData<GeoReference>;
 }
 
 Q_DECLARE_METATYPE(Ilwis::IGeoReference)

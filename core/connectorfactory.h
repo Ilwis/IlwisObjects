@@ -35,7 +35,7 @@ namespace Ilwis {
 
 class CatalogExplorer;
 
-typedef std::function<Ilwis::CatalogExplorer*(const Ilwis::Resource &resource,const IOOptions& options)> createCatalogExplorer;
+using createCatalogExplorer = std::function<Ilwis::CatalogExplorer*(const Ilwis::Resource &resource,const IOOptions& options)>;
 
 //typedef ConnectorInterface* (*ConnectorCreate)(const IlwisResource &resource);
 //-----------------------------------------------------------------------------------------
@@ -105,7 +105,7 @@ public:
         ConnectorFilter filter(resource.ilwisType(), provider);
         auto iter = _creatorsPerObject.find(filter);
         if ( iter == _creatorsPerObject.end())
-            return 0;
+            return nullptr;
         ConnectorCreate createConnector = iter.value();
         if ( createConnector ) {
             ConnectorInterface *cif =  createConnector(resource, true, options);
@@ -114,7 +114,7 @@ public:
             delete cif;
         }
         kernel()->issues()->log(TR(ERR_COULDNT_CREATE_OBJECT_FOR_2).arg("Connector",resource.name()));
-        return 0;
+        return nullptr;
 
     }
 
@@ -147,7 +147,7 @@ public:
      */
     template<class T=ConnectorInterface> T *createFromFormat(const Resource& resource, const QString &format, const QString& provider=sUNDEF,const IOOptions& options=IOOptions()) const{
         ConnectorFormatSelector filter(format, provider);
-        ConnectorCreate createConnector = 0;
+        ConnectorCreate createConnector = nullptr;
         for (auto item : _creatorsPerFormat) {
             QString prov = item.first._provider;
             QString form = item.first._format;
@@ -166,7 +166,7 @@ public:
 
 
         kernel()->issues()->log(TR(ERR_COULDNT_CREATE_OBJECT_FOR_2).arg("Connector",resource.name()));
-        return 0;
+        return nullptr;
     }
 
     template<class T=ConnectorInterface> T *createContainerConnector(const Resource& resource, const QString &provider=sUNDEF,const IOOptions& options=IOOptions()) const{

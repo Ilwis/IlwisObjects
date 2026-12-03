@@ -643,7 +643,7 @@ Range *ColorPalette::clone() const
 
 void ColorPalette::add(DomainItem *item)
 {
-    _colors.push_back( SPColorItem(dynamic_cast<ColorItem *>(item)));
+    _colors.emplace_back(dynamic_cast<ColorItem *>(item));
 }
 
 void ColorPalette::add(SPDomainItem item)

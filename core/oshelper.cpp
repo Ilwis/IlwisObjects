@@ -20,9 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-OSHelper::OSHelper()
-{
-}
+OSHelper::OSHelper() = default;
 
 QString OSHelper::neutralizeFileName(const QString& somelocation, bool allNames) {
     if ( !allNames && somelocation.indexOf("file://") == -1)

@@ -58,9 +58,7 @@ Projection::Projection(const Resource &res)
    fillProjectionCodes();
 }
 
-Projection::~Projection()
-{
-}
+Projection::~Projection() = default;
 
 Coordinate Projection::latlon2coord(const LatLon &ll) const
 {

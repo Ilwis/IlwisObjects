@@ -34,7 +34,7 @@ using namespace Ilwis;
 
 RangeNode::RangeNode() : WorkFlowNode("")
 {
-        _inputParameters1.push_back(WorkFlowParameter(0,id(),"rangetest"));
+        _inputParameters1.emplace_back(0,id(),"rangetest");
 }
 
 Ilwis::WorkFlowNode::NodeTypes Ilwis::RangeNode::type() const

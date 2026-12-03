@@ -117,8 +117,7 @@ public:
             this->z = v[2];
      }
 
-    virtual ~Location() {
-    }
+    virtual ~Location() = default;
 
     /*!
      a point is valid if both its x and y have a valid value;
@@ -385,9 +384,9 @@ Ilwis::Location<CrdType> operator/(const Ilwis::Location<CrdType>& p1, double v)
     return p3;
 }
 
-typedef Location<int> Pixel;
-typedef Location<int> XY; // though technically the same as a pixel, it is meant for locations that are not pixels
-typedef Location<double> Pixeld;
+using Pixel = Location<int>;
+using XY = Location<int>; // though technically the same as a pixel, it is meant for locations that are not pixels
+using Pixeld = Location<double>;
 
 } // end Ilwis namespace
 

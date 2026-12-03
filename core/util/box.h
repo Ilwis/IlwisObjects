@@ -39,12 +39,11 @@ grid like areas ( e.g. rasters) as world coordinate areas.
 template<class PointType=Coordinate> class Box : public Range{
 public:
     // the coordinate type of PointType: int for BoundingBox (Box<Pixel>), double for Envelope
-    typedef decltype(PointType::x) CrdType;
+    using CrdType = decltype(PointType::x);
 
     enum Dimension{dim0=0, dimX=1, dimY=2, dimZ=4};
 
-    Box() {
-    }
+    Box() = default;
 
     Box(const PointType& pMin, const PointType& pMax) : _min_corner(pMin), _max_corner(pMax){
         normalize();
@@ -780,8 +779,8 @@ template<typename PointType> Box<PointType> operator +(const Box<PointType>& box
 
 }
 
-typedef Ilwis::Box<Ilwis::Pixel> BoundingBox;
-typedef Ilwis::Box<Ilwis::Coordinate> Envelope;
+using BoundingBox = Ilwis::Box<Ilwis::Pixel>;
+using Envelope = Ilwis::Box<Ilwis::Coordinate>;
 
 }
 

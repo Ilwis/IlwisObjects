@@ -49,7 +49,7 @@ private:
     void copyTo(IlwisObject *obj);
 };
 
-typedef IlwisData<ColorDomain> IColorDomain;
+using IColorDomain = IlwisData<ColorDomain>;
 }
 
 #endif // COLORDOMAIN_H

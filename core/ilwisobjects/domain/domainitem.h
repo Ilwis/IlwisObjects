@@ -32,7 +32,7 @@ public:
      */
     DomainItem(quint32 rawvalue=iUNDEF) : _raw(rawvalue) {}
 
-    virtual ~DomainItem() {}
+    virtual ~DomainItem() = default;
 
     /**
      * Checks the validity of this DomainItem<br>
@@ -87,7 +87,7 @@ public:
         return itDOMAINITEM;
     }
     static ItemRange *createRange(){
-        return 0;
+        return nullptr;
     }
 
 protected:
@@ -96,7 +96,7 @@ protected:
 
 };
 
-typedef QSharedPointer<DomainItem> SPDomainItem;
+using SPDomainItem = QSharedPointer<DomainItem>;
 }
 
 #endif // DOMAINITEM_H

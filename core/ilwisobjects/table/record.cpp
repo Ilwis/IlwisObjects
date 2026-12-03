@@ -25,9 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-Record::Record()
-{
-}
+Record::Record() = default;
 
 Record::Record(const std::vector<QVariant>& data, quint32 offset)
 {

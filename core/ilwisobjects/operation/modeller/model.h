@@ -29,7 +29,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 
 class ApplicationModel;
-typedef std::shared_ptr<ApplicationModel> SPModelApplication;
+using SPModelApplication = std::shared_ptr<ApplicationModel>;
 
 class KERNELSHARED_EXPORT Model : public IlwisObject
 {
@@ -67,7 +67,7 @@ private:
     std::vector<SPModelApplication> _applications;
 };
 
-typedef Ilwis::IlwisData<Ilwis::Model> IModel;
+using IModel = Ilwis::IlwisData<Ilwis::Model>;
 }
 
 

@@ -31,7 +31,7 @@ namespace Ilwis {
 class ColumnDefinition;
 class Record;
 class Domain;
-typedef IlwisData<Domain> IDomain;
+using IDomain = IlwisData<Domain>;
 
 static const quint32 NEW_RECORD=1e9;
 
@@ -46,7 +46,7 @@ class KERNELSHARED_EXPORT Table : public IlwisObject
 {
 public:
 
-    ~Table() override {}
+    ~Table() override = default;
 
     /*!
      * return the number of rows in a table.<br>
@@ -312,7 +312,7 @@ protected:
     {}
 
 };
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 }
 
 Q_DECLARE_METATYPE(Ilwis::ITable)

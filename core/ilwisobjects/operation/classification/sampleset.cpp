@@ -15,6 +15,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
+#include <memory>
 #include <vector>
 #include "kernelmessages.h"       // ERROR2, TR, ERR_* texts
 #include "ilwis.h"                // Raw, iUNDEF, rUNDEF
@@ -35,10 +36,10 @@ using namespace Ilwis;
 
 SampleSet::SampleSet()
 {
-    _sampleHistogram.reset(new SampleHistogram());
-    _sampleSum.reset(new SampleSum());
-    _sampleSumXY.reset(new SampleSumXY());
-    _sampleStats.reset(new SampleStatistics());
+    _sampleHistogram = std::make_unique<SampleHistogram>();
+    _sampleSum = std::make_unique<SampleSum>();
+    _sampleSumXY = std::make_unique<SampleSumXY>();
+    _sampleStats = std::make_unique<SampleStatistics>();
 }
 
 SampleSet::SampleSet(const Resource &res)
@@ -62,16 +63,13 @@ SampleSet::SampleSet(const IRasterCoverage &samplemaps, const IRasterCoverage &s
     _sampleMaps(samplemaps)
 {
     thematicDomain(samplemap);
-    _sampleHistogram.reset(new SampleHistogram());
-    _sampleSum.reset(new SampleSum());
-    _sampleSumXY.reset(new SampleSumXY());
-    _sampleStats.reset(new SampleStatistics());
+    _sampleHistogram = std::make_unique<SampleHistogram>();
+    _sampleSum = std::make_unique<SampleSum>();
+    _sampleSumXY = std::make_unique<SampleSumXY>();
+    _sampleStats = std::make_unique<SampleStatistics>();
 }
 
-SampleSet::~SampleSet()
-{
-
-}
+SampleSet::~SampleSet() = default;
 
 void SampleSet::sampleRasterSet(const IRasterCoverage &raster)
 {

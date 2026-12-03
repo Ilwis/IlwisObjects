@@ -120,12 +120,10 @@ ICoordinateSystem SPFeatureI::coordinateSystem() const
 }
 
 //--------------------------------------------
-Feature::Feature() : _featureid(i64UNDEF), _parentFCoverage(0){
+Feature::Feature() : _featureid(i64UNDEF), _parentFCoverage(nullptr){
 }
 
-Feature::~Feature()
-{
-}
+Feature::~Feature() = default;
 
 Feature::Feature(const IFeatureCoverage& fcoverage, qint32 level){
     _featureid = _idbase++;
@@ -411,7 +409,7 @@ quint64 Feature::featureid() const{
 
 bool Feature::isValid() const {
 
-    return _attributes.isValid() || _geometry || _parentFCoverage != 0;
+    return _attributes.isValid() || _geometry || _parentFCoverage != nullptr;
 }
 
 //UPGeometry &Feature::geometryRef(){
@@ -423,7 +421,7 @@ const UPGeometry &Feature::geometry() const{
 }
 
 void Feature::geometry(geos::geom::Geometry *geom){
-    if (_parentFCoverage == 0)
+    if (_parentFCoverage == nullptr)
         return;
 
     IlwisTypes geomType = geometryType();
@@ -483,7 +481,7 @@ bool operator==(const Feature& f1, const Feature& f2) {
 FeatureInterface *Feature::clone(FeatureCoverage *fcoverage) const
 {
     if ( !_parentFCoverage)
-        return 0;
+        return nullptr;
 
     Feature *f = new Feature(fcoverage);
     for(const auto& node : _subFeatures){

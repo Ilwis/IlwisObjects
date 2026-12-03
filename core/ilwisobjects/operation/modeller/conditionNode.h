@@ -55,7 +55,7 @@ private:
     std::vector<Test> _tests;
     std::vector<SPWorkFlowNode> _operations;
 };
-typedef std::shared_ptr<WorkFlowCondition> SPCondition;
+using SPCondition = std::shared_ptr<WorkFlowCondition>;
 }
 
 #endif // WORKFLOWCONDITION_H

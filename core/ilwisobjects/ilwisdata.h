@@ -34,7 +34,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
 namespace Ilwis {
-typedef std::shared_ptr<IlwisObject> ESPIlwisObject;
+using ESPIlwisObject = std::shared_ptr<IlwisObject>;
 
 /*!
  \brief container for an instance of an IlwisObject
@@ -50,7 +50,7 @@ template<class T> class IlwisData {
 public:
     template<class C> friend class IlwisData;
 
-    IlwisData() {}
+    IlwisData() = default;
     IlwisData(const QString& name, IlwisTypes tp=itANY, const IOOptions& options=IOOptions()){
         prepare(name, tp, options);
     }
@@ -78,7 +78,7 @@ public:
 
 
     ~IlwisData() {
-        if (_implementation.get()!= 0  ) // there is always one extra reference in the registerd objects, so 2 means last object will disappear
+        if (_implementation.get()!= nullptr  ) // there is always one extra reference in the registerd objects, so 2 means last object will disappear
 #ifdef QT_DEBUG
           //  mastercatalog()->ilwisDataDebug(_implementation);
 #endif
@@ -147,7 +147,7 @@ public:
      \return Returns a new "upgraded" reference to the class.
     */
     template<class C=IlwisObject> IlwisData<C> as() const {
-        if (_implementation.get() == 0)
+        if (_implementation.get() == nullptr)
             return IlwisData<C>();
             //throw ErrorObject(TR("Using uninitialized object"));
         if ( hasType(_implementation->ilwisType(),itILWISOBJECT)) {
@@ -229,7 +229,7 @@ public:
                 ESPIlwisObject data = mastercatalog()->get(id);
                 // only an object of type T: e.g. ITable::prepare() of a raster's internal name made the
                 // ITable point to the raster
-                if ( data.get() != 0 && fitsClass(data->ilwisType())) {
+                if ( data.get() != nullptr && fitsClass(data->ilwisType())) {
                     removeCurrent();
                     _implementation = data;
                     return true;
@@ -255,8 +255,8 @@ public:
         if (resource.isValid() && fitsClass(resource.ilwisType())) {
             if (!mastercatalog()->isRegistered(resource.id())) {
                 T *data = static_cast<T *>(IlwisObject::create(resource, options));
-                if ( data == 0) {
-                    _implementation.reset((T*)0);
+                if ( data == nullptr) {
+                    _implementation.reset((T*)nullptr);
                     removeCurrent();
                     return ERROR1("Could not create ilwisobject %1",name);
                 }
@@ -323,8 +323,8 @@ public:
             }
             if (!mastercatalog()->isRegistered(resource.id())) {
                 T *data = static_cast<T *>(IlwisObject::create(resource, options));
-                if ( data == 0) {
-                    _implementation.reset((T*)0);
+                if ( data == nullptr) {
+                    _implementation.reset((T*)nullptr);
                     removeCurrent();
                     return ERROR1("Could not create ilwisobject %1",resource.name());
                 }
@@ -367,10 +367,10 @@ public:
         }
         if (!mastercatalog()->isRegistered(iid)) {
             T *data = static_cast<T *>(IlwisObject::create(resource, options));
-            if ( data != 0)
+            if ( data != nullptr)
                 data->prepare();
             else {
-                _implementation.reset((T*)0);
+                _implementation.reset((T*)nullptr);
                 removeCurrent();
                 return ERROR1("Could not create ilwisobject %1",resource.name());
             }
@@ -378,7 +378,7 @@ public:
             _implementation = ESPIlwisObject(data);
         } else
             _implementation = mastercatalog()->get(iid);
-        if ( _implementation.get() == 0) {
+        if ( _implementation.get() == nullptr) {
             return ERROR0("Corrupted object registration");
         }
         mastercatalog()->registerObject(_implementation);
@@ -393,7 +393,7 @@ public:
      \return bool true of an object is allocated
     */
     bool isValid() const {
-        return _implementation.get() != 0;
+        return _implementation.get() != nullptr;
     }
 
 private:
@@ -421,7 +421,7 @@ template<class T> bool operator!=(const IlwisData<T>& d1, const IlwisData<T>& d2
     return d1->id() != d2->id();
 }
 
-typedef Ilwis::IlwisData<Ilwis::IlwisObject> IIlwisObject;
+using IIlwisObject = Ilwis::IlwisData<Ilwis::IlwisObject>;
 
 }
 

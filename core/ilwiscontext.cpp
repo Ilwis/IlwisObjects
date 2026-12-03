@@ -31,12 +31,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "locker.h"
 #include "oshelper.h"
 
-Ilwis::IlwisContext *Ilwis::IlwisContext::_context = 0;
+Ilwis::IlwisContext *Ilwis::IlwisContext::_context = nullptr;
 
 using namespace Ilwis;
 
 IlwisContext* Ilwis::context(const QString & ilwisDir, int runMode) {
-    if (Ilwis::IlwisContext::_context == 0) {
+    if (Ilwis::IlwisContext::_context == nullptr) {
         Ilwis::IlwisContext::_context = new Ilwis::IlwisContext(runMode);
         Ilwis::IlwisContext::_context->init(ilwisDir);
 

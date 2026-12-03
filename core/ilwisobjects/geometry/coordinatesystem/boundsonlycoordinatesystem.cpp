@@ -21,9 +21,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "boundsonlycoordinatesystem.h"
 
 using namespace Ilwis;
-BoundsOnlyCoordinateSystem::BoundsOnlyCoordinateSystem()
-{
-}
+BoundsOnlyCoordinateSystem::BoundsOnlyCoordinateSystem() = default;
 
 BoundsOnlyCoordinateSystem::BoundsOnlyCoordinateSystem(const Ilwis::Resource &resource) :  CoordinateSystem(resource)
 {

@@ -22,10 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-Script::Script()
-{
-
-}
+Script::Script() = default;
 
 Script::Script(const Resource &resource): OperationMetaData(resource)
 {

@@ -31,7 +31,7 @@ class Catalog;
 class CatalogExplorer;
 class IOOptions;
 
-typedef std::shared_ptr<CatalogExplorer> SPCatalogExplorer;
+using SPCatalogExplorer = std::shared_ptr<CatalogExplorer>;
 
 }
 class CatalogExplorerWorker : private Ilwis::Adjustments {

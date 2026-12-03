@@ -30,9 +30,7 @@ SelectableTable::SelectableTable(const Resource& resource) : Table(resource)
 {
 }
 
-SelectableTable::~SelectableTable()
-{
-}
+SelectableTable::~SelectableTable() = default;
 
 
 std::vector<quint32> SelectableTable::select(const QString &conditions) const

@@ -150,7 +150,7 @@ bool WorkFlowCondition::isValid(const Workflow *workflow, WorkFlowNode::Validity
 
 bool WorkFlowCondition::Test::isValid() const
 {
-    return _operation && _operation->isValid(0, WorkFlowNode::vcALLDEFINED);
+    return _operation && _operation->isValid(nullptr, WorkFlowNode::vcALLDEFINED);
 }
 
 void WorkFlowCondition::removeSubNode(NodeId dNodeId)

@@ -29,7 +29,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class Ellipsoid;
 
-typedef IlwisData<Ilwis::Ellipsoid> IEllipsoid;
+using IEllipsoid = IlwisData<Ilwis::Ellipsoid>;
 #define WGS84RESOURCE QString("ilwis://system/ellipsoids/WE")
 
 class KERNELSHARED_EXPORT Ellipsoid : public IlwisObject

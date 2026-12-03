@@ -50,13 +50,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
 
-Ilwis::MasterCatalog *Ilwis::MasterCatalog::_masterCatalog = 0;
+Ilwis::MasterCatalog *Ilwis::MasterCatalog::_masterCatalog = nullptr;
 const QString Ilwis::MasterCatalog::MASTERCATALOG = "ilwis://mastercatalog";
 
 using namespace Ilwis;
 
 MasterCatalog* Ilwis::mastercatalog() {
-    if (Ilwis::MasterCatalog::_masterCatalog == 0) {
+    if (Ilwis::MasterCatalog::_masterCatalog == nullptr) {
         Ilwis::MasterCatalog::_masterCatalog = new Ilwis::MasterCatalog();
         Ilwis::MasterCatalog::_masterCatalog->prepare();
 
@@ -64,9 +64,7 @@ MasterCatalog* Ilwis::mastercatalog() {
     return Ilwis::MasterCatalog::_masterCatalog;
 }
 
-MasterCatalog::MasterCatalog()
-{
-}
+MasterCatalog::MasterCatalog() = default;
 
 MasterCatalog::~MasterCatalog()
 {
@@ -691,7 +689,7 @@ std::vector<Resource> MasterCatalog::select(const QString &filter) const
 
 		while (results.next()) {
 			QSqlRecord rec = results.record();
-			items.push_back(Resource(rec));
+			items.emplace_back(rec);
 		}
 		// special case if we filter for anonymous objects; they dont exist in the regular table but only ion the 'get' list.
 		// In this case only simple query is allowed as we are not going to handle complex stuff
@@ -741,7 +739,7 @@ std::vector<Resource> MasterCatalog::select(const QUrl &resource, const QString 
     std::vector<Resource> items;
     while( results.next()) {
         QSqlRecord rec = results.record();
-        items.push_back(Resource(rec));
+        items.emplace_back(rec);
     }
     //kernel()->endClock();
     return items;
@@ -751,7 +749,7 @@ std::vector<Resource> MasterCatalog::select(const QUrl &resource, const QString 
 void MasterCatalog::registerObject(ESPIlwisObject &data)
 {
     Locker<std::recursive_mutex> lock(_guard);
-    if ( data.get() == 0) {
+    if ( data.get() == nullptr) {
         QHash<quint64,ESPIlwisObject>::iterator iter = _lookup.find(data->id());
         data = iter.value();
     } else {

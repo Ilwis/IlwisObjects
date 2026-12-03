@@ -41,10 +41,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-WorkflowImplementation::WorkflowImplementation()
-{
-
-}
+WorkflowImplementation::WorkflowImplementation() = default;
 
 WorkflowImplementation::WorkflowImplementation(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
@@ -178,7 +175,7 @@ ExecutionNode *WorkflowImplementation::executionNode(const SPWorkFlowNode &node)
     auto iter = _nodes.find(node->id());
     if ( iter != _nodes.end())
         return &(*iter).second;
-    return 0;
+    return nullptr;
 }
 
 void WorkflowImplementation::wait(const SPWorkFlowNode& node)

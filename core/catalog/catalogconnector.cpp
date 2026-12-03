@@ -22,6 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <algorithm>
 #include <future>
 #include <iterator>
+#include <memory>
 #include <mutex>
 #include <utility>
 #include <vector>
@@ -49,7 +50,7 @@ std::unique_ptr<MasterCatalogCache> CatalogConnector::_mcCache;
 CatalogConnector::CatalogConnector(const Resource &resource, bool load , const IOOptions &options) : IlwisObjectConnector(resource, load, options)
 {
     if ( !_mcCache){
-        _mcCache.reset( new MasterCatalogCache());
+        _mcCache = std::make_unique<MasterCatalogCache>( );
         _mcCache->load();
     }
 }

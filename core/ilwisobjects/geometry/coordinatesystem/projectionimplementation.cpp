@@ -26,7 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 
 ProjectionImplementation::ProjectionImplementation(const QString &type) :
-    _coordinateSystem(0),
+    _coordinateSystem(nullptr),
     _projtype(type)
 {
     initParameterList(type);
@@ -132,7 +132,7 @@ QString ProjectionImplementation::toWKT(quint32 spaces)
     QString indent = QString(" ").repeated(spaces);
     QString ending = spaces == 0 ? "" : "\n";
 
-    bool isUTM = (_coordinateSystem != 0) ? _coordinateSystem->projection()->code() == "utm" : false;
+    bool isUTM = (_coordinateSystem != nullptr) ? _coordinateSystem->projection()->code() == "utm" : false;
     for(auto parm : _parameters){
         if ( parm.second._isSet){
             if ( parm.first == Projection::pvZONE){

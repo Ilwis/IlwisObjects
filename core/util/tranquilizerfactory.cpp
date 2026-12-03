@@ -29,10 +29,7 @@ TranquilizerFactory::TranquilizerFactory(): AbstractFactory("TranquilizerFactory
 
 }
 
-TranquilizerFactory::~TranquilizerFactory()
-{
-
-}
+TranquilizerFactory::~TranquilizerFactory() = default;
 
 void TranquilizerFactory::registerTranquilizerType(int runMode, CreateTranquilizer createFunc)
 {

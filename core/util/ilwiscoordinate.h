@@ -23,11 +23,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "kernel_global.h"
 #include "ilwis.h"
 
-namespace geos{
-    namespace geom{
+
+    namespace geos::geom{
     class CoordinateSequence;
     }
-}
+
 
 namespace Ilwis {
 class KERNELSHARED_EXPORT Coordinate : public geos::geom::Coordinate{
@@ -105,7 +105,7 @@ KERNELSHARED_EXPORT Ilwis::Coordinate operator/(const Ilwis::Coordinate& p1, dou
 }
 
 #define crdUNDEF Ilwis::Coordinate(rUNDEF, rUNDEF, rUNDEF)
-typedef std::unique_ptr<geos::geom::CoordinateSequence *> UPCoordinates;
+using UPCoordinates = std::unique_ptr<geos::geom::CoordinateSequence *>;
 
 
 

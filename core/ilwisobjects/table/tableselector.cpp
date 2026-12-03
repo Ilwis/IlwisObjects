@@ -35,9 +35,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-TableSelector::TableSelector()
-{
-}
+TableSelector::TableSelector() = default;
 
 std::vector<quint32> TableSelector::select(const Table* table, const QString &conditions)
 {

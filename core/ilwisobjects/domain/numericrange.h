@@ -144,7 +144,7 @@ public:
     void store(QDataStream& stream)  const override;
     void load(QDataStream& stream) override;
 
-    static NumericRange *merge(const QSharedPointer<NumericRange>& nr1, const QSharedPointer<NumericRange>& nr2,RenumberMap *rnm=0);
+    static NumericRange *merge(const QSharedPointer<NumericRange>& nr1, const QSharedPointer<NumericRange>& nr2,RenumberMap *rnm=nullptr);
 
     static double valueAt(quint32& index, const Range *rng);
 
@@ -165,8 +165,8 @@ private:
 
 };
 
-typedef QSharedPointer<NumericRange> SPNumericRange;
-typedef Ilwis::RangeIterator<double, Ilwis::NumericRange> NumericRangeIterator;
+using SPNumericRange = QSharedPointer<NumericRange>;
+using NumericRangeIterator = Ilwis::RangeIterator<double, Ilwis::NumericRange>;
 
 inline NumericRangeIterator begin(const Ilwis::NumericRange& rng) {
     return NumericRangeIterator(&rng);

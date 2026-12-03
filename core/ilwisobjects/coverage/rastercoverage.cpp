@@ -43,9 +43,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-RasterCoverage::RasterCoverage()
-{
-}
+RasterCoverage::RasterCoverage() = default;
 
 RasterCoverage::RasterCoverage(const Resource& resource) : Coverage(resource){
 
@@ -53,7 +51,7 @@ RasterCoverage::RasterCoverage(const Resource& resource) : Coverage(resource){
 
 RasterCoverage::~RasterCoverage()
 {
-    _georef.set(0);
+    _georef.set(nullptr);
 }
 
 const IGeoReference& RasterCoverage::georeference() const
@@ -69,9 +67,9 @@ void RasterCoverage::georeference(const IGeoReference &grf, bool resetData)
 
     _georef = grf;
     if ( resetData)
-        _grid.reset(0);
+        _grid.reset(nullptr);
     else if ( !_grid || grf->size().twod() != _grid->size().twod() ) {
-        _grid.reset(0);
+        _grid.reset(nullptr);
 
     }
     if ( _georef.isValid() ) {
@@ -310,7 +308,7 @@ bool RasterCoverage::loadBand(const QString& attribute, const std::map < QString
 	for (auto part : parts) {
 		auto subParts = part.split("|");
 		if ( subParts.size() == 2)
-			bins.push_back(NumericStatistics::HistogramBin(subParts[0].toDouble(), subParts[1].toInt()));
+			bins.emplace_back(subParts[0].toDouble(), subParts[1].toInt());
 	}
 	if (bins.size() != reqBins)
 		return false;
@@ -542,7 +540,7 @@ void RasterCoverage::calculateHistogram(const QString& attribute, const PixelIte
 UPGrid &RasterCoverage::gridRef()
 {
     if (!_grid)
-        _grid.reset( new Grid);
+        _grid = std::make_unique<Grid>( );
     return _grid;
 }
 
@@ -607,7 +605,7 @@ Size<> RasterCoverage::size() const
 }
 
 void RasterCoverage::unload() {
-    if (_grid != 0) {
+    if (_grid != nullptr) {
         return _grid->unload();
     }
 }
@@ -1081,7 +1079,7 @@ NumericRange RasterCoverage::calcMinMax(bool force) const
 
     }
 
-    if ( trq.get() != 0)
+    if ( trq.get() != nullptr)
         trq->prepare("Raster values", "calculating numeric ranges of layers", size().zsize());
     PIXVALUETYPE vmin = 1e308, vmax = -1e308;
     IRasterCoverage raster(id());
@@ -1090,7 +1088,7 @@ NumericRange RasterCoverage::calcMinMax(bool force) const
     for (; iter != iter.end(); ++iter) {
         vmin = Ilwis::min(*iter, vmin);
         vmax = Ilwis::max(*iter, vmax);
-        if (trq.get() != 0) {
+        if (trq.get() != nullptr) {
             if (!trq->update(1))
                 return NumericRange();
         }
@@ -1123,7 +1121,7 @@ void RasterCoverage::storeAdjustment(const QString& property, const QString& val
 		if ( hasChanged)
 			changeData(resourceRef(), property, def);
 	}
-	if (property.indexOf("representation|" == 0)) {
+	if (property.indexOf("representation|" == nullptr)) {
 		auto parts = property.split("|");
 		if (parts.size() == 2) {
 			if (parts[1] != PIXELVALUE) {

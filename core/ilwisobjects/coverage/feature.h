@@ -30,12 +30,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 class QDataStream;
 
-namespace geos{
-namespace geom{
+
+namespace geos::geom{
 class GeometryFactory;
 class Geometry;
 }
-}
+
 
 namespace Ilwis {
 
@@ -44,13 +44,13 @@ class VertexIterator;
 class Feature;
 class FeatureCoverage;
 class  CoordinateSystem;
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 
 
 class KERNELSHARED_EXPORT SPFeatureI : public std::shared_ptr<FeatureInterface> {
 public:
-    SPFeatureI(FeatureInterface *f=0);
+    SPFeatureI(FeatureInterface *f=nullptr);
     QVariant operator ()(const QString &columnName) const;
     void operator ()(const QString &columnName, const QVariant& var);
     QVariant operator ()(quint32 colIndex) const;
@@ -66,9 +66,9 @@ public:
 };
 
 
-typedef boost::container::flat_map<quint32,SPFeatureI> SubFeatures;
-typedef boost::container::flat_map<quint32,SPFeatureI>::iterator SubFeatureIterator;
-typedef boost::container::flat_map<quint32,SPFeatureI>::const_iterator CSubFeatureIterator;
+using SubFeatures = boost::container::flat_map<quint32,SPFeatureI>;
+using SubFeatureIterator = boost::container::flat_map<quint32,SPFeatureI>::iterator;
+using CSubFeatureIterator = boost::container::flat_map<quint32,SPFeatureI>::const_iterator;
 
 
 /*!

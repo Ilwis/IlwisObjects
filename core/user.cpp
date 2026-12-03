@@ -18,10 +18,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwiscontext.h"
 #include "user.h"
 
+#include <memory>
+
 using namespace Ilwis;
 
 User::User()
 {
-    _masterCatalog.reset(new MasterCatalog());
-    _context.reset(new IlwisContext());
+    _masterCatalog = std::make_unique<MasterCatalog>();
+    _context = std::make_unique<IlwisContext>();
 }

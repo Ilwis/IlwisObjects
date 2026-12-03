@@ -34,8 +34,8 @@ class SampleSum;
 class SampleSumXY;
 class FeatureSpace;
 
-typedef std::unique_ptr<SampleStatistics> UPSampleStatistics;
-typedef std::unique_ptr<FeatureSpace> UPFeatureSpace;
+using UPSampleStatistics = std::unique_ptr<SampleStatistics>;
+using UPFeatureSpace = std::unique_ptr<FeatureSpace>;
 
 class KERNELSHARED_EXPORT SampleSet : public Identity
 {

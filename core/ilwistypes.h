@@ -22,7 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 class QVariant;
 
-typedef quint64 IlwisTypes;
+using IlwisTypes = quint64;
 
 const quint64 itUNKNOWN = 0;                           //0
 const quint64 itPOINT =  1;                            //1

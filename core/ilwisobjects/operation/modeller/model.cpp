@@ -29,10 +29,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-Model::Model()
-{
-
-}
+Model::Model() = default;
 
 Model::Model(const Resource &resource) : IlwisObject(resource)
 {

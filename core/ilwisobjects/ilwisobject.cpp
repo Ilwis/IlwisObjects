@@ -70,7 +70,7 @@ IlwisObject *IlwisObject::create(const Resource& resource, const IOOptions &opti
     else {
         kernel()->issues()->log(TR("Cannot find suitable factory for %1 ").arg(resource.name()));
     }
-    return 0;
+    return nullptr;
 }
 
 void IlwisObject::connectTo(const QUrl& outurl, const QString& format, const QString& fnamespace, ConnectorMode cmode, const IOOptions& options) {
@@ -126,7 +126,7 @@ void IlwisObject::connectTo(const QUrl& outurl, const QString& format, const QSt
 
 IlwisObject *IlwisObject::clone()
 {
-    return 0;
+    return nullptr;
 }
 
 bool IlwisObject::canUse(const IlwisObject *, bool ) const
@@ -280,7 +280,7 @@ QString IlwisObject::toString()
 
 bool IlwisObject::isEqual(const IlwisObject *obj) const
 {
-    if ( obj == 0)
+    if ( obj == nullptr)
         return false;
 
     return id() == obj->id();
@@ -453,7 +453,7 @@ QScopedPointer<ConnectorInterface> &IlwisObject::connector(int mode)
     if ( mode & cmINPUT)
         return _connector;
     else if ( mode & cmOUTPUT)
-        if ( _outConnector.data() != 0)
+        if ( _outConnector.data() != nullptr)
             return _outConnector;
     return _connector;
 }
@@ -463,14 +463,14 @@ const QScopedPointer<ConnectorInterface> &IlwisObject::constConnector(int mode) 
     if (  mode & cmINPUT)
         return _connector;
     else if ( mode & cmOUTPUT)
-        if ( _outConnector.data() != 0)
+        if ( _outConnector.data() != nullptr)
             return _outConnector;
     return _connector;
 }
 
 void IlwisObject::resetOutputConnector()
 {
-    _outConnector.reset(0);
+    _outConnector.reset(nullptr);
 }
 
 bool operator==(const IlwisObject& obj1, const IlwisObject& obj2) {
@@ -908,7 +908,7 @@ quint64 IlwisObject::internalname2id(const QString &name, bool resolve)
         if (!resolve)
             return id;
         ESPIlwisObject data = mastercatalog()->get(id);
-        if ( data.get() != 0) {
+        if ( data.get() != nullptr) {
             return data->id();
         }
     }

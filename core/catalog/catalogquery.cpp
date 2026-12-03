@@ -130,7 +130,7 @@ QString CatalogQuery::transformQuery(const QString& baseQuery) const{
                     middel += c;
                     onleftside = false;
                 }else
-                    brackets.push(c);
+                    brackets.emplace(c);
             }
         }
 

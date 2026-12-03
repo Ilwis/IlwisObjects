@@ -38,7 +38,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
 //----------------------------------
-Ilwis::CommandHandler *Ilwis::CommandHandler::_commandHandler= 0;
+Ilwis::CommandHandler *Ilwis::CommandHandler::_commandHandler= nullptr;
 using namespace Ilwis;
 
 //-----------------------------------
@@ -90,7 +90,7 @@ void ExecutionContext::addOutput(SymbolTable &tbl, const QVariant &var, const QS
 }
 
 Ilwis::CommandHandler* Ilwis::commandhandler() {
-    if (Ilwis::CommandHandler::_commandHandler == 0) {
+    if (Ilwis::CommandHandler::_commandHandler == nullptr) {
         Ilwis::CommandHandler::_commandHandler = new Ilwis::CommandHandler();
         //Ilwis::CommandHandler::_context->init();
 
@@ -100,9 +100,7 @@ Ilwis::CommandHandler* Ilwis::commandhandler() {
 
 
 //-------------------------------------------------------
-CommandHandler::CommandHandler()
-{
-}
+CommandHandler::CommandHandler() = default;
 
 CommandHandler::~CommandHandler(){
     _commands.clear();
@@ -148,7 +146,7 @@ OperationImplementation *CommandHandler::create(const OperationExpression &expr)
             OperationImplementation *oper = ((*iter).second(id, expression));
             return oper;
         }
-        return 0;
+        return nullptr;
     };
 
     if ( expr.isRemote()){

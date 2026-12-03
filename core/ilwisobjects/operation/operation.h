@@ -131,13 +131,13 @@ protected:
     }
 };
 
-typedef QScopedPointer<OperationImplementation> SPOperationImplementation;
-typedef std::function<Ilwis::OperationImplementation *(quint64 metaid, const OperationExpression&)> CreateOperation;
+using SPOperationImplementation = QScopedPointer<OperationImplementation>;
+using CreateOperation = std::function<Ilwis::OperationImplementation *(quint64 metaid, const OperationExpression&)>;
 
 class KERNELSHARED_EXPORT Operation
 {
 public:
-    Operation() {}
+    Operation() = default;
     virtual ~Operation();
 
     Operation(const Ilwis::OperationExpression &e);

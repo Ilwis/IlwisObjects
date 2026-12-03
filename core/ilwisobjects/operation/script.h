@@ -42,7 +42,7 @@ private:
 
 };
 
-typedef Ilwis::IlwisData<Ilwis::Script> IScript;
+using IScript = Ilwis::IlwisData<Ilwis::Script>;
 }
 
 #endif // SCRIPT_H

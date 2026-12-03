@@ -202,9 +202,7 @@ Time::Time(const QVariant& v) : _julianday(rUNDEF),_valuetype(itUNKNOWN){
     }
 }
 
-Time::~Time()
-{
-}
+Time::~Time() = default;
 
 Time::Time(double juliand, IlwisTypes tp) {
     _julianday = juliand;

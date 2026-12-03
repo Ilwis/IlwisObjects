@@ -47,7 +47,7 @@ public:
      */
     TimeIntervalItem(const QString& label, const TimeInterval &vr);
 
-    ~TimeIntervalItem() override {}
+    ~TimeIntervalItem() override = default;
 
     //@override
     bool isValid() const override;
@@ -102,7 +102,7 @@ struct CompareTimeItem {
     }
 };
 
-typedef QSharedPointer<TimeIntervalItem> SPTimeIntervalItem;
+using SPTimeIntervalItem = QSharedPointer<TimeIntervalItem>;
 
 }
 

@@ -28,22 +28,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "coverage.h"             // Coverage (base class)
 #include "attributedefinition.h"  // FeatureAttributeDefinition (member)
 
-namespace geos{
-namespace geom{
+
+namespace geos::geom{
 class GeometryFactory;
 class Geometry;
 
 }
-}
+
 namespace Ilwis {
 
 class FeatureNode;
 class SPFeatureI;
 class Feature;
 class AttributeTable;
-typedef IlwisData<AttributeTable> IAttributeTable;
+using IAttributeTable = IlwisData<AttributeTable>;
 
-typedef std::vector<SPFeatureI> Features;
+using Features = std::vector<SPFeatureI>;
 
 class FeatureIterator;
 class FeatureFactory;
@@ -232,7 +232,7 @@ private:
 	void applyAdjustments(const std::map<QString, QString>& adjustments) override;
 };
 
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
 
 
 }

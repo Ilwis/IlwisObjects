@@ -26,7 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 class ColumnDefinition;
 
 class KERNELSHARED_EXPORT TableMerger
@@ -42,7 +42,7 @@ public:
 private:
     std::map<QString, RenumberMap> _renumberers;
     std::map<QString, QString> _columnRenames;
-    ColumnDefinition mergeColumnDefinitions(const Ilwis::ColumnDefinition &def1, const Ilwis::ColumnDefinition &def2, RenumberMap* renum=0);
+    ColumnDefinition mergeColumnDefinitions(const Ilwis::ColumnDefinition &def1, const Ilwis::ColumnDefinition &def2, RenumberMap* renum=nullptr);
 };
 }
 

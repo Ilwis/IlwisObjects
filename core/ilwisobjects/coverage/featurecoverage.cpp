@@ -55,13 +55,13 @@ UPGeomFactory createGeomFactory()
 }
 }
 
-FeatureCoverage::FeatureCoverage() : _featureTypes(itUNKNOWN),_featureFactory(0)
+FeatureCoverage::FeatureCoverage() : _featureTypes(itUNKNOWN),_featureFactory(nullptr)
 {
     _featureInfo.resize(4);
     _geomfactory = createGeomFactory();
 }
 
-FeatureCoverage::FeatureCoverage(const Resource& resource) : Coverage(resource),_featureTypes(itUNKNOWN),_featureFactory(0)
+FeatureCoverage::FeatureCoverage(const Resource& resource) : Coverage(resource),_featureTypes(itUNKNOWN),_featureFactory(nullptr)
 {
     _featureInfo.resize(4);
     _geomfactory = createGeomFactory();
@@ -70,7 +70,7 @@ FeatureCoverage::FeatureCoverage(const Resource& resource) : Coverage(resource),
 FeatureCoverage::~FeatureCoverage() {
     for(int i=0; i < _features.size(); ++i){
         if ( _features[i])
-            static_cast<Feature *>(_features[i].get())->_parentFCoverage = 0;
+            static_cast<Feature *>(_features[i].get())->_parentFCoverage = nullptr;
     }
 }
 
@@ -182,7 +182,7 @@ SPFeatureI FeatureCoverage::newFeature(geos::geom::Geometry *geom, bool load) {
         }else
             setFeatureCount(itUNKNOWN,1,0);
 
-        _features.push_back(newfeature);
+        _features.emplace_back(newfeature);
         return _features.back();
     }
     return SPFeatureI();
@@ -195,8 +195,8 @@ SPFeatureI FeatureCoverage::newFeatureFrom(const SPFeatureI& existingFeature, co
     Locker<> lock(_mutex);
 
     auto transform = [&](const UPGeometry& geom)->geos::geom::Geometry * {
-        if ( geom.get() == 0)
-            return 0;
+        if ( geom.get() == nullptr)
+            return nullptr;
 
         geos::geom::Geometry *newgeom = geom->clone().release();
         if ( csySource.isValid() && !csySource->isEqual(coordinateSystem().ptr())){
@@ -227,7 +227,7 @@ SPFeatureI FeatureCoverage::newFeatureFrom(const SPFeatureI& existingFeature, co
 
 
     }
-    _features.push_back(newfeature);
+    _features.emplace_back(newfeature);
     return _features.back();
 }
 
@@ -241,7 +241,7 @@ FeatureInterface *FeatureCoverage::createNewFeature(IlwisTypes tp) {
     changed(true);
 
     _featureTypes |= tp;
-    if ( _featureFactory == 0) {
+    if ( _featureFactory == nullptr) {
         _featureFactory = kernel()->factory<FeatureFactory>("FeatureFactory","ilwis");
     }
     CreateFeature create = _featureFactory->getCreator("feature");
@@ -467,7 +467,7 @@ const UPGeomFactory& FeatureCoverage::geomfactory() const{
 
 void FeatureCoverage::storeAdjustment(const QString& property, const QString& value) {
 	Coverage::storeAdjustment(property, value);
-	if (property.indexOf("representation|" == 0)) {
+	if (property.indexOf("representation|" == nullptr)) {
 		auto parts = property.split("|");
 		if (parts.size() == 2) {
 			DataDefinition def = attributeDefinitions().columndefinition(parts[1]).datadef();

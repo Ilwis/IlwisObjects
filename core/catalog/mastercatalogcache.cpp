@@ -35,10 +35,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-MasterCatalogCache::MasterCatalogCache()
-{
-
-}
+MasterCatalogCache::MasterCatalogCache() = default;
 
 void MasterCatalogCache::store() const
 {

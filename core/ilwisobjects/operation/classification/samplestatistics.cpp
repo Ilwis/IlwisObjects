@@ -26,9 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-SampleStatistics::SampleStatistics()
-{
-}
+SampleStatistics::SampleStatistics() = default;
 
 void SampleStatistics::prepare(IThematicDomain thematicDomain, quint32 nrOfBands)
 {

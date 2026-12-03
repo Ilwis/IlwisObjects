@@ -36,9 +36,9 @@ static Ilwis::AnalysisPattern *dummy_analysis;
 namespace Ilwis {
 class Workflow;
 class IOOptions;
-typedef IlwisData<Workflow> IWorkflow;
+using IWorkflow = IlwisData<Workflow>;
 class Model;
-typedef IlwisData<Model> IModel;
+using IModel = IlwisData<Model>;
 
 class KERNELSHARED_EXPORT AnalysisPattern : public Identity
 {
@@ -67,7 +67,7 @@ private:
     IModel _attachedModel;
 };
 
-typedef std::unique_ptr<AnalysisPattern> UPAnalysisPattern;
+using UPAnalysisPattern = std::unique_ptr<AnalysisPattern>;
 }
 
 #endif // ANALYSISPATTERN_H

@@ -140,7 +140,7 @@ private:
     virtual std::vector<int> index(double v, int itemIndex=iUNDEF) const;
 };
 
-typedef QSharedPointer<IntervalRange> SPIntervalRange;
+using SPIntervalRange = QSharedPointer<IntervalRange>;
 }
 
 #endif // NUMERICITEMRANGE_H

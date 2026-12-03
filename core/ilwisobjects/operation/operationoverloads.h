@@ -21,7 +21,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 
 // In namespace Ilwis so that argument-dependent lookup finds them: as global functions they were
 // hidden in code inside namespace Ilwis by Ilwis' own operator+ etc. (Coordinate, Box, Size, ...).

@@ -33,9 +33,9 @@ JunctionNode::JunctionNode() :  WorkFlowNode("")
 JunctionNode::JunctionNode(quint64 nodeid) :  WorkFlowNode("")
 {
     nodeId(nodeid);
-    _inputParameters1.push_back(WorkFlowParameter(WorkFlowCondition::cpTEST,id(),"condition"));
-    _inputParameters1.push_back(WorkFlowParameter(WorkFlowCondition::cpTRUECASE,id(),"trueLink"));
-    _inputParameters1.push_back(WorkFlowParameter(WorkFlowCondition::cpFALSECASE,id(),"falseLink"));
+    _inputParameters1.emplace_back(WorkFlowCondition::cpTEST,id(),"condition");
+    _inputParameters1.emplace_back(WorkFlowCondition::cpTRUECASE,id(),"trueLink");
+    _inputParameters1.emplace_back(WorkFlowCondition::cpFALSECASE,id(),"falseLink");
 }
 
 WorkFlowNode::NodeTypes JunctionNode::type() const

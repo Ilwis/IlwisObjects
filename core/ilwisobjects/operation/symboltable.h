@@ -79,8 +79,8 @@ private:
 };
 }
 
-typedef std::vector<quint32> Indices;
-typedef std::vector<double> Factors;
+using Indices = std::vector<quint32>;
+using Factors = std::vector<double>;
 
 Q_DECLARE_METATYPE(Indices)
 Q_DECLARE_METATYPE(Factors)

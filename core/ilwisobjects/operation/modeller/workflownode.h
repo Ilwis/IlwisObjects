@@ -28,15 +28,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 
-typedef quint64 NodeId;
+using NodeId = quint64;
 
 class OperationExpression;
 class OperationMetaData;
-typedef IlwisData<OperationMetaData> IOperationMetaData;
+using IOperationMetaData = IlwisData<OperationMetaData>;
 class WorkFlowNode;
 class Workflow;
-typedef IlwisData<Workflow> IWorkflow;
-typedef std::shared_ptr<WorkFlowNode> SPWorkFlowNode;
+using IWorkflow = IlwisData<Workflow>;
+using SPWorkFlowNode = std::shared_ptr<WorkFlowNode>;
 
 class KERNELSHARED_EXPORT WorkFlowNode : public Identity
 {
@@ -82,7 +82,7 @@ protected:
 };
 
 struct IdTypePair {
-     IdTypePair(){}
+     IdTypePair()= default;
     IdTypePair(NodeId nid, WorkFlowNode::NodeTypes tp) : _nodeid(nid), _nodeType(tp){}
     NodeId _nodeid = i64UNDEF;
     WorkFlowNode::NodeTypes _nodeType = WorkFlowNode::ntUNDEFINED;

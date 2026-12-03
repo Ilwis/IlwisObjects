@@ -24,9 +24,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwiscoordinate.h"
 #include "box.h"
 
-typedef std::vector<std::vector<quint16>> VertexIndices;
-typedef std::vector<std::vector<qreal>> Vertices;
-typedef std::vector<std::vector<qreal>> Colors;
+using VertexIndices = std::vector<std::vector<quint16>>;
+using Vertices = std::vector<std::vector<qreal>>;
+using Colors = std::vector<std::vector<qreal>>;
 
 #define MAX_INDICES_BUFFER 0xffff
 

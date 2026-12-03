@@ -49,7 +49,7 @@ class Grid;
 class PixelIterator;
 class SubFeatureDefinition;
 
-typedef SubFeatureDefinition RasterStackDefinition;
+using RasterStackDefinition = SubFeatureDefinition;
 /*!
  * \brief The RasterCoverage class
  *
@@ -277,7 +277,7 @@ private:
 	bool loadBand(const QString& attribute, const std::map < QString, int>& mp, QJsonObject& jband, int mode, int reqBins=0);
 };
 
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 }
 
 Q_DECLARE_METATYPE(Ilwis::IRasterCoverage)

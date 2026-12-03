@@ -55,7 +55,7 @@ protected:
     IModel _attachedModel;
 };
 
-typedef std::shared_ptr<ApplicationModel> SPModelApplication;
+using SPModelApplication = std::shared_ptr<ApplicationModel>;
 }
 
 #endif // APPLICATIONSETUP_H

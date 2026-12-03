@@ -27,12 +27,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 class QDataStream;
 
-namespace geos{
-namespace geom{
+
+namespace geos::geom{
 class Geometry;
 class GeometryFactory;
 }
-}
+
 namespace Ilwis {
 
 class IOOptions;
@@ -44,10 +44,10 @@ class FeatureCoverage;
 class ColumnDefinition;
 class FeatureAttributeDefinition;
 class  CoordinateSystem;
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
-typedef std::unique_ptr<geos::geom::Geometry> UPGeometry;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
+using UPGeometry = std::unique_ptr<geos::geom::Geometry>;
 // Since GEOS 3.6 a GeometryFactory is made with GeometryFactory::create() and released with its
 // destroy(); its destructor is protected, so std::unique_ptr's default deleter cannot be used.
 // GEOS's own deleter (GeometryFactory::Ptr) needs the complete class; this one only a
@@ -55,8 +55,8 @@ typedef std::unique_ptr<geos::geom::Geometry> UPGeometry;
 struct KERNELSHARED_EXPORT GeomFactoryDeleter {
     void operator()(geos::geom::GeometryFactory *factory) const;
 };
-typedef std::unique_ptr<geos::geom::GeometryFactory, GeomFactoryDeleter> UPGeomFactory;
-typedef std::unique_ptr<FeatureAttributeDefinition > UPFeatureAttributeDefinition;
+using UPGeomFactory = std::unique_ptr<geos::geom::GeometryFactory, GeomFactoryDeleter>;
+using UPFeatureAttributeDefinition = std::unique_ptr<FeatureAttributeDefinition >;
 
 class KERNELSHARED_EXPORT FeatureVariantInterface {
 public:
@@ -113,7 +113,7 @@ public:
 
 class KERNELSHARED_EXPORT FeatureCoverageInterface{
 public:
-    virtual ~ FeatureCoverageInterface() {}
+    virtual ~ FeatureCoverageInterface() = default;
     virtual SPFeatureI newFeature(geos::geom::Geometry *geom, bool load=true) = 0;
     virtual SPFeatureI newFeature(const QString& wkt, const Ilwis::ICoordinateSystem &csy=ICoordinateSystem(), bool load=true) = 0;
     virtual SPFeatureI newFeatureFrom(const Ilwis::SPFeatureI &existingFeature, const Ilwis::ICoordinateSystem &csySource=ICoordinateSystem())  = 0;

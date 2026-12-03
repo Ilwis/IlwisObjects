@@ -26,7 +26,7 @@ namespace Ilwis {
 
 class Resource;
 class CatalogConnector;
-typedef std::unique_ptr<Ilwis::CatalogConnector> UPCatalogConnector;
+using UPCatalogConnector = std::unique_ptr<Ilwis::CatalogConnector>;
 
 /*!
  * \brief The AbstractFactory class implements some of the more general methods that are in de FactoryInterface
@@ -77,6 +77,6 @@ private:
 };
 }
 
-typedef bool (* CheckUsage)(const Ilwis::Resource&,const Ilwis::UPCatalogConnector &);
+using CheckUsage = bool (* )(const Ilwis::Resource&,const Ilwis::UPCatalogConnector &);
 
 #endif // ABSTRACTFACTORY_H

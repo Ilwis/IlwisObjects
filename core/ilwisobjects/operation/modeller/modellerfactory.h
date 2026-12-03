@@ -30,8 +30,8 @@ class AnalysisPattern;
 class ApplicationModel;
 class IOOptions;
 
-typedef std::function<AnalysisPattern *(const QString& name, const QString& description, const IOOptions &options)> CreateAnalysisPattern;
-typedef std::function<ApplicationModel *()> CreateModelApplication;
+using CreateAnalysisPattern = std::function<AnalysisPattern *(const QString& name, const QString& description, const IOOptions &options)>;
+using CreateModelApplication = std::function<ApplicationModel *()>;
 
 class KERNELSHARED_EXPORT ModellerFactory : public AbstractFactory
 {

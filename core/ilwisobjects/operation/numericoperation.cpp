@@ -27,9 +27,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-NumericOperation::NumericOperation()
-{
-}
+NumericOperation::NumericOperation() = default;
 
 NumericOperation::NumericOperation(quint64 metaid, const Ilwis::OperationExpression &expr) :  OperationImplementation(metaid, expr)
 {

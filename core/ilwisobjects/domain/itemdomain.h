@@ -55,8 +55,7 @@ public:
     /*!
      * Creates an empty ItemDomain of type D
      */
-    ItemDomain<D>()  {
-    }
+    ItemDomain<D>()  = default;
 
     /*!
      * Creates an itemdomain from a Resource
@@ -69,8 +68,7 @@ public:
         range(rng);
     }
 
-    ~ItemDomain() override {
-    }
+    ~ItemDomain() override = default;
     /*!
      * Checks if the value is contained in either this domain or the parentdomain.
      *
@@ -221,7 +219,7 @@ public:
      *
      */
     void addItem(DomainItem* thing) {
-        if (thing == 0)
+        if (thing == nullptr)
             return;
         if ( isReadOnly())
             return;
@@ -496,15 +494,15 @@ class IndexedIdentifier;
 class NamedIdentifier;
 class Interval;
 
-typedef IlwisData<ItemDomain<ThematicItem>>  IThematicDomain ;
-typedef IlwisData<ItemDomain<IndexedIdentifier>>  IIndexedIdDomain ;
-typedef IlwisData<ItemDomain<NamedIdentifier>>  INamedIdDomain ;
-typedef IlwisData<ItemDomain<Interval>>  IIntervalDomain ;
-typedef ItemDomain<ThematicItem>  ThematicDomain ;
-typedef ItemDomain<IndexedIdentifier>  IndexedIdDomain ;
-typedef ItemDomain<NamedIdentifier>  NamedIdDomain ;
-typedef ItemDomain<Interval>  IntervalDomain ;
-typedef IlwisData<ItemDomain<DomainItem>> IItemDomain;
+using IThematicDomain = IlwisData<ItemDomain<ThematicItem>> ;
+using IIndexedIdDomain = IlwisData<ItemDomain<IndexedIdentifier>> ;
+using INamedIdDomain = IlwisData<ItemDomain<NamedIdentifier>> ;
+using IIntervalDomain = IlwisData<ItemDomain<Interval>> ;
+using ThematicDomain = ItemDomain<ThematicItem> ;
+using IndexedIdDomain = ItemDomain<IndexedIdentifier> ;
+using NamedIdDomain = ItemDomain<NamedIdentifier> ;
+using IntervalDomain = ItemDomain<Interval> ;
+using IItemDomain = IlwisData<ItemDomain<DomainItem>>;
 
 }
 

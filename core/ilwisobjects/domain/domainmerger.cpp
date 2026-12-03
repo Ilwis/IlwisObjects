@@ -29,9 +29,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-DomainMerger::DomainMerger()
-{
-}
+DomainMerger::DomainMerger() = default;
 
 DomainMerger::DomainMerger(const IDomain &dom1, const IDomain &dom2) : _domain1(dom1), _domain2(dom2)
 {

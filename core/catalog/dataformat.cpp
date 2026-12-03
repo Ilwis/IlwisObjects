@@ -35,9 +35,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-DataFormat::DataFormat()
-{
-}
+DataFormat::DataFormat() = default;
 
 DataFormat::DataFormat(const QString &code, const QString connector)
 {

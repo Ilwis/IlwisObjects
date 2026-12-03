@@ -39,9 +39,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "dataset.h"
 
 using namespace Ilwis;
-DataSet::DataSet()
-{
-}
+DataSet::DataSet() = default;
 
 DataSet::DataSet(const Resource &resource) : Catalog(resource)
 {
@@ -57,10 +55,7 @@ DataSet::DataSet(const Resource &resource) : Catalog(resource)
 //    }
 }
 
-DataSet::~DataSet()
-{
-
-}
+DataSet::~DataSet() = default;
 
 bool DataSet::isValid() const
 {

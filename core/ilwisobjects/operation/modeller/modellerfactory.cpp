@@ -31,7 +31,7 @@ AnalysisPattern *ModellerFactory::createAnalysisPattern(const QString type, cons
 {
     auto iter = _analysisCreators.find(type.toLower());
     if ( iter == _analysisCreators.end()){
-        return 0;
+        return nullptr;
     }
     return (*iter).second(name, description, options);
 }
@@ -40,7 +40,7 @@ ApplicationModel *ModellerFactory::createApplication(const QString type)
 {
     auto iter = _applicationCreators.find(type.toLower());
     if ( iter == _applicationCreators.end()){
-        return 0;
+        return nullptr;
     }
     return (*iter).second();
 }
@@ -74,7 +74,7 @@ AnalysisPattern *ModellerFactory::registerAnalysisPattern(const QString &classna
     if ( factory){
         factory->registerAnalysisPatternInternal(classname, createFunc);
     }
-    return 0;
+    return nullptr;
 }
 
 ApplicationModel *ModellerFactory::registerModelApplication(const QString &classname, CreateModelApplication createFunc)
@@ -83,7 +83,7 @@ ApplicationModel *ModellerFactory::registerModelApplication(const QString &class
     if ( factory){
         factory->registerModelApplicationInternal(classname, createFunc);
     }
-    return 0;
+    return nullptr;
 }
 
 void ModellerFactory::registerAnalysisPatternInternal(const QString &classname, CreateAnalysisPattern createFunc)

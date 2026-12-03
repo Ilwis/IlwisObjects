@@ -43,9 +43,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-ExecutionNode::ExecutionNode(){
-
-}
+ExecutionNode::ExecutionNode()= default;
 
 ExecutionNode::ExecutionNode(const SPWorkFlowNode& node, WorkflowIdMapping &mapping) : _node(node)
 {
@@ -404,7 +402,7 @@ bool ExecutionNode::executeTest(ExecutionContext *ctx, SymbolTable &symTable, Wo
 		   }
         }
     }
-    ctx->_results.push_back("testresult") ;
+    ctx->_results.emplace_back("testresult") ;
     symTable.addSymbol("testresult",10000, itBOOL, testRestult);
 
     return true;
@@ -490,7 +488,7 @@ bool ExecutionNode::executeLink(ExecutionContext *ctx, SymbolTable &symTable, Wo
             symTable.copyFrom(ctx, symTableLocal);
         }
     }else {
-        ctx->_results.push_back("junctioninput");
+        ctx->_results.emplace_back("junctioninput");
         symTable.addSymbol("junctioninput",0,TypeHelper::variant2type(v), v);
     }
 

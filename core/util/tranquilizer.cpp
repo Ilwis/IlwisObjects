@@ -28,9 +28,7 @@ BaseTranquilizer::BaseTranquilizer(const IOOptions &) : Tranquilizer(),
 
 }
 
-BaseTranquilizer::~BaseTranquilizer()
-{
-}
+BaseTranquilizer::~BaseTranquilizer() = default;
 
 void BaseTranquilizer::prepare(const QString &title, const QString &description, double end, double start)
 {
@@ -68,10 +66,7 @@ void BaseTranquilizer::current(double cur)
 }
 
 //-------------------------------------------------------------
-TranquilizerWorker::TranquilizerWorker()
-{
-
-}
+TranquilizerWorker::TranquilizerWorker() = default;
 
 void TranquilizerWorker::updateTranquilizer(quint64 id, double amount)
 {
@@ -89,21 +84,15 @@ void TranquilizerWorker::removeTranquilizer(quint64 id)
 }
 
 //-------------------------------------
-Tranquilizer::Tranquilizer()
-{
+Tranquilizer::Tranquilizer() = default;
 
-}
-
-Tranquilizer::~Tranquilizer()
-{
-
-}
+Tranquilizer::~Tranquilizer() = default;
 
 Tranquilizer *Tranquilizer::create(int mode, const IOOptions& options)
 {
     TranquilizerFactory *factory = kernel()->factory<TranquilizerFactory>("ilwis::tranquilizerfactory");
     if (!factory){
-        return 0;
+        return nullptr;
     }
     return factory->create<>(mode, options);
 }

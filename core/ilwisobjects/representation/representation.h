@@ -28,11 +28,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 
 class ShapeLookup;
-typedef std::unique_ptr<ColorLookUp> UPColorLookUp;
-typedef std::unique_ptr<ShapeLookUp> UPShapeLookUp;
+using UPColorLookUp = std::unique_ptr<ColorLookUp>;
+using UPShapeLookUp = std::unique_ptr<ShapeLookUp>;
 
 class Domain;
-typedef IlwisData<Domain> IDomain;
+using IDomain = IlwisData<Domain>;
 
 class KERNELSHARED_EXPORT Representation : public IlwisObject
 {
@@ -66,7 +66,7 @@ private:
     IDomain _domain;
 };
 
-typedef IlwisData<Representation> IRepresentation;
+using IRepresentation = IlwisData<Representation>;
 }
 
 Q_DECLARE_METATYPE(Ilwis::IRepresentation)

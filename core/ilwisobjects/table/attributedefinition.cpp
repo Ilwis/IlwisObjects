@@ -16,6 +16,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
 #include <QVariant>
+#include <memory>
 #include <vector>
 #include "kernel.h"
 #include "issuelogger.h"
@@ -35,9 +36,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-AttributeDefinition::AttributeDefinition()
-{
-}
+AttributeDefinition::AttributeDefinition() = default;
 
 bool AttributeDefinition::addColumn(const ColumnDefinition& def){
 
@@ -489,7 +488,7 @@ bool SubFeatureDefinition::checkStackDefintion(const SubFeatureDefinition &def)
 void FeatureAttributeDefinition::featureAttributeDefinition(FeatureAttributeDefinition *fad)
 {
     _subFeatureDefinition.reset(fad);
-    _dummy.reset(new FeatureAttributeDefinition());
+    _dummy = std::make_unique<FeatureAttributeDefinition>();
 }
 
 FeatureAttributeDefinition &FeatureAttributeDefinition::featureAttributeDefinitionRef(int level)
@@ -510,14 +509,14 @@ const FeatureAttributeDefinition& FeatureAttributeDefinition::featureAttributeDe
 
 void FeatureAttributeDefinition::copyTo(Ilwis::FeatureAttributeDefinition &def) const
 {
-    def._dummy.reset(new FeatureAttributeDefinition());
+    def._dummy = std::make_unique<FeatureAttributeDefinition>();
     def._columnDefinitionsByIndex = _columnDefinitionsByIndex;
     def._columnDefinitionsByName = _columnDefinitionsByName;
     def._subFeatureDomain = _subFeatureDomain;
     def._index2subFeature = _index2subFeature;
     def._subFeature2Index = _subFeature2Index;
     if ( _subFeatureDefinition)
-        def._subFeatureDefinition.reset(new FeatureAttributeDefinition());
+        def._subFeatureDefinition = std::make_unique<FeatureAttributeDefinition>();
 }
 int SubFeatureDefinition::contains(double value) const {
     int idx=0;

@@ -57,7 +57,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "modellerfactory.h"
 #include "operationmetadata.h"
 
-Ilwis::Kernel *Ilwis::Kernel::_kernel = 0;
+Ilwis::Kernel *Ilwis::Kernel::_kernel = nullptr;
 
 using namespace Ilwis;
 
@@ -66,7 +66,7 @@ using namespace Ilwis;
 //}
 
 Ilwis::Kernel* Ilwis::kernel() {
-    if (Kernel::_kernel == 0) {
+    if (Kernel::_kernel == nullptr) {
         Kernel::_kernel = new Kernel();
         Kernel::_kernel->init();
 
@@ -78,7 +78,7 @@ std::string Ilwis::initIlwis(int mode, const QString & ilwisDir){
     try {
         context(ilwisDir, mode);
 //        context()->runMode(mode);
-        return (kernel() != 0) ? "" : "Error initializing ILWIS kernel!";
+        return (kernel() != nullptr) ? "" : "Error initializing ILWIS kernel!";
     } catch (const ErrorObject& err) {
         return err.message().toStdString();
     }
@@ -117,7 +117,7 @@ void Ilwis::exitIlwis(){
 
 
 Kernel::Kernel() :
-    _version(0)
+    _version(nullptr)
 {
 }
 
@@ -135,7 +135,7 @@ void Kernel::init() {
     _version->addBinaryVersion(Ilwis::Version::bvPOLYGONFORMAT37);
     _version->addODFVersion("3.1");
 
-	_dbPublic.reset(new PublicDatabase(QSqlDatabase::addDatabase("QSQLITE")));
+	_dbPublic = std::make_unique<PublicDatabase>(QSqlDatabase::addDatabase("QSQLITE"));
     _dbPublic->setHostName("localhost");
 #ifdef CATALOG_DEBUG
 	QString loc = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + "/ilwis_catalog.db";
@@ -197,7 +197,7 @@ const QVariant *Kernel::getFromTLS(const QString& key) const{
     if (_caches.hasLocalData()) {
         return _caches.localData()->object(key);
     }
-    return 0;
+    return nullptr;
 }
 
 void Kernel::setTLS(const QString& key, QVariant* data){
@@ -330,7 +330,7 @@ const Module *Kernel::module(const QString &name) const
     if ( iter != _modules.end()){
         return iter.value();
     }
-    return 0;
+    return nullptr;
 }
 
 const ModuleMap &Kernel::modules() const

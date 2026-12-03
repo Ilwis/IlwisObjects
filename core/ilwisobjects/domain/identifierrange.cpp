@@ -206,7 +206,7 @@ IndexedIdentifierRange *IndexedIdentifierRange::merge(const QSharedPointer<Index
     SPIndexedIdentifier index1 = nr1->item(0).staticCast<IndexedIdentifier>();
     SPIndexedIdentifier index2 = nr2->item(0).staticCast<IndexedIdentifier>();
     if ( index1->prefix() != index2->prefix())
-        return 0;
+        return nullptr;
     return new IndexedIdentifierRange(index1->prefix(), nr1->count() + nr2->count());
 
 }
@@ -250,9 +250,7 @@ QString IndexedIdentifierRange::valueAsString(quint32 &index, const Range *rng)
 }
 
 //-------------------------------------------------------------------------
-NamedIdentifierRange::NamedIdentifierRange()
-{
-}
+NamedIdentifierRange::NamedIdentifierRange() = default;
 
 NamedIdentifierRange::NamedIdentifierRange(const QString& definition)
 {
@@ -265,9 +263,7 @@ NamedIdentifierRange::NamedIdentifierRange(const QString& definition)
 	}
 }
 
-NamedIdentifierRange::~NamedIdentifierRange()
-{
-}
+NamedIdentifierRange::~NamedIdentifierRange() = default;
 
 bool NamedIdentifierRange::contains(const QVariant &v, bool ) const
 {
@@ -296,7 +292,7 @@ void NamedIdentifierRange::add(DomainItem *thing)
         return;
     }
 
-    if ( item(thing->name()) != 0) {
+    if ( item(thing->name()) != nullptr) {
         delete thing;
         return ;
     }
@@ -492,7 +488,7 @@ void NamedIdentifierRange::store(QDataStream &stream)  const
     int size = (int)_byName.size();
     stream << size;
     for(const auto& item : _byRaw) {
-        if ( item == 0) // not a bug; there are always at the end undefined raws, so we can stop now
+        if ( item == nullptr) // not a bug; there are always at the end undefined raws, so we can stop now
             break;
         stream <<  item->raw() << item->name();
     }
@@ -583,9 +579,7 @@ QString NamedIdentifierRange::valueAsString(quint32 &index, const Range *rng)
 }
 
 //---------------------------------------------------------
-ThematicRange::ThematicRange()
-{
-}
+ThematicRange::ThematicRange() = default;
 
 ThematicRange::ThematicRange(const QString& definition) {
 	QStringList parts = definition.split(":");

@@ -40,7 +40,7 @@ GeoRefImplementation *GeoRefImplementationFactory::create(const QString& name)  
     if ( iter != _implCreators.end()) {
         return _implCreators[name]();
     }
-    return 0;
+    return nullptr;
 }
 
 bool GeoRefImplementationFactory::prepare()

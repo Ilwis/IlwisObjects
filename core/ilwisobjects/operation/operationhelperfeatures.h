@@ -39,7 +39,7 @@ namespace Ilwis {
 
 struct ExecutionContext;
 
-typedef  std::function<bool(const std::vector<quint32>&)> SubSetAsyncFunc;
+using SubSetAsyncFunc = std::function<bool(const std::vector<quint32>&)>;
 
 class KERNELSHARED_EXPORT OperationHelperFeatures
 {

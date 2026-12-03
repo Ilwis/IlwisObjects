@@ -67,7 +67,7 @@ ConnectorFactory::ConnectorFactory() : AbstractFactory("ConnectorFactory","ilwis
 
 void ConnectorFactory::addCreator(quint64 objecttypes, const QString& provider, ConnectorCreate func)
 {
-    if ( objecttypes == 0 || func == 0) {
+    if ( objecttypes == 0 || func == nullptr) {
         kernel()->issues()->log(TR(ERR_INVALID_INIT_FOR_2).arg("parameters","Connector Factory"));
         return;
     }

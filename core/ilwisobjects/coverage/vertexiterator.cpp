@@ -31,9 +31,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-VertexIterator::VertexIterator()
-{
-}
+VertexIterator::VertexIterator() = default;
 
 VertexIterator::VertexIterator(const UPGeometry& geom)
 {
@@ -52,9 +50,7 @@ VertexIterator::VertexIterator(const VertexIterator &iter)
     operator=(iter)    ;
 }
 
-VertexIterator::~VertexIterator()
-{
-}
+VertexIterator::~VertexIterator() = default;
 
 VertexIterator::VertexIterator(geos::geom::Geometry *geom)
 {
@@ -75,7 +71,7 @@ VertexIterator &VertexIterator::operator=(const VertexIterator &iter)
     if ( iter._internalGeom)
         _internalGeom = iter._internalGeom->clone();
     else
-        _internalGeom.reset(0);
+        _internalGeom.reset(nullptr);
 
     return *this;
 }
@@ -338,7 +334,7 @@ void VertexIterator::move(int n)
 
 void VertexIterator::setFromGeometry(geos::geom::Geometry *geom)
 {
-    if ( geom == 0){
+    if ( geom == nullptr){
         _partIndex = 0;
         _linearPosition = -1;
         _index = -1;

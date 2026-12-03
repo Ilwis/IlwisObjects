@@ -31,9 +31,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-CoordinateSystem::CoordinateSystem()
-{
-}
+CoordinateSystem::CoordinateSystem() = default;
 
 CoordinateSystem::CoordinateSystem(const Resource& resource) : IlwisObject(resource)
 {

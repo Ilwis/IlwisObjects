@@ -94,7 +94,7 @@ private:
 };
 
 //typedef IlwisData<ItemDomain<ThematicItem> > IThematicDomain;
-typedef QSharedPointer<ThematicItem> SPThematicItem;
+using SPThematicItem = QSharedPointer<ThematicItem>;
 
 }
 

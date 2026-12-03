@@ -41,12 +41,12 @@ IlwisObject *IlwisObjectFactory::createObject(IlwisObjectConnector* connector, c
     if ( object) {
         object->setValid(true);
         if (!object->setConnector(connector, IlwisObject::cmINPUT, options))
-            return 0;
+            return nullptr;
 
         return object;
     }else {
         kernel()->issues()->log(TR("Could not create object"));
     }
-    return 0;
+    return nullptr;
 
 }

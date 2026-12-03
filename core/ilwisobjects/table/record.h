@@ -28,8 +28,8 @@ class QDataStream;
 namespace Ilwis {
 class IOOptions;
 
-typedef std::vector<QVariant>::const_iterator CRecordIter;
-typedef std::vector<QVariant>::iterator RecordIter;
+using CRecordIter = std::vector<QVariant>::const_iterator;
+using RecordIter = std::vector<QVariant>::iterator;
 
 
 class KERNELSHARED_EXPORT Record // : private std::vector<QVariant>
@@ -65,7 +65,7 @@ private:
             _data.resize(n);
         else {
             for(int i =0; i < n; ++i)
-                _data.push_back(QVariant());
+                _data.emplace_back();
         }
     }
 

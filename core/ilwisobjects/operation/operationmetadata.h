@@ -92,7 +92,7 @@ private:
     void optional(bool optional);
 };
 
-typedef std::shared_ptr<OperationParameter> SPOperationParameter;
+using SPOperationParameter = std::shared_ptr<OperationParameter>;
 
 class KERNELSHARED_EXPORT OperationMetaData : public IlwisObject
 {
@@ -138,7 +138,7 @@ private:
 
 };
 
-typedef Ilwis::IlwisData<Ilwis::OperationMetaData> IOperationMetaData;
+using IOperationMetaData = Ilwis::IlwisData<Ilwis::OperationMetaData>;
 }
 
 #endif // OPERATIONMETADATA_H

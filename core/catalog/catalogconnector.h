@@ -36,8 +36,8 @@ class CatalogConnector;
 class CatalogExplorer;
 class MasterCatalogCache;
 
-typedef std::unique_ptr<CatalogConnector> UPCatalogConnector;
-typedef std::shared_ptr<CatalogExplorer> SPCatalogExplorer;
+using UPCatalogConnector = std::unique_ptr<CatalogConnector>;
+using SPCatalogExplorer = std::shared_ptr<CatalogExplorer>;
 
 /**
  * The CatalogConnector is the only connector to connect to catalogs. As a catalog can be a hetregenous
@@ -74,7 +74,7 @@ public:
     Ilwis::IlwisObject *create() const override;
     static ConnectorInterface *create(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 
-    ~CatalogConnector() override {}
+    ~CatalogConnector() override = default;
 
     QString provider() const override;
 

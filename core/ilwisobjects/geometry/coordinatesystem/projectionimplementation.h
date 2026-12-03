@@ -32,7 +32,7 @@ namespace Ilwis {
 class ConventionalCoordinateSystem;
 
 struct ProjectionParameter {
-    ProjectionParameter(){}
+    ProjectionParameter()= default;
     ProjectionParameter(const QVariant& var, IlwisTypes datatype=itDOUBLE, bool isSet=false) : _value(var),_isSet(isSet), _valueType(datatype){}
     QVariant _value;
     bool _isSet=false;
@@ -46,7 +46,7 @@ public:
 
     ProjectionImplementation(const QString& type=sUNDEF);
 
-    virtual ~ProjectionImplementation() {}
+    virtual ~ProjectionImplementation() = default;
 
     virtual Coordinate latlon2coord(const LatLon&) const = 0;
     virtual LatLon coord2latlon(const Coordinate&) const = 0;

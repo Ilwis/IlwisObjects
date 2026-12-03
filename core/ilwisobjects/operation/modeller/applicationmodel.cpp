@@ -22,10 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-ApplicationModel::ApplicationModel()
-{
-
-}
+ApplicationModel::ApplicationModel() = default;
 
 ApplicationModel::ApplicationModel(const QString &name, const QString &description) : Identity(name,i64UNDEF,description)
 {

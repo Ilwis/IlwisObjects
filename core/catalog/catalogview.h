@@ -50,7 +50,7 @@ public:
     CatalogView(const CatalogView& cat);
     CatalogView(const Resource &resource);
     CatalogView(const QString &baseFilter);
-    ~CatalogView(){}
+    ~CatalogView()= default;
 
     CatalogView& operator=(const CatalogView& view);
 
@@ -78,7 +78,7 @@ public:
 
 protected:
     struct FilterItem{
-        FilterItem() {}
+        FilterItem() = default;
         FilterItem(const QString& name,const QVariant& filter):_filter(filter),_filterName(name){}
         QVariant _filter;
         QString _filterName;
@@ -93,7 +93,7 @@ protected:
 };
 }
 
-typedef QSharedPointer<Ilwis::CatalogView> SPCatalog;
+using SPCatalog = QSharedPointer<Ilwis::CatalogView>;
 
 Q_DECLARE_METATYPE(Ilwis::CatalogView)
 

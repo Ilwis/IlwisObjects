@@ -33,7 +33,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 
 PixelIterator::PixelIterator() :
-    _grid(0),
+    _grid(nullptr),
     _x(0),
     _y(0),
     _z(0),
@@ -288,7 +288,7 @@ void PixelIterator::init() {
         _endz = 0;
 
     _grid = _raster->gridRef().get();
-    if ( _grid == 0) {
+    if ( _grid == nullptr) {
         _isValid = false;
         if (!isValid())
             throw ErrorObject(TR("Using invalid pixeliterator, are all data sources accessible?"));
