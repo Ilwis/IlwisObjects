@@ -1,0 +1,10 @@
+# clang-tidy settings for IlwisObjects; they apply to every folder below this one.
+# Qt Creator uses this file when Clang-Tidy is set to "Use .clang-tidy config file"
+# (Preferences > Analyzer > Clang Tools > Diagnostic configuration); clangd reads it too.
+#
+# modernize-* is on, except two style-only checks that would touch nearly every function
+# (auto f() -> T, and [[nodiscard]] on every getter).
+Checks: >
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  -modernize-use-nodiscard
