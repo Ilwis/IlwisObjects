@@ -26,6 +26,8 @@
 #include "pythonapi_object.h"
 #include "pythonapi_engine.h"
 #include "pythonapi_collection.h"
+#include "pythonapi_locationobject.h"
+#include "pythonapi_valueobject.h"
 #include "pythonapi_ilwisobject.h"
 #include "pythonapi_coordinatesystem.h"
 #include "pythonapi_table.h"
@@ -141,6 +143,11 @@ std::string ilwistype2string(quint64 stype)
 %pythoncode %{
 def object_cast(obj):
     type = obj.ilwisType()
+    if type == it.PIXEL or type == it.METRICCOORDINATE:   # a LocationObject: return the value it holds
+        location = LocationObject.toLocationObject(obj)   # same C++ object, owned by obj
+        return location.toPixel() if type == it.PIXEL else location.toCoordinate()
+    if ValueObject.isValueObject(obj):
+        return ValueObject.toValueObject(obj).value()     # the text, number, bool or time it holds
     prevThisown = obj.thisown
     obj.thisown = False # temporarily disable garbage collection on this object; the "cast" functions below return the same C++ pointer, but swig seems to garbage-collect the original if we don't do so
     if it.RASTER & type != 0:
@@ -266,6 +273,14 @@ def __getitem__(self, name):
 %template(Envelope) pythonapi::BoxTemplate<Ilwis::Coordinate, pythonapi::Coordinate, double>;
 %template(NumericStatistics) pythonapi::ContainerStatistics<double>;
 
+// only made by Engine.do() (its constructors are C++ only)
+%nodefaultctor pythonapi::LocationObject;
+%include "pythonapi_locationobject.h"
+
+// only made by Engine.do() (its constructor is C++ only)
+%nodefaultctor pythonapi::ValueObject;
+%include "pythonapi_valueobject.h"
+
 %include "pythonapi_table.h"
 
 %include "pythonapi_coverage.h"
@@ -367,7 +382,8 @@ def __getitem__(self, name):
 
 %include "pythonapi_vertexiterator.h"
 
-// declaring the Const for Python side xUNDEF declarations
+// declaring the Const for Python side xUNDEF declarations; the numbers are ILWIS's own (C++) values,
+// so that what Python marks as undefined is undefined for ILWIS too
 %pythoncode %{
         class ReadOnly(type):
           @property
@@ -375,19 +391,19 @@ def __getitem__(self, name):
             return "?"
           @property
           def shUNDEF(cls):
-            return 32767
+            return constants.shUNDEF
           @property
           def iUNDEF(cls):
-            return 2147483645
+            return constants.iUNDEF
           @property
           def rUNDEF(cls):
-            return -1e+308
+            return constants.rUNDEF
           @property
           def flUNDEF(cls):
-            return 1e38
+            return constants.flUNDEF
           @property
           def i64UNDEF(cls):
-            return 9223372036854775808
+            return constants.i64UNDEF
 
 
         class Const(metaclass=ReadOnly):pass
