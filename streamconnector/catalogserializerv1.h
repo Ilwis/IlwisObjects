@@ -29,10 +29,10 @@ class CatalogserializerV1 : public VersionedSerializer
 public:
     CatalogserializerV1(QDataStream &stream, const QString &version) ;
 
-    bool store(IlwisObject *obj, const Ilwis::IOOptions &options= IOOptions());
-    bool loadMetaData(IlwisObject*obj, const IOOptions & options);
-    bool loadData(IlwisObject*, const IOOptions& options = IOOptions()) { return true; }
-    bool loadItems(std::vector<Resource> &items);
+    bool store(IlwisObject *obj, const Ilwis::IOOptions &options= IOOptions()) override;
+    bool loadMetaData(IlwisObject*obj, const IOOptions & options) override;
+    bool loadData(IlwisObject*, const IOOptions& options = IOOptions()) override { return true; }
+    bool loadItems(std::vector<Resource> &items) override;
     static VersionedSerializer *create(QDataStream &stream, const QString &version);
 private:
     void adaptProperyResource(const QString& baseUrl, Resource& resource, const QString &propertyName) const;

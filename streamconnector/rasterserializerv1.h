@@ -31,10 +31,10 @@ class RasterSerializerV1 : public CoverageSerializerV1
 public:
     RasterSerializerV1(QDataStream& stream, const QString &version);
 
-    bool store(IlwisObject *obj, const IOOptions& options = IOOptions());
+    bool store(IlwisObject *obj, const IOOptions& options = IOOptions()) override;
     bool storeData(IlwisObject *obj, const IOOptions& options = IOOptions()) override ;
-    bool loadMetaData(IlwisObject*obj, const IOOptions & options);
-    bool loadData(IlwisObject *data, const IOOptions &options);
+    bool loadMetaData(IlwisObject*obj, const IOOptions & options) override;
+    bool loadData(IlwisObject *data, const IOOptions &options) override;
 //    quint32 loadGridBlock(IlwisObject *data, quint32 block, std::vector<std::byte>& blockdata, const RawConverter& converter, const IOOptions &options);
     static VersionedSerializer *create(QDataStream &stream, const QString &version);
 

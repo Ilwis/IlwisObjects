@@ -21,7 +21,7 @@ namespace pythonapi {
         private:
             GeoReference(const Ilwis::IGeoReference& gr);
         protected:
-            virtual const QString getStoreFormat() const;
+            const QString getStoreFormat() const override;
         public:
             GeoReference(const std::string &resource);
             GeoReference(const std::string& csyCode, const Envelope& env, const Size& psize, const std::string cornerstype = "cornerofcorners"); // corners grf

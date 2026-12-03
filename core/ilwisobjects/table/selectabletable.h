@@ -31,12 +31,12 @@ public:
 
     SelectableTable(const Resource& resource);
 
-    ~SelectableTable();
+    ~SelectableTable() override;
 
-    std::vector<quint32> select(const QString& conditions) const;
+    std::vector<quint32> select(const QString& conditions) const override;
 
     //@override
-    virtual QString primaryKey() const;
+    QString primaryKey() const override;
 };
 
 }

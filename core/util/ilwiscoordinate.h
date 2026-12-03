@@ -92,7 +92,7 @@ public:
     double Lat() const { return y; }
     double Lon() const { return x; }
     double Height() const { return z; }
-    virtual QString toString(int decimals=2, bool use3D = false) const;
+    QString toString(int decimals=2, bool use3D = false) const override;
 };
 
 #define llUNDEF  Ilwis::LatLon(rUNDEF, rUNDEF)

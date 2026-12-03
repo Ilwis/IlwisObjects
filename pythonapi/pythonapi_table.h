@@ -61,7 +61,7 @@ namespace pythonapi {
             ColumnDefinition __getitem__(quint32 index);
 
         protected:
-            virtual const QString getStoreFormat() const;
+            const QString getStoreFormat() const override;
 
         private:
             Table(const Ilwis::ITable& table);

@@ -31,11 +31,11 @@ class Aggregation : public NumericOperation
 public:
     Aggregation();
     Aggregation(quint64 metaid, const Ilwis::OperationExpression &expr);
-    bool execute(ExecutionContext *ctx, SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx, SymbolTable& symTable) override;
     static OperationImplementation * create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
 
-    State prepare(ExecutionContext *ctx,const SymbolTable&);
+    State prepare(ExecutionContext *ctx,const SymbolTable&) override;
 
 private:
     ITable _inputTable;

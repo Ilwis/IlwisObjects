@@ -89,7 +89,7 @@ public:
     virtual bool canUse(const Resource& ) const { return true; }
     virtual void removeDataSource() { return;}
     virtual void unload() { return;}
-    virtual bool dataIsLoaded() const { return true; }
+    bool dataIsLoaded() const override { return true; }
 	virtual void dataIsLoaded(bool yesno) {};
     /*!
      * \brief isReadOnly returns if a connector can write to a source.

@@ -19,11 +19,11 @@ namespace pythonapi {
     class Catalog : public Object{
         public:
             Catalog(const std::string& url, const std::string& = "");
-            ~Catalog();
+            ~Catalog() override;
 
-            bool __bool__() const;
-            std::string __str__();
-            IlwisTypes ilwisType();
+            bool __bool__() const override;
+            std::string __str__() override;
+            IlwisTypes ilwisType() override;
 
             PyObject* items();
             Object* _getitem(const std::string &name);

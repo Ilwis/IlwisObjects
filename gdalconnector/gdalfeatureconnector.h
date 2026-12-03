@@ -55,12 +55,12 @@ class GdalFeatureConnector : public CoverageConnector{
 public:
     GdalFeatureConnector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 
-    bool loadMetaData(IlwisObject* data, const IOOptions &options);
-    bool loadData(IlwisObject* data, const Ilwis::IOOptions &options);
-    bool store(IlwisObject *obj,const IOOptions& options = IOOptions());
+    bool loadMetaData(IlwisObject* data, const IOOptions &options) override;
+    bool loadData(IlwisObject* data, const Ilwis::IOOptions &options) override;
+    bool store(IlwisObject *obj,const IOOptions& options = IOOptions()) override;
 
     static ConnectorInterface *create(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    Ilwis::IlwisObject *create() const;
+    Ilwis::IlwisObject *create() const override;
 protected:
 
 private:

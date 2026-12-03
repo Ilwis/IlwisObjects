@@ -48,9 +48,9 @@ class Range: public Object{
 
 
 public:
-    bool __bool__() const;
-    std::string __str__();
-    IlwisTypes ilwisType();
+    bool __bool__() const override;
+    std::string __str__() override;
+    IlwisTypes ilwisType() override;
 
     IlwisTypes valueType() const;
     PyObject* ensure(const PyObject* v, bool inclusive = true) const;
@@ -72,7 +72,7 @@ protected:
     Range(Ilwis::Range *rng);
 
     Range();
-    virtual ~Range();
+    ~Range() override;
 private:
 };
 
@@ -83,7 +83,7 @@ public:
     NumericRange(const NumericRange &vr);
     NumericRange(Ilwis::NumericRange* nr);
     NumericRange();
-    ~NumericRange();
+    ~NumericRange() override;
 
     bool contains(double v, bool inclusive = true) const;
     double max() const;
@@ -120,7 +120,7 @@ public:
     NumericItemRange(Ilwis::IntervalRange* rng);
     NumericItemRange();
     void add(std::string name, double min, double max, double resolution=0);
-    void add(PyObject *item);
+    void add(PyObject *item) override;
     PyObject* listAll();
     pythonapi::Interval *item(quint32 index);
     pythonapi::Interval* item(std::string name);
@@ -131,7 +131,7 @@ public:
 class IndexedItemRange : public ItemRange{
 public:
     IndexedItemRange();
-    void add(PyObject* item);
+    void add(PyObject* item) override;
     qint32 gotoIndex(qint32 index, qint32 step) const;
     IndexedItemRange* clone();
 };
@@ -140,7 +140,7 @@ class NamedItemRange : public ItemRange {
 public:
     NamedItemRange();
     NamedItemRange(Ilwis::ItemRange *rng);
-    void add(PyObject *item);
+    void add(PyObject *item) override;
     PyObject* listAll();
     qint32 gotoIndex(qint32 index, qint32 step) const;
     NamedItemRange* clone();
@@ -153,7 +153,7 @@ public:
     ThematicRange();
     ThematicRange(Ilwis::ItemRange *rng);
     void add(std::string name, std::string id="", std::string descr="");
-    void add(PyObject *item);
+    void add(PyObject *item) override;
     PyObject* listAll();
     ThematicRange* clone();
     pythonapi::ThematicItem* item(quint32 index);
@@ -223,7 +223,7 @@ public:
     qint32 gotoIndex(qint32 index, qint32 step) const;
 
 private:
-    void add(PyObject* item);
+    void add(PyObject* item) override;
     Color itemToColor(Ilwis::SPDomainItem item) const;
    // std::shared_ptr<Ilwis::Range> _rangeColor = pythonapi::ColorRange::_range;
    // std::shared_ptr<Ilwis::Range> _rangeItem = pythonapi::ItemRange::_range;

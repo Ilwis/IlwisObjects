@@ -46,7 +46,7 @@ public:
     enum State{sNOTPREPARED,sPREPARED, sPREPAREFAILED, sPREPSKIP};
     OperationImplementation() : _prepState(sNOTPREPARED) {}
     OperationImplementation(quint64 metaid, const Ilwis::OperationExpression &e);
-    virtual ~OperationImplementation() ;
+    ~OperationImplementation() override ;
     const IOperationMetaData& metadata() const;
     UPTranquilizer& trq();
     virtual bool execute(ExecutionContext *ctx, SymbolTable& symTable)=0;

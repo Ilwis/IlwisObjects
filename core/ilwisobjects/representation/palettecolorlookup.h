@@ -28,26 +28,26 @@ public:
     PaletteColorLookUp(const QString &definition);
     PaletteColorLookUp(const Ilwis::IDomain &dom, const QString& rprCode= "");
     PaletteColorLookUp(boost::container::flat_map<quint32, QColor>& newcolors);
-    QColor value2color(double index, const NumericRange& actualRange = NumericRange(), const NumericRange& stretchRange = NumericRange()) const;
-    void setColor(double value, const QColor &clr);
+    QColor value2color(double index, const NumericRange& actualRange = NumericRange(), const NumericRange& stretchRange = NumericRange()) const override;
+    void setColor(double value, const QColor &clr) override;
 
-    ColorLookUp *clone() const;
+    ColorLookUp *clone() const override;
 	void store(QDataStream& stream) const override;
 	void load(QDataStream& stream) override;
 	QString definition(const IDomain& dom, bool& hasChanged)  override;
 	QString definition() const override;
 
 protected:
-	void setBoundMapping(int idx, double original, double mapped) {};
-	std::pair<double, double> boundMapping(int idx) {
+	void setBoundMapping(int idx, double original, double mapped) override {};
+	std::pair<double, double> boundMapping(int idx) override {
 		return { rUNDEF, rUNDEF };
 	}
 private:
     boost::container::flat_map<quint32, QColor> _colors;
     bool _cyclic = true;
 
-	void fromDefinition(const QString &definition, const Ilwis::IDomain &dom = IDomain());
-	void reset(const IDomain& dom);
+	void fromDefinition(const QString &definition, const Ilwis::IDomain &dom = IDomain()) override;
+	void reset(const IDomain& dom) override;
 
 };
 }

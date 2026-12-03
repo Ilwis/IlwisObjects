@@ -37,11 +37,11 @@ namespace Ilwis {
 		public:
 			Ilwis4RasterConnector(const Ilwis::Resource &resource, bool load, const IOOptions& options = IOOptions());
 
-			bool store(IlwisObject *obj, const IOOptions& options = IOOptions());
-			bool loadMetaData(IlwisObject*obj, const IOOptions & options);
+			bool store(IlwisObject *obj, const IOOptions& options = IOOptions()) override;
+			bool loadMetaData(IlwisObject*obj, const IOOptions & options) override;
 			static ConnectorInterface *create(const Ilwis::Resource &resource, bool load, const IOOptions& options = IOOptions());
-			bool loadData(IlwisObject *, const IOOptions &options = IOOptions());
-			bool storeData(IlwisObject *obj, const IOOptions &options);
+			bool loadData(IlwisObject *, const IOOptions &options = IOOptions()) override;
+			bool storeData(IlwisObject *obj, const IOOptions &options) override;
 
 		protected:
 			static bool store(IlwisObject *obj, const IOOptions& options, QJsonObject& jroot);

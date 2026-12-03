@@ -39,16 +39,16 @@ class GDALCONNECTORSHARED_EXPORT GdalConnector : public IlwisObjectConnector
 {
 public:
     GdalConnector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    virtual ~GdalConnector();
+    ~GdalConnector() override;
     static IlwisTypes ilwisType(const QString &name);
 
-    bool loadMetaData(IlwisObject* data,const IOOptions&);
+    bool loadMetaData(IlwisObject* data,const IOOptions&) override;
 
-    QString provider() const;
-    void format(const QString& n, const IOOptions& op=IOOptions());
-    QString format() const;
+    QString provider() const override;
+    void format(const QString& n, const IOOptions& op=IOOptions()) override;
+    QString format() const override;
     OGRLayerH getLayerHandle() const;
-    bool isReadOnly() const;
+    bool isReadOnly() const override;
 protected:
     static GDALDataType ilwisType2GdalType(IlwisTypes tp) ;
     static OGRFieldType ilwisType2GdalFieldType(IlwisTypes tp);

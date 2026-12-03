@@ -56,9 +56,9 @@ class InternalIlwisObjectFactory : public IlwisObjectFactory
 public:
     InternalIlwisObjectFactory();
 
-    virtual Ilwis::IlwisObject *create(const Resource & resource,const IOOptions& options=IOOptions()) const;
-    virtual IlwisObject *create(IlwisTypes type, const QString &subtype=sUNDEF) const;
-    bool canUse(const Ilwis::Resource &resource) const;
+    Ilwis::IlwisObject *create(const Resource & resource,const IOOptions& options=IOOptions()) const override;
+    IlwisObject *create(IlwisTypes type, const QString &subtype=sUNDEF) const override;
+    bool canUse(const Ilwis::Resource &resource) const override;
 
 private:
     IlwisObject *createEllipsoid(const Resource &resource, const IOOptions &options) const;

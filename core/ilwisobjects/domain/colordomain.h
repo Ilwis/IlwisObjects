@@ -30,18 +30,18 @@ class KERNELSHARED_EXPORT ColorDomain : public Domain
 public:
     ColorDomain();
     ColorDomain( const Resource& resource);
-    IlwisTypes valueType() const;
-    IlwisTypes ilwisType() const;
-    QVariant impliedValue(const QVariant& value) const    ;
-    Containement contains(const QVariant& value) const;
-    bool isCompatibleWith(const Ilwis::IlwisObject *dom, bool strict=false) const;
-    void range(Range *colorrange);
-    bool isOrdered() const;
-    void setParent(const IDomain& dm);
+    IlwisTypes valueType() const override;
+    IlwisTypes ilwisType() const override;
+    QVariant impliedValue(const QVariant& value) const override    ;
+    Containement contains(const QVariant& value) const override;
+    bool isCompatibleWith(const Ilwis::IlwisObject *dom, bool strict=false) const override;
+    void range(Range *colorrange) override;
+    bool isOrdered() const override;
+    void setParent(const IDomain& dm) override;
 
-    IlwisObject *clone();
+    IlwisObject *clone() override;
 protected:
-    QSharedPointer<Range> getRange() const;
+    QSharedPointer<Range> getRange() const override;
 
 private:
 

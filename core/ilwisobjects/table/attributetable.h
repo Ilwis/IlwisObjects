@@ -39,59 +39,59 @@ class KERNELSHARED_EXPORT AttributeTable : public SelectableTable
 public:
     AttributeTable(FeatureCoverage *featureCoverage, int level);
     AttributeTable(const Resource& res);
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 
-    void record(quint32 rec, const std::vector<QVariant> &vars, quint32 offset=0);
+    void record(quint32 rec, const std::vector<QVariant> &vars, quint32 offset=0) override;
     std::vector<QVariant> column(const QString& columnName) const;
-    QVariant cell(const QString& columnName, quint32 rec, bool asRaw=true) const;
-    QVariant cell(const quint32 index, quint32 rec, bool asRaw=true) const ;
+    QVariant cell(const QString& columnName, quint32 rec, bool asRaw=true) const override;
+    QVariant cell(const quint32 index, quint32 rec, bool asRaw=true) const override ;
 
-    quint32 recordCount() const;
-    quint32 columnCount() const;
-    void recordCount(quint32 r);
-    void insertRecord(quint32 lowerRec);
+    quint32 recordCount() const override;
+    quint32 columnCount() const override;
+    void recordCount(quint32 r) override;
+    void insertRecord(quint32 lowerRec) override;
 
-    bool createTable();
-    bool addColumn(const QString &name, const IDomain &domain, const bool readonly=false);
-    bool addColumn(const ColumnDefinition& def);
-    bool addColumn(const QString &name, const QString& domainname,const bool readonly=false);
-    bool deleteColumn(const QString &name);
-    void columndefinition(const ColumnDefinition& coldef);
-    ColumnDefinition columndefinition(const QString& columnName) const;
-    ColumnDefinition columndefinition(quint32 index) const;
-    ColumnDefinition& columndefinitionRef(quint32 index);
-    ColumnDefinition &columndefinitionRef(const QString &columnName);
-	void renameColumn(quint32 index, const QString&newName);
-    quint32 columnIndex(const QString& columnName) const;
-    std::vector<QVariant> column(const QString& nme, quint32 start=0, quint32 stop=2e9) const;
-    std::vector<QVariant> column(quint32 index, quint32 start=0, quint32 stop=2e9) const;
-    void column(const QString& nme, const std::vector<QVariant>& vars, quint32 offset=0);
-    void column(const quint32 columnIndex, const std::vector<QVariant>& vars, quint32 offset=0);
+    bool createTable() override;
+    bool addColumn(const QString &name, const IDomain &domain, const bool readonly=false) override;
+    bool addColumn(const ColumnDefinition& def) override;
+    bool addColumn(const QString &name, const QString& domainname,const bool readonly=false) override;
+    bool deleteColumn(const QString &name) override;
+    void columndefinition(const ColumnDefinition& coldef) override;
+    ColumnDefinition columndefinition(const QString& columnName) const override;
+    ColumnDefinition columndefinition(quint32 index) const override;
+    ColumnDefinition& columndefinitionRef(quint32 index) override;
+    ColumnDefinition &columndefinitionRef(const QString &columnName) override;
+	void renameColumn(quint32 index, const QString&newName) override;
+    quint32 columnIndex(const QString& columnName) const override;
+    std::vector<QVariant> column(const QString& nme, quint32 start=0, quint32 stop=2e9) const override;
+    std::vector<QVariant> column(quint32 index, quint32 start=0, quint32 stop=2e9) const override;
+    void column(const QString& nme, const std::vector<QVariant>& vars, quint32 offset=0) override;
+    void column(const quint32 columnIndex, const std::vector<QVariant>& vars, quint32 offset=0) override;
 
-    void setCell(const QString& columnName, quint32 rec, const QVariant& var);
-    void setCell(quint32 col, quint32 rec, const QVariant& var, bool noCheck = false);
+    void setCell(const QString& columnName, quint32 rec, const QVariant& var) override;
+    void setCell(quint32 col, quint32 rec, const QVariant& var, bool noCheck = false) override;
 
 
-    Record& recordRef(quint32 n);
-    const Record& record(quint32 n) const;
+    Record& recordRef(quint32 n) override;
+    const Record& record(quint32 n) const override;
 
-    ITable copyTable(const QString& name=sUNDEF) ;
+    ITable copyTable(const QString& name=sUNDEF) override ;
     void featureCoverage(FeatureCoverage* f);
 
 
-    void dataLoaded(bool yesno);
-    virtual bool isDataLoaded() const;
-    virtual void initValuesColumn(const QString& ) {}
-	void clearTable(bool includeDefintion) {}
-	void recalcRanges() {};
-    NumericStatistics statistics(const QString& columnName, int mode= NumericStatistics::pBASIC, int bins = 0);
+    void dataLoaded(bool yesno) override;
+    bool isDataLoaded() const override;
+    void initValuesColumn(const QString& ) override {}
+	void clearTable(bool includeDefintion) override {}
+	void recalcRanges() override {};
+    NumericStatistics statistics(const QString& columnName, int mode= NumericStatistics::pBASIC, int bins = 0) override;
 
-    bool canUse(const IlwisObject *obj, bool strict=false) const ;
+    bool canUse(const IlwisObject *obj, bool strict=false) const override ;
     bool isCompatibleWith(const IlwisObject *obj, bool strict) const override;
 private:
     Record _dummy;
-    Record& newRecord() { return _dummy ;}
-    void removeRecord(quint32 rec){}
+    Record& newRecord() override { return _dummy ;}
+    void removeRecord(quint32 rec) override{}
 
 
     IFeatureCoverage _features;

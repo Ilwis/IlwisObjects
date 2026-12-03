@@ -55,29 +55,29 @@ class KERNELSHARED_EXPORT GeoReference : public IlwisObject, public GeoRefInterf
 public:
     GeoReference();
     GeoReference(const Resource& resource);
-    ~GeoReference();
+    ~GeoReference() override;
 
     Coordinate pixel2Coord(const Pixel& pixel) const;
-    Coordinate pixel2Coord(const Pixeld& pixel) const;
-    Pixeld coord2Pixel(const Coordinate& crd) const;
-    double pixelSize() const;
-    int compute();
+    Coordinate pixel2Coord(const Pixeld& pixel) const override;
+    Pixeld coord2Pixel(const Coordinate& crd) const override;
+    double pixelSize() const override;
+    int compute() override;
 
     virtual Envelope pixel2Coord(const BoundingBox &box ) const;
     virtual BoundingBox coord2Pixel(const Envelope &box) const;
     ICoordinateSystem coordinateSystem() const;
-    void coordinateSystem(const ICoordinateSystem& csy);
-    Size<> size() const;
-    void size(const Size<>& sz);
+    void coordinateSystem(const ICoordinateSystem& csy) override;
+    Size<> size() const override;
+    void size(const Size<>& sz) override;
     Envelope envelope() const;
-    bool centerOfPixel() const;
-    void centerOfPixel(bool yesno);
+    bool centerOfPixel() const override;
+    void centerOfPixel(bool yesno) override;
     bool isCompatible(const IlwisData<GeoReference>& georefOther) const;
-    bool canUse(const IlwisObject *obj, bool strict=false) const ;
+    bool canUse(const IlwisObject *obj, bool strict=false) const override ;
     void adapter(GeoRefAdapter* adapt);
-    bool isValid() const;
+    bool isValid() const override;
 	bool impValid() const;
-    virtual bool isLinear() const;
+    bool isLinear() const override;
     void impl(GeoRefImplementation *impl);
     QString toString() const;
     template<typename GrfT> QSharedPointer<GrfT> as(){
@@ -91,12 +91,12 @@ public:
     }
 
 	QString grfType() const;
-    IlwisObject *clone();
+    IlwisObject *clone() override;
     void copyTo(IlwisObject *obj);
 
     void create(const QString& type);
 
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 
 
 protected:

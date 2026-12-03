@@ -33,11 +33,11 @@ class Ilwis4TableConnector : public Ilwis4Connector
 public:
     Ilwis4TableConnector(const Ilwis::Resource &resource, bool load, const IOOptions& options = IOOptions());
 
-    bool store(IlwisObject *obj, const IOOptions& options = IOOptions());
-    bool loadMetaData(IlwisObject*obj, const IOOptions & options);
+    bool store(IlwisObject *obj, const IOOptions& options = IOOptions()) override;
+    bool loadMetaData(IlwisObject*obj, const IOOptions & options) override;
 	static ConnectorInterface *create(const Ilwis::Resource &resource, bool load, const IOOptions& options = IOOptions());
-    bool loadData(IlwisObject *, const IOOptions &options = IOOptions());
-    bool storeData(IlwisObject *obj, const IOOptions &options);
+    bool loadData(IlwisObject *, const IOOptions &options = IOOptions()) override;
+    bool storeData(IlwisObject *obj, const IOOptions &options) override;
 	static bool store(IlwisObject *obj, const IOOptions& options, QJsonObject& jroot);
 
 protected:

@@ -36,14 +36,14 @@ class RasterClassification : public OperationImplementation
 public:
     RasterClassification();
     RasterClassification(quint64 metaid, const Ilwis::OperationExpression &expr);
-    bool execute(ExecutionContext *ctx,SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx,SymbolTable& symTable) override;
 
 protected:
     SampleSet _sampleSet;
     IRasterCoverage _outputRaster;
     std::unique_ptr<Classifier> _classifier;
     QString _type;
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *, const SymbolTable &sym);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *, const SymbolTable &sym) override;
 
     static int fillOperationMetadata(OperationResource& operation);
 };
@@ -55,7 +55,7 @@ public:
 
     //bool execute(ExecutionContext *ctx,SymbolTable& symTable);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &sym);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &sym) override;
 
     static quint64 createMetadata();
 

@@ -31,8 +31,8 @@ class EllipsoidConnector : public Ilwis3Connector
 {
 public:
     EllipsoidConnector(const Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    bool loadMetaData(IlwisObject *data, const IOOptions &options);
-    Ilwis::IlwisObject *create() const;
+    bool loadMetaData(IlwisObject *data, const IOOptions &options) override;
+    Ilwis::IlwisObject *create() const override;
     static ConnectorInterface *create(const Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 private:
     bool createEllipsoidFromCode(const QString &code, IlwisObject *data);

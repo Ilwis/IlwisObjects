@@ -29,12 +29,12 @@ class StreamModule : public Module
 {
 public:
     StreamModule();
-    virtual ~StreamModule();
+    ~StreamModule() override;
 
     QString getInterfaceVersion() const;
     QString getName() const;
     QString getVersion() const;
-    void prepare();
+    void prepare() override;
 
 private:
     static IlwisTypes ilwisType(const QString &name);

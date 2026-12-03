@@ -32,20 +32,20 @@ public:
     CornersGeoReference();
     CornersGeoReference(const Resource& resource);
 	void internalEnvelope(const Envelope& env);
-    int compute();
+    int compute() override;
     QSize computeGridSize() const;
     bool isCornersOfCorners() const;
     Envelope internalEnvelope() const;
-    GeoRefImplementation *clone();
+    GeoRefImplementation *clone() override;
     static QString typeName();
-    bool isCompatible(const IlwisData<GeoReference>& georefOther) const;
-	QString grfType() const;
+    bool isCompatible(const IlwisData<GeoReference>& georefOther) const override;
+	QString grfType() const override;
 
 
     static GeoRefImplementation *create();
-    QString toCode() const;
+    QString toCode() const override;
 private:
-    void copyTo(GeoRefImplementation *impl);
+    void copyTo(GeoRefImplementation *impl) override;
     Envelope _internalEnvelope;
 };
 

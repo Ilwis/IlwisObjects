@@ -27,7 +27,7 @@ class ProjectionModule : public Module
 public:
     ProjectionModule();
 
-    void prepare();
+    void prepare() override;
 };
 }
 

@@ -39,12 +39,12 @@ public:
 
     virtual ~VersionedSerializer();
 
-    bool loadMetaData(IlwisObject*obj, const IOOptions & );
-    bool loadData(IlwisObject*, const IOOptions& options = IOOptions()) { return false; }
+    bool loadMetaData(IlwisObject*obj, const IOOptions & ) override;
+    bool loadData(IlwisObject*, const IOOptions& options = IOOptions()) override { return false; }
     virtual bool loadItems(std::vector<Resource>& ) ;
-    bool dataIsLoaded() const ;
-    bool store(IlwisObject *obj, const IOOptions& options = IOOptions() );
-    virtual bool storeData(IlwisObject *obj, const IOOptions& options = IOOptions() ) { return true;} // not mandatory to implement this, so empty is ok
+    bool dataIsLoaded() const override ;
+    bool store(IlwisObject *obj, const IOOptions& options = IOOptions() ) override;
+    bool storeData(IlwisObject *obj, const IOOptions& options = IOOptions() ) override { return true;} // not mandatory to implement this, so empty is ok
     virtual quint32 loadGridBlock(IlwisObject *data, quint32 block, std::vector<std::byte> &blockdata, const RawConverter& converter, const IOOptions &) { return 0;}
     void connector(StreamConnector *streamconnector);
     qint64 beginDataSection() const;

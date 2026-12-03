@@ -82,7 +82,7 @@ namespace Ilwis {
 			}
 			BufExt(const BufExt<T>& buf);
 			BufExt<T>& operator = (const BufExt<T>& buf);
-			virtual ~BufExt();
+			~BufExt() override;
 			void SetPtr()
 			{
 				this->ptr += iExtLo();

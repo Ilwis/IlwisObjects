@@ -46,7 +46,7 @@ class KERNELSHARED_EXPORT Table : public IlwisObject
 {
 public:
 
-    virtual ~Table() {}
+    ~Table() override {}
 
     /*!
      * return the number of rows in a table.<br>

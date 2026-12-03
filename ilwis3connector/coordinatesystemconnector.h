@@ -37,16 +37,16 @@ class CoordinateSystemConnector : public Ilwis3Connector
 {
 public:
     CoordinateSystemConnector(const Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    bool loadMetaData(IlwisObject *data, const IOOptions &options);
-    bool storeMetaData(IlwisObject *data, const IOOptions &options=IOOptions());
-    bool storeBinaryData(IlwisObject* );
+    bool loadMetaData(IlwisObject *data, const IOOptions &options) override;
+    bool storeMetaData(IlwisObject *data, const IOOptions &options=IOOptions()) override;
+    bool storeBinaryData(IlwisObject* ) override;
 
     static bool canUse(const Ilwis::Resource &resource, const UPCatalogConnector &container);
 
-    IlwisObject *create() const;
+    IlwisObject *create() const override;
     static ConnectorInterface *create(const Resource &resource, bool load=true, const Ilwis::IOOptions &options=IOOptions());
 
-    QString format() const;
+    QString format() const override;
 private:
     GeodeticDatum *getDatum(Ilwis::IEllipsoid &ellipsoid);
     IProjection getProjection(Ilwis::ConventionalCoordinateSystem *csycc);

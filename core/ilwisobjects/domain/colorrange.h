@@ -76,23 +76,23 @@ class KERNELSHARED_EXPORT ContinuousColorRange  : public Range, public ColorRang
 public:
     ContinuousColorRange();
     ContinuousColorRange(const QColor& clr1, const QColor& clr2=QColor("#FFFFFF"), ColorModel colormodel=ColorRangeBase::cmRGBA);
-    bool isValid() const;
-    QString toString() const;
-    Range *clone() const;
-    QVariant ensure(const QVariant& v, bool inclusive = true) const;
-    bool contains(const QVariant& v, bool inclusive = true) const;
+    bool isValid() const override;
+    QString toString() const override;
+    Range *clone() const override;
+    QVariant ensure(const QVariant& v, bool inclusive = true) const override;
+    bool contains(const QVariant& v, bool inclusive = true) const override;
     bool contains(const Range *v, bool inclusive = true) const;
-    QVariant impliedValue(const QVariant& v) const;
-    IlwisTypes valueType() const;
+    QVariant impliedValue(const QVariant& v) const override;
+    IlwisTypes valueType() const override;
     static QColor valueAt(double &index, const Ilwis::Range *rng);
     static QString valueAsString(double &index, const Range *rng);
-    quint32 count() const;
+    quint32 count() const override;
     QColor limitColor1() const;
     QColor limitColor2() const;
-    void add(const QVariant& v);
-    void store(QDataStream& stream)  const;
-    void load(QDataStream& stream);
-    void clear();
+    void add(const QVariant& v) override;
+    void store(QDataStream& stream)  const override;
+    void load(QDataStream& stream) override;
+    void clear() override;
 private:
     QColor _limit1;
     QColor _limit2;
@@ -103,37 +103,37 @@ public:
     ColorPalette();
 	ColorPalette(const QString& definition);
 
-    QVariant impliedValue(const QVariant& v) const;
+    QVariant impliedValue(const QVariant& v) const override;
 
-    SPDomainItem item(quint32 raw) const;
-    SPDomainItem item(const QString &nam, int itemIndex = iUNDEF) const;
-    SPDomainItem itemByOrder(quint32 index) const;
+    SPDomainItem item(quint32 raw) const override;
+    SPDomainItem item(const QString &nam, int itemIndex = iUNDEF) const override;
+    SPDomainItem itemByOrder(quint32 index) const override;
     QColor color(int index) const;
-    QString toString() const;
-    Range *clone() const;
+    QString toString() const override;
+    Range *clone() const override;
 
-    void add(DomainItem *item);
-    void add(SPDomainItem item);
-    void add(const QVariant& color);
-    void remove(const QString& nm);
-    void clear();
+    void add(DomainItem *item) override;
+    void add(SPDomainItem item) override;
+    void add(const QVariant& color) override;
+    void remove(const QString& nm) override;
+    void clear() override;
 
-    bool contains(const QVariant& color, bool inclusive = true) const;
-    bool contains(SPRange rng, bool inclusive=true) const;
+    bool contains(const QVariant& color, bool inclusive = true) const override;
+    bool contains(SPRange rng, bool inclusive=true) const override;
     bool contains(Ilwis::Range *rng, bool inclusive=true) const;
 
-    QVariant ensure(const QVariant& v, bool inclusive = true) const;
-    quint32 count() const;
-    IlwisTypes valueType() const;
+    QVariant ensure(const QVariant& v, bool inclusive = true) const override;
+    quint32 count() const override;
+    IlwisTypes valueType() const override;
     static QColor valueAt(quint32 index, const Ilwis::Range *rng);
     static QString valueAsString(quint32 index, const Range *rng);
 
-    bool isValid() const;
+    bool isValid() const override;
 
-    qint32 gotoIndex(qint32 index, qint32 step) const;
-    bool alignWithParent(const IDomain &dom);
-    void store(QDataStream& stream)  const;
-    void load(QDataStream& stream);
+    qint32 gotoIndex(qint32 index, qint32 step) const override;
+    bool alignWithParent(const IDomain &dom) override;
+    void store(QDataStream& stream)  const override;
+    void load(QDataStream& stream) override;
 
 private:
     std::vector<SPColorItem> _colors;

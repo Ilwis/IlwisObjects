@@ -45,9 +45,9 @@ class KERNELSHARED_EXPORT LinearGridFilter : public RasterFilter{
 public:
     LinearGridFilter(const QString& name);
 
-    double applyTo(const Ilwis::GridBlock &block);
-    QSize size() const;
-    QString edgeRule() const;
+    double applyTo(const Ilwis::GridBlock &block) override;
+    QSize size() const override;
+    QString edgeRule() const override;
 
 private:
     quint32 _columns;
@@ -65,10 +65,10 @@ class KERNELSHARED_EXPORT RankOrderGridFilter : public RasterFilter{
 public:
     RankOrderGridFilter(const QString& name);
 
-    double applyTo(const Ilwis::GridBlock &block);
+    double applyTo(const Ilwis::GridBlock &block) override;
     void colrow(quint32 col, quint32 row);
     void index(quint32 index);
-    QSize size() const;
+    QSize size() const override;
 
 private:
     quint32 _columns;

@@ -29,11 +29,11 @@ class SelectionRaster : public SelectionBase
 public:
     SelectionRaster();
     SelectionRaster(quint64 metaid, const Ilwis::OperationExpression &expr);
-    ~SelectionRaster();
+    ~SelectionRaster() override;
 
-    bool execute(ExecutionContext *ctx, SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx, SymbolTable& symTable) override;
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable&);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable&) override;
 
     static quint64 createMetadata();
 private:
@@ -51,8 +51,8 @@ public:
     AttributeRaster(quint64 metaid, const Ilwis::OperationExpression &expr);
 
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable&);
-    bool execute(ExecutionContext *ctx, SymbolTable &symTable);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable&) override;
+    bool execute(ExecutionContext *ctx, SymbolTable &symTable) override;
 
     static quint64 createMetadata();
 
@@ -69,8 +69,8 @@ public:
     RasterBand(quint64 metaid, const Ilwis::OperationExpression &expr);
 
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable&);
-    bool execute(ExecutionContext *ctx, SymbolTable &symTable);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable&) override;
+    bool execute(ExecutionContext *ctx, SymbolTable &symTable) override;
 
     static quint64 createMetadata();
 

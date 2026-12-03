@@ -60,17 +60,17 @@ class FeatureConnector : public CoverageConnector
 {
 public:
     FeatureConnector(const Ilwis::Resource &resource, bool load,const IOOptions& options=IOOptions());
-    bool loadMetaData(Ilwis::IlwisObject *data, const IOOptions &options);
-    bool loadData(Ilwis::IlwisObject *obj, const IOOptions& options = IOOptions());
-    bool storeMetaData(IlwisObject *obj, const IOOptions &options) ;
-    bool storeBinaryData(IlwisObject *obj);
+    bool loadMetaData(Ilwis::IlwisObject *data, const IOOptions &options) override;
+    bool loadData(Ilwis::IlwisObject *obj, const IOOptions& options = IOOptions()) override;
+    bool storeMetaData(IlwisObject *obj, const IOOptions &options) override ;
+    bool storeBinaryData(IlwisObject *obj) override;
 
     static ConnectorInterface *create(const Resource &resource, bool load,const IOOptions& options=IOOptions());
-    Ilwis::IlwisObject *create() const;
-    void calcStatistics(const IlwisObject *obj,NumericStatistics::PropertySets set) const;
+    Ilwis::IlwisObject *create() const override;
+    void calcStatistics(const IlwisObject *obj,NumericStatistics::PropertySets set) const override;
 
 
-    QString format() const;
+    QString format() const override;
 private:
     bool loadBinaryPoints(FeatureCoverage *fcoverage);
     bool loadBinarySegments(FeatureCoverage *fcoverage);

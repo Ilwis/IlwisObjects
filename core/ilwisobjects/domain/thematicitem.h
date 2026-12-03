@@ -79,13 +79,13 @@ public:
     void code(const QString &code);
 
     //@override
-    DomainItem *clone() const;
+    DomainItem *clone() const override;
 
     //@override
     static IlwisTypes valueTypeS();
 
     //@override
-    IlwisTypes valueType() const;
+    IlwisTypes valueType() const override;
 
     static ItemRange *createRange();
 private:

@@ -35,7 +35,7 @@ public:
     QString getInterfaceVersion() const;
     QString name() const;
     QString version() const;
-    void prepare();
+    void prepare() override;
 	IlwisTypes ilwisType(const QString &name);
 };
 }

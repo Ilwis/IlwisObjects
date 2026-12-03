@@ -41,35 +41,35 @@ public:
 	IntervalRange(const QString& rng);
 
     //@override
-    QVariant impliedValue(const QVariant& v) const;
+    QVariant impliedValue(const QVariant& v) const override;
 
     //@override
-    quint32 count() const ;
+    quint32 count() const override ;
 
     //@override
-    SPDomainItem item(quint32 index) const ;
+    SPDomainItem item(quint32 index) const override ;
 
     //@override
-    SPDomainItem item(const QString &def, int itemIndex = iUNDEF) const ;
+    SPDomainItem item(const QString &def, int itemIndex = iUNDEF) const override ;
 
     //@override
-    SPDomainItem itemByOrder(quint32 index) const;
+    SPDomainItem itemByOrder(quint32 index) const override;
 
     //@override
-    bool contains(const QVariant& name, bool inclusive = true) const ;
+    bool contains(const QVariant& name, bool inclusive = true) const override ;
 
     //@override
-    bool isValid() const;
+    bool isValid() const override;
 
     //@override
-    void add(DomainItem *item) ;
+    void add(DomainItem *item) override ;
 
     //@override
-    void add(SPDomainItem item);
-    void add(const QVariant& iditem);
+    void add(SPDomainItem item) override;
+    void add(const QVariant& iditem) override;
 
     //@override
-    void remove(const QString& nm) ;
+    void remove(const QString& nm) override ;
 
     /**
      * generates a String representation of this NumericItemRange.<br>
@@ -77,17 +77,17 @@ public:
      *
      * @return a string
      */
-    QString toString() const;
-    void store(QDataStream& stream)  const;
-    void load(QDataStream& stream);
+    QString toString() const override;
+    void store(QDataStream& stream)  const override;
+    void load(QDataStream& stream) override;
 
     /**
      * Clears all items
      */
-    void clear();
+    void clear() override;
 
     //@override
-    ItemRange *clone() const;
+    ItemRange *clone() const override;
 
     /**
      * override of operator<< <br>
@@ -113,21 +113,21 @@ public:
     IntervalRange &operator <<(const QString &itemdef);
 
     //@override
-    qint32 gotoIndex(qint32 index, qint32 step) const;
-    IlwisTypes valueType() const;
-	quint32 overlapCount(const QString& item);
-	bool hasOverlaps(bool strict=true) const;
+    qint32 gotoIndex(qint32 index, qint32 step) const override;
+    IlwisTypes valueType() const override;
+	quint32 overlapCount(const QString& item) override;
+	bool hasOverlaps(bool strict=true) const override;
 	NumericRange totalRange() const;
 
     static SPDomainItem valueAt(quint32 index, const Ilwis::Range *rng);
     static QString valueAsString(quint32 index, const Range *rng);
 
 protected:
-    void addRange(const ItemRange &range);
+    void addRange(const ItemRange &range) override;
 private:
     std::vector<SPInterval> _items;
     bool validNumber(QString value) const;
-    bool alignWithParent(const IDomain& dom);
+    bool alignWithParent(const IDomain& dom) override;
 
 	/**
 	   * Calculates the index of a certain value v in this NumericItemRange.<br>

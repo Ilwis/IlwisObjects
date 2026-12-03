@@ -38,18 +38,18 @@ public:
 
     WorkFlowCondition();
 
-    Ilwis::WorkFlowNode::NodeTypes type() const;
+    Ilwis::WorkFlowNode::NodeTypes type() const override;
 
-    std::vector<SPWorkFlowNode> subnodes(const QString& reason="") const;
-    void addSubNode(const SPWorkFlowNode &node, const QString &reason);
-    void removeSubNode(Ilwis::NodeId dNodeId);
+    std::vector<SPWorkFlowNode> subnodes(const QString& reason="") const override;
+    void addSubNode(const SPWorkFlowNode &node, const QString &reason) override;
+    void removeSubNode(Ilwis::NodeId dNodeId) override;
     void addTest(SPWorkFlowNode node);
     void setTestValue(int testIndex, int parameterIndex, const QString& value, const IWorkflow &wf);
     QString testValue(int testIndex, int parameterIndex, const IWorkflow &wf) const;
     Test test(int index) const;
     int testCount() const;
-    void nodeId(quint64 id);
-    bool isValid(const Ilwis::Workflow *workflow, WorkFlowNode::ValidityCheck check) const;
+    void nodeId(quint64 id) override;
+    bool isValid(const Ilwis::Workflow *workflow, WorkFlowNode::ValidityCheck check) const override;
 
 private:
     std::vector<Test> _tests;

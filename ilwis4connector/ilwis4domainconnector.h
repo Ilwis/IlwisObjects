@@ -38,11 +38,11 @@ class Range;
 		public:
 			Ilwis4DomainConnector(const Ilwis::Resource &resource, bool load, const IOOptions& options = IOOptions());
 
-			bool store(IlwisObject *obj, const IOOptions& options = IOOptions());
-			bool loadMetaData(IlwisObject*obj, const IOOptions & options);
+			bool store(IlwisObject *obj, const IOOptions& options = IOOptions()) override;
+			bool loadMetaData(IlwisObject*obj, const IOOptions & options) override;
 			static ConnectorInterface *create(const Ilwis::Resource &resource, bool load, const IOOptions& options = IOOptions());
-			bool loadData(IlwisObject *, const IOOptions &options = IOOptions());
-			bool storeData(IlwisObject *obj, const IOOptions &options);
+			bool loadData(IlwisObject *, const IOOptions &options = IOOptions()) override;
+			bool storeData(IlwisObject *obj, const IOOptions &options) override;
 			static bool store(IlwisObject *obj, const IOOptions& options, QJsonObject& jroot);
 			static IDomain createDomain(const IOOptions& options, const QJsonObject& jdomain);
 			static bool loadMetaData(IlwisObject* object, const IOOptions& options, const QJsonValue& jvalue);

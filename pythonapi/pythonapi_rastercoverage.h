@@ -31,11 +31,11 @@ namespace pythonapi {
          std::string dateToString(int datepart);
          static QString toId(QString val);
     protected:
-         virtual const QString getStoreFormat() const;
+         const QString getStoreFormat() const override;
     public:
         RasterCoverage();
         RasterCoverage(std::string resource);
-        ~RasterCoverage();
+        ~RasterCoverage() override;
         RasterCoverage* operator+ (RasterCoverage &rc);
         RasterCoverage* operator+ (double value);
         RasterCoverage* __radd__(double value);

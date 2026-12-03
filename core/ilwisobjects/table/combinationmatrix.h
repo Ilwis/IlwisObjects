@@ -35,7 +35,7 @@ public:
     CombinationMatrix();
 
     CombinationMatrix(const Resource &resource);
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 
     DataDefinition axisDefinition( Axis axis) const;
     void axisDefinition(Axis axis,const DataDefinition& coldef);
@@ -50,7 +50,7 @@ public:
     void axisValues(Axis axis, const std::vector<QString>& values);
     double axisValueCount(Axis axis) const;
 
-    IlwisObject *clone();
+    IlwisObject *clone() override;
 private:
     std::vector<DataDefinition> _axisDef;
     DataDefinition _comboDef;

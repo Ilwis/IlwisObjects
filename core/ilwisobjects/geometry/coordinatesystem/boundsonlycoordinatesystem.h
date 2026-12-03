@@ -32,14 +32,14 @@ public:
     BoundsOnlyCoordinateSystem();
     BoundsOnlyCoordinateSystem(const Ilwis::Resource &resource);
 
-    virtual Coordinate coord2coord(const ICoordinateSystem& sourceCs, const Coordinate& crdSource) const;
-    virtual LatLon coord2latlon(const Coordinate &crdSource) const;
-    virtual Coordinate latlon2coord(const LatLon& ll) const;
-    virtual bool isLatLon() const;
-    virtual bool isUnknown() const;
-    IlwisTypes ilwisType() const;
+    Coordinate coord2coord(const ICoordinateSystem& sourceCs, const Coordinate& crdSource) const override;
+    LatLon coord2latlon(const Coordinate &crdSource) const override;
+    Coordinate latlon2coord(const LatLon& ll) const override;
+    bool isLatLon() const override;
+    bool isUnknown() const override;
+    IlwisTypes ilwisType() const override;
     IlwisObject *clone() override;
-    QString toWKT(quint32 spaces=0) const;
+    QString toWKT(quint32 spaces=0) const override;
 	bool isCompatibleWith(const IlwisObject *obj, bool strict = false) const override;
 };
 typedef IlwisData<Ilwis::BoundsOnlyCoordinateSystem> IBoundsOnlyCoordinateSystem;

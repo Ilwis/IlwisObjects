@@ -63,14 +63,14 @@ public:
      * @param inclusive empty parameter
      * @return true if the item is contained in this IndexedIdentifierRange
      */
-    bool contains(const QVariant& name, bool inclusive = true) const;
+    bool contains(const QVariant& name, bool inclusive = true) const override;
 
     /**
      * Checks if this IndexedIdentifierRange is valid.
      *
      * @return true when valid
      */
-    bool isValid() const;
+    bool isValid() const override;
 
     /**
      * Checks if this IndexedIdentifierRange is equal to another IndexedIdentifierRange.
@@ -85,14 +85,14 @@ public:
      *
      * @param nm name of the object to be removed
      */
-    void remove(const QString& nm);
+    void remove(const QString& nm) override;
 
     /**
      * Copies this IndexedIdentifierRange range
      *
      * @return a copy of this
      */
-    Range *clone() const;
+    Range *clone() const override;
 
     /**
      * Returns the IndexedIdentifier at the given index, gives an empty object when the index is larger than the position of the last object.
@@ -100,35 +100,35 @@ public:
      * @param index the index
      * @return IndexedIdentifier, can be empty
      */
-    SPDomainItem item(quint32 index) const;
+    SPDomainItem item(quint32 index) const override;
 
     /**
      * empty function
      *
      */
-    SPDomainItem item(const QString &nam, int itemIndex = iUNDEF) const;
+    SPDomainItem item(const QString &nam, int itemIndex = iUNDEF) const override;
 
     /**
      * returns the item at the given index
      * @param the index
      * @return the item at the index
      */
-    SPDomainItem itemByOrder(quint32 index) const;
+    SPDomainItem itemByOrder(quint32 index) const override;
 
     /**
      * Adds a new IndexedIdentifier to this range, only works when item is valid
      *
      * @param item the item that has to be added
      */
-    void add(DomainItem *item);
+    void add(DomainItem *item) override;
 
     /**
      * Adds a new IndexedIdentifier to this range, only works when item is valid
      *
      * @param item the item that has to be added
      */
-    void add(SPDomainItem item);
-    void add(const QVariant& v);
+    void add(SPDomainItem item) override;
+    void add(const QVariant& v) override;
 
     /**
      * Creates a QString with the value from a QVariant, only works when the QVariant is valid, will return iUNDEF when this is not the case.
@@ -136,14 +136,14 @@ public:
      * @param v the QVariant to be converted
      * @return the value in string form
      */
-    QVariant impliedValue(const QVariant& v) const;
+    QVariant impliedValue(const QVariant& v) const override;
 
     /**
      * Creates and returns a String representation of this IndexedIdentifierRange
      *
      * @return a String of this object
      */
-    QString toString() const;
+    QString toString() const override;
 
     /**
      * non existant in cpp file
@@ -155,7 +155,7 @@ public:
      *
      * @return the current count
      */
-    quint32 count() const;
+    quint32 count() const override;
 
     /**
      * Changes the current count to a new value.
@@ -169,7 +169,7 @@ public:
      *
      * @return false
      */
-    virtual bool isContinuous() const;
+    bool isContinuous() const override;
 
     /**
      * empty function
@@ -184,11 +184,11 @@ public:
      * @param step the size of the step, can be negative
      * @return the new index( 0=>result <=count)
      */
-    qint32 gotoIndex(qint32 index, qint32 step) const;
-    IlwisTypes valueType() const;
-    void clear();
-    void store(QDataStream& stream) const;
-    void load(QDataStream& stream);
+    qint32 gotoIndex(qint32 index, qint32 step) const override;
+    IlwisTypes valueType() const override;
+    void clear() override;
+    void store(QDataStream& stream) const override;
+    void load(QDataStream& stream) override;
 
     /**
      * merges 2 IndexedIdentifierRange 's into one
@@ -203,7 +203,7 @@ public:
     static QString valueAsString(quint32 &index, const Range *rng);
 
 private:
-   bool alignWithParent(const IDomain& dom);
+   bool alignWithParent(const IDomain& dom) override;
    SPIndexedIdentifier _start;
    std::map<quint32, SPDomainItem> _existingItems;
    quint32 _count;
@@ -218,7 +218,7 @@ public:
     NamedIdentifierRange();
 	NamedIdentifierRange(const QString& definition);
 
-    ~NamedIdentifierRange();
+    ~NamedIdentifierRange() override;
 
     /**
      * Checks if this NamedIdentifierRange contains a certain NamedIdentifier
@@ -227,13 +227,13 @@ public:
      * @param inclusive empty parameter
      * @return true when the identifier is in the range
      */
-    bool contains(const QVariant& name, bool inclusive = true) const;
+    bool contains(const QVariant& name, bool inclusive = true) const override;
 
     /**
      * Checks if this NamedIdentifierRange is valid
      * @return true when valid
      */
-    bool isValid() const;
+    bool isValid() const override;
 
     /**
      * Compares another NamedIdentifierRange with this one
@@ -248,22 +248,22 @@ public:
      *
      * @param item the new NamedIdentifier that should be added
      */
-    void add(DomainItem *item);
+    void add(DomainItem *item) override;
 
     /**
      * Adds a new NamedIdentifier to this NamedIdentifierRange, will fail if the item you want to add is invalid
      *
      * @param item the new NamedIdentifier that should be added
      */
-    void add(SPDomainItem item);
-    void add(const QVariant& v);
+    void add(SPDomainItem item) override;
+    void add(const QVariant& v) override;
 
     /**
      * Removes an NamedIdentifier from this NamedIdentifierRange
      *
      * @param item the name of the NamedIdentifier that should be removed
      */
-    void remove(const QString& item);
+    void remove(const QString& item) override;
 
     /**
      * Returns the value at a certain Index, will fail if the supplied QVariant is invalid
@@ -271,7 +271,7 @@ public:
      * @param v the QVariant with the index
      * @return the value at the index or sUNDEF
      */
-    QVariant impliedValue(const QVariant& v) const;
+    QVariant impliedValue(const QVariant& v) const override;
 
     /**
      * override of the << operator, the << operator now adds the string as a NamedIdentifier into this range
@@ -286,47 +286,47 @@ public:
      * @param iraw the raw searched for
      * @return the requested NamedIdentifier or an empty SPDomainItem
      */
-    SPDomainItem item(quint32 iraw) const;
+    SPDomainItem item(quint32 iraw) const override;
 
     /**
      * Tries to find a NamedIdentifier in this range with the same name as specified, if it fail it will return an empty domain item
      * @param nam the name seached for
      * @return the requested NamedIdentifier or an empty SPDomainItem
      */
-    SPDomainItem item(const QString &nam, int itemIndex = iUNDEF) const;
+    SPDomainItem item(const QString &nam, int itemIndex = iUNDEF) const override;
 
     /**
      * Query for the NamedIdentifier at the given index
      * @param index the index
      * @return the NamedIdentifier at the index, or an empty SPDomainItem if the index is invalid
      */
-    SPDomainItem itemByOrder(quint32 index) const;
+    SPDomainItem itemByOrder(quint32 index) const override;
 
     /**
      * Creates a clone of this range
      *
      * @return a clone of this range
      */
-    Range *clone() const;
+    Range *clone() const override;
 
     /**
      * Creates a String representation of this object
      * @return a string
      */
-    QString toString() const;
+    QString toString() const override;
 
     /**
      * Checks if this NamedIdentifierRange is continuous (its not)
      * @return false
      */
-    virtual bool isContinuous() const;
+    bool isContinuous() const override;
 
     /**
      * empty function
      */
     void interpolation(const QString&) {}
-    void store(QDataStream& stream) const;
-    void load(QDataStream& stream);
+    void store(QDataStream& stream) const override;
+    void load(QDataStream& stream) override;
 
     /**
      * calculates the next index based on the current index and the size of the step
@@ -336,16 +336,16 @@ public:
      * @param step the size of the step, can be negative
      * @return the new index( 0=>result <=count)
      */
-    qint32 gotoIndex(qint32 index, qint32 step) const;
+    qint32 gotoIndex(qint32 index, qint32 step) const override;
 
     /**
      * Returns the current count.
      *
      * @return the current count
      */
-    quint32 count() const;
-    IlwisTypes valueType() const;
-    void clear();
+    quint32 count() const override;
+    IlwisTypes valueType() const override;
+    void clear() override;
 
     /**
      * merges 2 NamedIdentifierRange 's into one
@@ -388,7 +388,7 @@ protected:
     QString asString() const;
 
 private:
-    bool alignWithParent(const IDomain& dom);
+    bool alignWithParent(const IDomain& dom) override;
     std::vector<SPNamedIdentifier> _byRaw;
     std::vector<SPNamedIdentifier> _byOrder;
 };
@@ -397,16 +397,16 @@ class KERNELSHARED_EXPORT ThematicRange : public NamedIdentifierRange {
 public:
     ThematicRange();
 	ThematicRange(const QString& definition);
-    ~ThematicRange() {}
+    ~ThematicRange() override {}
     ThematicRange& operator<<(const QString& itemdef);
     static ThematicRange *merge(const QSharedPointer<ThematicRange> &nr1, const QSharedPointer<ThematicRange> &nr2, Ilwis::RenumberMap *renumberer);
-    Range *clone() const;
+    Range *clone() const override;
     static SPDomainItem valueAt(quint32 &index, const Range *rng);
     static QString valueAsString(quint32 &index, const Range *rng);
-    IlwisTypes valueType() const;
-    void store(QDataStream& stream)  const;
-    void load(QDataStream& stream);
-    QString toString() const;
+    IlwisTypes valueType() const override;
+    void store(QDataStream& stream)  const override;
+    void load(QDataStream& stream) override;
+    QString toString() const override;
 };
 
 }

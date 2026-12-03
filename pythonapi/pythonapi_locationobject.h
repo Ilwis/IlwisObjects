@@ -22,10 +22,10 @@ namespace pythonapi {
         explicit LocationObject(const Ilwis::Location<qint32, false>& pixel);
         explicit LocationObject(const Ilwis::Coordinate& coordinate);
 #endif
-        bool __bool__() const;
-        std::string __str__();
+        bool __bool__() const override;
+        std::string __str__() override;
         // it.PIXEL or it.METRICCOORDINATE
-        IlwisTypes ilwisType();
+        IlwisTypes ilwisType() override;
         Pixel toPixel() const;
         Coordinate toCoordinate() const;
         // the Object that Engine.do() returned as a LocationObject (as RasterCoverage.toRasterCoverage etc.)

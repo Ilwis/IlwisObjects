@@ -23,12 +23,12 @@ class KERNELSHARED_EXPORT DataSet : public Catalog
 public:
     DataSet();
     DataSet(const Resource& resource);
-    ~DataSet();
+    ~DataSet() override;
 
-    bool isValid() const;
+    bool isValid() const override;
 
 protected:
-    IIlwisObject createObject(const QVariant &indexValue) const;
+    IIlwisObject createObject(const QVariant &indexValue) const override;
 private:
     ITable _attributeTable;
     bool prepare();

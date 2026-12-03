@@ -32,10 +32,10 @@ public:
     GridSize();
     GridSize(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    bool execute(ExecutionContext *ctx, SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx, SymbolTable& symTable) override;
     static OperationImplementation * create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
-    OperationImplementation::State prepare(ExecutionContext *, const SymbolTable &);
+    OperationImplementation::State prepare(ExecutionContext *, const SymbolTable &) override;
 private:
     IRasterCoverage _inputGC;
     QString _dim;

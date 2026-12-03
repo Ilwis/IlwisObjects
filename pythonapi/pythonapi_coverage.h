@@ -22,7 +22,7 @@ namespace pythonapi{
             Coverage();
             Coverage(const Ilwis::ICoverage& coverage);
         public:
-            virtual ~Coverage(){}
+            ~Coverage() override{}
             CoordinateSystem coordinateSystem();
             pythonapi::Envelope envelope();
             void setEnvelope(const pythonapi::Envelope& env);

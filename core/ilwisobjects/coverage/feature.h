@@ -87,43 +87,43 @@ public:
     Feature(FeatureCoverage *fcoverage, qint32 level=0) ;
     ~Feature();
 
-    FeatureInterface* clone(Ilwis::FeatureCoverage *fcoverage) const;
-    SPFeatureI createSubFeature(const QString &subFeatureIndex, geos::geom::Geometry *geom) ;
+    FeatureInterface* clone(Ilwis::FeatureCoverage *fcoverage) const override;
+    SPFeatureI createSubFeature(const QString &subFeatureIndex, geos::geom::Geometry *geom) override ;
 
-    quint64 featureid() const;
-    bool isValid() const ;
+    quint64 featureid() const override;
+    bool isValid() const override ;
 
-    QVariant cell(quint32 colIndex, bool asRaw=true) const ;
-    QVariant cell(const QString& columnname, bool asRaw=true) const;
-    void setCell(const QString& columnname, const QVariant& var);
-    void setCell(quint32 colIndex, const QVariant& var) ;
-    void record(const std::vector<QVariant> &values, quint32 offset = 0);
-    Record& recordRef();
-    const Record& record() const;
+    QVariant cell(quint32 colIndex, bool asRaw=true) const override ;
+    QVariant cell(const QString& columnname, bool asRaw=true) const override;
+    void setCell(const QString& columnname, const QVariant& var) override;
+    void setCell(quint32 colIndex, const QVariant& var) override ;
+    void record(const std::vector<QVariant> &values, quint32 offset = 0) override;
+    Record& recordRef() override;
+    const Record& record() const override;
 
-    ColumnDefinition attributedefinition(const QString& attributeName) const;
-    ColumnDefinition attributedefinition(quint32 columnIndex) const;
-    quint32 attributeColumnCount() const;
+    ColumnDefinition attributedefinition(const QString& attributeName) const override;
+    ColumnDefinition attributedefinition(quint32 columnIndex) const override;
+    quint32 attributeColumnCount() const override;
     FeatureAttributeDefinition& attributeDefinitionsRef();
 
-    IlwisTypes geometryType() const;
-    const UPGeometry& geometry() const;
+    IlwisTypes geometryType() const override;
+    const UPGeometry& geometry() const override;
     //UPGeometry& geometryRef();
-    void geometry(geos::geom::Geometry *geom);
-    ICoordinateSystem coordinateSystem() const;
+    void geometry(geos::geom::Geometry *geom) override;
+    ICoordinateSystem coordinateSystem() const override;
 
-    SPFeatureI subFeatureRef(double subFeatureIndex);
-    SPFeatureI subFeatureRef(const QString &subFeatureIndex);
-    void removeSubFeature(const QString& subFeatureIndex);
-    void setSubFeature(const QString &subFeatureIndex, FeatureInterface *feature);
-    void setSubFeature(const QString &subFeatureIndex, SPFeatureI& feature);
-    void removeSubFeature(double subFeatureIndex);
-    void setSubFeature(double subFeatureIndex, FeatureInterface *feature);
-    void setSubFeature(double subFeatureIndex, SPFeatureI& feature);
-    quint32 subFeatureCount() const;
+    SPFeatureI subFeatureRef(double subFeatureIndex) override;
+    SPFeatureI subFeatureRef(const QString &subFeatureIndex) override;
+    void removeSubFeature(const QString& subFeatureIndex) override;
+    void setSubFeature(const QString &subFeatureIndex, FeatureInterface *feature) override;
+    void setSubFeature(const QString &subFeatureIndex, SPFeatureI& feature) override;
+    void removeSubFeature(double subFeatureIndex) override;
+    void setSubFeature(double subFeatureIndex, FeatureInterface *feature) override;
+    void setSubFeature(double subFeatureIndex, SPFeatureI& feature) override;
+    quint32 subFeatureCount() const override;
 
-    void load(const Ilwis::FeatureAttributeDefinition &columns, QDataStream& stream, const IOOptions &options);
-    void store(const FeatureAttributeDefinition &columns, QDataStream &stream, const IOOptions &options);
+    void load(const Ilwis::FeatureAttributeDefinition &columns, QDataStream& stream, const IOOptions &options) override;
+    void store(const FeatureAttributeDefinition &columns, QDataStream &stream, const IOOptions &options) override;
 
 private:
     Feature(const Feature& f) ; // nocopy constructor, _featureid is unique

@@ -33,20 +33,20 @@ public:
     SimpelGeoReference();
     SimpelGeoReference(const QString &type);
     static GeoRefImplementation * create();
-    GeoRefImplementation *clone();
-    virtual Coordinate pixel2Coord(const Pixeld&) const;
-    virtual Pixeld coord2Pixel(const Coordinate& crd) const;
-    virtual double pixelSize() const;
-    bool isCompatible(const IGeoReference &georefOther) const;
-    virtual bool isLinear() const;
+    GeoRefImplementation *clone() override;
+    Coordinate pixel2Coord(const Pixeld&) const override;
+    Pixeld coord2Pixel(const Coordinate& crd) const override;
+    double pixelSize() const override;
+    bool isCompatible(const IGeoReference &georefOther) const override;
+    bool isLinear() const override;
 
     std::vector<double> matrix() const;
     std::vector<double> support() const;
     static QString typeName();
-	QString grfType() const;
-	bool isValid() const;
+	QString grfType() const override;
+	bool isValid() const override;
 protected:
-    void copyTo(GeoRefImplementation *impl);
+    void copyTo(GeoRefImplementation *impl) override;
     void clear();
     double _a11,_a12,_a22,_a21,_b1,_b2;
     double _det;

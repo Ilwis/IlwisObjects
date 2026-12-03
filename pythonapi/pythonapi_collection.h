@@ -9,10 +9,10 @@ namespace pythonapi {
     class Collection : public Object {
     friend class Engine;
     public:
-        virtual ~Collection();
-        virtual bool __bool__() const;
-        virtual std::string __str__();
-        virtual IlwisTypes ilwisType();
+        ~Collection() override;
+        bool __bool__() const override;
+        std::string __str__() override;
+        IlwisTypes ilwisType() override;
         int __len__();
         Object* _getitem(quint32 colIndex);
         static Collection* toCollection(Object *obj);

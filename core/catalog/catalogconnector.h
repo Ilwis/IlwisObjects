@@ -71,19 +71,19 @@ public:
      * The returned object is just an ilwisobject with some properties set but
      * @return pointer to a an Ilwis::IlwisObject. The ownership of the object goes to the caller
      */
-    Ilwis::IlwisObject *create() const;
+    Ilwis::IlwisObject *create() const override;
     static ConnectorInterface *create(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 
-    virtual ~CatalogConnector() {}
+    ~CatalogConnector() override {}
 
-    QString provider() const;
+    QString provider() const override;
 
-    virtual bool canUse(const Resource& resource) const;
-    bool isValid() const;
+    bool canUse(const Resource& resource) const override;
+    bool isValid() const override;
 
-    bool loadMetaData(IlwisObject *obj, const IOOptions &options = IOOptions());
-    bool loadData(IlwisObject *obj, const IOOptions &options = IOOptions());
-    void unload();
+    bool loadMetaData(IlwisObject *obj, const IOOptions &options = IOOptions()) override;
+    bool loadData(IlwisObject *obj, const IOOptions &options = IOOptions()) override;
+    void unload() override;
 
     virtual QFileInfo toLocalFile(const Resource &datasource) const;
     virtual QFileInfo toLocalFile(const QUrl &url) const;

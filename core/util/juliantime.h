@@ -365,8 +365,8 @@ public:
     Duration(const QString& step="",IlwisTypes tp=itTIME);
     Duration(double r,IlwisTypes tp=itTIME);
     QString toString(bool local, IlwisTypes tp=itTIME) const;
-    bool isValid() const;
-    double get(TimePart part) const;
+    bool isValid() const override;
+    double get(TimePart part) const override;
 	bool isFullDays() const;
 private:
     // the duration in calendar parts: years, months and days from 0, hours from midnight
@@ -385,21 +385,21 @@ public:
     void end(const Time& t);
     Duration getStep() const { return _step;}
     QString toString(bool local, IlwisTypes) const;
-	QString toString() const;
+	QString toString() const override;
     bool contains(const QString& value, bool inclusive = true) const;
     bool contains(const Time& value, bool inclusive = true) const;
-    bool contains(const QVariant& value, bool inclusive = true) const;
-    QVariant impliedValue(const QVariant& v) const;
-    QVariant ensure(const QVariant& v, bool inclusive=true) const;
-    IlwisTypes valueType() const;
+    bool contains(const QVariant& value, bool inclusive = true) const override;
+    QVariant impliedValue(const QVariant& v) const override;
+    QVariant ensure(const QVariant& v, bool inclusive=true) const override;
+    IlwisTypes valueType() const override;
     static double valueAt(quint32& index, const Range *rng);
     static QString valueAsString(quint32 &index, const Range *rng);
-    void add(const QVariant &time);
+    void add(const QVariant &time) override;
     void store(QDataStream& stream);
-    void load(QDataStream& stream);
+    void load(QDataStream& stream) override;
 
-    Range *clone() const ;
-    bool isValid() const;
+    Range *clone() const override ;
+    bool isValid() const override;
 
 private:
     Duration _step;

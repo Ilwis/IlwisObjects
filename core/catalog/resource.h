@@ -123,7 +123,7 @@ public:
      */
     Resource(const QSqlRecord& rec);
 
-    virtual ~Resource();
+    ~Resource() override;
 
     /**
      * Changes the name of this resource, can adapt the file name on the disk
@@ -132,7 +132,7 @@ public:
      * @param adaptUrl set to false if you do not want to change the file name
      */
     void name(const QString& nm, bool adaptUrl=true, bool updateDatabase=true);
-    QString name() const { return Identity::name(); }
+    QString name() const override { return Identity::name(); }
     QString rawName() const;
 
     /**
@@ -278,7 +278,7 @@ public:
     /**
      * Prepares this Resource
      */
-    virtual void prepare(quint64 base=1000000);
+    void prepare(quint64 base=1000000) override;
 
     /**
      * Store this resource in the sql database
@@ -345,9 +345,9 @@ public:
 
     bool hasChanged() const;
     void changed(bool yesno);
-    void code(const QString &code);
-    void setDescription(const QString &desc);
-    QString code() const;
+    void code(const QString &code) override;
+    void setDescription(const QString &desc) override;
+    QString code() const override;
 	std::map<QString, QString> metadata(const QString& filter="") const;
 	void addMetaTag(const QString& tag, const QString& value);
 	void applyAdjustments(const std::map<QString, QString>& adjustments);

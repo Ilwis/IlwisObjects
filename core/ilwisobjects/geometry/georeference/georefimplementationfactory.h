@@ -36,7 +36,7 @@ public:
     void addCreator(const QString& name, CreateGeoRefImplementation func);
 
     GeoRefImplementation *create(const QString &name);
-    bool prepare();
+    bool prepare() override;
 private:
     std::map<QString,CreateGeoRefImplementation> _implCreators;
 };

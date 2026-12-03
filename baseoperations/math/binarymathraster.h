@@ -34,11 +34,11 @@ public:
     BinaryMathRaster();
     BinaryMathRaster(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    bool execute(ExecutionContext *ctx, SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx, SymbolTable& symTable) override;
     static OperationImplementation * create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
 
-    State prepare(ExecutionContext *ctx,const SymbolTable&);
+    State prepare(ExecutionContext *ctx,const SymbolTable&) override;
 private:
     bool executeCoverageNumber(Ilwis::ExecutionContext *ctx, SymbolTable& symTable);
     bool executeCoverageCoverage(Ilwis::ExecutionContext *ctx, SymbolTable& symTable);

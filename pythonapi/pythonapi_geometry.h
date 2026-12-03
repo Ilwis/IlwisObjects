@@ -28,11 +28,11 @@ namespace pythonapi {
     public:
         Geometry(std::string wkt, const CoordinateSystem &csy);
         Geometry(Feature* feature);
-        ~Geometry();
+        ~Geometry() override;
 
-        bool __bool__() const ;
-        std::string __str__();
-        IlwisTypes ilwisType();
+        bool __bool__() const override ;
+        std::string __str__() override;
+        IlwisTypes ilwisType() override;
         void fromWKT(const std::string& wkt);
         geos::geom::Geometry* fromWKTReader(const std::string& wkt);
         std::string toWKT();

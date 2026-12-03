@@ -50,16 +50,16 @@ class RasterCoverageConnector : public CoverageConnector
 public:
     RasterCoverageConnector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 
-    bool loadMetaData(IlwisObject *data, const IOOptions &options);
-    bool storeMetaData(Ilwis::IlwisObject *obj, const IOOptions& options = IOOptions());
-    bool loadData(Ilwis::IlwisObject *, const IOOptions& options = IOOptions()) ;
-    bool storeBinaryData(Ilwis::IlwisObject *obj);
-    QString format() const;
+    bool loadMetaData(IlwisObject *data, const IOOptions &options) override;
+    bool storeMetaData(Ilwis::IlwisObject *obj, const IOOptions& options = IOOptions()) override;
+    bool loadData(Ilwis::IlwisObject *, const IOOptions& options = IOOptions()) override ;
+    bool storeBinaryData(Ilwis::IlwisObject *obj) override;
+    QString format() const override;
 
-    Ilwis::IlwisObject *create() const;
+    Ilwis::IlwisObject *create() const override;
     static ConnectorInterface *create(const Ilwis::Resource &resource,bool load = true,const IOOptions& options=IOOptions());
 
-    void calcStatistics(const IlwisObject *obj,NumericStatistics::PropertySets set) const;
+    void calcStatistics(const IlwisObject *obj,NumericStatistics::PropertySets set) const override;
 
 private:
     qint64 conversion(QFile& file,Ilwis::Grid *grid, int &count);

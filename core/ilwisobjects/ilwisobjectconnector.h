@@ -39,20 +39,20 @@ class KERNELSHARED_EXPORT IlwisObjectConnector : public ConnectorInterface
 {
 public:
     IlwisObjectConnector(const Ilwis::Resource &resource, bool,const IOOptions& options=IOOptions() );
-    virtual ~IlwisObjectConnector();
+    ~IlwisObjectConnector() override;
 
     virtual IlwisObject *create() const = 0;
     IlwisTypes type() const;
-    Resource& sourceRef() ;
-    const Resource& source() const;
-    void addProperty(const QString &key, const QVariant &value);
-    void removeProperty(const QString &key);
-    bool hasProperty(const QString &key) const;
-    QVariant getProperty(const QString& ) const;
+    Resource& sourceRef() override ;
+    const Resource& source() const override;
+    void addProperty(const QString &key, const QVariant &value) override;
+    void removeProperty(const QString &key) override;
+    bool hasProperty(const QString &key) const override;
+    QVariant getProperty(const QString& ) const override;
     const Resource &sourceRef() const;
-    bool dataIsLoaded() const;
-	void dataIsLoaded(bool yesno);
-    void unload();
+    bool dataIsLoaded() const override;
+	void dataIsLoaded(bool yesno) override;
+    void unload() override;
 
 protected:
     template<class T> T setObject(const QString& propeprty, const QUrl& defaultName) {

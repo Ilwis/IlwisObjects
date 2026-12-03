@@ -32,14 +32,14 @@ class GeorefConnector : public Ilwis3Connector
 {
 public:
     GeorefConnector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    bool loadMetaData(IlwisObject *data, const IOOptions &options);
-    bool storeMetaData(IlwisObject *obj, const IOOptions &options);
-    bool storeBinaryData(IlwisObject*);
-    IlwisObject *create() const;
+    bool loadMetaData(IlwisObject *data, const IOOptions &options) override;
+    bool storeMetaData(IlwisObject *obj, const IOOptions &options) override;
+    bool storeBinaryData(IlwisObject*) override;
+    IlwisObject *create() const override;
 
     static ConnectorInterface *create(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 
-    QString format() const;
+    QString format() const override;
 private:
     bool loadGeoref(const IniFile &odf, IlwisObject *data);
     void createGeoreference(const IniFile &odf, GeoReference *grf) const;

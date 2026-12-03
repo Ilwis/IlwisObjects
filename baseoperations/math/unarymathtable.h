@@ -37,8 +37,8 @@ public:
 
 protected:
     static Resource populateMetadata(const QString &item, const QString &longname);
-    Ilwis::OperationImplementation::State prepare(Ilwis::ExecutionContext *, const Ilwis::SymbolTable &);
-    bool execute( ExecutionContext *ctx, SymbolTable& symTable);
+    Ilwis::OperationImplementation::State prepare(Ilwis::ExecutionContext *, const Ilwis::SymbolTable &) override;
+    bool execute( ExecutionContext *ctx, SymbolTable& symTable) override;
 
     ITable _inputTable;
     ITable _outputTable;

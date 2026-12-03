@@ -53,12 +53,12 @@ public:
 
     RasterCoverageConnector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 
-    bool loadMetaData(IlwisObject *data, const IOOptions &options);
-    bool loadData(Ilwis::IlwisObject *data, const IOOptions& options = IOOptions()) ;
+    bool loadMetaData(IlwisObject *data, const IOOptions &options) override;
+    bool loadData(Ilwis::IlwisObject *data, const IOOptions& options = IOOptions()) override ;
 
     static ConnectorInterface *create(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    Ilwis::IlwisObject *create() const;
-    bool store(IlwisObject *obj,const IOOptions& options = IOOptions());
+    Ilwis::IlwisObject *create() const override;
+    bool store(IlwisObject *obj,const IOOptions& options = IOOptions()) override;
 
     bool setSRS(Coverage *raster, GDALDatasetH dataset) const;
     void reportError(GDALDatasetH dataset) const;

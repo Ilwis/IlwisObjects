@@ -30,13 +30,13 @@ class DutchRD : public ProjectionImplementationInternal
 {
 public:
     DutchRD(const Ilwis::Resource &resource);
-    ~DutchRD();
-    Coordinate pl2crd(const PhiLam&) const;
-    PhiLam crd2pl(const Coordinate&) const;
+    ~DutchRD() override;
+    Coordinate pl2crd(const PhiLam&) const override;
+    PhiLam crd2pl(const Coordinate&) const override;
     static bool canUse(const Ilwis::Resource &) ;
-    bool prepare(const QString &parms = "");
-    virtual void setCoordinateSystem(ConventionalCoordinateSystem *csy);
-    ProjectionImplementation* clone();
+    bool prepare(const QString &parms = "") override;
+    void setCoordinateSystem(ConventionalCoordinateSystem *csy) override;
+    ProjectionImplementation* clone() override;
 private:
     DutchRD();
     double _k0;

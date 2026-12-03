@@ -39,17 +39,17 @@ public:
     GdalCatalogFileExplorer(const Ilwis::Resource &resource,const IOOptions& options=IOOptions());
     static Ilwis::CatalogExplorer *create(const Resource &resource,const IOOptions& options=IOOptions());
 
-    bool canUse(const Resource& resource) const;
+    bool canUse(const Resource& resource) const override;
 
-    std::vector<Ilwis::Resource> loadItems(const IOOptions &options=IOOptions());
-    QString provider() const;
+    std::vector<Ilwis::Resource> loadItems(const IOOptions &options=IOOptions()) override;
+    QString provider() const override;
 
-    QFileInfo toLocalFile(const QUrl &datasource) const;
+    QFileInfo toLocalFile(const QUrl &datasource) const override;
 
 
     NEW_CATALOGEXPLORER(GdalCatalogFileExplorer);
 
-    CatalogExplorer::ExplorerType explorerType() const;
+    CatalogExplorer::ExplorerType explorerType() const override;
 private:
     void getTypes(const std::multimap<QString, DataFormat> &formats, const QString &ext, IlwisTypes & tp, IlwisTypes & extendedType) const;
 };

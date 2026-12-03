@@ -18,10 +18,10 @@ namespace pythonapi {
         // the IlwisTypes of a value that a ValueObject holds; 0 when it isn't one
         static IlwisTypes valueType(const QVariant& value);
 #endif
-        bool __bool__() const;
-        std::string __str__();
+        bool __bool__() const override;
+        std::string __str__() override;
         // it.STRING, it.BOOL, it.INT64, it.DOUBLE or it.DATETIME
-        IlwisTypes ilwisType();
+        IlwisTypes ilwisType() override;
         PyObject* value() const;
         // the Object that Engine.do() returned as a ValueObject (as RasterCoverage.toRasterCoverage etc.)
         static ValueObject* toValueObject(Object *obj);

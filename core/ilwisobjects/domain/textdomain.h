@@ -36,7 +36,7 @@ public:
     TextDomain(const Resource& resource);
 
     //@override
-    virtual IlwisTypes valueType() const;
+    IlwisTypes valueType() const override;
 
     /*!
      * Transforms the given QVariant into a Qstring.<br>
@@ -45,7 +45,7 @@ public:
      * \param v The variant of which you want the value
      * \return the value of v
      */
-    virtual QVariant impliedValue(const QVariant& v) const;
+    QVariant impliedValue(const QVariant& v) const override;
 
     /*!
      * Checks if this domain contains a certain value.<br>
@@ -53,16 +53,16 @@ public:
      *
      * \return Domain::cSELF
      */
-    virtual Containement contains(const QVariant& ) const;
+    Containement contains(const QVariant& ) const override;
 
     //@override
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 
     /*!
      * Sets the given domain as parent of this TextDomain<br>
      * Not really relevant for a TextDomain, so it is not implemented
      */
-    void setParent(const IDomain& ){}
+    void setParent(const IDomain& ) override{}
 
     /*!
      * Checks if the given domain is compatible with this ItemDomain<br>
@@ -71,14 +71,14 @@ public:
      * \param dom The domain to be checked
      * \return true when compatible
      */
-    bool isCompatibleWith(const Ilwis::IlwisObject *obj, bool strict=false) const;
-    bool isOrdered() const;
+    bool isCompatibleWith(const Ilwis::IlwisObject *obj, bool strict=false) const override;
+    bool isOrdered() const override;
 
     //@override
-    void range(Range *) {}
+    void range(Range *) override {}
 
 private:
-    QSharedPointer<Range> getRange() const;
+    QSharedPointer<Range> getRange() const override;
 };
 typedef IlwisData<TextDomain> ITextDomain;
 }

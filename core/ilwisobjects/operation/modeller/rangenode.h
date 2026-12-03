@@ -35,14 +35,14 @@ class KERNELSHARED_EXPORT RangeNode : public WorkFlowNode
 public:
     enum RangeParts{rpOUTPUT=0, rpINITIALINPUT=1, rpINPUT=2 ,rpFINALOUTPUT=3};
     RangeNode();
-    Ilwis::WorkFlowNode::NodeTypes type() const;
-    bool isValid(const Ilwis::Workflow *workflow, WorkFlowNode::ValidityCheck check) const;
+    Ilwis::WorkFlowNode::NodeTypes type() const override;
+    bool isValid(const Ilwis::Workflow *workflow, WorkFlowNode::ValidityCheck check) const override;
 
-    void addSubNode(const std::shared_ptr<WorkFlowNode> &node, const QString &reason);
-    void removeSubNode(Ilwis::NodeId nodeid);
-    std::vector<std::shared_ptr<WorkFlowNode>> subnodes(const QString& reason="") const;
-    void nodeId(quint64 id);
-    int inputCount() const;
+    void addSubNode(const std::shared_ptr<WorkFlowNode> &node, const QString &reason) override;
+    void removeSubNode(Ilwis::NodeId nodeid) override;
+    std::vector<std::shared_ptr<WorkFlowNode>> subnodes(const QString& reason="") const override;
+    void nodeId(quint64 id) override;
+    int inputCount() const override;
     void setRangeDefinition(const QString& val, const Ilwis::Workflow *workflow);
     QString rangeDefinition() const;
     bool next();

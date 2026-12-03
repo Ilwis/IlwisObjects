@@ -28,14 +28,14 @@ class KERNELSHARED_EXPORT JunctionNode : public WorkFlowNode
 public:
     JunctionNode();
     JunctionNode(quint64 nodeid);
-    Ilwis::WorkFlowNode::NodeTypes type() const;
-    int inputCount() const;
+    Ilwis::WorkFlowNode::NodeTypes type() const override;
+    int inputCount() const override;
     void link2trueCase(SPWorkFlowNode trueNode, int parmIndex);
     void link2falseCase(SPWorkFlowNode falseNode, int parmIndex);
     void link2condition(Ilwis::SPWorkFlowNode conditionnode);
-    void nodeId(quint64 id);
+    void nodeId(quint64 id) override;
 	quint32 conditionId() const;
-    bool isValid(const Ilwis::Workflow *workflow, WorkFlowNode::ValidityCheck) const;
+    bool isValid(const Ilwis::Workflow *workflow, WorkFlowNode::ValidityCheck) const override;
 	std::shared_ptr<WorkFlowNode> owner() const override;
 
 private:

@@ -64,13 +64,13 @@ protected:
 class SampleHistogram : public SampleStats{
 public:
     void prepare(IThematicDomain thematicDomain, const IRasterCoverage &raster);
-    void addClass(Raw key);
-    void delClass(Raw key);
-    void resetClass(Raw key);
-    void mergeClass(Raw key1, Raw key2);
+    void addClass(Raw key) override;
+    void delClass(Raw key) override;
+    void resetClass(Raw key) override;
+    void mergeClass(Raw key1, Raw key2) override;
 
     bool exists(Raw key) const;
-    SampleStats *clone() const;
+    SampleStats *clone() const override;
 
     quint32 &at(Raw key, quint32 band, quint32 value);
 
@@ -82,14 +82,14 @@ private:
 
 class KERNELSHARED_EXPORT SampleSum : public SampleStats{
 public:
-    void prepare(IThematicDomain thematicDomain, quint32 nrOfBands);
-    void addClass(Raw key);
-    void delClass(Raw key);
-    void resetClass(Raw key);
-    void mergeClass(Raw key1, Raw key2);
+    void prepare(IThematicDomain thematicDomain, quint32 nrOfBands) override;
+    void addClass(Raw key) override;
+    void delClass(Raw key) override;
+    void resetClass(Raw key) override;
+    void mergeClass(Raw key1, Raw key2) override;
     double pixelInClass(Raw key);
 
-    SampleStats *clone() const;
+    SampleStats *clone() const override;
 
     double& at(Raw raw, quint32 band1);
 private:
@@ -99,12 +99,12 @@ private:
 class KERNELSHARED_EXPORT SampleSumXY : public SampleStats
 {
 public:
-    SampleStats *clone() const;
-    void prepare(IThematicDomain thematicDomain, quint32 nrOfBands);
-    void addClass(Raw key);
-    void delClass(Raw key);
-    void resetClass(Raw key);
-    void mergeClass(Raw key1, Raw key2);
+    SampleStats *clone() const override;
+    void prepare(IThematicDomain thematicDomain, quint32 nrOfBands) override;
+    void addClass(Raw key) override;
+    void delClass(Raw key) override;
+    void resetClass(Raw key) override;
+    void mergeClass(Raw key1, Raw key2) override;
     double& at(Raw key, quint32 band1, quint32 band2);
 
 private:
@@ -117,11 +117,11 @@ class KERNELSHARED_EXPORT SampleStatistics: public SampleStats
 public:
     SampleStatistics();
 
-    SampleStats *clone() const;
-    void prepare(IThematicDomain thematicDomain, quint32 nrOfBands);
-    void addClass(Raw key);
-    void delClass(Raw key);
-    void resetClass(Raw key);
+    SampleStats *clone() const override;
+    void prepare(IThematicDomain thematicDomain, quint32 nrOfBands) override;
+    void addClass(Raw key) override;
+    void delClass(Raw key) override;
+    void resetClass(Raw key) override;
     void mergeClass(quint32 key1, quint32 key2, std::unique_ptr<SampleSum> &sum, std::unique_ptr<SampleSumXY> &sumXY);
     double& at(Raw key, quint32 band, SampleCell::Marker val);
     double at(Raw key, quint32 band, SampleCell::Marker val) const;

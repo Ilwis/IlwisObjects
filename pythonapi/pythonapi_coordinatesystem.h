@@ -22,7 +22,7 @@ namespace pythonapi {
     private:
         CoordinateSystem(const Ilwis::ICoordinateSystem& cs);
     protected:
-        virtual const QString getStoreFormat() const;
+        const QString getStoreFormat() const override;
     public:
         CoordinateSystem(const std::string &resource);
         pythonapi::Envelope envelope();

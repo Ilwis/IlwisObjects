@@ -37,11 +37,11 @@ class KERNELSHARED_EXPORT Ellipsoid : public IlwisObject
 public:
     Ellipsoid();
     Ellipsoid(const Resource &resource);
-    virtual ~Ellipsoid();
+    ~Ellipsoid() override;
 
     bool isSpherical() const;
     bool isEqual(const IEllipsoid &ell) const;
-    bool isValid() const;
+    bool isValid() const override;
     double distance(const LatLon& begin, const LatLon &end) const;
     double azimuth(const LatLon &begin, const LatLon &end) const;
     double majorAxis() const;
@@ -55,7 +55,7 @@ public:
     QString toProj4() const;
     QString toWKT(quint32 spaces=0) const;
     QString wktShort() const;
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
     void setWKTName(const QString& wkt);
     static QString ellipsoidCode2Name(const QString& code);
 
@@ -70,7 +70,7 @@ public:
     static const IEllipsoid wgs84ellipsoid;
 
     void fromInternal(const QSqlRecord &rec);
-    IlwisObject* clone();
+    IlwisObject* clone() override;
 
 private:
     void copyTo(IlwisObject *e);

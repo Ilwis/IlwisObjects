@@ -46,13 +46,13 @@ public:
 
     Projection();
     Projection(const Resource &res);
-    virtual ~Projection();
+    ~Projection() override;
 
     virtual Coordinate latlon2coord(const LatLon&) const;
     virtual LatLon coord2latlon(const Coordinate&) const;
 
-    bool prepare(const QString& parms);
-    bool prepare(const IOOptions& options=IOOptions());
+    bool prepare(const QString& parms) override;
+    bool prepare(const IOOptions& options=IOOptions()) override;
     void setImplementation(ProjectionImplementation *impl);
 
     QString authority() const;
@@ -62,15 +62,15 @@ public:
     QString toProj4() const;
     QString toEpsg() const;
 
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
     QString toWKT(quint32 spaces=0);
 
     QVariant parameter(Projection::ProjectionParamValue type) const;
     void setParameter(Projection::ProjectionParamValue type, const QVariant& value);
 
 
-    bool isEqual(const IlwisObject* obj) const;
-    bool isValid() const;
+    bool isEqual(const IlwisObject* obj) const override;
+    bool isValid() const override;
     bool canConvertToLatLon() const;
     bool canConvertToCoordinate() const;
 
@@ -84,7 +84,7 @@ public:
     static QString projectionCode2Name(const QString& code);
 
     QStringList parameterNameList() const;
-    IlwisObject *clone();
+    IlwisObject *clone() override;
 protected:
     void copyTo(IlwisObject *obj);
     static Projection::FindMatch find(const QString& v1, const QString& value) ;

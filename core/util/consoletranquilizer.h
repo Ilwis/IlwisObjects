@@ -32,11 +32,11 @@ public:
     ~ConsoleTranquilizer();
 
     ConsoleTranquilizer(const IOOptions &opt);
-    void prepare(const QString &title, const QString &description, double end, double start=0);
+    void prepare(const QString &title, const QString &description, double end, double start=0) override;
 
-    bool update(double howfar);
-    bool inform(QString msg);
-    void stop(std::chrono::high_resolution_clock::time_point& start , std::chrono::high_resolution_clock::time_point& end );
+    bool update(double howfar) override;
+    bool inform(QString msg) override;
+    void stop(std::chrono::high_resolution_clock::time_point& start , std::chrono::high_resolution_clock::time_point& end ) override;
 
     static Tranquilizer *create(const IOOptions& opt);
 };

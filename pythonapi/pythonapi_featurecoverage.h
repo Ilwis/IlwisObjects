@@ -27,7 +27,7 @@ namespace pythonapi {
     private:
         FeatureCoverage(const Ilwis::IFeatureCoverage& coverage);
     protected:
-        virtual const QString getStoreFormat() const;
+        const QString getStoreFormat() const override;
     public:
         FeatureCoverage();
         FeatureCoverage(const std::string& resource);

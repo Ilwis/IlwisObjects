@@ -35,10 +35,10 @@ class CoverageConnector : public GdalConnector
 {
 public:
     CoverageConnector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    bool loadMetaData(Ilwis::IlwisObject *data, const IOOptions &options);
+    bool loadMetaData(Ilwis::IlwisObject *data, const IOOptions &options) override;
 
 protected:
-    bool store(IlwisObject *obj, const IOOptions& options = IOOptions());
+    bool store(IlwisObject *obj, const IOOptions& options = IOOptions()) override;
 
     OGRSpatialReferenceH createSRS(const ICoordinateSystem &coordsystem) const;
 

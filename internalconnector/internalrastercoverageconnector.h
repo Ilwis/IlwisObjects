@@ -29,13 +29,13 @@ class InternalRasterCoverageConnector : public IlwisObjectConnector
 public:
     InternalRasterCoverageConnector(const Ilwis::Resource &resource,bool load=true,const IOOptions& options=IOOptions());
 
-    bool loadMetaData(IlwisObject *data, const IOOptions &options);
-    bool loadData(Ilwis::IlwisObject *, const IOOptions& options = IOOptions()) ;
-    QString provider() const;
+    bool loadMetaData(IlwisObject *data, const IOOptions &options) override;
+    bool loadData(Ilwis::IlwisObject *, const IOOptions& options = IOOptions()) override ;
+    QString provider() const override;
 
     static ConnectorInterface *create(const Ilwis::Resource &resource, bool load=true, const Ilwis::IOOptions &options=IOOptions());
 
-    IlwisObject *create() const;
+    IlwisObject *create() const override;
 
 private:
     IlwisTypes _dataType;

@@ -33,14 +33,14 @@ class ProjectionImplementationInternal : public ProjectionImplementation
 public:
     ProjectionImplementationInternal(const Resource& resource);
 
-    Coordinate latlon2coord(const LatLon&) const;
-    LatLon coord2latlon(const Coordinate&) const;
-    virtual void setCoordinateSystem(ConventionalCoordinateSystem *csy);
-    QString toProj4() const;
-    bool canConvertToLatLon() const;
-    bool canConvertToCoordinate() const;
+    Coordinate latlon2coord(const LatLon&) const override;
+    LatLon coord2latlon(const Coordinate&) const override;
+    void setCoordinateSystem(ConventionalCoordinateSystem *csy) override;
+    QString toProj4() const override;
+    bool canConvertToLatLon() const override;
+    bool canConvertToCoordinate() const override;
 protected:
-    void copyTo(ProjectionImplementation *prj);
+    void copyTo(ProjectionImplementation *prj) override;
     ProjectionImplementationInternal();
     virtual Coordinate pl2crd(const PhiLam&) const = 0;
     virtual PhiLam crd2pl(const Coordinate&) const = 0;

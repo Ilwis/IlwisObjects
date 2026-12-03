@@ -33,11 +33,11 @@ public:
     DensifyRaster();
     DensifyRaster(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    ~DensifyRaster();
+    ~DensifyRaster() override;
 
-    bool execute(ExecutionContext *ctx,SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx,SymbolTable& symTable) override;
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &) override;
     static quint64 createMetadata();
 
 private:

@@ -31,15 +31,15 @@ class InternalCatalogExplorer : public CatalogExplorer
 {
 public:
     InternalCatalogExplorer(const Ilwis::Resource &,const IOOptions& options=IOOptions());
-    ~InternalCatalogExplorer();
+    ~InternalCatalogExplorer() override;
     static CatalogExplorer *create(const Resource &,const IOOptions& options=IOOptions());
 
-    QFileInfo toLocalFile(const QUrl &url) const;
-    std::vector<Resource> loadItems(const IOOptions& options=IOOptions());
+    QFileInfo toLocalFile(const QUrl &url) const override;
+    std::vector<Resource> loadItems(const IOOptions& options=IOOptions()) override;
 
     bool isValid() const;
-    bool canUse(const Resource &resource) const;
-    QString provider() const;
+    bool canUse(const Resource &resource) const override;
+    QString provider() const override;
 
     NEW_CATALOGEXPLORER(InternalCatalogExplorer);
 };

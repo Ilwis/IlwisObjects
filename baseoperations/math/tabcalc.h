@@ -38,9 +38,9 @@ public:
     TabCalc();
     TabCalc(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    bool execute(ExecutionContext *ctx, SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx, SymbolTable& symTable) override;
 
-    State prepare(ExecutionContext *ctx,const SymbolTable&);
+    State prepare(ExecutionContext *ctx,const SymbolTable&) override;
 private:
     std::map<int, QString> _inputColumns;
     ITable _inputTable;
@@ -51,9 +51,9 @@ private:
 
     Ilwis::IDomain collectDomainInfo(std::vector<std::vector<QString> >& rpn);
     IDomain findOutDomain(const std::vector<std::vector<QString>>&rpn,const std::vector<QString>& node);
-    void fillValues(int pindex, const QString &part, ParmValue &val, MathAction& _action);
-    virtual DataDefinition datadef(int index);
-    bool check(int index) const;
+    void fillValues(int pindex, const QString &part, ParmValue &val, MathAction& _action) override;
+    DataDefinition datadef(int index) override;
+    bool check(int index) const override;
     void preFetchColumnValues();
 };
 

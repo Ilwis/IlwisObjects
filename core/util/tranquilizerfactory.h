@@ -48,7 +48,7 @@ public:
        return static_cast<T *>((*iter).second(options));
     }
 
-    bool prepare();
+    bool prepare() override;
 
 private:
     static std::map<int, CreateTranquilizer>  _creators;

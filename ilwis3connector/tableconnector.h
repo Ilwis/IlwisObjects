@@ -45,18 +45,18 @@ class TableConnector : public Ilwis3Connector
 {
 public:
     TableConnector(const Ilwis::Resource &resource, bool load,const IOOptions& options=IOOptions());
-    bool loadMetaData(IlwisObject* data,const IOOptions&);
-    bool storeMetaData(Ilwis::IlwisObject *obj, const IOOptions& options = IOOptions());
+    bool loadMetaData(IlwisObject* data,const IOOptions&) override;
+    bool storeMetaData(Ilwis::IlwisObject *obj, const IOOptions& options = IOOptions()) override;
     QString type() const;
-    virtual IlwisObject *create() const;
-    bool loadData(IlwisObject *, const IOOptions& options = IOOptions());
-    bool storeBinaryData(IlwisObject* obj);
+    IlwisObject *create() const override;
+    bool loadData(IlwisObject *, const IOOptions& options = IOOptions()) override;
+    bool storeBinaryData(IlwisObject* obj) override;
 
     static ConnectorInterface *create(const Ilwis::Resource &resource, bool load,const IOOptions& options=IOOptions());
     static bool storeTable(const ITable& tbl);
     void attributeDomain(const QString& attdom);
     void selectedRecords(const std::vector<quint32> &recs);
-    QString format() const;
+    QString format() const override;
 private:
     ColumnDefinition getKeyColumn();
     ColumnDefinition makeColumn(const QString &colName, quint64 index);

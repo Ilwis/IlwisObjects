@@ -92,12 +92,12 @@ public:
      */
     RasterCoverage(const Resource& resource);
 
-    ~RasterCoverage();
+    ~RasterCoverage() override;
 
     //@override
-    IlwisTypes ilwisType() const;
-    void name(const QString &nam);
-    QString name() const;
+    IlwisTypes ilwisType() const override;
+    void name(const QString &nam) override;
+    QString name() const override;
 
     /*!
      * Copies (clones) this rastercoverage to a new raster with a new unique id.<br>
@@ -105,17 +105,17 @@ public:
      *
      * \return a copy of this rastercoverage
      */
-    virtual RasterCoverage *clone() ;
+    RasterCoverage *clone() override ;
 
     const DataDefinition& datadef(quint32 layer=WHOLE_RASTER) const;
     DataDefinition& datadefRef(quint32 layer=WHOLE_RASTER);
-    ITable attributeTable(quint32 level=0) const;
-	ITable attributeTable(quint32 level = 0);
-    bool hasAttributes() const;
-    virtual void setAttributes(const ITable &otherTable, const QString& joinColumn=sUNDEF);
+    ITable attributeTable(quint32 level=0) const override;
+	ITable attributeTable(quint32 level = 0) override;
+    bool hasAttributes() const override;
+    void setAttributes(const ITable &otherTable, const QString& joinColumn=sUNDEF) override;
     QString primaryKey() const;
     void primaryKey(const QString& key);
-    bool isCompatibleWith( const IlwisObject* obj, bool strict=false) const;
+    bool isCompatibleWith( const IlwisObject* obj, bool strict=false) const override;
 
     /*!
      * Returns a reference to the IGeoReference of this RasterCoverage.<br>
@@ -135,8 +135,8 @@ public:
      * \param grf the new georeference
      */
     void georeference(const IGeoReference& grf, bool resetData = false) ;
-    void coordinateSystem(const ICoordinateSystem& csy);
-    ICoordinateSystem coordinateSystem() const;
+    void coordinateSystem(const ICoordinateSystem& csy) override;
+    ICoordinateSystem coordinateSystem() const override;
     /*!
      * Returns the size of this RasterCoverage<br>
      *
@@ -183,7 +183,7 @@ public:
      * \param c the coordinate
      * \return the value at the coordinates or undefined
      */
-    QVariant coord2value(const Coordinate &c, const QString& attrname="");
+    QVariant coord2value(const Coordinate &c, const QString& attrname="") override;
 
 
     /*!
@@ -210,12 +210,12 @@ public:
     NumericStatistics& statistics(const QString& attribute, int mode, int bins=0);
 
     //@override
-    Resource resource(int mode=cmINPUT) const;
+    Resource resource(int mode=cmINPUT) const override;
 
     /*!
      * unload the grid, generally used to clear some memory
      */
-    void unload();
+    void unload() override;
 
     PixelIterator end() ;
     PixelIterator begin() ;
@@ -239,15 +239,15 @@ public:
     UPGrid& gridRef();
     const UPGrid &grid() const;
     void getData(quint32 blockIndex);
-    void setPseudoUndef(PIXVALUETYPE v);
+    void setPseudoUndef(PIXVALUETYPE v) override;
 
-    bool canUse(const IlwisObject *obj, bool strict=false) const ;
+    bool canUse(const IlwisObject *obj, bool strict=false) const override ;
     bool histogramCalculated(const QString& attribute=PIXELVALUE, int mode=NumericStatistics::pQUICKHISTOGRAM, int bins=0) const;
     ITable histogramAsTable(const QString& attribute) ;
 	NumericStatistics statistics(const QString& attribute) const;
 	NumericStatistics& statisticsRef(const QString& attribute);
     NumericRange calcMinMax(bool force=false) const;
-	bool prepare(const IOOptions& options = IOOptions());
+	bool prepare(const IOOptions& options = IOOptions()) override;
 	void storeAdjustment(const QString& property, const QString& value) override;
 	void setRepresentation(const QString& atr, const IRepresentation& rpr) override;
 	std::unordered_map<qint32, double> keyMapping(const QString& attribute) const;

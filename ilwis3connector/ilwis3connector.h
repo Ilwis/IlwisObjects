@@ -47,18 +47,18 @@ public:
     static QString code2name(const QString &code, const QString &type);
     static QString outputNameFor(const IlwisObject *obj, bool isMulti, IlwisTypes type);
 
-    QString provider() const;
+    QString provider() const override;
     virtual bool storeBinaryData(IlwisObject* ) { return false; }
     virtual bool storeMetaData(IlwisObject*, const IOOptions& options=IOOptions() )  { return false; }
-    bool isReadOnly() const;
+    bool isReadOnly() const override;
 
-    bool store(IlwisObject *, const IOOptions& options = IOOptions());
+    bool store(IlwisObject *, const IOOptions& options = IOOptions()) override;
 
 protected:
     bool willStore(const Ilwis::IlwisObject *obj) const;
     QUrl resolve(const Resource &resource) const;
     bool isSystemObject(const QString &filename);
-    bool loadMetaData(IlwisObject* data,const IOOptions&);
+    bool loadMetaData(IlwisObject* data,const IOOptions&) override;
     bool storeMetaData(const IlwisObject* data, IlwisTypes type) const;
     QString adjustPath(const QUrl& container, const QString& filename) const;
 

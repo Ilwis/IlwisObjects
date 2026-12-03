@@ -26,13 +26,13 @@ namespace Ilwis{
             public:
                 GdalFeatureTableConnector(const Ilwis::Resource &resource, bool load,const IOOptions& options=IOOptions());
 
-                IlwisObject *create() const;
+                IlwisObject *create() const override;
                 static ConnectorInterface *create(const Ilwis::Resource &resource, bool load,const IOOptions& options=IOOptions());
 
-                bool loadMetaData(IlwisObject* data,const IOOptions&);
+                bool loadMetaData(IlwisObject* data,const IOOptions&) override;
                 bool storeMetaData(Ilwis::IlwisObject *obj);
 
-                bool loadData(IlwisObject *data, const IOOptions& options = IOOptions());
+                bool loadData(IlwisObject *data, const IOOptions& options = IOOptions()) override;
                 bool storeBinaryData(IlwisObject* obj);
         private:
 

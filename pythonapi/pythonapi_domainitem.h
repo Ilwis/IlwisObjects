@@ -26,9 +26,9 @@ namespace pythonapi{
         DomainItem();
         DomainItem(Ilwis::DomainItem* ilwItem);
 
-        bool __bool__() const;
-        std::string __str__();
-        IlwisTypes ilwisType();
+        bool __bool__() const override;
+        std::string __str__() override;
+        IlwisTypes ilwisType() override;
 
         DomainItem* clone();
         void raw(quint32 rw);

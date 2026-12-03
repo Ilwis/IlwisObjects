@@ -56,7 +56,7 @@ public:
      * \param cat
      */
     Catalog(const Resource& resource);
-    ~Catalog();
+    ~Catalog() override;
     /*!
      * \return list of resources
      */
@@ -83,7 +83,7 @@ public:
      *
      * @return bool
      */
-    virtual bool prepare(const IOOptions& options=IOOptions());
+    bool prepare(const IOOptions& options=IOOptions()) override;
     /**
      * @brief Indicates if a Catalog is in a valid state
      *
@@ -92,13 +92,13 @@ public:
      *
      * @return bool
      */
-    bool isValid() const ;
+    bool isValid() const override ;
     /**
      * @brief return the type (as 64-integer). types are described in \ref Ilwis::IlwisObject
      *
      * @return IlwisTypes
      */
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
     /*!
     translates a given name to a full resource locator valid within the context of the Catalog
 
@@ -131,8 +131,8 @@ public:
      */
     QUrl filesystemLocation() const;
 
-    IlwisObject *clone();
-    void unload();
+    IlwisObject *clone() override;
+    void unload() override;
     std::vector<QString> explorerProviders();
 
     static const QString DEFAULT_WORKSPACE;

@@ -36,19 +36,19 @@ class StreamConnector : public IlwisObjectConnector
 {
 public:
     StreamConnector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    virtual ~StreamConnector();
+    ~StreamConnector() override;
 
-    bool loadMetaData(IlwisObject* object, const IOOptions&);
-    bool loadData(IlwisObject *data, const IOOptions &options);
+    bool loadMetaData(IlwisObject* object, const IOOptions&) override;
+    bool loadData(IlwisObject *data, const IOOptions &options) override;
 
-    QString provider() const;
+    QString provider() const override;
     quint32 position() const;
     bool needFlush() const;
     void flush(bool last);
-    bool isReadOnly() const;
+    bool isReadOnly() const override;
     bool isFileBased() const;
-    bool dataIsLoaded() const;
-    QString format() const;
+    bool dataIsLoaded() const override;
+    QString format() const override;
     static ConnectorInterface *create(const Resource &resource, bool load, const IOOptions &options);
 
 
@@ -60,9 +60,9 @@ private:
     std::vector<std::byte> _bytes;
 	std::map<IlwisTypes, qint64> _beginDataSection;
 
-    bool store(IlwisObject *obj,const IOOptions& options = IOOptions());
+    bool store(IlwisObject *obj,const IOOptions& options = IOOptions()) override;
     bool openSource(bool reading);
-    IlwisObject *create() const;
+    IlwisObject *create() const override;
 };
 
 }

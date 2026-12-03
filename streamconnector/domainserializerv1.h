@@ -29,8 +29,8 @@ class DomainSerializerV1 : public VersionedSerializer
 public:
     DomainSerializerV1(QDataStream& stream, const QString &version);
 
-    bool store(IlwisObject *obj, const IOOptions& options = IOOptions());
-    bool loadMetaData(IlwisObject*obj, const IOOptions & );
+    bool store(IlwisObject *obj, const IOOptions& options = IOOptions()) override;
+    bool loadMetaData(IlwisObject*obj, const IOOptions & ) override;
     static VersionedSerializer *create(QDataStream &stream, const QString &version);
 };
 }

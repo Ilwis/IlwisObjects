@@ -50,7 +50,7 @@ public:
 
      \param code unique code from a code set that is unique for this class
     */
-    virtual void code(const QString& code);
+    void code(const QString& code) override;
     /*!
      * \brief code returns the code of the identity. If no code is attached it will return sUNDEF ("?").
      *
@@ -59,12 +59,12 @@ public:
      *
      * \return a string identifying the object
      */
-    QString code() const;
+    QString code() const override;
     /*!
      * \brief id returns a unsigned 64-bit number unique for the objects using the identity
      * \return 64-bits unsigned integer
      */
-    quint64 id() const;
+    quint64 id() const override;
     /*!
      * \brief newId generates a new id for the identity. usefull after a copy constructor which should copy, not clone
      */
@@ -74,14 +74,14 @@ public:
      * \return
      */
 
-    virtual QString name() const;
+    QString name() const override;
     /*!
      * \brief setName sets the name of an object. All objects have names though names need not to be unique
      * \param n the name
      */
-    void name(const QString& n);
-    virtual QString description() const;
-    void setDescription(const QString& desc);
+    void name(const QString& n) override;
+    QString description() const override;
+    void setDescription(const QString& desc) override;
     bool store(QDataStream& stream) const;
     bool load(QDataStream &stream);
 

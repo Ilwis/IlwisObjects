@@ -65,7 +65,7 @@ public:
      * \param value The coordinate to be checked
      * \return cSELF if the coordinate is contained in this domain or cNONE if it is not
      */
-    Domain::Containement contains(const QVariant& value) const;
+    Domain::Containement contains(const QVariant& value) const override;
 
     /*!
      * Checks if this domain is compatible with another domain.<br>
@@ -74,7 +74,7 @@ public:
      * \param dom The other domain
      * \return True when compatible
      */
-    bool isCompatibleWith(const Ilwis::IlwisObject *dom, bool strict=false) const;
+    bool isCompatibleWith(const Ilwis::IlwisObject *dom, bool strict=false) const override;
 
     /*!
      * Query to the value of this coordinate variant to a string<br>
@@ -82,13 +82,13 @@ public:
      * \param v The coordinate in Qvariant form
      * \return The coordinate in String form
      */
-    QVariant impliedValue(const QVariant& v) const;
+    QVariant impliedValue(const QVariant& v) const override;
 
     //@override
-    IlwisTypes valueType() const;
+    IlwisTypes valueType() const override;
 
     //@override
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 
     /*!
      * Query to the ICoordinateSystem of this domain<br>
@@ -101,11 +101,11 @@ public:
     /**
      * empty function only here to fill the interface
      */
-    void range(Range *);
-    bool isOrdered() const;
+    void range(Range *) override;
+    bool isOrdered() const override;
 
 protected:
-    SPRange getRange() const;
+    SPRange getRange() const override;
 private:
     ICoordinateSystem _csy;
     SPRange _envelope;

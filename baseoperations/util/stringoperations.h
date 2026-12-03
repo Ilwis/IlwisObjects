@@ -29,9 +29,9 @@ public:
 
     StringFind(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    bool execute(ExecutionContext *ctx,SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx,SymbolTable& symTable) override;
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const Ilwis::SymbolTable &);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const Ilwis::SymbolTable &) override;
 
     static quint64 createMetadata();
 
@@ -50,9 +50,9 @@ public:
 
     StringSub(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    bool execute(ExecutionContext *ctx,SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx,SymbolTable& symTable) override;
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const Ilwis::SymbolTable &);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const Ilwis::SymbolTable &) override;
 
     static quint64 createMetadata();
 
@@ -71,9 +71,9 @@ public:
 
     StringReplace(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    bool execute(ExecutionContext *ctx,SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx,SymbolTable& symTable) override;
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const Ilwis::SymbolTable &);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const Ilwis::SymbolTable &) override;
 
     static quint64 createMetadata();
 
@@ -92,9 +92,9 @@ public:
 
     StringAdd(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    bool execute(ExecutionContext *ctx,SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx,SymbolTable& symTable) override;
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const Ilwis::SymbolTable &);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const Ilwis::SymbolTable &) override;
 
     static quint64 createMetadata();
 

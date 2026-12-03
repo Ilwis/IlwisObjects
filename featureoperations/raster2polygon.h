@@ -124,12 +124,12 @@ typedef IlwisData<RasterCoverage> IRasterCoverage;
 		public:
 			enum LineDirection { ldDOWN = 1, ldUP = 2, ldRIGHT = 4, ldLEFT = 8 };
 			RasterToPolygon();
-			~RasterToPolygon();
+			~RasterToPolygon() override;
 			RasterToPolygon(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-			bool execute(ExecutionContext *ctx, SymbolTable& symTable);
+			bool execute(ExecutionContext *ctx, SymbolTable& symTable) override;
 			static Ilwis::OperationImplementation *create(quint64 metaid, const Ilwis::OperationExpression& expr);
-			Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &);
+			Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &) override;
 
 			static quint64 createMetadata();
 

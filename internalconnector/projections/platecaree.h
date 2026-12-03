@@ -26,12 +26,12 @@ class PlateCaree : public ProjectionImplementationInternal
 {
 public:
     PlateCaree(const Ilwis::Resource &resource);
-    ~PlateCaree();
-    Coordinate pl2crd(const PhiLam&) const;
-    PhiLam crd2pl(const Coordinate&) const;
+    ~PlateCaree() override;
+    Coordinate pl2crd(const PhiLam&) const override;
+    PhiLam crd2pl(const Coordinate&) const override;
     static bool canUse(const Ilwis::Resource &);
-    bool prepare(const QString &parms = "");
-    ProjectionImplementation *clone();
+    bool prepare(const QString &parms = "") override;
+    ProjectionImplementation *clone() override;
 private:
     PlateCaree();
 };

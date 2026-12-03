@@ -27,8 +27,8 @@ class StreamObjectFactory : public IlwisObjectFactory
 public:
     StreamObjectFactory();
 
-    bool canUse(const Resource &resource) const;
-    IlwisObject *create(const Resource &resource,const IOOptions& options=IOOptions()) const;
+    bool canUse(const Resource &resource) const override;
+    IlwisObject *create(const Resource &resource,const IOOptions& options=IOOptions()) const override;
 };
 }
 }

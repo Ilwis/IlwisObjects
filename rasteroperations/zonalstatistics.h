@@ -42,7 +42,7 @@ typedef IlwisData<Table> ITable;
 
 			ZonalStatisticsBase(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-			Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &);
+			Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &) override;
 
 			
 
@@ -68,10 +68,10 @@ typedef IlwisData<Table> ITable;
 			ZonalStatisticsTable(quint64 metaid, const Ilwis::OperationExpression &expr);
 
 			static Ilwis::OperationImplementation *create(quint64 metaid, const Ilwis::OperationExpression& expr);
-			bool execute(ExecutionContext *ctx, SymbolTable &symTable);
+			bool execute(ExecutionContext *ctx, SymbolTable &symTable) override;
 
 			static quint64 createMetadata();
-			Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &st);
+			Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &st) override;
 
 			NEW_OPERATION(ZonalStatisticsTable);
 
@@ -85,8 +85,8 @@ typedef IlwisData<Table> ITable;
 			ZonalStatisticsRaster(quint64 metaid, const Ilwis::OperationExpression &expr);
 
 			static Ilwis::OperationImplementation *create(quint64 metaid, const Ilwis::OperationExpression& expr);
-			bool execute(ExecutionContext *ctx, SymbolTable &symTable);
-			Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &);
+			bool execute(ExecutionContext *ctx, SymbolTable &symTable) override;
+			Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &) override;
 
 			static quint64 createMetadata();
 

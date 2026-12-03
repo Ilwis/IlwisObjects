@@ -37,7 +37,7 @@ public:
     Model();
     Model(const Resource &resource);
 
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 
     qint32 workflowCount() const;
     IWorkflow workflow(qint32 index) const;

@@ -51,13 +51,13 @@ public:
     void domain(const IDomain& domain);
 
     bool isCompatible(const IDomain& otherDomain);
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 
     static IlwisData<Representation> defaultRepresentation(const Ilwis::IDomain &dom);
 
-    bool isValid() const;
+    bool isValid() const override;
 	void copyTo(IlwisObject *obj) ;
-	IlwisObject *clone();
+	IlwisObject *clone() override;
 
 
 private:

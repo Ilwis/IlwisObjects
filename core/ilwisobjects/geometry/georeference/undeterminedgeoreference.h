@@ -30,15 +30,15 @@ class KERNELSHARED_EXPORT UndeterminedGeoReference : public GeoRefImplementation
 public:
     UndeterminedGeoReference();
 
-    virtual Coordinate pixel2Coord(const Pixeld&pix) const ;
-    virtual Pixeld coord2Pixel(const Coordinate& crd) const;
-    virtual double pixelSize() const;
-    GeoRefImplementation *clone();
+    Coordinate pixel2Coord(const Pixeld&pix) const override ;
+    Pixeld coord2Pixel(const Coordinate& crd) const override;
+    double pixelSize() const override;
+    GeoRefImplementation *clone() override;
 
     static GeoRefImplementation *create();
     static QString typeName();
-	QString grfType() const;
-	bool isValid() const;
+	QString grfType() const override;
+	bool isValid() const override;
 	
 };
 }

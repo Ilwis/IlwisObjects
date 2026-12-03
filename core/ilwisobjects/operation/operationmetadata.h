@@ -75,7 +75,7 @@ public:
     bool needsQuotes() const;
     bool isOptional() const;
     void copyMetaToResourceOf(QScopedPointer<Ilwis::ConnectorInterface> &otherconnector, quint16 index) const;
-    void prepare(quint64 base=0);
+    void prepare(quint64 base=0) override;
 
 
 private:
@@ -99,8 +99,8 @@ class KERNELSHARED_EXPORT OperationMetaData : public IlwisObject
 public:
     OperationMetaData();
     OperationMetaData(const Resource& resource);
-    ~OperationMetaData();
-    IlwisTypes ilwisType() const;
+    ~OperationMetaData() override;
+    IlwisTypes ilwisType() const override;
 
     SPOperationParameter newParameter(OperationParameter::ParameterKind kind, const QString &term, const QString& name, IlwisTypes type, const QString& domain=sUNDEF, const QString& description=sUNDEF, bool optional=false, bool needsQuotes=false, int linkedinput=-1);
     SPOperationParameter addParameter(SPOperationParameter parameter);
@@ -122,7 +122,7 @@ public:
 
 
     QStringList choiceList(quint32 paramIndex) const;
-    bool prepare(const Ilwis::IOOptions &opt=IOOptions());
+    bool prepare(const Ilwis::IOOptions &opt=IOOptions()) override;
 protected:
     void clearInputParameters();
     void clearOutputParameters();

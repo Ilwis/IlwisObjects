@@ -36,21 +36,21 @@ class ProjectionImplementationProj4 : public ProjectionImplementation
 public:
     ProjectionImplementationProj4(const Ilwis::Resource &resource);
      ProjectionImplementationProj4(const QString& projtype,const QString &code);
-    ~ProjectionImplementationProj4();
-    Coordinate latlon2coord(const LatLon&) const;
-    LatLon coord2latlon(const Coordinate&) const;
+    ~ProjectionImplementationProj4() override;
+    Coordinate latlon2coord(const LatLon&) const override;
+    LatLon coord2latlon(const Coordinate&) const override;
     static bool canUse(const Ilwis::Resource &) { return true;}
     static ProjectionImplementation *create(const Ilwis::Resource &resource);
      bool compute() { return true; }
-     void setParameter(Projection::ProjectionParamValue type, const QVariant& value);
+     void setParameter(Projection::ProjectionParamValue type, const QVariant& value) override;
      void setEllipsoid(const Ilwis::IEllipsoid &ell);
-     bool prepare(const QString& parms="");
-     QString toProj4() const;
-     bool canConvertToLatLon() const;
-     bool canConvertToCoordinate() const;
-     virtual ProjectionImplementation* clone();
+     bool prepare(const QString& parms="") override;
+     QString toProj4() const override;
+     bool canConvertToLatLon() const override;
+     bool canConvertToCoordinate() const override;
+     ProjectionImplementation* clone() override;
  protected:
-     virtual void copyTo(ProjectionImplementation *prj);
+     void copyTo(ProjectionImplementation *prj) override;
 private:
     ProjectionImplementationProj4();
     QString getParam(const QString & proj4def, const QString & parm) const;

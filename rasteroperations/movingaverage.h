@@ -37,11 +37,11 @@ class MovingAverage : public OperationImplementation
 {
 public:
     MovingAverage();
-    ~MovingAverage();
+    ~MovingAverage() override;
     MovingAverage(quint64 metaid, const Ilwis::OperationExpression &expr);
-    bool execute(ExecutionContext *ctx,SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx,SymbolTable& symTable) override;
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &) override;
     static quint64 createMetadata();
     double rInvDist(double rDis);
     double rLinDecr(double rDis);

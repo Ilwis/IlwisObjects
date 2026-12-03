@@ -34,12 +34,12 @@ public:
     OperationNode(quint64 operationid);
     OperationNode(const QString &name, const QString &description="", quint64 id=i64UNDEF);
 
-    IOperationMetaData operation() const;
+    IOperationMetaData operation() const override;
     void operation(const QString& provider, const QString& syntax, bool isWorkflow);
-    Ilwis::WorkFlowNode::NodeTypes type() const;
-    bool isValid(const Ilwis::Workflow *workflow, WorkFlowNode::ValidityCheck vc) const ;
-    QString label() const;
-    bool isWorkflow() const;
+    Ilwis::WorkFlowNode::NodeTypes type() const override;
+    bool isValid(const Ilwis::Workflow *workflow, WorkFlowNode::ValidityCheck vc) const override ;
+    QString label() const override;
+    bool isWorkflow() const override;
 
 private:
     IOperationMetaData _operation;

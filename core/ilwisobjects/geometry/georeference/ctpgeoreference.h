@@ -33,22 +33,22 @@ class KERNELSHARED_EXPORT CTPGeoReference : public GeoRefImplementation
 {
 public:
     CTPGeoReference(const QString &type);
-    bool isValid() const;
+    bool isValid() const override;
     ControlPoint& controlPoint(quint32 index);
     quint32 nrControlPoints() const;
     qint32 index(const Pixel& pix) const;
     qint32 index(const Coordinate& crd) const;
     qint32 setControlPoint(const ControlPoint &pnt);
     void removeControlPoint(int index);
-    int compute();
+    int compute() override;
     virtual int minimumPointsNeeded() const = 0;
     void subPixelPrecision(bool yesno);
     bool subPixelPrecision() const;
     static QString typeName();
-	QString grfType() const;
+	QString grfType() const override;
 
 protected:
-    void copyTo(GeoRefImplementation *impl);
+    void copyTo(GeoRefImplementation *impl) override;
 private:
     std::vector<ControlPoint> _controlPoints;
     ControlPoint _invalidCP;

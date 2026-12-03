@@ -31,8 +31,8 @@ class ProjectionConnector : public Ilwis3Connector
 {
 public:
     ProjectionConnector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    bool loadMetaData(IlwisObject *data, const IOOptions &options);
-    IlwisObject *create() const;
+    bool loadMetaData(IlwisObject *data, const IOOptions &options) override;
+    IlwisObject *create() const override;
     static ConnectorInterface *create(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 private:
     Projection::ProjectionParamValue mapKeyToEnum(const QString &key) const;

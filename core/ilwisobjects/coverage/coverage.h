@@ -63,7 +63,7 @@ public:
      */
     Coverage(const Resource& resource);
 
-    virtual ~Coverage();
+    ~Coverage() override;
 
     /*!
      * Query for the coordinate system of this coverage
@@ -119,7 +119,7 @@ public:
 
 
       //@override
-    Resource resource(int mode=cmINPUT) const;
+    Resource resource(int mode=cmINPUT) const override;
     bool canUse(const IlwisObject *obj, bool strict=false) const override;
 
     /**
@@ -130,8 +130,8 @@ public:
      *
      * @param nam the new name of this coverage
      */
-    void name(const QString &nam);
-    QString name() const { return IlwisObject::name(); }
+    void name(const QString &nam) override;
+    QString name() const override { return IlwisObject::name(); }
     virtual QVariant coord2value(const Coordinate& crd, const QString& attrname="") = 0;
 
     virtual ITable attributeTable(quint32 level=0) = 0;
@@ -139,7 +139,7 @@ public:
     virtual void setAttributes(const ITable &otherTable, const QString& joinColumn=sUNDEF) = 0;
     virtual bool hasAttributes() const;
 
-    bool prepare(const IOOptions& options=IOOptions());
+    bool prepare(const IOOptions& options=IOOptions()) override;
 	void storeAdjustment(const QString& property, const QString& value) override;
 	virtual void setRepresentation(const QString& atr, const IRepresentation& rpr) = 0;
 protected:

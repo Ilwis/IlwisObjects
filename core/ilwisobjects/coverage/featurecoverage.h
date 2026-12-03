@@ -112,7 +112,7 @@ public:
      * Constructor for an empty FeatureCoverage
      */
     FeatureCoverage();
-    ~FeatureCoverage();
+    ~FeatureCoverage() override;
 
     /**
      * Constructs a FeatureCoverage from a Resource
@@ -123,14 +123,14 @@ public:
     FeatureCoverage(const Resource &resource);
 
     //@override
-    IlwisTypes featureTypes() const;
+    IlwisTypes featureTypes() const override;
 
     /**
      * Set method for the featureTypes, changes the feature type field to the given value
      *
      * @param types the new feature type
      */
-    void featureTypes(IlwisTypes types);
+    void featureTypes(IlwisTypes types) override;
 
     /**
      * Creates a new UPFeatureI from the given geometry
@@ -143,8 +143,8 @@ public:
      * cases were this behavior is not needed, e.g. when actually loading the features(uses this method)
      * @return returns the new feature, can be a nullptr if the geometry was invalid
      */
-    SPFeatureI newFeature(geos::geom::Geometry *geom, bool load=true);
-    SPFeatureI newFeature(const QString& wkt, const Ilwis::ICoordinateSystem &csy=ICoordinateSystem(), bool load=true);
+    SPFeatureI newFeature(geos::geom::Geometry *geom, bool load=true) override;
+    SPFeatureI newFeature(const QString& wkt, const Ilwis::ICoordinateSystem &csy=ICoordinateSystem(), bool load=true) override;
 
     /**
      * Creates a new Feature from an existing Feature and a coordinatesystem
@@ -160,7 +160,7 @@ public:
      * @param csySource the coordinate system that should be used must of course be compatible with the given Feature
      * @return A new feature or a nullptr if the given Feature was invalid
      */
-    SPFeatureI newFeatureFrom(const Ilwis::SPFeatureI &existingFeature, const Ilwis::ICoordinateSystem &csySource=ICoordinateSystem());
+    SPFeatureI newFeatureFrom(const Ilwis::SPFeatureI &existingFeature, const Ilwis::ICoordinateSystem &csySource=ICoordinateSystem()) override;
 
     /**
      * Counts the amount of features of a given type in this FeatureCoverage, if you use the default value all features will be counted.
@@ -171,7 +171,7 @@ public:
      * @param index specification of the third dimension, when required
      * @return the amount of features of this type
      */
-    quint32 featureCount(IlwisTypes types=itFEATURE, quint32 level=FeatureInfo::ALLFEATURES) const;
+    quint32 featureCount(IlwisTypes types=itFEATURE, quint32 level=FeatureInfo::ALLFEATURES) const override;
     SPFeatureI feature(int index) const;
     quint32 index(quint64 featureid);
 
@@ -186,29 +186,29 @@ public:
      * @param types the type that should be set
      * @param cnt the count that should be set
      */
-    void setFeatureCount(IlwisTypes types, qint32 featureCnt, quint32 level);
-    ITable attributeTable(quint32 level=0) ;
-	ITable attributeTable(quint32 level = 0) const;
-    void setAttributes(const ITable &otherTable, const QString& joinColumn=sUNDEF);
-    FeatureAttributeDefinition& attributeDefinitionsRef(qint32 level=0) ;
-    const FeatureAttributeDefinition& attributeDefinitions(qint32 level=0) const;
+    void setFeatureCount(IlwisTypes types, qint32 featureCnt, quint32 level) override;
+    ITable attributeTable(quint32 level=0) override ;
+	ITable attributeTable(quint32 level = 0) const override;
+    void setAttributes(const ITable &otherTable, const QString& joinColumn=sUNDEF) override;
+    FeatureAttributeDefinition& attributeDefinitionsRef(qint32 level=0) override ;
+    const FeatureAttributeDefinition& attributeDefinitions(qint32 level=0) const override;
 
     //@override
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 
      /**
      * Copies all fields onto a new FeatureCoverage
      *
      * @return a New FeatureCoverage with the same values as this
      */
-    FeatureCoverage *clone();
+    FeatureCoverage *clone() override;
 
     static IlwisTypes geometryType(const geos::geom::Geometry *geom) ;
-    const UPGeomFactory &geomfactory() const;
-    bool prepare(const IOOptions& options=IOOptions());
-    bool canUse(const IlwisObject *obj, bool strict=false) const ;
-    std::vector<quint32> select(const QString& spatialQuery) const;
-    QVariant coord2value(const Coordinate& crd, const QString& attrname="");
+    const UPGeomFactory &geomfactory() const override;
+    bool prepare(const IOOptions& options=IOOptions()) override;
+    bool canUse(const IlwisObject *obj, bool strict=false) const override ;
+    std::vector<quint32> select(const QString& spatialQuery) const override;
+    QVariant coord2value(const Coordinate& crd, const QString& attrname="") override;
 	void setRepresentation(const QString& atr, const IRepresentation& rpr) override;
     bool isCompatibleWith(const IlwisObject *obj, bool strict) const override;
 protected:

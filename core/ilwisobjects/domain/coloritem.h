@@ -36,16 +36,16 @@ public:
     ColorItem(const QColor &clr=clrUNDEF);
 
     //@override
-    bool isValid() const;
+    bool isValid() const override;
 
     //@override
-    QString name() const ;
+    QString name() const override ;
 
     //@override
-    DomainItem *clone() const;
+    DomainItem *clone() const override;
 
     //@override
-    IlwisTypes valueType() const;
+    IlwisTypes valueType() const override;
 
     QColor color() const;
     void color(const QColor clr);

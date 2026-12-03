@@ -41,9 +41,9 @@ namespace Ilwis {
 
             VariableThresholdComputationBase(quint64 metaid, const Ilwis::OperationExpression& expr);
 
-            bool execute(ExecutionContext* ctx, SymbolTable& symTable);
+            bool execute(ExecutionContext* ctx, SymbolTable& symTable) override;
             static Ilwis::OperationImplementation* create(quint64 metaid, const Ilwis::OperationExpression& expr);
-            Ilwis::OperationImplementation::State prepare(ExecutionContext* ctx, const SymbolTable&);
+            Ilwis::OperationImplementation::State prepare(ExecutionContext* ctx, const SymbolTable&) override;
 
             static quint64 createMetadata(Ilwis::OperationResource& operation);
 
@@ -85,7 +85,7 @@ namespace Ilwis {
             InternalRelief(quint64 metaid, const Ilwis::OperationExpression& expr);
 
             static Ilwis::OperationImplementation* create(quint64 metaid, const Ilwis::OperationExpression& expr);
-            Ilwis::OperationImplementation::State prepare(ExecutionContext* ctx, const SymbolTable&);
+            Ilwis::OperationImplementation::State prepare(ExecutionContext* ctx, const SymbolTable&) override;
 
             static quint64 createMetadata();
 
@@ -100,7 +100,7 @@ namespace Ilwis {
             VariableThresholdComputation(quint64 metaid, const Ilwis::OperationExpression& expr);
 
             static Ilwis::OperationImplementation* create(quint64 metaid, const Ilwis::OperationExpression& expr);
-            Ilwis::OperationImplementation::State prepare(ExecutionContext* ctx, const SymbolTable&);
+            Ilwis::OperationImplementation::State prepare(ExecutionContext* ctx, const SymbolTable&) override;
             static quint64 createMetadata();
 
             NEW_OPERATION(VariableThresholdComputation);

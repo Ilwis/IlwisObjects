@@ -45,7 +45,7 @@ public:
 protected:
     bool getRawInfo(const QString &range, double &vmin, double &vmax, double &scale, double &offset) const;
     virtual void calcStatistics(const IlwisObject *obj,NumericStatistics::PropertySets set) const = 0;
-    bool loadMetaData(Ilwis::IlwisObject *data, const IOOptions &options);
+    bool loadMetaData(Ilwis::IlwisObject *data, const IOOptions &options) override;
     bool storeMetaData(IlwisObject *obj, IlwisTypes type, const Ilwis::DataDefinition &datadef, const QString &baseName=sUNDEF) ;
    // bool storeBinaryData(IlwisObject *obj, IlwisTypes tp, const QString &baseName);
     TableConnector *createTableStoreConnector(ITable &attTable, Coverage *coverage, IlwisTypes tp, const QString &baseName);

@@ -31,7 +31,7 @@ namespace pythonapi {
     public:
         enum Containement{cSELF=1, cPARENT=2, cDECLARED=3, cNONE=0};
 
-        virtual ~Domain();
+        ~Domain() override;
 
         bool isStrict() const;
         void setStrict(bool yesno);
@@ -50,7 +50,7 @@ namespace pythonapi {
     protected:
         Domain();
         Domain(const Ilwis::IDomain &domain);
-        virtual const QString getStoreFormat() const;
+        const QString getStoreFormat() const override;
     };
 
     class NumericDomain : public Domain{

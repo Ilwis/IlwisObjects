@@ -16,7 +16,7 @@ namespace pythonapi{
             std::string _what;
         public:
             InvalidObject(const std::string& what );
-            virtual const char* what() const throw();
+            const char* what() const throw() override;
     };
 
     //to indicate an error during module initialization
@@ -25,7 +25,7 @@ namespace pythonapi{
             std::string _what;
         public:
             ImportError(const std::string& what );
-            virtual const char* what() const throw();
+            const char* what() const throw() override;
     };
 
     //to indicate an error during operating system interaction (like IO error)
@@ -34,7 +34,7 @@ namespace pythonapi{
             std::string _what;
         public:
             OSError(const std::string& what );
-            virtual const char* what() const throw();
+            const char* what() const throw() override;
     };
 
     //to indicate that this ilwis functionality is not yet implemented
@@ -43,14 +43,14 @@ namespace pythonapi{
             std::string _what;
         public:
             NotImplementedError(const std::string& what );
-            virtual const char* what() const throw();
+            const char* what() const throw() override;
     };
 
     //to indicate next() == it.end() the Python way during for(each) loops
     class StopIteration : public std::exception{
         public:
             StopIteration(){}
-            virtual const char* what() const throw() {return "StopIteration";}
+            const char* what() const throw() override {return "StopIteration";}
     };
 
     //can retrieve Ilwis::ErrorObject::message() or std::exception::what()

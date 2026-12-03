@@ -37,9 +37,9 @@ typedef IlwisData<Representation> IRepresentation;
 
 			SetRepresentation(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-			bool execute(ExecutionContext *ctx, SymbolTable& symTable);
+			bool execute(ExecutionContext *ctx, SymbolTable& symTable) override;
 			static Ilwis::OperationImplementation *create(quint64 metaid, const Ilwis::OperationExpression& expr);
-			Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &);
+			Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &) override;
 
 			static quint64 createMetadata();
 

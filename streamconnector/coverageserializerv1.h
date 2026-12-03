@@ -30,8 +30,8 @@ class CoverageSerializerV1 : public VersionedSerializer
 public:
     CoverageSerializerV1(QDataStream &stream, const QString &version);
 
-    bool store(IlwisObject *obj, const IOOptions& options = IOOptions());
-    bool loadMetaData(IlwisObject*obj, const IOOptions & options);
+    bool store(IlwisObject *obj, const IOOptions& options = IOOptions()) override;
+    bool loadMetaData(IlwisObject*obj, const IOOptions & options) override;
 };
 }
 }

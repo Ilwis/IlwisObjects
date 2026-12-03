@@ -30,12 +30,12 @@ public:
 
     InternalModelConnector(const Resource &resource, bool load,const IOOptions& options=IOOptions());
 
-    bool loadMetaData(IlwisObject* data,const IOOptions&);
+    bool loadMetaData(IlwisObject* data,const IOOptions&) override;
     QString type() const;
-    virtual IlwisObject *create() const;
+    IlwisObject *create() const override;
     static ConnectorInterface *create(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    bool loadData(IlwisObject *, const IOOptions& options = IOOptions());
-    QString provider() const;
+    bool loadData(IlwisObject *, const IOOptions& options = IOOptions()) override;
+    QString provider() const override;
 };
 }
 }

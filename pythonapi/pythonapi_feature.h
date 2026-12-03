@@ -27,8 +27,8 @@ namespace pythonapi{
         friend class FeatureCoverage;
         friend class FeatureIterator;
     public:
-        bool __bool__() const;
-        std::string __str__();
+        bool __bool__() const override;
+        std::string __str__() override;
         VertexIterator __iter__();
 
         Feature createSubFeature(PyObject* subFeatureIndex, const Geometry& geom) ;
@@ -47,7 +47,7 @@ namespace pythonapi{
         void setAttribute(std::string name, double value);
         void __setitem__(std::string name, std::string value);
         void setAttribute(std::string name, std::string value);
-        IlwisTypes ilwisType();
+        IlwisTypes ilwisType() override;
 
         Geometry* geometry();
         void geometry(const Geometry& geom);

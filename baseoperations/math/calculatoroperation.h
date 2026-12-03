@@ -84,7 +84,7 @@ protected:
     bool isNumber(const QString &token) const;
     bool isFunction(const QString &func);
     int cmpPrecedence(const QString &token1, const QString &token2) ;
-    OperationImplementation::State  prepare(ExecutionContext *ctx,const SymbolTable&);
+    OperationImplementation::State  prepare(ExecutionContext *ctx,const SymbolTable&) override;
     QStringList shuntingYard(const QString &expr);
     CalculatorOperation::MathAction string2action(const QString &action);
     virtual void fillValues(int pindex, const QString &part, ParmValue &val, MathAction& _action) = 0;

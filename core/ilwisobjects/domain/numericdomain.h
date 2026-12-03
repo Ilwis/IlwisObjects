@@ -59,13 +59,13 @@ public:
      * \sa NumericItemRange
      * \param vr The new range
      */
-    void range(Range *vr);
+    void range(Range *vr) override;
 
     /*!
      * still has to been finished, not yet done
      * \return QVariant.toString
      */
-    QVariant impliedValue(const QVariant&) const;
+    QVariant impliedValue(const QVariant&) const override;
 
     /*!
      * Checks if the value is contained in either this domain or the parentdomain.
@@ -74,7 +74,7 @@ public:
      * \param val The value to be checked
      * \return cPARENT when the value is contained in the parent and this domain is not strict, cSELF if the value is contained in this domain and cNONE if the value is contained in neither
      */
-    Domain::Containement contains(const QVariant &value) const;
+    Domain::Containement contains(const QVariant &value) const override;
 
     /*!
      * Checks if this NumericDomain is compatible  with another IDomain,<br>
@@ -85,22 +85,22 @@ public:
      * \param dom the domain to be tested
      * \return true when compatible
      */
-    bool isCompatibleWith(const Ilwis::IlwisObject *obj, bool strict=false) const;
-    bool isOrdered() const;
+    bool isCompatibleWith(const Ilwis::IlwisObject *obj, bool strict=false) const override;
+    bool isOrdered() const override;
 
     //@override
-    IlwisTypes valueType() const;
+    IlwisTypes valueType() const override;
 
 
     //@override
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 
     /*!
      * Sets a new parent on this domain, the parent has to be valid and so does this domain
      * \param dm the new parentdomain
      */
-    void setParent(const IDomain &dm);
-    IlwisObject *clone() ;
+    void setParent(const IDomain &dm) override;
+    IlwisObject *clone() override ;
     void copyTo(IlwisObject *obj);
 
     /*!
@@ -124,7 +124,7 @@ public:
     static QString standardNumericDomainName(double vmin, double vmax, double step=rUNDEF) ;
 
 protected:
-    SPRange getRange() const;
+    SPRange getRange() const override;
 private:
     void rangePrivate(Range *vr);
     long significantDigits(double m1);

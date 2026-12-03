@@ -97,14 +97,14 @@ class NumericDomainMerger : private DomainMerger{
     friend class DomainMerger;
 
     NumericDomainMerger(const IDomain& dom1, const IDomain& dom2);
-    bool merge();
+    bool merge() override;
 };
 
 class ItemDomainMergerIndexedItems : private DomainMerger {
     friend class DomainMerger;
 
     ItemDomainMergerIndexedItems(const IDomain& dom1, const IDomain& dom2);
-    bool merge();
+    bool merge() override;
 
 };
 
@@ -112,7 +112,7 @@ class ItemDomainMergerNamedItems : private DomainMerger {
     friend class DomainMerger;
 
     ItemDomainMergerNamedItems(const IDomain& dom1, const IDomain& dom2);
-    bool merge();
+    bool merge() override;
 
 
 private:

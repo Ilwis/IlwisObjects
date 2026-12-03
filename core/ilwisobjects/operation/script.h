@@ -35,7 +35,7 @@ public:
     QString text() ;
     void text(const QString& txt);
 
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 private:
     QString _text;
 

@@ -49,12 +49,12 @@ namespace pythonapi {
         static QString constructPath(std::string resource);
         static IlwisTypes determineBufferFormat(const Py_buffer &pybuf);
     public:
-        virtual ~IlwisObject();
+        ~IlwisObject() override;
 
         void open( const std::string& url,  const std::string& format  = "",  const std::string& fnamespace = "", const pythonapi::IOOptions& options = pythonapi::IOOptions());
         void store( const std::string& url,  const std::string& format  = "",  const std::string& fnamespace = "", const pythonapi::IOOptions& options = pythonapi::IOOptions());
-        bool __bool__() const;
-        std::string __str__();
+        bool __bool__() const override;
+        std::string __str__() override;
         std::string __add__(std::string value);
         std::string __radd__(std::string value);
         std::string name();
@@ -65,7 +65,7 @@ namespace pythonapi {
         std::string code();
         std::string url();
         quint64 ilwisID() const;
-        IlwisTypes ilwisType();
+        IlwisTypes ilwisType() override;
     };
 
 }

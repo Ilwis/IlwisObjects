@@ -49,8 +49,8 @@ private:
 class BoxClassifier : public Classifier{
 public:
     BoxClassifier(double factor, const SampleSet& sampleset);
-    bool classify(PixelIterator& iter, Ilwis::PixelIterator &iterOut) const;
-    bool prepare();
+    bool classify(PixelIterator& iter, Ilwis::PixelIterator &iterOut) const override;
+    bool prepare() override;
 private:
     std::vector<std::vector<double>> _boxMax;
     std::vector<std::vector<double>> _boxMin;
@@ -62,8 +62,8 @@ private:
 class MinDistClassifier : public Classifier {
 public:
     MinDistClassifier(double threshold, const SampleSet& sampleset);
-    bool classify(PixelIterator& iter, Ilwis::PixelIterator& iterOut) const;
-    bool prepare();
+    bool classify(PixelIterator& iter, Ilwis::PixelIterator& iterOut) const override;
+    bool prepare() override;
 private:
     double _threshold;
 };
@@ -71,8 +71,8 @@ private:
 class MinMahaDistClassifier : public Classifier {
 public:
     MinMahaDistClassifier(double threshold, const SampleSet& sampleset);
-    bool classify(PixelIterator& iter, Ilwis::PixelIterator& iterOut) const;
-    bool prepare();
+    bool classify(PixelIterator& iter, Ilwis::PixelIterator& iterOut) const override;
+    bool prepare() override;
 protected:
     virtual double rAdd(quint32 iClass) const;
     std::map<quint32, Eigen::Matrix<double, Eigen::Dynamic, Eigen::Dynamic>> varcovinv;
@@ -83,17 +83,17 @@ private:
 class MaxLikelihoodClassifier : public MinMahaDistClassifier {
 public:
     MaxLikelihoodClassifier(double threshold, const SampleSet& sampleset);
-    bool prepare();
+    bool prepare() override;
 protected:
-    virtual double rAdd(quint32 iClass) const;
+    double rAdd(quint32 iClass) const override;
     std::map<quint32, double> lnDet;
 };
 
 class SpectralAngleClassifier : public Classifier {
 public:
     SpectralAngleClassifier(double threshold, const SampleSet& sampleset);
-    bool classify(PixelIterator& iter, Ilwis::PixelIterator& iterOut) const;
-    bool prepare();
+    bool classify(PixelIterator& iter, Ilwis::PixelIterator& iterOut) const override;
+    bool prepare() override;
 protected:
     double aacos(double v) const;
 private:
@@ -103,9 +103,9 @@ private:
 class PriorProbClassifier : public MaxLikelihoodClassifier {
 public:
     PriorProbClassifier(double threshold, const SampleSet& sampleset, const ITable & tblPrior, const QString & colPrior);
-    bool prepare();
+    bool prepare() override;
 protected:
-    virtual double rAdd(quint32 iClass) const;
+    double rAdd(quint32 iClass) const override;
     ITable _tblPrior;
     QString _colPrior;
     std::map<quint32, double> rPriorProb;

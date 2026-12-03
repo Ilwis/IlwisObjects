@@ -78,7 +78,7 @@ public:
     quint64 createMetadata();
     quint64 createMetadata(int offset);
 
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
     std::map<quint64, int> parmid2order() const;
     double scale() const;
     void scale(double s);
@@ -88,7 +88,7 @@ public:
     void updateIdCounter();
     const std::vector<SPWorkFlowNode>& graph() const;
     const std::vector<SPWorkFlowNode> nodes(int filter=WorkFlowNode::ntALL) const;
-    bool isValid() const;
+    bool isValid() const override;
     static std::vector<SPWorkFlowNode> outputNodes(const std::vector<Ilwis::SPWorkFlowNode> graph, Workflow *flow);
      std::vector<SPWorkFlowNode> leafNodes(NodeId containerId);
 	 void setBaseFolder(const QString& folder);

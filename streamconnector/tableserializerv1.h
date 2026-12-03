@@ -29,11 +29,11 @@ class TableSerializerV1 : public VersionedSerializer
 public:
     TableSerializerV1(QDataStream& stream, const QString &version);
 
-    bool store(IlwisObject *obj, const IOOptions& options = IOOptions());
-    bool loadMetaData(IlwisObject*obj, const IOOptions & options);
+    bool store(IlwisObject *obj, const IOOptions& options = IOOptions()) override;
+    bool loadMetaData(IlwisObject*obj, const IOOptions & options) override;
     static VersionedSerializer *create(QDataStream &stream, const QString &version);
-    bool loadData(IlwisObject *, const IOOptions &options = IOOptions());
-    bool storeData(IlwisObject *obj, const IOOptions &options);
+    bool loadData(IlwisObject *, const IOOptions &options = IOOptions()) override;
+    bool storeData(IlwisObject *obj, const IOOptions &options) override;
 };
 }
 }

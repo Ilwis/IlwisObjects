@@ -55,8 +55,8 @@ public:
     NumericRange(const QString& def);
 
 
-    bool isValid() const;
-    Range *clone() const ;
+    bool isValid() const override;
+    Range *clone() const override ;
 
     bool contains(double v, bool inclusive = true) const{
         if (!isValid())
@@ -74,7 +74,7 @@ public:
     }
 
 
-    bool contains(const QVariant &value, bool inclusive = true) const;
+    bool contains(const QVariant &value, bool inclusive = true) const override;
     bool contains(SPRange rng, bool inclusive=true) const;
     bool contains(NumericRange *rng, bool inclusive=true) const;
 	bool overlaps(const NumericRange *nrange, bool strict = true) const{
@@ -99,7 +99,7 @@ public:
     void min(double v);
     double distance() const;
     double center() const;
-    void add(const QVariant& number);
+    void add(const QVariant& number) override;
 
     void resolution(double resolution);
     double resolution() const ;
@@ -113,12 +113,12 @@ public:
     bool operator >=(const NumericRange &vr);
     bool operator <=(const NumericRange &vr);
 
-    QString toString() const ;
-    QVariant impliedValue(const QVariant& v) const;
-    IlwisTypes valueType() const;
+    QString toString() const override ;
+    QVariant impliedValue(const QVariant& v) const override;
+    IlwisTypes valueType() const override;
     IlwisTypes determineType(bool redo=false) ;
     void set(const NumericRange& vr);
-    QVariant ensure(const QVariant& v, bool inclusive=true) const
+    QVariant ensure(const QVariant& v, bool inclusive=true) const override
     {
         double value = v.toDouble();
         if ( _resolution != 0.0)
@@ -139,10 +139,10 @@ public:
         return value;
     }
 
-    void clear();
-    quint32 count() const;
-    void store(QDataStream& stream)  const;
-    void load(QDataStream& stream);
+    void clear() override;
+    quint32 count() const override;
+    void store(QDataStream& stream)  const override;
+    void load(QDataStream& stream) override;
 
     static NumericRange *merge(const QSharedPointer<NumericRange>& nr1, const QSharedPointer<NumericRange>& nr2,RenumberMap *rnm=0);
 

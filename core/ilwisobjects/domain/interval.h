@@ -46,17 +46,17 @@ public:
      */
     Interval(const QString& label, const NumericRange &vr);
 
-    virtual ~Interval() {}
+    ~Interval() override {}
 
     //@override
-    bool isValid() const;
+    bool isValid() const override;
      bool isOrdered() const;
 
     //@override
-    DomainItem *clone() const;
+    DomainItem *clone() const override;
 
     //@override
-    IlwisTypes valueType() const;
+    IlwisTypes valueType() const override;
 
     /**
      * Query for the range of this Interval.<br>

@@ -47,13 +47,13 @@ public:
         ContinuousColorLookup();
         ContinuousColorLookup(const QString& definition, const QString& mode);
         ContinuousColorLookup(const IDomain&, const QString &rprCode="");
-        QColor value2color(double value, const Ilwis::NumericRange &actualRange = NumericRange(), const Ilwis::NumericRange &stretchRange = NumericRange()) const;
+        QColor value2color(double value, const Ilwis::NumericRange &actualRange = NumericRange(), const Ilwis::NumericRange &stretchRange = NumericRange()) const override;
         void addGroup(const ValueRange& range, const ContinuousColorRange& colorrange);
 		void addGroup(const NumericRange& range, const ContinuousColorRange& colorrange);
 		void addException(const NumericRange& range, const QColor& clr, bool clear=true);
 		void deleteException(const NumericRange& range);
-        void setColor(double value, const QColor& clr) ;
-        ColorLookUp *clone() const;
+        void setColor(double value, const QColor& clr) override ;
+        ColorLookUp *clone() const override;
 		void store(QDataStream& stream) const override;
 		void load(QDataStream& stream) override;
 		QString definition(const IDomain& dom, bool& hasChanged)  override;
@@ -63,8 +63,8 @@ public:
 		int steps() const;
 		void stretchMethod(ContinuousColorLookup::StretchMethod yesno);
 		StretchMethod stretchMethod() const;
-		void setBoundMapping(int idx, double original, double mapped);
-		std::pair<double, double> boundMapping(int idx);
+		void setBoundMapping(int idx, double original, double mapped) override;
+		std::pair<double, double> boundMapping(int idx) override;
 		void relative(bool yesno);
 		bool relative() const;
 
@@ -82,8 +82,8 @@ private:
 		bool _oldStyle = false;
 
 
-		void fromDefinition(const QString& def, const IDomain& dom = IDomain()); 
-		void reset(const IDomain& dom);
+		void fromDefinition(const QString& def, const IDomain& dom = IDomain()) override; 
+		void reset(const IDomain& dom) override;
 
 };
 }

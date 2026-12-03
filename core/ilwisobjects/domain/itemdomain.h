@@ -69,7 +69,7 @@ public:
         range(rng);
     }
 
-    ~ItemDomain() {
+    ~ItemDomain() override {
     }
     /*!
      * Checks if the value is contained in either this domain or the parentdomain.
@@ -78,7 +78,7 @@ public:
      * \param val The value to be checked
      * \return cPARENT when the value is contained in the parent and this domain is not strict, cSELF if the value is contained in this domain and cNONE if the value is contained in neither
      */
-    Domain::Containement contains(const QVariant& val) const{
+    Domain::Containement contains(const QVariant& val) const override{
 
         if (_range.isNull()) {
             ERROR1(ERR_NO_INITIALIZED_1, name());
@@ -109,7 +109,7 @@ public:
      * \param dom the domain to be tested
      * \return true when compatible
      */
-    bool isCompatibleWith(const IlwisObject* obj, bool strict=false) const {
+    bool isCompatibleWith(const IlwisObject* obj, bool strict=false) const override {
         if ( !obj || !obj->isValid())
             return false;
         if(obj->ilwisType() != itITEMDOMAIN)
@@ -173,7 +173,7 @@ public:
      * \param 0 based index, if the index is invalid sUNDEF will be returned
      * \return the string representation or sUNDEDF in case no items are defined
      */
-    QVariant impliedValue(const QVariant& v) const {
+    QVariant impliedValue(const QVariant& v) const override {
         if (_range.isNull()) {
             ERROR1(ERR_NO_INITIALIZED_1, name());
             return sUNDEF;
@@ -282,7 +282,7 @@ public:
      *
      * @param rng the new range
      */
-    void range(Range *rng){
+    void range(Range *rng) override{
         if ( isReadOnly())
             return;
         changed(true);
@@ -381,7 +381,7 @@ public:
      *
      * \param dm The new Domain
      */
-    void setParent(const IDomain& dm){
+    void setParent(const IDomain& dm) override{
         if ( isReadOnly())
             return;
         changed(true);
@@ -416,12 +416,12 @@ public:
     }
 
     //@override
-    IlwisTypes ilwisType() const {
+    IlwisTypes ilwisType() const override {
         return itITEMDOMAIN;
     }
 
     //@override
-    IlwisTypes valueType() const {
+    IlwisTypes valueType() const override {
         return D::valueTypeS();
     }
 
@@ -448,15 +448,15 @@ public:
      * A ItemDomain is valid when the range is not null
      * \return true if this domain is valid
      */
-    bool isValid() const {
+    bool isValid() const override {
         return !_range.isNull() && _range->isValid();
     }
 
-    bool isOrdered() const{
+    bool isOrdered() const override{
         return false;
     }
 
-    IlwisObject *clone(){
+    IlwisObject *clone() override{
         auto *itemdom = new ItemDomain<D>();
         copyTo(itemdom);
         return itemdom;
@@ -470,7 +470,7 @@ public:
     }
 
 protected:
-    SPRange getRange() const{
+    SPRange getRange() const override{
         return _range.dynamicCast<Range>();
     }
 

@@ -36,7 +36,7 @@ class ColumnJoin : public NumericOperation
     public:
         ColumnJoin();
         ColumnJoin(quint64 metaid, const Ilwis::OperationExpression &expr);
-        bool execute(ExecutionContext *ctx, SymbolTable& symTable);
+        bool execute(ExecutionContext *ctx, SymbolTable& symTable) override;
         static OperationImplementation * create(quint64 metaid,const Ilwis::OperationExpression& expr);
 
         void addInsertChangedDataToTempTableStmt(const QString &tmpTable, const ITable table);
@@ -44,7 +44,7 @@ class ColumnJoin : public NumericOperation
         QString createInsertValueString(QVariant value, const ColumnDefinition &coldef) const;
         QString trimAndRemoveLastCharacter(const QString &string) const;
         static quint64 createMetadata();
-        State prepare(ExecutionContext *ctx,const SymbolTable&);
+        State prepare(ExecutionContext *ctx,const SymbolTable&) override;
 
         void createTable(const QString &tmpTable, const ITable table);
 

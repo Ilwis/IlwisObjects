@@ -34,10 +34,10 @@ class Ilwis3ObjectFactory : public IlwisObjectFactory
 public:
     Ilwis3ObjectFactory();
 
-    IlwisObject *create(const Ilwis::Resource &resource,const IOOptions& options=IOOptions()) const;
-    bool canUse(const Resource &resource) const;
-    bool prepare();
-    std::vector<Resource> loadResource(const QUrl &url, IlwisTypes types=itILWISOBJECT) const;
+    IlwisObject *create(const Ilwis::Resource &resource,const IOOptions& options=IOOptions()) const override;
+    bool canUse(const Resource &resource) const override;
+    bool prepare() override;
+    std::vector<Resource> loadResource(const QUrl &url, IlwisTypes types=itILWISOBJECT) const override;
 private:
     void loadIlwis3Aliasses();
     void insertFile(const QString &filename, Ilwis::InternalDatabaseConnection &internalDb);

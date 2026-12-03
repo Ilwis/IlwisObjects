@@ -34,14 +34,14 @@ class StreamCatalogExplorer : public CatalogExplorer
 public:
     StreamCatalogExplorer(const Ilwis::Resource &resource,const IOOptions& options=IOOptions());
 
-    std::vector<Resource> loadItems(const Ilwis::IOOptions &options=IOOptions());
-    bool canUse(const Resource& resource) const;
-    QString provider() const;
+    std::vector<Resource> loadItems(const Ilwis::IOOptions &options=IOOptions()) override;
+    bool canUse(const Resource& resource) const override;
+    QString provider() const override;
 
     static Ilwis::CatalogExplorer *create(const Ilwis::Resource &resource, const Ilwis::IOOptions &options);
 
 private:
-    QFileInfo toLocalFile(const QUrl &datasource) const { return QFileInfo();}
+    QFileInfo toLocalFile(const QUrl &datasource) const override { return QFileInfo();}
 
 
     NEW_CATALOGEXPLORER(StreamCatalogExplorer);

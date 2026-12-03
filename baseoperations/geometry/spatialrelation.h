@@ -41,11 +41,11 @@ public:
 
     SpatialRelationOperation(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    bool execute(ExecutionContext *ctx, SymbolTable &symTable);
+    bool execute(ExecutionContext *ctx, SymbolTable &symTable) override;
     static Ilwis::OperationImplementation *create(quint64 metaid, const Ilwis::OperationExpression &expr);
 protected:
     static quint64 createMetadata();
-    OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &);
+    OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &) override;
 
     IFeatureCoverage _inputFeatures;
     IFeatureCoverage _relatedFeatures;

@@ -44,8 +44,8 @@ public:
 
 protected:
     static Resource populateMetadata(const QString &item, const QString &longnamem);
-    Ilwis::OperationImplementation::State prepare(Ilwis::ExecutionContext *, const Ilwis::SymbolTable &);
-    bool execute( ExecutionContext *ctx, SymbolTable& symTable);
+    Ilwis::OperationImplementation::State prepare(Ilwis::ExecutionContext *, const Ilwis::SymbolTable &) override;
+    bool execute( ExecutionContext *ctx, SymbolTable& symTable) override;
     virtual NumericRange *constructRangeFrom(const SPNumericRange &range);
 
     IRasterCoverage _inputGC;

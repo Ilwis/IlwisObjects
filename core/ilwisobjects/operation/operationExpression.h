@@ -39,7 +39,7 @@ public:
     Parameter();
     Parameter(const QString& name, const QString& value, IlwisTypes ,const SymbolTable& );
     Parameter(const QString& value, IlwisTypes, const SymbolTable &);
-    virtual ~Parameter();
+    ~Parameter() override;
     QString value() const;
     QString domain() const;
     void domain(const QString& dom);

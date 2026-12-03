@@ -52,7 +52,7 @@ public:
      * @param v The QVariant you want translated
      * @return a string with the value
      */
-    virtual QVariant impliedValue(const QVariant& v) const = 0;
+    QVariant impliedValue(const QVariant& v) const override = 0;
 
     /**
      * Query for an item based on the raw value of that item.<br>
@@ -89,7 +89,7 @@ public:
      * @param inclusive template parameter
      * @return true if this range contains the item
      */
-    virtual bool contains(const QVariant& name, bool inclusive = true) const = 0;
+    bool contains(const QVariant& name, bool inclusive = true) const override = 0;
 
     /**
      * Checks if the ItemRange contains a certain range of items.<br>
@@ -116,7 +116,7 @@ public:
      *
      * @return true when valid
      */
-    virtual bool isValid() const = 0;
+    bool isValid() const override = 0;
 
     /**
      * Adds an item to this ItemRange.<br>
@@ -145,7 +145,7 @@ public:
     /**
      * at this moment a empty method, will always return the same double as you give it
      */
-    QVariant ensure(const QVariant& v, bool inclusive = true) const;
+    QVariant ensure(const QVariant& v, bool inclusive = true) const override;
 
     /**
      * adds a certain ItemRange to this range.<br>

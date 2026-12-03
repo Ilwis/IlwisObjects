@@ -47,75 +47,75 @@ public:
      */
     FlatTable(const Resource& resource);
 
-    ~FlatTable();
+    ~FlatTable() override;
 
     //@override
-    bool createTable();
+    bool createTable() override;
 
-    Record& newRecord();
-    void removeRecord(quint32 rec);
-    void insertRecord(quint32 lowerRec);
+    Record& newRecord() override;
+    void removeRecord(quint32 rec) override;
+    void insertRecord(quint32 lowerRec) override;
     //@override
-    Record &recordRef(quint32 n) ;
-    const Record &record(quint32 rec) const;
-    void recordCount(quint32 r);
-    quint32 recordCount() const;
-
-    //@override
-    void record(quint32, const std::vector<QVariant> &vars, quint32 offset=0);
+    Record &recordRef(quint32 n) override ;
+    const Record &record(quint32 rec) const override;
+    void recordCount(quint32 r) override;
+    quint32 recordCount() const override;
 
     //@override
-    std::vector<QVariant> column(const QString& nme, quint32 start=0, quint32 stop=2e9) const;
+    void record(quint32, const std::vector<QVariant> &vars, quint32 offset=0) override;
 
     //@override
-    std::vector<QVariant> column(quint32 index, quint32 start=0, quint32 stop=2e9) const;
+    std::vector<QVariant> column(const QString& nme, quint32 start=0, quint32 stop=2e9) const override;
 
     //@override
-    void column(const QString& nme, const std::vector<QVariant> &vars, quint32 offset=0);
+    std::vector<QVariant> column(quint32 index, quint32 start=0, quint32 stop=2e9) const override;
 
     //@override
-    void column(const quint32 index, const std::vector<QVariant>& vars, quint32 offset);
+    void column(const QString& nme, const std::vector<QVariant> &vars, quint32 offset=0) override;
 
     //@override
-    QVariant cell(const QString& col, quint32 rec, bool asRaw=true) const;
+    void column(const quint32 index, const std::vector<QVariant>& vars, quint32 offset) override;
 
     //@override
-    QVariant cell(const quint32 index, quint32 rec, bool asRaw=true) const;
+    QVariant cell(const QString& col, quint32 rec, bool asRaw=true) const override;
 
     //@override
-    void setCell(const QString& col, quint32 rec, const QVariant& var);
+    QVariant cell(const quint32 index, quint32 rec, bool asRaw=true) const override;
 
     //@override
-    void setCell(quint32, quint32 rec, const QVariant& var, bool noCheck = false);
+    void setCell(const QString& col, quint32 rec, const QVariant& var) override;
 
     //@override
-    bool prepare(const IOOptions& options=IOOptions());
+    void setCell(quint32, quint32 rec, const QVariant& var, bool noCheck = false) override;
 
     //@override
-    bool isValid() const;
+    bool prepare(const IOOptions& options=IOOptions()) override;
 
     //@override
-    bool addColumn(const QString &name, const IDomain& domain, const bool readonly=false);
+    bool isValid() const override;
 
     //@override
-    bool addColumn(const ColumnDefinition& def);
+    bool addColumn(const QString &name, const IDomain& domain, const bool readonly=false) override;
 
     //@override
-    bool addColumn(const QString &name, const QString& domainname,const bool readonly=false);
-    bool deleteColumn(const QString &name);
+    bool addColumn(const ColumnDefinition& def) override;
 
     //@override
-    IlwisTypes ilwisType() const;
+    bool addColumn(const QString &name, const QString& domainname,const bool readonly=false) override;
+    bool deleteColumn(const QString &name) override;
 
     //@override
-    IlwisObject *clone() ;
+    IlwisTypes ilwisType() const override;
 
-    bool canUse(const IlwisObject *obj, bool strict=false) const ;
+    //@override
+    IlwisObject *clone() override ;
 
-    ITable copyTable(const QString &nm) ;
+    bool canUse(const IlwisObject *obj, bool strict=false) const override ;
+
+    ITable copyTable(const QString &nm) override ;
     bool merge(const IlwisObject *obj);
-	void recalcRanges();
-    NumericStatistics statistics(const QString& columnName, int mode= NumericStatistics::pBASIC, int bins = 0);
+	void recalcRanges() override;
+    NumericStatistics statistics(const QString& columnName, int mode= NumericStatistics::pBASIC, int bins = 0) override;
     bool isCompatibleWith(const IlwisObject *obj, bool strict) const override;
 protected:
     bool isColumnIndexValid(quint32 index) const{
@@ -128,7 +128,7 @@ protected:
     void copyTo(IlwisObject *obj);
     std::vector< Record > _datagrid;
 
-    bool initLoad();
+    bool initLoad() override;
 };
 typedef IlwisData<FlatTable> IFlatTable;
 }

@@ -34,11 +34,11 @@ class CoordinateSystemConnector : public GdalConnector
 public:
     CoordinateSystemConnector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 
-    bool loadMetaData(IlwisObject *data, const IOOptions &options);
+    bool loadMetaData(IlwisObject *data, const IOOptions &options) override;
 
    // static bool canUse(const Ilwis::Resource &resource);
 
-    IlwisObject *create() const;
+    IlwisObject *create() const override;
     static ConnectorInterface *create(const Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 
     void extractUserDefinedEllipsoid(ConventionalCoordinateSystem *csyp, OGRSpatialReferenceH srshandle);

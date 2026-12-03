@@ -33,15 +33,15 @@ class KERNELSHARED_EXPORT FolderCatalogExplorer : public CatalogExplorer
 {
 public:
     static CatalogExplorer *create(const Resource &resource, bool load,const IOOptions& options=IOOptions());
-    QFileInfo toLocalFile(const QUrl &datasource) const;
+    QFileInfo toLocalFile(const QUrl &datasource) const override;
     static  std::vector<QUrl> loadFolders(const Ilwis::Resource &source, const QStringList &namefilter, int options) ;
 
 protected:
     FolderCatalogExplorer(const Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 
-    bool canUse(const Resource &resource) const;
-    QString provider() const;
-    std::vector<Resource> loadItems(const IOOptions& options=IOOptions());
+    bool canUse(const Resource &resource) const override;
+    QString provider() const override;
+    std::vector<Resource> loadItems(const IOOptions& options=IOOptions()) override;
 
     std::vector<QUrl> sources(const QStringList &filters, int options =CatalogConnector::foFULLPATHS) const;
 

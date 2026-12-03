@@ -55,14 +55,14 @@ public:
      *
      * @return the name of this object
      */
-    QString name() const;
+    QString name() const override;
 
     /**
      * Query to the index of this IndexedIdentifier without prefix
      *
      * @return the index of this object
      */
-    quint32 raw() const;
+    quint32 raw() const override;
 
     //void setIndex(quint32 ind);
 
@@ -95,17 +95,17 @@ public:
      *
      * @return a clone of this object
      */
-    DomainItem *clone() const;
+    DomainItem *clone() const override;
 
     //@override
-    IlwisTypes valueType() const;
+    IlwisTypes valueType() const override;
 
     /**
      * Checks if this object is valid
      *
      * @return returns true when valid
      */
-    bool isValid() const;
+    bool isValid() const override;
 
     /**
      * Creates an itemrange according to this object
@@ -144,14 +144,14 @@ public:
      *
      * @return true when valid
      */
-    bool isValid() const;
+    bool isValid() const override;
 
     /**
      * Query for the name of this NamedIdentifier
      *
      * @return The name of this object
      */
-    QString name() const;
+    QString name() const override;
 
     /**
      * Changes the name of this object into the one specified
@@ -175,14 +175,14 @@ public:
      *
      * @return itNAMEDITEM
      */
-    IlwisTypes valueType() const;
+    IlwisTypes valueType() const override;
 
     /**
      * Creates a new NamedIdentifier with the same raw and name
      *
      * @return a clone of this object
      */
-    DomainItem *clone() const;
+    DomainItem *clone() const override;
 
     /**
      * Creates an itemrange according to this object

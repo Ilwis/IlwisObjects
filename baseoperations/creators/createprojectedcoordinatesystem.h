@@ -39,9 +39,9 @@ public:
 
     CreateProjectedCoordinateSystem(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    bool execute(ExecutionContext *ctx, SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx, SymbolTable& symTable) override;
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable& st);
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable& st) override;
 
     static quint64 createMetadata();
 

@@ -35,8 +35,8 @@ class WorkflowSerializerV1 : public OperationMetadataSerializerV1
 public:
     WorkflowSerializerV1(QDataStream& stream, const QString &version);
 
-    bool store(IlwisObject *obj, const IOOptions& options = IOOptions());
-    bool loadMetaData(IlwisObject*obj, const IOOptions & );
+    bool store(IlwisObject *obj, const IOOptions& options = IOOptions()) override;
+    bool loadMetaData(IlwisObject*obj, const IOOptions & ) override;
     static VersionedSerializer *create(QDataStream &stream, const QString &version);
 private:
     bool storeNode(const Ilwis::SPWorkFlowNode &node, const IOOptions &options=IOOptions());

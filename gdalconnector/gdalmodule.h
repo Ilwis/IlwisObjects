@@ -29,12 +29,12 @@ class GdalModule : public Module
 {
 public:
     GdalModule();
-    ~GdalModule();
+    ~GdalModule() override;
 
     QString getInterfaceVersion() const;
     QString getName() const;
     QString getVersion() const;
-    void prepare();
+    void prepare() override;
 };
 }
 }

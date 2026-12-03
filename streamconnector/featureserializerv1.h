@@ -30,10 +30,10 @@ class FeatureSerializerV1 : public CoverageSerializerV1
 public:
     FeatureSerializerV1(QDataStream& stream, const QString &version);
 
-    bool store(IlwisObject *obj, const IOOptions& options = IOOptions());
-    bool storeData(IlwisObject *obj, const IOOptions &options = IOOptions());
-    bool loadMetaData(IlwisObject*obj, const IOOptions & options);
-    bool loadData(IlwisObject *obj, const IOOptions &options = IOOptions());
+    bool store(IlwisObject *obj, const IOOptions& options = IOOptions()) override;
+    bool storeData(IlwisObject *obj, const IOOptions &options = IOOptions()) override;
+    bool loadMetaData(IlwisObject*obj, const IOOptions & options) override;
+    bool loadData(IlwisObject *obj, const IOOptions &options = IOOptions()) override;
 
     static Ilwis::Stream::VersionedSerializer *create(QDataStream &stream, const QString &version);
 };

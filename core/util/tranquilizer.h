@@ -65,13 +65,13 @@ public:
     explicit BaseTranquilizer(const IOOptions &);
     ~BaseTranquilizer();
 
-    double current() const;
-    void current(double cur);
-    void end(double number);
-    double end() const;
+    double current() const override;
+    void current(double cur) override;
+    void end(double number) override;
+    double end() const override;
 
 protected:
-    void prepare(const QString &title, const QString &description, double end, double start=0);
+    void prepare(const QString &title, const QString &description, double end, double start=0) override;
 
     static quint64 _trqId;
     quint64 _id;
@@ -94,10 +94,10 @@ protected:
 class EmptyTranquilizer : public BaseTranquilizer{
 public:
     EmptyTranquilizer(const IOOptions &opt);
-    void prepare(const QString &title, const QString &description, double end, double start=0);
+    void prepare(const QString &title, const QString &description, double end, double start=0) override;
 
-    bool update(double step);
-    void stop(std::chrono::high_resolution_clock::time_point& start, std::chrono::high_resolution_clock::time_point& end);
+    bool update(double step) override;
+    void stop(std::chrono::high_resolution_clock::time_point& start, std::chrono::high_resolution_clock::time_point& end) override;
 
     static Tranquilizer *create(const IOOptions& opt);
 };

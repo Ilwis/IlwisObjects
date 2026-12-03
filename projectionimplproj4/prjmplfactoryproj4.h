@@ -26,10 +26,10 @@ class ProjectionImplFactoryProj4 : public ProjectionFactory
 public:
     ProjectionImplFactoryProj4();
 
-    ProjectionImplementation *create(const Ilwis::Resource &resource) const;
-    ProjectionImplementation *create(const QString &projtype, const QString& proj4def) const;
-    virtual bool canUse(const Ilwis::Resource &resource) const;
-    virtual bool prepare();
+    ProjectionImplementation *create(const Ilwis::Resource &resource) const override;
+    ProjectionImplementation *create(const QString &projtype, const QString& proj4def) const override;
+    bool canUse(const Ilwis::Resource &resource) const override;
+    bool prepare() override;
 private:
     QString _knownProjections;
 

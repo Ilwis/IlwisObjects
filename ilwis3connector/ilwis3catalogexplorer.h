@@ -39,12 +39,12 @@ class Ilwis3CatalogExplorer : public FolderCatalogExplorer
 public:
     Ilwis3CatalogExplorer(const Ilwis::Resource &resource,const IOOptions& options=IOOptions());
 
-    std::vector<Resource> loadItems(const IOOptions &options=IOOptions());
-    bool canUse(const Resource& resource) const;
-    QString provider() const;
+    std::vector<Resource> loadItems(const IOOptions &options=IOOptions()) override;
+    bool canUse(const Resource& resource) const override;
+    QString provider() const override;
 
     static Ilwis::CatalogExplorer *create(const Ilwis::Resource &resource, const Ilwis::IOOptions &options);
-    QFileInfo toLocalFile(const QUrl &datasource) const;
+    QFileInfo toLocalFile(const QUrl &datasource) const override;
 private:
     void registerNames(const QString &name, QHash<QString, quint64> &names);
 	void registerBackReferences(const ODFItem& mapList, const IniFile& kvp, std::map<QString, QString>& fileContainers) const;

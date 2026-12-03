@@ -26,10 +26,10 @@ class DomainConnector : public GdalConnector
 public:
     DomainConnector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
 
-    bool loadMetaData(IlwisObject *data, const IOOptions &options);
+    bool loadMetaData(IlwisObject *data, const IOOptions &options) override;
 
     static ConnectorInterface *create(const Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    IlwisObject *create() const;
+    IlwisObject *create() const override;
 private:
     bool handleThematicDomains(IlwisObject *);
     bool handleValueDomains(IlwisObject *data);

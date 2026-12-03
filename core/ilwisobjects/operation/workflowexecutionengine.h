@@ -30,8 +30,8 @@ public:
     WorkflowExecutionEngine(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
 
-    bool execute(ExecutionContext *ctx,SymbolTable& symTable);
-    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &);
+    bool execute(ExecutionContext *ctx,SymbolTable& symTable) override;
+    Ilwis::OperationImplementation::State prepare(ExecutionContext *ctx, const SymbolTable &) override;
 
 };
 

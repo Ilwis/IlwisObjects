@@ -30,16 +30,16 @@ class KERNELSHARED_EXPORT GeoRefImplementation : public GeoRefInterface, public 
 {
 public:
     GeoRefImplementation(const QString& type);
-    virtual ~GeoRefImplementation();
+    ~GeoRefImplementation() override;
     ICoordinateSystem coordinateSystem() const;
-    void coordinateSystem(const ICoordinateSystem& csy);
-    Size<> size() const;
-    void size(const Size<>& sz);
+    void coordinateSystem(const ICoordinateSystem& csy) override;
+    Size<> size() const override;
+    void size(const Size<>& sz) override;
     virtual Envelope envelope() const;
-    bool centerOfPixel() const;
-    void centerOfPixel(bool yesno);
-    int compute();
-    virtual bool isLinear() const;
+    bool centerOfPixel() const override;
+    void centerOfPixel(bool yesno) override;
+    int compute() override;
+    bool isLinear() const override;
     virtual GeoRefImplementation *clone() = 0;
 	virtual QString grfType() const = 0;
 	virtual bool isValid() const = 0;

@@ -142,7 +142,7 @@ public:
      */
     IlwisObject(const Resource &resource);
 
-    virtual ~IlwisObject();
+    ~IlwisObject() override;
 
     /**
      * tries to Prepares this ilwisobject for use
@@ -156,8 +156,8 @@ public:
      *
      * @param nm the new name
      */
-    void name(const QString& nm);
-    QString name() const;
+    void name(const QString& nm) override;
+    QString name() const override;
 
     /**
      * Changes the code of this IlwisObject, can only happen when this object is not readonly,
@@ -165,13 +165,13 @@ public:
      *
      * @param cd the new code
      */
-    void code(const QString &cd);
-    QString code() const;
+    void code(const QString &cd) override;
+    QString code() const override;
 
-    QString description() const;
-    void setDescription(const QString& desc);
+    QString description() const override;
+    void setDescription(const QString& desc) override;
     void addDescription(const QString &desc);
-    quint64 id() const;
+    quint64 id() const override;
 
     /*!
      *\brief returns the moment when the object was last modified

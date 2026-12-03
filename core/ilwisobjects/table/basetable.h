@@ -48,59 +48,59 @@ public:
      */
     BaseTable(const Resource& resource);
 
-    ~BaseTable();
+    ~BaseTable() override;
 
     //@override
-    virtual quint32 recordCount() const;
+    quint32 recordCount() const override;
 
     //@override
-    virtual quint32 columnCount() const;
+    quint32 columnCount() const override;
 
     //@override
-    virtual void recordCount(quint32 r);
+    void recordCount(quint32 r) override;
 
     //@override
-    virtual QString primaryKey() const;
+    QString primaryKey() const override;
 
     //@override
-    virtual bool createTable() ;
+    bool createTable() override ;
 
     //@override
-    virtual bool addColumn(const QString &columnname, const IDomain &domain, const bool readonly=false);
+    bool addColumn(const QString &columnname, const IDomain &domain, const bool readonly=false) override;
 
     //@override
-    virtual bool addColumn(const QString &columnname, const QString& domainname, const bool readonly=false);
+    bool addColumn(const QString &columnname, const QString& domainname, const bool readonly=false) override;
 
     //@override
-    virtual bool addColumn(const ColumnDefinition& def);
-    bool deleteColumn(const QString &name);
+    bool addColumn(const ColumnDefinition& def) override;
+    bool deleteColumn(const QString &name) override;
 
     //@override
-    IlwisTypes ilwisType() const;
+    IlwisTypes ilwisType() const override;
 
     //@override
-    ColumnDefinition columndefinition(const QString& columnname) const;
+    ColumnDefinition columndefinition(const QString& columnname) const override;
 
     //@override
-    ColumnDefinition columndefinition(quint32 columnindex) const;
+    ColumnDefinition columndefinition(quint32 columnindex) const override;
 
     //@override
-    ColumnDefinition& columndefinitionRef(quint32 columnindex);
-    ColumnDefinition &columndefinitionRef(const QString &columnname);
-	void renameColumn(quint32 index, const QString&newName);
+    ColumnDefinition& columndefinitionRef(quint32 columnindex) override;
+    ColumnDefinition &columndefinitionRef(const QString &columnname) override;
+	void renameColumn(quint32 index, const QString&newName) override;
 
 
     //@override
-    void columndefinition(const ColumnDefinition &coldef);
+    void columndefinition(const ColumnDefinition &coldef) override;
 
     //@override
-    bool prepare(const IOOptions& options=IOOptions());
+    bool prepare(const IOOptions& options=IOOptions()) override;
 
     /*!
      * a BaseTable is valid if it has rows and columns
      * \return true when valid.
      */
-    bool isValid() const;
+    bool isValid() const override;
 
     /**
      * Merges this BaseTable with another BaseTable.
@@ -111,11 +111,11 @@ public:
      * @param options options for the merging, see TableMerger
      * @return true if the merging succeeded
      */
-    virtual bool merge(const IlwisObject *obj, int options=0);
-    void dataLoaded(bool yesno);
-    bool isDataLoaded() const;
-    void initValuesColumn(const QString& colname);
-	void clearTable(bool includeDefintion);
+    bool merge(const IlwisObject *obj, int options=0) override;
+    void dataLoaded(bool yesno) override;
+    bool isDataLoaded() const override;
+    void initValuesColumn(const QString& colname) override;
+	void clearTable(bool includeDefintion) override;
 
 protected:
      AttributeDefinition _attributeDefinition;
@@ -123,11 +123,11 @@ protected:
     virtual bool initLoad();
     virtual void adjustRange(int index);
     void copyTo(IlwisObject *obj);
-    quint32 columnIndex(const QString& columnname) const;
+    quint32 columnIndex(const QString& columnname) const override;
     void columnCount(int cnt);
     QVariant checkInput(const QVariant &inputVar, quint32 columnIndex);
     void initRecord(std::vector<QVariant>& values) const;
-    void removeRecord(quint32 rec);
+    void removeRecord(quint32 rec) override;
 private:
     quint32 _rows = 0;
     quint32 _columns = 0;

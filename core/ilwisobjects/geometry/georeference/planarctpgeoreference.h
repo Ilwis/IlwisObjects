@@ -39,18 +39,18 @@ public:
                     tTHIRDORDER, tPROJECTIVE, tUNKNOWN } ;
     PlanarCTPGeoReference();
     PlanarCTPGeoReference(const Resource& resource);
-    virtual Coordinate pixel2Coord(const Pixeld &pix) const;
-    virtual Pixeld coord2Pixel(const Coordinate& crd) const;
-    bool isValid() const;
-    virtual bool isLinear() const;
-    virtual double pixelSize() const;
-    virtual int compute();
+    Coordinate pixel2Coord(const Pixeld &pix) const override;
+    Pixeld coord2Pixel(const Coordinate& crd) const override;
+    bool isValid() const override;
+    bool isLinear() const override;
+    double pixelSize() const override;
+    int compute() override;
     void transformation(Transformation tr);
     Transformation transformation() const;
-    GeoRefImplementation *clone();
+    GeoRefImplementation *clone() override;
     static QString typeName();
-	QString grfType() const;
-    int minimumPointsNeeded() const;
+	QString grfType() const override;
+    int minimumPointsNeeded() const override;
     double sigma() const;
     void sigma(double s);
 
@@ -68,7 +68,7 @@ private:
     Coordinate crdInverseOfProjective(const Pixeld &pix) const;
     Coordinate crdInverseOfHigherOrder(const Pixeld &pix);
     void makeJacobianMatrix(const Coordinate &crdIn, Eigen::Matrix2d &rmJ);
-    void copyTo(GeoRefImplementation *impl);
+    void copyTo(GeoRefImplementation *impl) override;
 
 
 };

@@ -44,7 +44,7 @@ public:
     SampleSet(const Resource& res);
     SampleSet(const SampleSet& sampleset);
     SampleSet(const IRasterCoverage& samplemaps, const IRasterCoverage& samplemap=IRasterCoverage());
-    virtual ~SampleSet();
+    ~SampleSet() override;
     bool prepare();
     SampleSet& operator=(const SampleSet& sms);
 

@@ -115,11 +115,11 @@ public:
         }
     }
 
-    IlwisTypes valueType() const{
+    IlwisTypes valueType() const override{
         return max_corner().valuetype();
     }
 
-    Range *clone() const{
+    Range *clone() const override{
         return new Box<PointType>(*this);
     }
 
@@ -290,7 +290,7 @@ public:
         return contains(box.min_corner()) && contains(box.max_corner());
     }
 
-    bool contains(const QVariant& value, bool inclusive = true) const {
+    bool contains(const QVariant& value, bool inclusive = true) const override {
         //        QString typeNm = value.typeName();
         //        if ( typeNm == "QString"){
         //            QString wkt = value.toString();
@@ -315,15 +315,15 @@ public:
         return false;
     }
 
-    void add(const QVariant &box){
+    void add(const QVariant &box) override{
         //TODO:
     }
 
-    void store(QDataStream& stream) const{
+    void store(QDataStream& stream) const override{
         stream << toString();
     }
 
-    void load(QDataStream& stream){
+    void load(QDataStream& stream) override{
         QString env;
         stream >> env;
         fromString(env);
@@ -396,7 +396,7 @@ public:
         return true;
     }
 
-    bool isValid() const {
+    bool isValid() const override {
         return this->min_corner().isValid() && this->max_corner().isValid();
     }
 
@@ -409,7 +409,7 @@ public:
         return ok;
     }
 
-    quint32 count() const{
+    quint32 count() const override{
         return 4;
     }
 
@@ -578,7 +578,7 @@ public:
 
     }
 
-    QVariant impliedValue(const QVariant& v) const{
+    QVariant impliedValue(const QVariant& v) const override{
         QString type = v.typeName();
         bool ok = type == "Ilwis::Box<Pixel>" || type == "Ilwis::Box<Coordinate>" ||
                 type == "Ilwis::Box<Pixeld>" ;
@@ -639,7 +639,7 @@ public:
         return mp;
     }
 
-    QString toString() const {
+    QString toString() const override {
         if (!isValid())
             return sUNDEF;
 
@@ -709,7 +709,7 @@ public:
         return PointType();
     }
 
-    void clear() {
+    void clear() override {
         _min_corner = PointType();
         _max_corner = PointType();
     }

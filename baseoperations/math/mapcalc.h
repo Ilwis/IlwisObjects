@@ -40,9 +40,9 @@ public:
     MapCalc();
     MapCalc(quint64 metaid, const Ilwis::OperationExpression &expr);
 
-    bool execute(ExecutionContext *ctx, SymbolTable& symTable);
+    bool execute(ExecutionContext *ctx, SymbolTable& symTable) override;
 
-    State prepare(ExecutionContext *ctx,const SymbolTable&);
+    State prepare(ExecutionContext *ctx,const SymbolTable&) override;
 
 private:
     std::map<int, PixelIterator> _inputRasters;
@@ -50,9 +50,9 @@ private:
     IRasterCoverage _outputRaster;
 
     IDomain findOutDomain(const std::vector<std::vector<QString>>&rpn,const std::vector<QString>& node);
-    void fillValues(int pindex, const QString &part, ParmValue &val, MathAction& _action);
-    DataDefinition datadef(int index);
-    bool check(int index) const;
+    void fillValues(int pindex, const QString &part, ParmValue &val, MathAction& _action) override;
+    DataDefinition datadef(int index) override;
+    bool check(int index) const override;
 	std::vector<IIlwisObject> rasters() const;
     void prepareActions(std::vector<Action>& localActions, std::map<int, PixelIterator>& inputRasters, const ProcessingBoundingBoxes& box, int threadIndex) const;
 };

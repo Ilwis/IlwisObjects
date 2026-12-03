@@ -38,13 +38,13 @@ class Ilwis4Connector : public IlwisObjectConnector
 {
 public:
     Ilwis4Connector(const Ilwis::Resource &resource, bool load=true,const IOOptions& options=IOOptions());
-    virtual ~Ilwis4Connector();
+    ~Ilwis4Connector() override;
 
-    bool loadData(IlwisObject *, const IOOptions &);
+    bool loadData(IlwisObject *, const IOOptions &) override;
 
-    QString provider() const;
-     bool dataIsLoaded() const;
-    QString format() const;
+    QString provider() const override;
+     bool dataIsLoaded() const override;
+    QString format() const override;
     static ConnectorInterface *create(const Resource &resource, bool load, const IOOptions &options);
 protected:
 	static bool store(IlwisObject *obj, const IOOptions& options, QJsonObject& jroot);
@@ -78,7 +78,7 @@ protected:
 protected:
 	QString _datafile;
 private:
-    IlwisObject *create() const;
+    IlwisObject *create() const override;
 
 
 
