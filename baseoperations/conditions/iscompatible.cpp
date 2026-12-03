@@ -29,6 +29,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "mastercatalog.h"
 #include "symboltable.h"
 #include "operation.h"
+#include "georeference.h"
 #include "iscompatible.h"
 
 using namespace Ilwis;
@@ -56,7 +57,11 @@ bool IsCompatible::execute(ExecutionContext *ctx, SymbolTable& symTable)
         if((_prepState = prepare(ctx, symTable)) != sPREPARED)
             return false;
 
-    bool result = _object1->isCompatibleWith(_object2.ptr());
+    bool result;
+    if (_role == itGEOREF) // GeoReference doesn't override isCompatibleWith; isCompatible compares csy and grid
+        result = _object1.as<GeoReference>()->isCompatible(_object2.as<GeoReference>());
+    else
+        result = _object1->isCompatibleWith(_object2.ptr());
 
     logOperation(_expression);
     ctx->setOutput(symTable, QVariant(result), sUNDEF, itBOOL, Resource());

@@ -210,6 +210,7 @@ public:
     std::vector<quint32> select(const QString& spatialQuery) const;
     QVariant coord2value(const Coordinate& crd, const QString& attrname="");
 	void setRepresentation(const QString& atr, const IRepresentation& rpr) override;
+    bool isCompatibleWith(const IlwisObject *obj, bool strict) const override;
 protected:
     void copyTo(IlwisObject *obj);
 private:

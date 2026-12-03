@@ -338,4 +338,15 @@ bool AttributeTable::deleteColumn(const QString &name) {
     return false;
 }
 
+bool AttributeTable::isCompatibleWith(const IlwisObject *obj, bool strict) const{
+    if ( !obj || !obj->isValid())
+        return false;
+    if(!hasType(obj->ilwisType(),itTABLE))
+        return false;
+    const Table *fc = static_cast<const Table *>(obj); // a FlatTable or an AttributeTable
+    if ( fc->primaryKey() != primaryKey())
+        return false;
+    // Note attribute definitions, records or columns need not be checked as even if they are different they can be merged because the primarykeys are equal
+    return true;
 
+}

@@ -16,12 +16,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
 #include <QVariant>
+#include <vector>
 #include "errmessages.h"
 #include "rastercoverage.h"
 #include "ilwistypes.h"
 #include "kernel.h"
 #include "operationExpression.h"
 #include "operation.h"
+#include "operationhelper.h"
 #include "location.h"
 #include "kernelmessages.h"
 #include "mastercatalog.h"
@@ -70,6 +72,13 @@ Ilwis::OperationImplementation::State Coord2Pixel::prepare(ExecutionContext *ctx
         QString name = _expression.parm(1).value();
         QVariant var = st.getValue(name);
         _coord = var.value<Coordinate>();
+        if (!_coord.isValid()) { // not a variable: the text "coordinate(x,y[,z])" or "x y [z]" (e.g. from Python)
+            std::vector<double> xyz = OperationHelper::numbersFromText(name);
+            if (xyz.size() == 2)
+                _coord = Coordinate(xyz[0], xyz[1]);
+            else if (xyz.size() == 3)
+                _coord = Coordinate(xyz[0], xyz[1], xyz[2]);
+        }
     }
     if ( _expression.parameterCount() == 3) {
         bool ok1, ok2, ok3=true;

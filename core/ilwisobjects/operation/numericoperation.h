@@ -32,7 +32,8 @@ typedef QSharedPointer<NumericRange> SPNumericRange;
 class KERNELSHARED_EXPORT NumericOperation : public OperationImplementation
 {
 public:
-    enum OperatorType{ otPLUS, otMINUS, otMULT, otDIV, otPOW, otMIN, otMAX, otUNKNOWN};
+    // otMOD comes after otUNKNOWN so that the values of the others stay the same
+    enum OperatorType{ otPLUS, otMINUS, otMULT, otDIV, otPOW, otMIN, otMAX, otUNKNOWN, otMOD};
 
     NumericOperation();
 
@@ -70,6 +71,12 @@ protected:
                 break;
             case otMAX:
                 return std::max(v1,v2);
+                break;
+            case otMOD: // remainder with the sign of v1, as C's fmod
+                if ( v2 != 0)
+                    return std::fmod(v1, v2);
+                else
+                    return rUNDEF;
                 break;
             default:
                 return rUNDEF;

@@ -69,6 +69,11 @@ namespace pythonapi {
     //========Py_buffer==========================
     Py_buffer* newPyBuffer(void* buf, int len, int readOnly);
 
+    //=========ilwis types================================
+    //    Return an ilwis.Coordinate(x, y) or ilwis.Coordinate(x, y, z) (made by the Python module, as
+    //    a Python user would); nullptr with a Python error set if that fails.
+    PyObject* PyCoordinate(double x, double y, double z, bool threeD);
+
     //=========datetime================================
     //    Return a datetime.date object with the specified year, month and day.
     PyObject* PyDateFromDate(int year, int month, int day);

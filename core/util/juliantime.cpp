@@ -17,6 +17,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QDataStream>
 #include <QDateTime>        // QDateTime, QDate, QTime
 #include <QStringList>
+#include <climits>          // INT_MAX
 #include <cmath>            // floor
 #include <cstdlib>          // abs
 #include <ctime>            // mktime, localtime, gmtime
@@ -31,6 +32,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 
 const double minDeltaTime = 1e-8;
+
+// ISO 8601 year: at least 4 digits, a minus sign before BC years (-0001 is 1 BC)
+static QString yearText(int year) {
+    QString digits = QString("%1").arg(std::abs(year), 4, 10, QLatin1Char('0'));
+    return year < 0 ? "-" + digits : digits;
+}
 
 Time::Time()
 {
@@ -181,7 +188,7 @@ Time::Time(const QVariant& v) : _julianday(rUNDEF),_valuetype(itUNKNOWN){
     } else if ( type == itTIME){
         *this = Time(v.value<QTime>());
     } else if (type == itDATETIME){
-        *this = Time(v.value<QDate>());
+        *this = Time(v.value<QDateTime>());
     } else{
         QString type = v.typeName();
         if ( type == "Ilwis::Time"){
@@ -251,6 +258,10 @@ bool Time::isLeapYear(int year)  const{
      if ( year == iUNDEF) {
          julianToGregorian(year,month,day,hour,minutes,seconds);
      }
+     if ( year < 0)
+         ++year; // historical to astronomical: 1 BC (-1) is year 0, a leap year
+     if ( year <= 1582) // Julian calendar (1582 is no leap year in either)
+         return year % 4 == 0;
      if((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)
          return true; /* leap */
      else
@@ -269,7 +280,7 @@ double Time::get(TimePart part) const{
     julianToGregorian(year,month,day,hour,minutes,seconds);
     if ( hasType(_valuetype, itDATE)) {
         if ( part == tpDATE) {
-            QString date = QString("%1%2%3").arg(year,4,10,QLatin1Char('0')).arg(month,2,10,QLatin1Char('0')).arg(day,2,10,QLatin1Char('0'));
+            QString date = QString("%1%2%3").arg(yearText(year)).arg(month,2,10,QLatin1Char('0')).arg(day,2,10,QLatin1Char('0'));
             return date.toDouble();
         }
         if ( part == tpDAYTIME) {
@@ -369,7 +380,7 @@ void Time::julianToGregorian(int& year, int& month, int& day, int& hour, int& mi
     }
 
     if ( abs(_julianday) > NOTIME) {
-        year = LONG_MAX; // doesnt realy matter, just an absurd large number
+        year = INT_MAX; // doesnt realy matter, just an absurd large number (LONG_MAX does not fit an int on 64-bit Linux)
         month = day = 1;
         hour = minutes = seconds = 0;
         return;
@@ -396,6 +407,7 @@ void Time::julianToGregorian(int& year, int& month, int& day, int& hour, int& mi
     if (month >12) month -= 12;
     year = jc-4715;
     if (month > 2) --year;
+    if (year <= 0) --year; // historical years, as gregorianToJulian: no year 0, -1 is 1 BC
     double hr = 12.0 + fract * 24.0;
     double delta =  hr - int(hr);
     hour = std::abs(delta) < 1e-6 ? int(hr + 0.5 ) : hr;
@@ -435,40 +447,47 @@ void Time::setValue(const QString& isoQString) {
 }
 
 void Time::parseOrdinalDate(int ordinal, int year, int& month, int& day) {
-    int count = 0;
-    int m=1;
-    int prevCount = 0;
-    for(; m <= 12 && count < ordinal; ++m) {
-        if ( m % 2) {
-            count += 31;
-        } else {
-            count += m==2 && !isLeapYear(year) ? 28 : 29;
+    static const int monthDays[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int rest = ordinal;
+    for(int m = 1; m <= 12 && rest >= 1; ++m) {
+        int length = monthDays[m - 1] + (m == 2 && isLeapYear(year) ? 1 : 0);
+        if ( rest <= length) {
+            month = m;
+            day = rest;
+            return;
         }
-        prevCount = count;
+        rest -= length;
     }
-    month = --m;
-    day = ordinal - prevCount;
+    _valid = false; // day 0, or past the end of the year
 }
 
 void Time::parseYearPart(const QString& yearpart, int& year, int& month, int& day) {
-    QStringList parts= yearpart.split("-");
+    // a leading sign belongs to the year: -4713 is 4713 BC (historical, no year 0)
+    QString part = yearpart;
+    int sign = 1;
+    if ( part.startsWith(QChar('-'))) {
+        sign = -1;
+        part = part.mid(1);
+    } else if ( part.startsWith(QChar('+')))
+        part = part.mid(1);
+    QStringList parts= part.split("-");
     if ( parts.size() < 2) {
-        year = yearpart.mid(0,4).toLong();
-        if ( yearpart.size() >4)
-            month = yearpart.mid(4,2).toLong();
-        if ( yearpart.size() > 6)
-            day = yearpart.mid(6,2).toLong();
+        year = sign * part.mid(0,4).toLong();
+        if ( part.size() >4)
+            month = part.mid(4,2).toLong();
+        if ( part.size() > 6)
+            day = part.mid(6,2).toLong();
     } else {
-        year = parts[0].toLong();
-        if ( parts.size() > 1) {
-            if (parts[1].size() == 3)
-                parseOrdinalDate(parts[1].toLong(), year, month, day);
+        year = sign * parts[0].toLong();
+        if ( parts.size() == 2 && parts[1].size() == 3) // ordinal date YYYY-DDD
+            parseOrdinalDate(parts[1].toLong(), year, month, day);
+        else {
             month = parts[1].toLong();
+            if ( parts.size() > 2)
+                day = parts[2].toLong();
         }
-        if ( parts.size() > 2)
-            day = parts[2].toLong();
     }
-    if ( month > 12 || day >31){
+    if ( month < 1 || month > 12 || day < 1 || day >31){
         _valid = false;
     }
 }
@@ -541,8 +560,10 @@ void Time::parseIsoString(const QString& isoQString, int& year, int& month, int&
         bool hasDate = yearpart != "" && yearpart.indexOf(":") == -1;
         if ( hasDate ){
             parseYearPart(yearpart,year, month,day);
-        } else
+        } else {
             _valuetype = itTIME;
+            year = 1900; // a time of day lies on 1900-01-01, as in Time(hour, minute, seconds)
+        }
 
         bool hasTime = daypart != "" && (( isoQString.indexOf("T") >= 0) || (daypart.indexOf(":")>0 ));
         if ( hasTime) {
@@ -753,25 +774,25 @@ QString Time::toString(bool local, IlwisTypes tp, bool raw) const{
     if ( raw){
         struct tm *timeinfo = localtime(&t);
         if ( tp == itDATE)
-            return QString("%1%2%3").arg(year,4, 10, QLatin1Char('0')).arg(timeinfo->tm_mon + 1,2,10,QLatin1Char('0')).arg(timeinfo->tm_mday,2,10,QLatin1Char('0'));
+            return QString("%1%2%3").arg(yearText(year)).arg(timeinfo->tm_mon + 1,2,10,QLatin1Char('0')).arg(timeinfo->tm_mday,2,10,QLatin1Char('0'));
         else if ( tp == itDATETIME)
-            return QString("%1%2%3T%4%5%6").arg(year,4, 10, QLatin1Char('0')).arg(timeinfo->tm_mon + 1,2,10,QLatin1Char('0')).arg(timeinfo->tm_mday,2,10,QLatin1Char('0')).arg(timeinfo->tm_hour,2,10,QLatin1Char('0')).arg(timeinfo->tm_min,2,10,QLatin1Char('0')).arg(timeinfo->tm_sec,2,10,QLatin1Char('0'));
+            return QString("%1%2%3T%4%5%6").arg(yearText(year)).arg(timeinfo->tm_mon + 1,2,10,QLatin1Char('0')).arg(timeinfo->tm_mday,2,10,QLatin1Char('0')).arg(timeinfo->tm_hour,2,10,QLatin1Char('0')).arg(timeinfo->tm_min,2,10,QLatin1Char('0')).arg(timeinfo->tm_sec,2,10,QLatin1Char('0'));
         else if ( tp == itTIME)
             return QString("%1%2%3").arg(timeinfo->tm_hour,2,10,QLatin1Char('0')).arg(timeinfo->tm_min,2,10,QLatin1Char('0')).arg(timeinfo->tm_sec, 2, 10, QLatin1Char('0'));
     }else if ( local) {
         struct tm *timeinfo = localtime(&t);
         if ( tp == itDATE)
-            return QString("%1-%2-%3").arg(year,4, 10, QLatin1Char('0')).arg(timeinfo->tm_mon + 1,2,10,QLatin1Char('0')).arg(timeinfo->tm_mday,2,10,QLatin1Char('0'));
+            return QString("%1-%2-%3").arg(yearText(year)).arg(timeinfo->tm_mon + 1,2,10,QLatin1Char('0')).arg(timeinfo->tm_mday,2,10,QLatin1Char('0'));
         else if ( tp == itDATETIME)
-            return QString("%1-%2-%3T%4:%5:%6").arg(year,4, 10, QLatin1Char('0')).arg(timeinfo->tm_mon + 1,2,10,QLatin1Char('0')).arg(timeinfo->tm_mday,2,10,QLatin1Char('0')).arg(timeinfo->tm_hour,2,10,QLatin1Char('0')).arg(timeinfo->tm_min,2,10,QLatin1Char('0')).arg(timeinfo->tm_sec,2,10,QLatin1Char('0'));
+            return QString("%1-%2-%3T%4:%5:%6").arg(yearText(year)).arg(timeinfo->tm_mon + 1,2,10,QLatin1Char('0')).arg(timeinfo->tm_mday,2,10,QLatin1Char('0')).arg(timeinfo->tm_hour,2,10,QLatin1Char('0')).arg(timeinfo->tm_min,2,10,QLatin1Char('0')).arg(timeinfo->tm_sec,2,10,QLatin1Char('0'));
         else if ( tp == itTIME)
             return QString("%1:%2:%3").arg(timeinfo->tm_hour,2,10,QLatin1Char('0')).arg(timeinfo->tm_min,2,10,QLatin1Char('0')).arg(timeinfo->tm_sec, 2, 10, QLatin1Char('0'));
     } else {
         //struct tm *timeinfo = gmtime(& t);
         if ( tp == itDATE)
-            return QString("%1-%2-%3").arg(year,4, 10, QLatin1Char('0')).arg(month,2,10,QLatin1Char('0')).arg(day,2,10,QLatin1Char('0'));
+            return QString("%1-%2-%3").arg(yearText(year)).arg(month,2,10,QLatin1Char('0')).arg(day,2,10,QLatin1Char('0'));
         else if ( tp == itDATETIME)
-            return QString("%1-%2-%3T%4:%5:%6").arg(year,4,10,QLatin1Char('0')).arg(month,2,10,QLatin1Char('0')).arg(day,2,10,QLatin1Char('0')).arg(hour,2,10,QLatin1Char('0')).arg(minutes,2,10,QLatin1Char('0')).arg((int)seconds, 2, 10, QLatin1Char('0'));
+            return QString("%1-%2-%3T%4:%5:%6").arg(yearText(year)).arg(month,2,10,QLatin1Char('0')).arg(day,2,10,QLatin1Char('0')).arg(hour,2,10,QLatin1Char('0')).arg(minutes,2,10,QLatin1Char('0')).arg((int)seconds, 2, 10, QLatin1Char('0'));
         else if ( tp == itTIME)
             return QString("%1:%2:%3").arg(hour,2, 10, QLatin1Char('0')).arg(minutes,2,10,QLatin1Char('0')).arg((int)seconds, 2, 10, QLatin1Char('0'));
     }
@@ -783,63 +804,45 @@ Time Time::now() {
 }
 //-------------------------------------------
 Duration::Duration(const QString& duration, IlwisTypes tp) {
-    QString definition = duration;
-    QHash<QString, double> values;
+    // ISO 8601 PnYnMnWnDTnHnMnS (M is months before the T, minutes after it) and ILWIS' own
+    // lowercase h, m and s. Years and months count on the calendar from the start of the julian
+    // day count (so P1Y is 366 days: 4713 BC is a leap year), the rest is added in days.
     _valuetype = tp;
-    values["Y"] = -4713;
-    values["M"] = 1.0;
-    values["D"] = 1.0;
-    values["h"] = 0.0;
-    values["m"] = 0.0;
-    values["s"] = 0.0;
-
+    double years = 0, months = 0, days = 0, hours = 0, minutes = 0, seconds = 0;
+    bool inTime = false;
     QString v;
-    double rest = 0;
-    for(int i=0; i < definition.size(); ++i) {
-        char c = definition[i].toLatin1();
-        if ( (c >= QLatin1Char('0') && c <= '9') || c == '.')
-            v+=c;
-        else if ( c == 'Y' || c == 'M'|| c == 'D' || c == 'h' || c == 'm' ||c == 's') {
-            double value = v.toDouble();
-            values[QString(QChar(c))] += value;   // QChar(char) is explicit
-            v = "";
+    for(int i=0; i < duration.size(); ++i) {
+        char c = duration[i].toLatin1();
+        if ( (c >= '0' && c <= '9') || c == '.' || c == '-') {
+            v += c;
+            continue;
         }
-        else if ( c == 'T') {
-            v = "";
+        double value = v.toDouble();
+        v = "";
+        switch (c) {
+        case 'T': inTime = true; break;
+        case 'Y': years += value; break;
+        case 'M': if (inTime) minutes += value; else months += value; break;
+        case 'W': days += 7 * value; break;
+        case 'D': days += value; break;
+        case 'H': case 'h': hours += value; break;
+        case 'm': minutes += value; break;
+        case 'S': case 's': seconds += value; break;
+        default: break; // 'P'
         }
     }
-    int year, month, day, hour, minute;
-    double seconds;
-    year = values["Y"];
-    seconds = values["s"];
-    minute = values["m"];
-    hour = values["h"] + 12;
-    day = values["D"];
-    month = values["M"];
-
-    if ( seconds >= 60) {
-        minute += ((int)seconds) % 60;
-        seconds = seconds - minute * 60.0;
-    }
-    if ( minute >= 60) {
-        hour += minute % 60;
-        minute = minute - hour * 60;
-    }
-    if ( hour > 24) {
-        day += hour % 24;
-        hour = hour - day * 24;
-    }
-    if (  day > 365) {
-        year += day / 365;
-        day = day % 365;
-    }
-    if ( month > 12) {
-        year += month % 12;
-        month = month - year * 12;
-    }
-    _julianday = gregorianToJulian(year, month, day, hour, minute, seconds);
-    _julianday += rest;
-	_valid = true;
+    // whole years and months on the calendar, fractions of them in average lengths
+    double wholeYears = std::floor(years);
+    double wholeMonths = std::floor(months);
+    days += (years - wholeYears) * YEARDAYS + (months - wholeMonths) * YEARDAYS / 12.0;
+    int totalMonths = (int)wholeYears * 12 + (int)wholeMonths;
+    int year = -4712 + (int)std::floor(totalMonths / 12.0); // astronomical: -4712 is 4713 BC
+    int month = totalMonths - (int)std::floor(totalMonths / 12.0) * 12 + 1;
+    if ( year <= 0)
+        --year; // historical, no year 0
+    double base = gregorianToJulian(year, month, 1, 12, 0, 0); // 0 for no years and months
+    _julianday = base + days + hours / 24.0 + minutes / (24.0 * 60.0) + seconds / (24.0 * 60.0 * 60.0);
+    _valid = true;
 }
 
 Duration::Duration(double r, IlwisTypes tp) : Time(r) {
@@ -849,17 +852,23 @@ Duration::Duration(double r, IlwisTypes tp) : Time(r) {
     _valuetype = tp;
 }
 
+void Duration::parts(int& years, int& months, int& days, int& hours, int& minutes, double& seconds) const
+{
+    // the calendar from the start of the count at midnight, so that hours count from 0
+    Duration fromMidnight(_julianday - 0.5);
+    int year, month, day;
+    fromMidnight.julianToGregorian(year, month, day, hours, minutes, seconds);
+    years = year < 0 ? year + 4713 : year + 4712; // historical years, no year 0
+    months = month - 1;
+    days = day - 1;
+}
+
 QString Duration::toString(bool local, IlwisTypes tp ) const{
     if ( *this == tUNDEF || _julianday == rUNDEF)
         return "";
     int year, month, day, hour, minutes;
     double seconds;
-    julianToGregorian(year,month,day,hour,minutes,seconds);
-    // time says year, month, day have a minimum of 1 and go up to max but ofc for duration this is not true
-    // duration goes from 0-max-1;
-    year += 4712;
-    month -= 1;
-    day -= 1;
+    parts(year, month, day, hour, minutes, seconds);
 
     QString dur = "P";
     if ( year != 0)
@@ -869,16 +878,15 @@ QString Duration::toString(bool local, IlwisTypes tp ) const{
     if ( day != 0)
         dur+= QString("%1D").arg(day);
 
-    QString dur2 = "T";
+    QString dur2;
     if ( hour != 0)
         dur2 += QString("%1H").arg(hour);
     if ( minutes != 0)
         dur2 += QString("%1M").arg(minutes);
-    if ( seconds !=0)
+    if ( std::abs(seconds) > 1e-6)
         dur2 += QString("%1S").arg(seconds);
-    if ( dur2 != "T")
+    if ( dur2 != "")
         dur += "T" + dur2;
-
 
     return dur == "P" ? "" : dur;
 
@@ -893,22 +901,18 @@ double Duration::get(TimePart part) const{
 
     int year, month, day, hour, minutes;
     double seconds;
-    julianToGregorian(year,month,day,hour,minutes,seconds);
-    if ( month == 12) { // month 12 is a duration of 1 year, month 12 makes sense in Time's context, but not in duration;
-        ++year;
-        month = 0;
+    parts(year, month, day, hour, minutes, seconds);
+    switch (part) {
+    case tpYEAR: return year;
+    case tpMONTH: return month;
+    case tpDAYOFMONTH: return day;
+    case tpHOUR: return hour;
+    case tpMINUTE: return minutes;
+    case tpSECOND: return seconds;
+    default: return Time::get(part);
     }
-    if ( part == tpYEAR)
-        return year + 4712;
-    else if (part == tpMONTH)
-        return month - 1; // in time months are 1 based, but for duration this doesnt make sense
-    else if (part == tpDAYOFMONTH )
-        return day - 1; // in time days are 1 based, but for duration this doesnt make sense
-    else{
-        return Time::get(part);
-    }
-    return tUNDEF;
 }
+
 
 
 bool Duration::isValid() const{
@@ -935,8 +939,11 @@ _step(stp)
     if ( (double)beg == BIGTIME) {
         min(-BIGTIME);
     }
-    if ( (double)_step != 0)
-        resolution(_step);
+    if ( (double)_step != 0 && (double)_step != rUNDEF) {
+        double lo = min(), hi = max();
+        resolution(_step); // this snaps min and max to whole steps from 0 ...
+        bounds(lo, hi);    // ... but dates lie on .5 julian days: keep them
+    }
     _vt = tp;
     if ( tp == itUNKNOWN){
         _vt = itDATETIME;
@@ -1031,10 +1038,16 @@ QVariant TimeInterval::impliedValue(const QVariant &v) const
 
 QVariant TimeInterval::ensure(const QVariant &v, bool inc) const
 {
-    Time temp = v.value<Ilwis::Time>();
-    Time t(NumericRange::ensure((double)temp,inc));
-    if (!t.isValid())
+    Time temp(v); // a Time, julian day, ISO text, date, datetime or time
+    if (!temp.isValid())
         return QVariant();
+    double value = temp;
+    double step = resolution();
+    if ( step > 0 && step != rUNDEF && !isNumericalUndef(min()))
+        value = min() + std::floor(0.5 + (value - min()) / step) * step; // whole steps from the begin
+    if ( !NumericRange::contains(value, inc))
+        return QVariant();
+    Time t(value);
     t.valueType(temp.valueType());
     QVariant timev;
     timev.setValue<Ilwis::Time>(t);
@@ -1092,12 +1105,12 @@ TimeInterval& TimeInterval::operator=(const TimeInterval& tiv){
 
 void TimeInterval::begin(const Time &t)
 {
-    NumericRange::min(t);
+    bounds(t, max()); // not snapped to the step, see the constructor
 }
 
 void TimeInterval::end(const Time &t)
 {
-    NumericRange::max(t);
+    bounds(min(), t);
 }
 
 double TimeInterval::valueAt(quint32& index, const Range *rng)

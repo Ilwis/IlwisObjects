@@ -168,6 +168,27 @@ QString OperationHelper::unquote(const QString& name){
     return name;
 }
 
+std::vector<double> OperationHelper::numbersFromText(const QString &text)
+{
+    QString s = unquote(text.trimmed()).trimmed();
+    int open = s.indexOf('(');
+    if (open >= 0) {
+        if (!s.endsWith(')'))
+            return {};
+        s = s.mid(open + 1, s.size() - open - 2);
+    }
+    s.replace(',', ' ');
+    std::vector<double> numbers;
+    for (const QString& part : s.split(' ', QString::SkipEmptyParts)) {
+        bool ok;
+        double v = part.toDouble(&ok);
+        if (!ok)
+            return {};
+        numbers.push_back(v);
+    }
+    return numbers;
+}
+
 QString OperationHelper::variant2string(const QVariant& v, IlwisTypes tp){
     IlwisTypes metatype = v.type();
     bool inttype = metatype == itINT32 ||  metatype == itUINT32 ||

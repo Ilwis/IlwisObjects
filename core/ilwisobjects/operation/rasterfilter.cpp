@@ -191,7 +191,8 @@ RankOrderGridFilter::RankOrderGridFilter(const QString &name)
 
 double RankOrderGridFilter::applyTo(const GridBlock &block)
 {
-    std::vector<double> values = block.toVector();
+    // the block centred on the pixel, as LinearGridFilter::applyTo (the default pivot is the left-up corner)
+    std::vector<double> values = block.toVector(GridBlock::pCENTER);
     std::sort(values.begin(), values.end());
     if ( _index  < values.size()) {
         return values[_index];

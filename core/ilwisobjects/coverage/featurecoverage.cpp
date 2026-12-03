@@ -506,3 +506,18 @@ void FeatureCoverage::setRepresentation(const QString& atr, const IRepresentatio
 		attributeDefinitionsRef().columndefinitionRef(idx).datadef().representation(rpr);
 	}
 }
+
+bool FeatureCoverage::isCompatibleWith(const IlwisObject *obj, bool strict) const
+{
+    if ( !obj || !obj->isValid())
+        return false;
+    if(!hasType(obj->ilwisType(),itFEATURE))
+        return false;
+    const FeatureCoverage *fc = static_cast<const FeatureCoverage *>(obj);
+    if(!coordinateSystem()->isCompatibleWith(fc->coordinateSystem().ptr()))
+        return false;
+    if(!attributeTable()->isCompatibleWith(fc->attributeTable().ptr(), strict)) // _tbl is never set
+        return false;
+    return true;
+
+}

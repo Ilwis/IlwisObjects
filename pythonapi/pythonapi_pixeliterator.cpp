@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <string>
 #include "../../core/ilwisobjects/coverage/pixeliterator.h"
 #include "geos/geom/Geometry.h"
@@ -9,6 +10,9 @@
 #include "pythonapi_util.h"
 
 namespace pythonapi {
+
+static qint64 boxIndex(const Ilwis::PixelIterator& iter, const Ilwis::Pixel& pix);
+static qint64 boxCount(const Ilwis::PixelIterator& iter);
 
 PixelIterator::PixelIterator(const PixelIterator& pi): _coverage(pi._coverage), _ilwisPixelIterator(new Ilwis::PixelIterator(pi.ptr())), _endposition(pi._endposition){
 }
@@ -77,7 +81,10 @@ double PixelIterator::__float__(){
 }
 
 quint64 PixelIterator::__int__(){
-    return this->ptr().linearPosition();
+    // counted from the upper corner of the box, in the flow order (see boxIndex below)
+    if (this->ptr().linearPosition() == this->_endposition)
+        return boxCount(this->ptr()); // one beyond the last reachable pixel
+    return boxIndex(this->ptr(), this->ptr().position());
 }
 
 bool PixelIterator::__contains__(const Pixel &vox){
@@ -122,16 +129,60 @@ PixelIterator& PixelIterator::__getitem__(const Pixel &vox){
     return (*this);
 }
 
+// Python's linear positions count from the upper corner of the box (the first reachable pixel), in the
+// flow order; the core's linearPosition() counts on the whole raster (it addresses the blocks).
+static void boxLengths(const Ilwis::PixelIterator& iter, qint64& bx, qint64& by, qint64& bz){
+    const Ilwis::BoundingBox& box = iter.box();
+    bx = std::max<qint64>(1, box.xlength());
+    by = std::max<qint64>(1, box.ylength());
+    bz = std::max<qint64>(1, box.zlength());
+}
+
+static qint64 boxIndex(const Ilwis::PixelIterator& iter, const Ilwis::Pixel& pix){
+    qint64 bx, by, bz;
+    boxLengths(iter, bx, by, bz);
+    const Ilwis::BoundingBox& box = iter.box();
+    qint64 x = pix.x - box.min_corner().x, y = pix.y - box.min_corner().y;
+    qint64 z = isNumericalUndef(box.min_corner().z) ? pix.z : pix.z - box.min_corner().z;
+    if (iter.flow() == Ilwis::PixelIterator::fZXY)
+        return z + x * bz + y * bz * bx;
+    return x + y * bx + z * bx * by;
+}
+
+static Ilwis::Pixel boxPixel(const Ilwis::PixelIterator& iter, qint64 n){
+    qint64 bx, by, bz;
+    boxLengths(iter, bx, by, bz);
+    const Ilwis::BoundingBox& box = iter.box();
+    qint64 x, y, z;
+    if (iter.flow() == Ilwis::PixelIterator::fZXY) {
+        z = n % bz; x = (n / bz) % bx; y = n / (bz * bx);
+    } else {
+        x = n % bx; y = (n / bx) % by; z = n / (bx * by);
+    }
+    qint64 z0 = isNumericalUndef(box.min_corner().z) ? 0 : box.min_corner().z;
+    return Ilwis::Pixel(box.min_corner().x + x, box.min_corner().y + y, z0 + z);
+}
+
+static qint64 boxCount(const Ilwis::PixelIterator& iter){
+    qint64 bx, by, bz;
+    boxLengths(iter, bx, by, bz);
+    return bx * by * bz;
+}
+
 double PixelIterator::__getitem__(quint32 linearPosition){
-    if (linearPosition < _endposition)
-        return this->ptr()[linearPosition];
-    else
+    if (linearPosition >= boxCount(this->ptr()))
         return rUNDEF;
+    Ilwis::PixelIterator iter(this->ptr()); // reading does not move this iterator
+    iter = boxPixel(iter, linearPosition);
+    return *iter;
 }
 
 void PixelIterator::__setitem__(quint32 linearPosition, double value){
-    if (linearPosition < _endposition)
-        this->ptr()[linearPosition] = value;
+    if (linearPosition >= boxCount(this->ptr()))
+        return;
+    Ilwis::PixelIterator iter(this->ptr());
+    iter = boxPixel(iter, linearPosition);
+    *iter = value;
 }
 
 PixelIterator PixelIterator::operator+ (int n){

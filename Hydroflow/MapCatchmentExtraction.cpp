@@ -239,14 +239,15 @@ bool MapCatchmentExtraction::execute(ExecutionContext* ctx, SymbolTable& symTabl
 				segDomain.prepare();
 				segDomain->range(_segrange);
 				
+				// the polygons (raster2polygon's output, already an output) get the catchment attributes;
+				// polygon i is catchment i (raster2polygon makes them in raster value order), so record i
+				// and key item i (named i+1). They were also added a second time as an output
+				// "extractedlongpath" (a name from the catchment merge), which is not one.
 				Table* tbl = static_cast<Table*>(_outCatchmentRaster->attributeTable()->clone());
 				tbl->addColumn(COVERAGEKEYCOLUMN, segDomain);
+				for (int i = 0; i < tsz; i++)
+					tbl->setCell(COVERAGEKEYCOLUMN, i, QVariant(i));
 				_outputfeatures->setAttributes(tbl);
-
-				QVariant value;
-				value.setValue<IFeatureCoverage>(_outputfeatures);
-				logOperation(_outputfeatures, _expression, { _inDrngOrderRaster });
-				ctx->addOutput(symTable, value, "extractedlongpath", itFEATURE, _outputfeatures->resource());
 			}
 		}
 		m_vvUpstreamLinks.resize(0);
@@ -336,7 +337,8 @@ bool MapCatchmentExtraction::executeCatchmentExtraction()
 	while (iterOut != inEnd)
 	{
 		*iterOut = (int)*iterFlag;
-		*iterOut = (*iterOut != 0) ? (*iterOut - 1) : rUNDEF;
+		// catchment ids are 1..n here (as in ILWIS 3); 0 and the iUNDEF flag (edge pixels) become undefined
+		*iterOut = (*iterOut > 0 && !isNumericalUndef(*iterOut)) ? (*iterOut - 1) : rUNDEF;
 		*iterFlag++;
 		*iterOut++;
 	}

@@ -41,6 +41,11 @@
 #include "pythonapi_catalog.h"
 #include "pythonapi_table.h"
 #include "pythonapi_booleanobject.h"
+#include "pythonapi_locationobject.h"
+#include "pythonapi_valueobject.h"
+#include "pythonapi_domain.h"
+#include "../../core/ilwisobjects/domain/domain.h"
+#include "../../core/ilwisobjects/domain/numericdomain.h"
 #include "qnamespace.h"
 
 using namespace pythonapi;
@@ -113,7 +118,7 @@ qint64 Engine::_do2(std::string output_name, std::string operation, std::string 
                     Ilwis::IFeatureCoverage obj (result._var.value<Ilwis::IFeatureCoverage>());
                     return obj->id();
                 }
-            }else if (result._type == itCOORDSYSTEM){
+            }else if (hasType(result._type, itCOORDSYSTEM)){ // conventional, ortho or bounds-only
                 if (result._var.canConvert<Ilwis::ICoordinateSystem>()){
                     Ilwis::ICoordinateSystem obj (result._var.value<Ilwis::ICoordinateSystem>());
                     return obj->id();
@@ -238,7 +243,7 @@ Object* Engine::_do(std::string output_name, std::string operation, std::string 
                         obj->name(QString("%1_%2").arg(operation.c_str()).arg(obj->id()));
                     results.push_back(new FeatureCoverage(obj));
                 }
-            }else if (result._type == itCOORDSYSTEM){
+            }else if (hasType(result._type, itCOORDSYSTEM)){ // conventional, ortho or bounds-only
                 if (result._var.canConvert<Ilwis::ICoordinateSystem>()){
                     Ilwis::ICoordinateSystem obj (result._var.value<Ilwis::ICoordinateSystem>());
                     if (rename)
@@ -259,11 +264,25 @@ Object* Engine::_do(std::string output_name, std::string operation, std::string 
                         obj->name(QString("%1_%2").arg(operation.c_str()).arg(obj->id()));
                     results.push_back(new Table(obj));
                 }
-            } else if (result._type == itBOOL){
-
+            } else if (hasType(result._type, itDOMAIN) && result._var.canConvert<Ilwis::IDomain>()){
+                Ilwis::IDomain obj (result._var.value<Ilwis::IDomain>());
+                if (rename)
+                    obj->name(QString("%1_%2").arg(operation.c_str()).arg(obj->id()));
+                if (obj->ilwisType() == itNUMERICDOMAIN) // object_cast makes it a NumericDomain
+                    results.push_back(new pythonapi::NumericDomain(obj.as<Ilwis::NumericDomain>()));
+                else
+                    results.push_back(new pythonapi::Domain(obj));
+            } else if (result._type == itPIXEL){
+                if (result._var.canConvert<Ilwis::Pixel>())
+                    results.push_back(new LocationObject(result._var.value<Ilwis::Pixel>()));
+            } else if (hasType(result._type, itCOORDINATE)){
+                if (result._var.canConvert<Ilwis::Coordinate>())
+                    results.push_back(new LocationObject(result._var.value<Ilwis::Coordinate>()));
+            } else if (ValueObject::valueType(result._var) != 0){ // text, number, bool, time
+                results.push_back(new ValueObject(result._var));
             }
         }
-        if (results.size() == 0)
+        if (results.size() == 0) // nothing python can show (e.g. a representation), or no result at all
             return new BooleanObject();
         else if (results.size() == 1)
             return results[0];

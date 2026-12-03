@@ -135,6 +135,10 @@ bool DrainageNetworkOrdering::execute(ExecutionContext* ctx, SymbolTable& symTab
 
 			Table* tbl = static_cast<Table*>(_outputTable->clone());
 			tbl->addColumn(COVERAGEKEYCOLUMN, segDomain);
+			// feature i is segment record i: its key is item i (named i+1); the catchment merge finds
+			// the segments by this key
+			for (int i = 0; i < sz; i++)
+				tbl->setCell(COVERAGEKEYCOLUMN, i, QVariant(i));
 			_outputfeatures->setAttributes(tbl);
 
 			QVariant value;
@@ -439,7 +443,9 @@ bool DrainageNetworkOrdering::executeDrainageNetworkOrdering()
 	iterDrainage = PixelIterator(_outDrainageRaster, BoundingBox(), PixelIterator::fXYZ);
 	while (iterDrainage != inEnd)
 	{
-		*iterDrainage = (*iterDrainage != 0) ? (*iterDrainage - 1) : rUNDEF;
+		// segment ids are 1..n here (as in ILWIS 3); everything else (0, and the markers -1 for the
+		// outlet and -2 for off the network) becomes undefined
+		*iterDrainage = (*iterDrainage > 0 && !isNumericalUndef(*iterDrainage)) ? (*iterDrainage - 1) : rUNDEF;
 		++iterDrainage;
 	}
 

@@ -18,6 +18,7 @@ namespace Ilwis {
 namespace pythonapi {
     class FeatureAttributeDefinition;
     class FeatureIterator;
+    class Table; // the friend declaration in pythonapi_util.h does not declare it (MSVC accepts that, GCC not)
 
     class FeatureCoverage : public Coverage{
         friend class FeatureIterator;

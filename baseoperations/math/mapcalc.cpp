@@ -86,13 +86,18 @@ bool MapCalc::execute(ExecutionContext *ctx, SymbolTable& symTable)
 
 
 		 PixelIterator iterEnd = end(iterOut);
+		 // an input with fewer bands than the output starts again at its first pixel when it has
+		 // passed its last one (isAtEnd() is already true AT the last pixel, so it can't be used here)
+		 std::map<int, PixelIterator> inputEnds;
+		 for (auto& item : inputRasters)
+			 inputEnds.emplace(item.first, end(item.second));
 		 while (iterOut != iterEnd) {
 			 PIXVALUETYPE v = calc(localActions);
 			 *iterOut = v;
 			 ++iterOut;
 			 for (auto& item : inputRasters) {
 				 ++(item.second);
-                 if (item.second.isAtEnd()) {
+                 if (item.second == inputEnds.at(item.first)) {
                      item.second = item.second.raster();
                  }
              }
@@ -449,7 +454,7 @@ quint64 MapCalc6::createMetadata()
     operation.setLongName("MapCalc 6");
     operation.setSyntax("mapcalc(expression,gridcoverage|number,gridcoverage|number,gridcoverage|number,gridcoverage|number,gridcoverage|number,gridcoverage|number)");
     operation.setDescription(TR("Generates a new numerical rastercoverage based on the expression, applied to all the pixels, max 6 parameters"));
-    operation.setInParameterCount({6});
+    operation.setInParameterCount({7});
     operation.addInParameter(0,itSTRING, TR("Expression"), TR("The expression is an mathematical expression were the numbers indicate indexes in the parameter list. So @1 would mean the first raster of the parameters. Expressions take than the from of for example (@1 + @2)/2"));
     operation.parameterNeedsQuotes(0);
     operation.addInParameter(1,itRASTER | itNUMBER, TR("raster or number"), TR("Rasters with numerical domain"));

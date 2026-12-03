@@ -411,6 +411,7 @@ public:
      * \param flw the requested flow
      */
     void setFlow(Flow flw);
+    Flow flow() const { return _flow; }
 
     /*!
      * \brief Checks if a certain pixel is inside this PixelIterator
@@ -623,33 +624,19 @@ private:
     }
 
     bool moveXYZ(qint64 delta) {
+        if ( _selectionIndex >= 0) { // a geometry selection: one reachable pixel at a time
+            for(qint64 i = 0; i < delta; ++i)
+                if (!stepInSelection())
+                    return false;
+            return true;
+        }
         _x += delta;
         _linearposition += delta;
         _localOffset += delta;
         _xChanged = true;
         _yChanged = _zChanged = false;
-        if ( _selectionIndex < 0){
-            if ( _x > _endx || _z > _endz || _x < _box.min_corner().x) {
-                return moveYZ(delta);
-            }
-        } else {
-            qint64 selectionPix = (qint64)_selectionPixels[_y].size();
-            if (  selectionPix  == 0 ){
-                 _x = _endx + 1;
-                 if(!moveYZ(delta))
-                    return false;
-                _selectionIndex = 0;
-                _insideSelection = false;
-            }
-            else if ( _x == _selectionPixels[_y][_selectionIndex]){ // passed a boundary on this row
-                _insideSelection = !_insideSelection;
-
-                if (!_insideSelection ) {
-                    if(!move2NextSelection(delta))
-                        return false;
-                }else
-                    ++_selectionIndex;
-            }
+        if ( _x > _endx || _z > _endz || _x < _box.min_corner().x) {
+            return moveYZ(delta);
         }
         return true;
     }
@@ -657,7 +644,9 @@ private:
     bool moveYZ(qint64 delta);
     bool moveXY(qint64 delta);
     bool moveXZ(qint64 delta);
-    bool move2NextSelection(qint64 delta);
+    // a geometry selection holds per row runs [start, end] (inclusive pairs) in _selectionPixels;
+    // _selectionIndex is the index of the start of the current run
+    bool stepInSelection();
     void cleanUp4PolyBoundaries(const std::vector<Ilwis::Pixel> &selectionPix, geos::geom::Geometry *selection);
     bool move2NextBlock();
 };

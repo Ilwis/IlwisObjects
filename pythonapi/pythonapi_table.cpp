@@ -91,10 +91,33 @@ namespace pythonapi {
             return idx;
     }
 
+    // A coordinate column's formatted value is the text "x y z"; its raw value becomes an ilwis.Coordinate
+    // (as in record()).
+    static bool holdsCoordinates(const Ilwis::ColumnDefinition& coldef){
+        return coldef.isValid() && coldef.datadef().domain<>().isValid() && hasType(coldef.datadef().domain<>()->valueType(), itCOORDINATE);
+    }
+
+    // A time column stores julian days; its domain turns them into dates/times (undefined: invalid,
+    // so None), as cell() does.
+    static bool holdsTimes(const Ilwis::ColumnDefinition& coldef){
+        return coldef.isValid() && coldef.datadef().domain<>().isValid() && hasType(coldef.datadef().domain<>()->valueType(), itDATETIME);
+    }
+
+    static std::vector<QVariant> asTimes(const Ilwis::ColumnDefinition& coldef, std::vector<QVariant> values){
+        for (QVariant& v : values)
+            v = coldef.datadef().domain<>()->impliedValue(v);
+        return values;
+    }
+
     PyObject* Table::cell(const std::string& name, quint32 rec){
-        QVariant ret = this->ptr()->as<Ilwis::Table>()->cell(QString::fromStdString(name), rec,false);
-        if (!ret.isValid())
+        auto table = this->ptr()->as<Ilwis::Table>();
+        bool raw = holdsCoordinates(table->columndefinition(QString::fromStdString(name)));
+        QVariant ret = table->cell(QString::fromStdString(name), rec, raw);
+        if (!ret.isValid()) {
+            if (table->columnIndex(QString::fromStdString(name)) != Ilwis::iUNDEF && rec < table->recordCount())
+                return PyNone(); // an undefined value (e.g. a time outside its domain)
             throw std::out_of_range(QString("No attribute '%1' found or record %2 out of bound").arg(name.c_str()).arg(rec).toStdString());
+        }
         return QVariant2PyObject(ret);
     }
 
@@ -103,7 +126,10 @@ namespace pythonapi {
              this->ptr()->as<Ilwis::Table>()->loadData();
         }
         if(this->ptr()->as<Ilwis::Table>()->isDataLoaded()){
-            QVariant ret = this->ptr()->as<Ilwis::Table>()->cell(colIndex, rec,false);
+            auto table = this->ptr()->as<Ilwis::Table>();
+            QVariant ret = table->cell(colIndex, rec, holdsCoordinates(table->columndefinition(colIndex)));
+            if (!ret.isValid() && colIndex < table->columnCount() && rec < table->recordCount())
+                return PyNone(); // an undefined value (e.g. a time outside its domain)
             if (!ret.isValid())
                 throw std::out_of_range(QString("No attribute in '%1.' column found or record %2 out of bound").arg(colIndex).arg(rec).toStdString());
             return QVariant2PyObject(ret);
@@ -149,11 +175,17 @@ namespace pythonapi {
     }
 
     PyObject* Table::column(const std::string& name) const{
-        return StdVectorOfQVariant2PyTuple(this->ptr()->as<Ilwis::Table>()->column(QString::fromStdString(name)));
+        auto table = this->ptr()->as<Ilwis::Table>();
+        Ilwis::ColumnDefinition coldef = table->columndefinition(QString::fromStdString(name));
+        std::vector<QVariant> values = table->column(QString::fromStdString(name));
+        return StdVectorOfQVariant2PyTuple(holdsTimes(coldef) ? asTimes(coldef, values) : values);
     }
 
     PyObject* Table::column(quint32 columnIndex) const{
-        return StdVectorOfQVariant2PyTuple(this->ptr()->as<Ilwis::Table>()->column(columnIndex));
+        auto table = this->ptr()->as<Ilwis::Table>();
+        Ilwis::ColumnDefinition coldef = table->columndefinition(columnIndex);
+        std::vector<QVariant> values = table->column(columnIndex);
+        return StdVectorOfQVariant2PyTuple(holdsTimes(coldef) ? asTimes(coldef, values) : values);
     }
 
     void Table::setCells(const std::string &name, PyObject *container)
@@ -233,7 +265,14 @@ namespace pythonapi {
     }
 
     PyObject* Table::record(quint32 rec) const{
-        return StdVectorOfQVariant2PyTuple(this->ptr()->as<Ilwis::Table>()->record(rec));
+        auto table = this->ptr()->as<Ilwis::Table>();
+        std::vector<QVariant> values = table->record(rec);
+        for (quint32 col = 0; col < values.size() && col < table->columnCount(); ++col) {
+            Ilwis::ColumnDefinition coldef = table->columndefinition(col);
+            if (holdsTimes(coldef))
+                values[col] = coldef.datadef().domain<>()->impliedValue(values[col]);
+        }
+        return StdVectorOfQVariant2PyTuple(values);
     }
 
     Table* Table::toTable(Object *obj){

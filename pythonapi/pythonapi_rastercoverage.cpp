@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <memory>
 #include <string>
+#include <type_traits>
 #include <vector>
 #include "../../core/ilwisobjects/ilwisobject.h"
 #include "../../core/ilwisobjects/ilwisdata.h"
@@ -428,9 +429,25 @@ PixelIterator RasterCoverage::__iter__(){
     return PixelIterator(this);
 }
 
+// Whether v is ILWIS's "undefined" for an array of type V: Python code marks undefined values in
+// integer arrays with ilwis.Const.iUNDEF (any integer type of 32 bits or more), shUNDEF (16 bits)
+// or i64UNDEF (64 bits), and in float32 arrays with flUNDEF; float64 arrays use rUNDEF itself.
+template<class V> bool isUndef(V v){
+    if constexpr (std::is_same_v<V, qint16>)
+        return v == Ilwis::shUNDEF;
+    else if constexpr (std::is_integral_v<V> && sizeof(V) == 4)
+        return qint64(v) == Ilwis::iUNDEF;
+    else if constexpr (std::is_integral_v<V> && sizeof(V) == 8)
+        return qint64(v) == Ilwis::iUNDEF || qint64(v) == Ilwis::i64UNDEF;
+    else if constexpr (std::is_same_v<V, float>)
+        return v == Ilwis::flUNDEF;
+    else
+        return false;
+}
+
 template<class V> void setValues(V *buffer, quint64 nItems, Ilwis::PixelIterator& iter){
    for(quint64 i=0; i < nItems; ++i) {
-       *iter = buffer[i];
+       *iter = isUndef(buffer[i]) ? Ilwis::rUNDEF : double(buffer[i]);
        ++iter;
    }
 }

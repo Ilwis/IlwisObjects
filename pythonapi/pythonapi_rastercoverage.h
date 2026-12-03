@@ -19,6 +19,7 @@ namespace pythonapi {
 
     class DataDefinition;
     class Domain;
+    class Table; // the friend declaration in pythonapi_util.h does not declare it (MSVC accepts that, GCC not)
 
     class RasterCoverage : public Coverage{
          friend class PixelIterator;

@@ -16,6 +16,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
 #include <QVariant>
+#include <vector>
 #include "errmessages.h"
 #include "rastercoverage.h"
 #include "ilwiscoordinate.h"
@@ -23,6 +24,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "kernel.h"
 #include "operationExpression.h"
 #include "operation.h"
+#include "operationhelper.h"
 #include "kernelmessages.h"
 #include "mastercatalog.h"
 #include "symboltable.h"
@@ -70,6 +72,13 @@ Ilwis::OperationImplementation::State Pixel2Coord::prepare(ExecutionContext *ctx
         QString name = _expression.parm(1).value();
         QVariant var = st.getValue(name);
         _pixel = var.value<Pixel>();
+        if (!_pixel.isValid()) { // not a variable: the text "pixel(x,y[,z])" or "x y [z]" (e.g. from Python)
+            std::vector<double> xyz = OperationHelper::numbersFromText(name);
+            if (xyz.size() == 2)
+                _pixel = Pixel(qint32(xyz[0]), qint32(xyz[1]));
+            else if (xyz.size() == 3)
+                _pixel = Pixel(qint32(xyz[0]), qint32(xyz[1]), qint32(xyz[2]));
+        }
     }
     if ( _expression.parameterCount() == 3) {
         bool ok1, ok2, ok3=true;

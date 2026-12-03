@@ -149,6 +149,10 @@ public:
     static double valueAt(quint32& index, const Range *rng);
 
     static QString valueAsString(quint32 &index, const Range *rng);
+protected:
+    // sets min and max as given, without snapping them to the resolution (time intervals:
+    // dates lie on .5 julian days, so snapping them to whole days would shift them)
+    void bounds(double mi, double ma) { _min = mi; _max = ma; }
 private:
 
     double _min;

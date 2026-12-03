@@ -114,18 +114,29 @@ Ilwis::OperationImplementation::State RankOrderRasterFilter::prepare(ExecutionCo
     if (stmt.exec(query)) {
         if ( stmt.next()) {
             quint32 rows = stmt.value(0).toInt();
-            if ( rows == 0 && _expression.parameterCount() > 3) {// == user-defined
-                rows = _expression.parm(2).value().toUInt();
-                quint32 columns = _expression.parm(3).value().toUInt();
+            if ( rows == 0) {// == user-defined: columns, rows [,index] are parameters (as in the syntax)
+                if (_expression.parameterCount() < 4) {
+                    ERROR2(ERR_ILLEGAL_VALUE_2, TR("parameter count"), TR("filter %1 needs columns and rows").arg(name));
+                    return sPREPAREFAILED;
+                }
+                bool okc, okr;
+                quint32 columns = _expression.parm(2).value().toUInt(&okc);
+                rows = _expression.parm(3).value().toUInt(&okr);
+                if (!okc || !okr || columns == 0 || rows == 0) {
+                    ERROR2(ERR_ILLEGAL_VALUE_2, TR("filter size"), _expression.parm(2).value() + " " + _expression.parm(3).value());
+                    return sPREPAREFAILED;
+                }
                 filter->colrow(columns,rows);
+                quint32 index = (columns * rows) / 2; // default: the median
                 if ( _expression.parameterCount() == 5){
                     bool ok;
-                    filter->index(_expression.parm(4).value().toUInt(&ok));
-                    if (!ok){
+                    index = _expression.parm(4).value().toUInt(&ok);
+                    if (!ok || index >= columns * rows){
                         ERROR2(ERR_ILLEGAL_VALUE_2,TR("parameter"),    _expression.parm(4).value());
                         return sPREPAREFAILED;
                     }
                 }
+                filter->index(index);
             }
         }
     }

@@ -57,7 +57,7 @@ template<class T> bool compare(const T& va, LogicalOperator op, const T vb){
     case loGREATER:
         return va > vb;
     case loGREATEREQ:
-        return va <= vb;
+        return va >= vb;
     default:
         return false;
     }
@@ -96,20 +96,24 @@ OperationImplementation::State Compare::prepare(ExecutionContext *ctx,const Symb
     _secondValue.toDouble(&ok2);
     _numeric = ok1 && ok2;
 
-   QString type = _expression.parm(1).value();
-   if ( type == "equals" || type == "=="){
-       _operator = loEQ;
-   }else if ( type == "not equals" || type == "!="){
-       _operator = loNEQ;
-   }else if ( type == "greater than" || type == ">"){
-       _operator = loGREATER;
-   } else if ( type == "less than" || type == "<"){
-       _operator = loLESS;
-   }else if ( type == "greater or equal" || type == "<="){
-       _operator = loGREATEREQ;
-   }else if ( type == "less or equal" || type == ">="){
-       _operator = loGREATEREQ;
-   }
+    // the names of the syntax, the spelled out names and the symbols
+    QString type = _expression.parm(1).value().toLower();
+    if ( type == "equals" || type == "==" || type == "="){
+        _operator = loEQ;
+    }else if ( type == "notequals" || type == "not equals" || type == "!=" || type == "<>"){
+        _operator = loNEQ;
+    }else if ( type == "greaterthan" || type == "greatherthan" || type == "greater than" || type == ">"){
+        _operator = loGREATER;
+    } else if ( type == "lessthan" || type == "less than" || type == "<"){
+        _operator = loLESS;
+    }else if ( type == "greaterorequal" || type == "greater or equal" || type == ">="){
+        _operator = loGREATEREQ;
+    }else if ( type == "lessorequal" || type == "less or equal" || type == "<="){
+        _operator = loLESSEQ;
+    }else{
+        kernel()->issues()->log(TR("%1 is not a valid compare operator").arg(_expression.parm(1).value()));
+        return sPREPAREFAILED;
+    }
 
     return sPREPARED;
 }
@@ -119,7 +123,7 @@ quint64 Compare::createMetadata()
 {
     OperationResource operation({"ilwis://operations/compare"});
     operation.setLongName("Compare");
-    operation.setSyntax("compare(firstvalue,operator=!equals|notequals|greatherthan|lessthan|greaterorequal|lessorequal,secondvalue)");
+    operation.setSyntax("compare(firstvalue,operator=!equals|notequals|greaterthan|lessthan|greaterorequal|lessorequal,secondvalue)");
     operation.setDescription(TR("Returns set values. compares two values and returns a boolean result"));
     operation.setInParameterCount({3});
     operation.addInParameter(0,itNUMBER|itSTRING|itBOOL, TR("first value"),TR("left hand of the compare operation"));

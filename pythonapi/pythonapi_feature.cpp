@@ -87,15 +87,22 @@ Feature Feature::createSubFeature(PyObject* subFeatureIndex, const Geometry &geo
     return Feature(ilwFeat, _coverage);
 }
 
+// A coordinate attribute's formatted value is the text "x y z"; its raw value becomes an ilwis.Coordinate
+// (as in record()).
+static bool holdsCoordinates(const Ilwis::ColumnDefinition& coldef){
+    return coldef.isValid() && coldef.datadef().domain<>().isValid() && hasType(coldef.datadef().domain<>()->valueType(), itCOORDINATE);
+}
+
 PyObject* Feature::__getitem__(std::string name){
-    QVariant ret = this->ptr()->cell(QString::fromStdString(name), false);
+    QString qname = QString::fromStdString(name);
+    QVariant ret = this->ptr()->cell(qname, holdsCoordinates(this->ptr()->attributedefinition(qname)));
     if (!ret.isValid())
         throw std::out_of_range(QString("No attribute '%1' found").arg(name.c_str()).toStdString());
     return QVariant2PyObject(ret);
 }
 
 PyObject* Feature::__getitem__(quint32 colIndex){
-    QVariant ret = this->ptr()->cell(colIndex, false);
+    QVariant ret = this->ptr()->cell(colIndex, holdsCoordinates(this->ptr()->attributedefinition(colIndex)));
     if (!ret.isValid())
         throw std::out_of_range(QString("No attribute in '%1.' column found").arg(colIndex).toStdString());
     return QVariant2PyObject(ret);
@@ -103,7 +110,8 @@ PyObject* Feature::__getitem__(quint32 colIndex){
 
 PyObject* Feature::attribute(std::string name,const QVariant& defaultValue){
     if (defaultValue.isNull()){
-        QVariant ret =  this->ptr()->cell(QString::fromStdString(name),false);
+        QString qname = QString::fromStdString(name);
+        QVariant ret =  this->ptr()->cell(qname, holdsCoordinates(this->ptr()->attributedefinition(qname)));
         if (!ret.isValid())
             throw std::out_of_range(QString("No attribute '%1' found").arg(name.c_str()).toStdString());
         return QVariant2PyObject(ret);

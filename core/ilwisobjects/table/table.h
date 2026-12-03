@@ -302,6 +302,7 @@ public:
 	virtual void recalcRanges() = 0;
     virtual NumericStatistics statistics(const QString& columnName, int mode= NumericStatistics::pBASIC, int bins = 0) = 0;
 
+
 protected:
     Table(const Resource& resource) :
     IlwisObject(resource)

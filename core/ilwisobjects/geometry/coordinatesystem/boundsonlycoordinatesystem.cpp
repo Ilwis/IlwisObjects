@@ -71,6 +71,13 @@ IlwisTypes BoundsOnlyCoordinateSystem::ilwisType() const
     return itBOUNDSONLYCSY;
 }
 
+IlwisObject *BoundsOnlyCoordinateSystem::clone()
+{
+    BoundsOnlyCoordinateSystem *csy = new BoundsOnlyCoordinateSystem();
+    copyTo(csy);  // CoordinateSystem::copyTo: name, description, envelope ...
+    return csy;
+}
+
 QString BoundsOnlyCoordinateSystem::toWKT(quint32 spaces) const
 {
     return sUNDEF;

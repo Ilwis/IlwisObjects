@@ -52,10 +52,13 @@ bool CreateBoundsOnlyCsy::execute(ExecutionContext *ctx, SymbolTable &symTable)
             return false;
 
     IBoundsOnlyCoordinateSystem csy;
+    csy.prepare();
+    if (!_name.isEmpty())
+        csy->name(_name);
     csy->envelope(Envelope(Coordinate(_minx, _miny), Coordinate(_maxx, _maxy)));
     csy->setDescription(_description);
     QVariant value;
-    value.setValue<IBoundsOnlyCoordinateSystem>(csy);
+    value.setValue<ICoordinateSystem>(csy); // as the other csy creators: the script's assignment copies an ICoordinateSystem
     logOperation(csy, _expression);
     ctx->setOutput(symTable,value,csy->name(),itCOORDSYSTEM,csy->resource());
 

@@ -91,6 +91,11 @@ Range& Domain::getRange(){
         auto *pp = new pythonapi::NumericItemRange(irn);
         return *(static_cast<pythonapi::Range *>(pp));
     }
+    if ( hasType(rr->valueType(),itPALETTECOLOR)){ // before itCOLOR, which includes it
+        Ilwis::ColorPalette *irn = rr->clone()->as<Ilwis::ColorPalette>();
+        auto *pp = new pythonapi::ColorPalette(irn);
+        return *(static_cast<pythonapi::Range *>(pp));
+    }
     if ( hasType(rr->valueType(),itCOLOR)){
         Ilwis::ContinuousColorRange *irn = rr->clone()->as<Ilwis::ContinuousColorRange>();
         auto *pp = new pythonapi::ContinuousColorRange(irn);

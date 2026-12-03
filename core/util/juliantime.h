@@ -368,6 +368,9 @@ public:
     bool isValid() const;
     double get(TimePart part) const;
 	bool isFullDays() const;
+private:
+    // the duration in calendar parts: years, months and days from 0, hours from midnight
+    void parts(int& years, int& months, int& days, int& hours, int& minutes, double& seconds) const;
 };
 
 class KERNELSHARED_EXPORT TimeInterval : public NumericRange {

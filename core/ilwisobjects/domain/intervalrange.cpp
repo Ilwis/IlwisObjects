@@ -381,8 +381,8 @@ QString IntervalRange::toString() const {
 			+ "|" + QString::number(item->range().min()) 
 			+ "|" + QString::number(item->range().max())
 			+ "|" + QString::number(item->range().resolution())
-			+ "|" + item->as<Interval>()->description() 
-			+ "|" + item->as<Interval>()->code();
+			+ "|" + item->description() // not as<Interval>(): a TimeIntervalItem is no Interval
+			+ "|" + item->code();
 	}
 	return "intervalrange:" + resource;
 }

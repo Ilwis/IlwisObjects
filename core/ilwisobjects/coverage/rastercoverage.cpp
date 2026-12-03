@@ -974,6 +974,23 @@ void RasterCoverage::primaryKey(const QString &key)
     }
 }
 
+bool RasterCoverage::isCompatibleWith(const IlwisObject *obj, bool strict) const
+{
+    if ( !obj || !obj->isValid())
+        return false;
+    if(obj->ilwisType() != itRASTER)
+        return false;
+    const RasterCoverage *raster = static_cast<const RasterCoverage *>(obj);
+    if(!georeference()->isCompatible(raster->georeference()))
+        return false;
+    if(!_datadefCoverage.isCompatibleWith(raster->datadef()))
+        return false;
+    if ( size() != raster->size())
+        return false;
+    return true;
+
+}
+
 RasterStackDefinition &RasterCoverage::stackDefinitionRef()
 {
     return _bandDefinition;

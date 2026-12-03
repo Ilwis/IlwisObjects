@@ -172,7 +172,7 @@ bool ConvertColumnDomain::execute(ExecutionContext *ctx, SymbolTable &symTable)
         ok = translate2TimeColumn(_inputTable,outputTable, _columnName, values);
     }
     if ( _targetDomainType == "float" ){
-        translate2NumericColumn<double>(_inputTable,outputTable, _columnName, values, rUNDEF);
+        ok = translate2NumericColumn<double>(_inputTable,outputTable, _columnName, values, rUNDEF);
     }
     if ( _targetDomainType == "integer" ){
         ok = translate2NumericColumn<qint32>(_inputTable,outputTable, _columnName, values, iUNDEF);

@@ -38,6 +38,7 @@ public:
     virtual bool isLatLon() const;
     virtual bool isUnknown() const;
     IlwisTypes ilwisType() const;
+    IlwisObject *clone() override;
     QString toWKT(quint32 spaces=0) const;
 	bool isCompatibleWith(const IlwisObject *obj, bool strict = false) const override;
 };

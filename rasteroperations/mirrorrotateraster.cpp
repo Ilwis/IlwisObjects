@@ -204,6 +204,8 @@ Ilwis::OperationImplementation::State MirrorRotateRaster::prepare(ExecutionConte
             .arg(outputenv.toString())
             .arg(sz.toString());
     _outputRaster->georeference(grfs);
+    // a georeference is 2D: give the output the bands of the input again
+    _outputRaster->size(sz);
     if (outputName != sUNDEF)
         _outputRaster->name(outputName);
 

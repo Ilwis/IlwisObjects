@@ -38,6 +38,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "featurecoverage.h"
 #include "feature.h"
 #include "symboltable.h"
+#include "operationhelper.h"
 #include "operationExpression.h"
 #include "operation.h"
 #include "gridding.h"
@@ -62,10 +63,11 @@ bool Gridding::execute(ExecutionContext *ctx, SymbolTable &symTable)
 
     for(int fx=0; fx < _xsize; ++fx) {
         for(int fy=0; fy < _ysize; ++fy) {
-            Coordinate c1(_top + std::vector<double>{_cellXSize * fx, _cellYSize * fy });
-            Coordinate c2(_top +std::vector<double>{_cellXSize * (fx+1), _cellYSize * fy });
-            Coordinate c3(_top + std::vector<double>{_cellXSize * (fx+1), _cellYSize * (fy+1) });
-            Coordinate c4(_top + std::vector<double>{_cellXSize * fx, _cellYSize * (fy+1) });
+            // _top is the top-left corner: the cells go right and down from it
+            Coordinate c1(_top + std::vector<double>{_cellXSize * fx, -_cellYSize * fy });
+            Coordinate c2(_top + std::vector<double>{_cellXSize * (fx+1), -_cellYSize * fy });
+            Coordinate c3(_top + std::vector<double>{_cellXSize * (fx+1), -_cellYSize * (fy+1) });
+            Coordinate c4(_top + std::vector<double>{_cellXSize * fx, -_cellYSize * (fy+1) });
             auto coords = std::make_unique<geos::geom::CoordinateSequence>();
             coords->add(c1);
             coords->add(c2);
@@ -144,8 +146,10 @@ OperationImplementation::State Gridding::prepare(ExecutionContext *ctx, const Sy
     QString name = _expression.parm(1).value();
     QVariant var = st.getValue(name);
     _top = var.value<Coordinate>();
-    if (!_top.isValid() || _top.is0()) {
-        _top = var.value<Coordinate>();
+    if (!_top.isValid() || _top.is0()) { // not a variable: the text "coordinate(x,y)" or "x y" (e.g. from Python)
+        std::vector<double> xy = OperationHelper::numbersFromText(name);
+        if (xy.size() == 2 || xy.size() == 3)
+            _top = Coordinate(xy[0], xy[1]);
     }
     if (!_top.isValid() || _top.is0()) {
         ERROR2(ERR_ILLEGAL_VALUE_2,"parameter value",name);
@@ -184,7 +188,8 @@ OperationImplementation::State Gridding::prepare(ExecutionContext *ctx, const Sy
     }
     _outfeatures.prepare();
     _outfeatures->coordinateSystem(_csy);
-    Envelope env(_top, _top + std::vector<double>{_cellXSize * _xsize, _cellYSize * _ysize });
+    // from the bottom-left to the top-right corner of the grid (it goes down from _top)
+    Envelope env(_top + std::vector<double>{0, -_cellYSize * _ysize}, _top + std::vector<double>{_cellXSize * _xsize, 0});
     _outfeatures->envelope(env);
     return sPREPARED;
 }

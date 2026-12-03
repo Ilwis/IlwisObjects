@@ -244,9 +244,10 @@ bool IlwisScript::evaluate(SymbolTable& symbols, ExecutionContext *ctx, const QS
                         ok &= copyObject<GeoReference>(sym, resultName,symbols);
                     } else if (hasType(tp, itTABLE | itCOLUMN)){
                         // try generic type first (Table); if failed try specific type (FlatTable)
-                        ok &= copyObject<Table>(sym, resultName,symbols,false, additionalInfo);
-                        if (!ok && tp == itFLATTABLE)
-                            ok &= copyObject<FlatTable>(sym, resultName,symbols,false, additionalInfo);
+                        bool copied = copyObject<Table>(sym, resultName,symbols,false, additionalInfo);
+                        if (!copied && tp == itFLATTABLE)
+                            copied = copyObject<FlatTable>(sym, resultName,symbols,false, additionalInfo);
+                        ok &= copied;
                        /* QSharedPointer<Selector> selector = _outParms->selector(result);
                         if (!selector.isNull()){
                             QString varName = selector->variable();
@@ -277,6 +278,12 @@ bool IlwisScript::evaluate(SymbolTable& symbols, ExecutionContext *ctx, const QS
                        // tp = Domain::ilwType(val);
                     }
                     resultName.remove(".ilwis"); // dont need that here
+                    // a value (number, text, pixel, coordinate ...): keep it under the assigned name and
+                    // report it as the result, as is done for objects above
+                    if (sym.isValid()) {
+                        symbols.setSymbol(resultName, Symbol(1000, tp, sym._var));
+                        ctx->_results.push_back(resultName);
+                    }
                    // ctx->addOutput(symbols,_expression->value(),resultName, tp, Resource());
                 }
                 //ctx->addOutput(symbols,_expression->value(),result, tp, Resource());

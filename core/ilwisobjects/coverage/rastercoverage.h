@@ -115,7 +115,7 @@ public:
     virtual void setAttributes(const ITable &otherTable, const QString& joinColumn=sUNDEF);
     QString primaryKey() const;
     void primaryKey(const QString& key);
-
+    bool isCompatibleWith( const IlwisObject* obj, bool strict=false) const;
 
     /*!
      * Returns a reference to the IGeoReference of this RasterCoverage.<br>

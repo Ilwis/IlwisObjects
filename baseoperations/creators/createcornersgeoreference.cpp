@@ -62,14 +62,14 @@ bool CreateCornersGeoreference::execute(ExecutionContext *ctx, SymbolTable &symT
     _miny -=	deltay;
     _maxx += deltax;
     _maxy += deltay;
-    if (!_centerOfPixels)
+    if (_centerOfPixels) // the corners are the centres of the corner pixels: half a pixel beyond them on each side
     {
         xsize += 1;
         ysize += 1;
     }
-    QString code= QString("code=georef:type=corners,csy=%1,envelope=%2 %3 %4 %5,gridsize=%6 %7").arg(_csy->resource().url().toString())
+    QString code= QString("code=georef:type=corners,csy=%1,envelope=%2 %3 %4 %5,gridsize=%6 %7,cornerofcorners=%8").arg(_csy->resource().url().toString())
             .arg(_minx).arg(_miny).arg(_maxx).arg(_maxy)
-            .arg(xsize).arg(ysize);
+            .arg(xsize).arg(ysize).arg(_centerOfPixels ? "no" : "yes");
     if ( _name != ""){
         code += ",name=" + _name;
     }

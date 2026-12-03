@@ -97,6 +97,15 @@ static double rSphericalDistance(double rRadius, const LatLon& ll_1, const LatLo
 	return c * rRadius;
 }
 
+// A link id from the drainage table (DownstreamLinkID): the ids are 1..n; the most downstream
+// segment has an undefined link, stored as rUNDEF in the value column (toInt() gives 0 for it).
+static long linkId(const QVariant& v)
+{
+	bool ok;
+	double d = v.toDouble(&ok);
+	return (!ok || isNumericalUndef(d) || d < 1) ? iUNDEF : (long)d;
+}
+
 MapCatchmentMerge::MapCatchmentMerge()
 {
 }
@@ -202,6 +211,8 @@ bool MapCatchmentMerge::execute(ExecutionContext* ctx, SymbolTable& symTable)
 
 			Table* tbl = static_cast<Table*>(_outputPathTable->clone());
 			tbl->addColumn(COVERAGEKEYCOLUMN, segDomain);
+			for (int i = 0; i < tsz; i++)   // flow path i is record i: key item i (named i+1)
+				tbl->setCell(COVERAGEKEYCOLUMN, i, QVariant(i));
 			_longestPathFeature->setAttributes(tbl);
 
 			QVariant value;
@@ -226,6 +237,8 @@ bool MapCatchmentMerge::execute(ExecutionContext* ctx, SymbolTable& symTable)
 
 			Table* tbl = static_cast<Table*>(_outputExtractSegTable->clone());
 			tbl->addColumn(COVERAGEKEYCOLUMN, segDomain);
+			for (int i = 0; i < tsz; i++)   // segment i is record i: key item i (named i+1)
+				tbl->setCell(COVERAGEKEYCOLUMN, i, QVariant(i));
 			_outputExtraxtedSegmentMap->setAttributes(tbl);
 
 			QVariant value;
@@ -239,6 +252,9 @@ bool MapCatchmentMerge::execute(ExecutionContext* ctx, SymbolTable& symTable)
 		{
 			Table* tbl = static_cast<Table*>(_outputTable->clone());
 			tbl->addColumn(COVERAGEKEYCOLUMN, _outDomain);
+			// polygon i is merged catchment i (raster2polygon makes them in raster value order)
+			for (int i = 0; i < (int)_outputPolygonMap->featureCount(); i++)
+				tbl->setCell(COVERAGEKEYCOLUMN, i, QVariant(i));
 			_outputPolygonMap->setAttributes(tbl);
 			QVariant value;
 			value.setValue<IFeatureCoverage>(_outputPolygonMap);
@@ -270,8 +286,12 @@ Ilwis::OperationImplementation::State MapCatchmentMerge::prepare(ExecutionContex
 	QString demrasterStr = _expression.parm(3).value();
 
 
+	// the drainage segment lines (2nd output of DrainageNetworkOrdering): the optional 7th parameter, or
+	// else the segment map that has the name of the ordering raster (ILWIS 3 files: x.mpr -> x.mps)
 	QString drnStreamSegStr = drnstreamStr;
 	drnStreamSegStr.replace(".mpr", ".mps");
+	if (_expression.parameterCount() == 7)
+		drnStreamSegStr = _expression.parm(6).value();
 	if (!_internelDranageSegmentMap.prepare(drnStreamSegStr, itFEATURE)) {
 		ERROR2(ERR_COULD_NOT_LOAD_2, drnStreamSegStr, "");
 		return sPREPAREFAILED;
@@ -523,10 +543,12 @@ bool MapCatchmentMerge::executeCatchmentMerging()
 	// init output
 	while (m_iterOut != inEnd)
 	{
-		if ((*m_iterOut > 255) || (*m_iterOut == 0))
-			*m_iterOut = iUNDEF;
-		else
+		// merged catchment ids are 1..n here; everything else becomes undefined (no 255 limit: that was
+		// ILWIS 3's byte domain)
+		if (*m_iterOut > 0 && !isNumericalUndef(*m_iterOut))
 			*m_iterOut = *m_iterOut - 1;
+		else
+			*m_iterOut = rUNDEF;
 		++m_iterOut;
 	}
 
@@ -663,7 +685,7 @@ void MapCatchmentMerge::CreateTableSegmentsExtracted()
 
 			_outputExtractSegTable->setCell("UpstreamElevation", iRecs, QVariant(cUpstreamHeightSrc[segid].toDouble()));
 
-			_outputExtractSegTable->setCell("DownstreamLinkID", iRecs, QVariant(cDownstreamLinkSrc[segid].toInt()));
+			_outputExtractSegTable->setCell("DownstreamLinkID", iRecs, QVariant(linkId(cDownstreamLinkSrc[segid])));
 
 			QVariant c1a1;
 			Coordinate crd1 = cDownstreamCoordSrc[segid].value<Coordinate>();
@@ -1023,7 +1045,7 @@ void MapCatchmentMerge::ComputeOtherAttributes()
 				rTotlaDrainageLen += colFlowLength[iRaw].toDouble();
 				rLenDownDrainages = colFlowLength[iRaw].toDouble();
 			}
-			long iDownFlowID = colDownLinkID[iRaw].toInt();
+			long iDownFlowID = linkId(colDownLinkID[iRaw]);
 			bool IsExist;
 			if (iDownFlowID != iUNDEF)
 			{
@@ -1041,7 +1063,7 @@ void MapCatchmentMerge::ComputeOtherAttributes()
 								rLenDownDrainages += vLenPerDrainage[iIndex];
 						else
 							rLenDownDrainages += colFlowLength[iRaw].toDouble();
-						iDownFlowID = colDownLinkID[iRaw].toInt();
+						iDownFlowID = linkId(colDownLinkID[iRaw]);
 					}
 
 				} while (IsExist && iDownFlowID != iUNDEF);
@@ -1172,7 +1194,7 @@ void MapCatchmentMerge::ComputeOtherAttributes()
 		if (m_vOutlet[i - 1].fExtractOverlandFlowPath)
 			StoreSourceSegment(longestcrdbuf.get(), i);
 		double rFlowPathLen = m_rSourceWaterFlowPathLen;
-		long iDownFlowID = colDownLinkID[iRaw].toInt();
+		long iDownFlowID = linkId(colDownLinkID[iRaw]);
 		bool IsExist;
 		if (iDownFlowID != iUNDEF)
 		{
@@ -1201,7 +1223,7 @@ void MapCatchmentMerge::ComputeOtherAttributes()
 						FlowPathAtt.DownstreamCoord = StoreSegment(_internelDranageSegmentMap, longestcrdbuf.get(), iRaw, i);
 						rFlowPathLen += colFlowLength[iRaw].toDouble();
 					}
-					iDownFlowID = colDownLinkID[iRaw].toInt();
+					iDownFlowID = linkId(colDownLinkID[iRaw]);
 				}
 			} while (IsExist && iDownFlowID != iUNDEF);
 		}
@@ -1450,12 +1472,14 @@ Coordinate MapCatchmentMerge::ComputeCenterDrainage(long iDrainageID, double rLe
 	while (fCondition && iDrainageID != iUNDEF)
 	{
 		long iRaw = iDrainageID - 1;
+		if (iRaw < 0 || iRaw >= (long)colFlowLength.size())
+			break;
 
 		rLenDrainage += colFlowLength[iRaw].toDouble();
 		if (rLenDrainage > rLength)
 			fCondition = false;
 		else
-			iDrainageID = colDownstreamLinkID[iRaw].toInt();
+			iDrainageID = linkId(colDownstreamLinkID[iRaw]);
 	}
 
 	ITable tbl = sm->attributeTable();
@@ -2351,7 +2375,7 @@ void MapCatchmentMerge::AddLink2StreamSegments()
 		if (da.iOrder > m_iMaxOrderNumber)
 			m_iMaxOrderNumber = da.iOrder;
 
-		da.iDownStreamID = colDownStreamLink[i].toInt();
+		da.iDownStreamID = linkId(colDownStreamLink[i]);
 		if (colDownstreamCoord[i].isNull())
 			continue;
 
@@ -2434,16 +2458,17 @@ quint64 MapCatchmentMergeWithOutlet::createMetadata()
 {
 	OperationResource operation({ "ilwis://operations/MapCatchmentMergeWithOutlet" });
 	operation.setSyntax(
-		"MapCatchmentMerge(DrainageNetworkOrderMap,FlowDiractionMap,FlowaccumulationMap,DEM,OutletPointMap,IncludeUndefinedPixels)");
+		"MapCatchmentMerge(DrainageNetworkOrderMap,FlowDiractionMap,FlowaccumulationMap,DEM,OutletPointMap,IncludeUndefinedPixels[,DrainageSegmentMap])");
 
 	operation.setDescription(TR("New merged catchments will be created based on the stream outlets within a catchment; all adjacent catchments that drain into such outlets will be merged"));
-	operation.setInParameterCount({ 6 });
+	operation.setInParameterCount({ 6, 7 });
 	operation.addInParameter(0, itRASTER, TR("Drainage NetWork Ordering Map"), TR("input raster that is the output of the Drainage network ordering operation"));
 	operation.addInParameter(1, itRASTER, TR("Flow Direction Map"), TR("input raster that is the output of the Flow direction operation"));
 	operation.addInParameter(2, itRASTER, TR("Flow accumulation Map"), TR("input raster that is the output of the Flow accumulation operation"));
 	operation.addInParameter(3, itRASTER, TR("DEM"), TR("input raster that is supposed to be a Digital Elevation Model (DEM)"));
 	operation.addInParameter(4, itPOINT, TR("Outlet location Map"), TR("input point map that contains the outlet locations; all sub-catchments draining to these outlets will be merged into new catchments."), OperationResource::ueNONE);
 	operation.addInParameter(5, itSTRING, TR("Includ undefined pixels=yes|no"), TR("This option should be used when your study area contains lakes"), OperationResource::ueNONE);
+	operation.addInParameter(6, itLINE, TR("Drainage segment map"), TR("optional: the segment lines of the Drainage network ordering operation; without it the segment map with the name of the ordering raster is used"), OperationResource::ueNONE);
 
 	operation.parameterNeedsQuotes(1);
 
@@ -2504,16 +2529,17 @@ quint64 MapCatchmentMergeWithStreamOrder::createMetadata()
 	OperationResource operation({ "ilwis://operations/MapCatchmentMergeWithStreamOrder" });
 
 	operation.setSyntax(
-		"MapCatchmentMerge(DrainageNetworkOrderMap,FlowDiractionMap,FlowaccumulationMap,DEM,StreamOrderSystem,StreamOrderValue,ExtractOriginalOrder)");
+		"MapCatchmentMerge(DrainageNetworkOrderMap,FlowDiractionMap,FlowaccumulationMap,DEM,StreamOrderSystem,StreamOrderValue[,DrainageSegmentMap])");
 	operation.setDescription(TR("New merged catchments will be created according to the specified stream order system and the order number; All contiguous catchments which drainages have the specified order number will be merged"));
 
-	operation.setInParameterCount({ 6 });
+	operation.setInParameterCount({ 6, 7 });
 	operation.addInParameter(0, itRASTER, TR("Drainage Net Work Ordering Map"), TR("input raster map that is the output of the Drainage Network Ordering operation"));
 	operation.addInParameter(1, itRASTER, TR("Flow Direction Map"), TR("input raster map that is the output of the Flow Direction operation"));
 	operation.addInParameter(2, itRASTER, TR("Flow accumulation Map"), TR("input raster that is the output of the Flow accumulation operation"));
 	operation.addInParameter(3, itRASTER, TR("DEM"), TR("input raster that is supposed to be a Digital Elevation Model (DEM)"));
 	operation.addInParameter(4, itSTRING, TR("Stream Ordering System = straher|shreve"), TR("Specify Straher or Shreve stream ordering method"));
 	operation.addInParameter(5, itSTRING, TR("Stream Order number"), TR("Straher or Shreve stream order number"), OperationResource::ueNONE);
+	operation.addInParameter(6, itLINE, TR("Drainage segment map"), TR("optional: the segment lines of the Drainage network ordering operation; without it the segment map with the name of the ordering raster is used"), OperationResource::ueNONE);
 
 	operation.parameterNeedsQuotes(3);
 

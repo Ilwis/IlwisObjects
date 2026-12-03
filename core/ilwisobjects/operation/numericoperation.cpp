@@ -83,6 +83,16 @@ NumericRange *NumericOperation::constructRangeFrom(const SPNumericRange &range1,
             rmin = max(range1->min(), range2->min());
             rmax = max(range1->max(), range2->max());
             break;
+        case otMOD: { // |v1 mod v2| < |v2|, with the sign of v1
+            double m = max(fabs(range2->min()), fabs(range2->max()));
+            rmin = range1->min() < 0 ? -m : 0;
+            rmax = range1->max() > 0 ? m : 0;
+            break;
+        }
+        default:
+            rmin = -1e100;
+            rmax = 1e100;
+            break;
     }
     NumericRange *newRange = new NumericRange(rmin,
                                               rmax,
@@ -130,6 +140,14 @@ NumericRange *NumericOperation::constructRangeFrom(const SPNumericRange &range, 
             rmin = max(range->min(), number);
             rmax = max(range->max(), number);
             break;
+        case otMOD: // |v mod number| < |number|, with the sign of v
+            rmin = range->min() < 0 ? -fabs(number) : 0;
+            rmax = range->max() > 0 ? fabs(number) : 0;
+            break;
+        default:
+            rmin = -1e100;
+            rmax = 1e100;
+            break;
     }
     NumericRange *newRange = new NumericRange(rmin, rmax, resolution);
     return newRange;
@@ -152,6 +170,8 @@ bool NumericOperation::mathoperator(const QString &oper)
         _operator = otMIN;
     else if ( oper.toLower() == "max")
         _operator = otMAX;
+    else if ( oper.toLower() == "mod")
+        _operator = otMOD;
     if ( _operator != otUNKNOWN)
         return true;
     return false;

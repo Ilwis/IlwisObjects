@@ -126,36 +126,39 @@ void ZonalStatisticsBase::executeBase(std::unordered_map<quint32, std::pair<doub
 			mapping[rec.cell(pkeyIndex).toUInt()] = rec.cell(_zonalColumnIndex).toDouble();
 		}
 	}
-	for (auto& m : mapping) {
-		if (_aggregationMethod == eAVERAGE || _aggregationMethod == eSUM)
-			result[m.first] = std::pair<double, double>{ 0,0 };
-		if (_aggregationMethod == eMAX)
-			result[m.first] = std::pair<double, double>{ 0,-1e308 };
-		if (_aggregationMethod == eMIN)
-			result[m.first] = std::pair<double, double>{ 0, 1e308 };
-	}
+	// per zone: {aggregated value, number of values}; a zone without (defined) values stays at 0 values
+	for (auto& m : mapping)
+		result[m.first] = std::pair<double, double>{ rUNDEF, 0 };
 
 	PixelIterator iter(_inputRaster1);
 	quint64 count = 0;
 	for (auto v : _inputRaster2) {
-		if (v != rUNDEF) {
-			auto& agg = result[(quint32)v];
-			if (_aggregationMethod == eAVERAGE || _aggregationMethod == eSUM) {
-				agg.first += *iter;
-				agg.second++;
-			}
-			else if (_aggregationMethod == eMAX) {
-				agg.first = std::max(*iter, agg.first);
-			}
-			else if (_aggregationMethod == eMIN) {
-				agg.first = std::min(*iter, agg.first);
-			}
+		double d = *iter;
+		if (v != rUNDEF && !isNumericalUndef(d)) { // undefined data values don't count
+			auto& agg = result.emplace((quint32)v, std::pair<double, double>{ rUNDEF, 0 }).first->second;
+			if (agg.second == 0)
+				agg.first = d;
+			else if (_aggregationMethod == eAVERAGE || _aggregationMethod == eSUM)
+				agg.first += d;
+			else if (_aggregationMethod == eMAX)
+				agg.first = std::max(d, agg.first);
+			else if (_aggregationMethod == eMIN)
+				agg.first = std::min(d, agg.first);
+			agg.second++;
 		}
 		updateTranquilizer(++count, 100);
 		++iter;
 	}
 
 
+}
+
+double ZonalStatisticsBase::zoneValue(const std::pair<double, double>& agg) const {
+	if (agg.second == 0)
+		return rUNDEF; // no (defined) values in the zone
+	if (_aggregationMethod == eAVERAGE)
+		return agg.first / agg.second;
+	return agg.first;
 }
 
 void ZonalStatisticsBase::createMetadata(OperationResource& operation) 
@@ -203,14 +206,9 @@ bool ZonalStatisticsTable::execute(ExecutionContext *ctx, SymbolTable &symTable)
 	int count = 0;
 	int columnIdx = _outputTable->columnIndex("zonal_statistics");
 	for (auto item : result) {
-		int rec = _raw2record[item.first];
-		double res =item.second.first;
-		if (_aggregationMethod == eAVERAGE) {
-			double div = item.second.second;
-			if (div != 0)
-				res /= div;
-			_outputTable->setCell(columnIdx, rec, res);
-		}
+		auto found = _raw2record.find(item.first);
+		if (found != _raw2record.end()) // a zone that isn't in the table has no record to write to
+			_outputTable->setCell(columnIdx, found->second, zoneValue(item.second));
 		updateTranquilizer(++count, 10);
 
 	}
@@ -286,13 +284,8 @@ bool ZonalStatisticsRaster::execute(ExecutionContext *ctx, SymbolTable &symTable
 	PixelIterator iter2(_outputRaster);
 	for (auto v : _inputRaster2) {
 		if (v != rUNDEF) {
-			double res = result[(quint32)v].first;
-			if (_aggregationMethod == eAVERAGE) {
-				double div = result[(quint32)v].second;
-				if ( div != 0)
-					res /= div;
-			}
-			*iter2 = res;
+			auto found = result.find((quint32)v);
+			*iter2 = found != result.end() ? zoneValue(found->second) : rUNDEF;
 		}
 		updateTranquilizer(++count, 100);
 		++iter2;

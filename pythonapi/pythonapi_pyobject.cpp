@@ -185,6 +185,21 @@ namespace pythonapi {
         return ret;
     }
 
+    //=========ilwis types================================
+
+    PyObject* PyCoordinate(double x, double y, double z, bool threeD){
+        PyObject* module = PyImport_ImportModule("ilwis"); // the package that holds this extension
+        if (!module)
+            return nullptr;
+        PyObject* cls = PyObject_GetAttrString(module, "Coordinate");
+        Py_DECREF(module);
+        if (!cls)
+            return nullptr;
+        PyObject* result = threeD ? PyObject_CallFunction(cls, "ddd", x, y, z) : PyObject_CallFunction(cls, "dd", x, y);
+        Py_DECREF(cls);
+        return result;
+    }
+
     //=========datetime================================
 
     PyObject* PyDateFromDate(int year, int month, int day){

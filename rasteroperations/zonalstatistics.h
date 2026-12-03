@@ -58,6 +58,8 @@ typedef IlwisData<Table> ITable;
 
 			static void createMetadata(Ilwis::OperationResource &operation);
 			void executeBase(std::unordered_map<quint32, std::pair<double, double>>& result);
+			// the statistic of a zone from its {aggregated value, number of values}; undefined if it has no values
+			double zoneValue(const std::pair<double, double>& agg) const;
 		};
 
 		class ZonalStatisticsTable : public ZonalStatisticsBase

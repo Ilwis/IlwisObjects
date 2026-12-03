@@ -56,12 +56,26 @@ std::vector<quint32> TableSelector::select(const Table* table, const QString &co
 
         auto iter = status.begin();
         IlwisTypes vt = coldef.datadef().domain()->valueType();
+        bool isTime = hasType(vt, itDATETIME);
+        double val2 = rUNDEF;
+        if ( part.value() != "?") {
+            if ( isTime) {
+                // ISO text (quoted or not) or a julian day
+                QString text = part.value().trimmed();
+                if ( text.size() >= 2 && (text.startsWith(QChar('\'')) || text.startsWith(QChar('"'))))
+                    text = text.mid(1, text.size() - 2);
+                bool ok;
+                double jd = text.toDouble(&ok);
+                val2 = ok ? jd : (double)Time(text);
+            } else
+                val2 = part.value().toDouble();
+        }
         for(const QVariant& var : data) {
             if ( hasType(vt, itNUMBER)){
-                if ( hasType(vt, itDATETIME))
-                    numericCase(part, (double)var.value<Ilwis::Time>(), iter);
+                if ( isTime)
+                    numericCase(part, (double)Time(var), val2, iter); // a stored Time or julian day
                 else
-                    numericCase(part, var.toDouble(), iter);
+                    numericCase(part, var.toDouble(), val2, iter);
             }
             else if ( hasType(vt, itSTRING )){
                 stringCase(part, coldef, var, iter);
@@ -120,10 +134,7 @@ void TableSelector::stringCase(const LogicalExpressionPart& part, const ColumnDe
 }
 
 
-void TableSelector::numericCase(const LogicalExpressionPart& part, double val1, std::vector<bool>::iterator& iter) {
-    double val2 = rUNDEF;
-    if ( part.value() != "?")
-        val2 = part.value().toDouble();
+void TableSelector::numericCase(const LogicalExpressionPart& part, double val1, double val2, std::vector<bool>::iterator& iter) {
     if ( isNumericalUndef(val1))
         val1 = rUNDEF;
 

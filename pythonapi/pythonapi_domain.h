@@ -23,6 +23,7 @@ namespace pythonapi {
     class ItemRange;
 
     class Domain : public IlwisObject{
+    friend class Engine;
     friend class DataDefinition;
     friend class ColumDefinition;
     friend class FeatureCoverage;
@@ -53,6 +54,7 @@ namespace pythonapi {
     };
 
     class NumericDomain : public Domain{
+        friend class Engine;
         friend class Catalog;
         friend class DataDefinition;
         friend class ColumDefinition;

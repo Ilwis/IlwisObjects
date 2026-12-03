@@ -793,43 +793,34 @@ TimeInterval::TimeInterval(IlwisTypes tp) : NumericRange(-BIGTIME, BIGTIME,0) {
     _range.reset(new Ilwis::TimeInterval(tp));
 }
 
+// A python date, datetime, time, ISO text or julian day as an Ilwis::Time
+static Ilwis::Time toIlwisTime(const PyObject* obj){
+    std::unique_ptr<QVariant> qvar(PyObject2QVariant(obj));
+    return Ilwis::Time(*qvar);
+}
+
 TimeInterval::TimeInterval(const PyObject* beg, const PyObject* end, std::string step, IlwisTypes tp):
     NumericRange(-BIGTIME, BIGTIME,0){
-    QVariant* qvar = PyObject2QVariant(beg);
-    Ilwis::Time ilwBeg = qvar->value<Ilwis::Time>();
-    qvar = PyObject2QVariant(end);
-
-    Ilwis::Time ilwEnd = qvar->value<Ilwis::Time>();
+    Ilwis::Time ilwBeg = toIlwisTime(beg);
+    Ilwis::Time ilwEnd = toIlwisTime(end);
     Ilwis::Duration ilwStep {QString::fromStdString(step)};
     _range.reset(new Ilwis::TimeInterval(ilwBeg, ilwEnd, ilwStep, tp));
-
-    delete qvar;
 }
 
 TimeInterval::TimeInterval(Ilwis::Range* ti){
     _range.reset(static_cast<Ilwis::TimeInterval*>(ti));
 }
 
-//std::string TimeInterval::__str__(){
-//    QString begin = static_cast<Ilwis::TimeInterval*>(_range.get())->begin().toString();
-//    QString end = static_cast<Ilwis::TimeInterval*>(_range.get())->end().toString();
-//    return "Start: " + begin.toStdString() + ", End: " + end.toStdString();
-//}
-
 bool TimeInterval::contains(const std::string &value, bool inclusive) const
 {
-    return static_cast<Ilwis::TimeInterval*>(_range.get())->contains(QString::fromStdString(value));
+    return static_cast<Ilwis::TimeInterval*>(_range.get())->contains(QString::fromStdString(value), inclusive);
 }
 
 bool TimeInterval::contains(const PyObject* value, bool inclusive) const
 {
+    // a date/time, ISO text or julian day
     std::unique_ptr<QVariant> qvar(PyObject2QVariant(value));
-    if(qvar->value<Ilwis::Time>())
-    {
-        Ilwis::Time timeVal = qvar->value<Ilwis::Time>();
-        return static_cast<Ilwis::TimeInterval*>(_range.get())->contains(timeVal);
-    } else
-        return static_cast<Ilwis::TimeInterval*>(_range.get())->contains(*qvar);
+    return static_cast<Ilwis::TimeInterval*>(_range.get())->contains(*qvar, inclusive);
 }
 
 
@@ -840,27 +831,32 @@ TimeInterval* TimeInterval::clone() const
 
 void TimeInterval::begin(const PyObject *t)
 {
-    std::unique_ptr<QVariant> qvar(PyObject2QVariant(t));
-    Ilwis::Time timeVal = qvar->value<Ilwis::Time>();
-    static_cast<Ilwis::TimeInterval*>(_range.get())->begin(timeVal);
+    static_cast<Ilwis::TimeInterval*>(_range.get())->begin(toIlwisTime(t));
 }
 
 void TimeInterval::end(const PyObject *t)
 {
-    std::unique_ptr<QVariant> qvar(PyObject2QVariant(t));
-    Ilwis::Time timeVal = qvar->value<Ilwis::Time>();
-    static_cast<Ilwis::TimeInterval*>(_range.get())->end(timeVal);
+    static_cast<Ilwis::TimeInterval*>(_range.get())->end(toIlwisTime(t));
+}
+
+// begin and end as a date, datetime or time, as the interval's value type
+static PyObject* intervalTime(const Ilwis::TimeInterval* ti, double julianDay){
+    IlwisTypes vt = ti->valueType();
+    if (vt != itDATE && vt != itTIME)
+        vt = itDATETIME;
+    QVariant qvar(IVARIANT(Ilwis::Time(julianDay, vt)));
+    return QVariant2PyObject(qvar);
 }
 
 PyObject* TimeInterval::begin() const
 {
-    QVariant* qvar = new QVariant(IVARIANT(static_cast<Ilwis::TimeInterval*>(_range.get())->begin()));
-    return QVariant2PyObject(*qvar);
+    auto ti = static_cast<Ilwis::TimeInterval*>(_range.get());
+    return intervalTime(ti, ti->min());
 }
 
 PyObject* TimeInterval::end() const
 {
-    QVariant* qvar = new QVariant(IVARIANT(static_cast<Ilwis::TimeInterval*>(_range.get())->end()));
-    return QVariant2PyObject(*qvar);;
+    auto ti = static_cast<Ilwis::TimeInterval*>(_range.get());
+    return intervalTime(ti, ti->max());
 }
 

@@ -87,6 +87,7 @@ public:
     NumericStatistics statistics(const QString& columnName, int mode= NumericStatistics::pBASIC, int bins = 0);
 
     bool canUse(const IlwisObject *obj, bool strict=false) const ;
+    bool isCompatibleWith(const IlwisObject *obj, bool strict) const override;
 private:
     Record _dummy;
     Record& newRecord() { return _dummy ;}

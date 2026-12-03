@@ -158,12 +158,12 @@ quint64 NormalizeRelativeDEM::createMetadata()
     OperationResource operation({"ilwis://operations/normalizerelativedem"});
     operation.setLongName("Normalize relative height above drainage");
     operation.setSyntax("normalizerelativedem(inputrelativedem,inputcatchment)");
-    operation.setDescription(TR("Normalize the relative height towards the closest drainage from ridge (min. zero) to drainage (one)"));
+    operation.setDescription(TR("Normalize the relative height towards the closest drainage per catchment: the relative height divided by the highest in its catchment, from drainage (zero) to ridge (one)"));
     operation.setInParameterCount({2});
-    operation.addInParameter(0,itRASTER, TR("DEM"),TR("Input map with absolute heights"));
+    operation.addInParameter(0,itRASTER, TR("Relative DEM"),TR("Input map with the relative heights towards the closest drainage (the output of relativedem)"));
     operation.addInParameter(1,itPOLYGON, TR("Catchment map"),TR("Input map with catchments") );
     operation.setOutParameterCount({1});
-    operation.addOutParameter(0,itRASTER, TR("output rastercoverage"), TR("Relative height"));
+    operation.addOutParameter(0,itRASTER, TR("output rastercoverage"), TR("Normalized relative height, 0 at the drainage to 1 at the highest point of the catchment"));
     operation.setKeywords("raster, DEM, flow direction, drainage, relative height, normalize");
 
     mastercatalog()->addItems({operation});

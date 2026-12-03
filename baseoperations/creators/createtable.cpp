@@ -74,7 +74,8 @@ bool CreateTable::execute(ExecutionContext *ctx, SymbolTable &symTable)
 			objs.push_back(obj.second);
 		}
 		logOperation(tbl, _expression, objs);
-        setOutput(tbl,ctx, symTable);
+        ITable outputTable = tbl; // as the other table operations: callers (pythonapi) read an ITable
+        setOutput(outputTable,ctx, symTable);
         return true;
     }
 

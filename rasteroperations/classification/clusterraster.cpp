@@ -61,7 +61,11 @@ bool ClusterRaster::execute(ExecutionContext *ctx, SymbolTable &symTable)
 
     PixelIterator iterIn(_inputRaster, BoundingBox(),PixelIterator::fZXY);
     for(auto& value : indexLookup){
-        quint32 index = getFSIndex(iterIn);
+        long index = getFSIndex(iterIn);
+        if (index < 0) { // undefined: not clustered, stays undefined in the output
+            value = rUNDEF;
+            continue;
+        }
         _histbands[index]._count++;
         value = index;
     }
@@ -95,7 +99,7 @@ bool ClusterRaster::execute(ExecutionContext *ctx, SymbolTable &symTable)
 
     PixelIterator indexIter(indexLookup);
     for( auto& value : _outputRaster){
-         value = classTabel[(quint32)*indexIter];
+         value = *indexIter == rUNDEF ? rUNDEF : classTabel[(quint32)*indexIter];
          ++indexIter;
     }
 
@@ -210,9 +214,15 @@ int ClusterRaster::clusterCalculation(long clusterCombinations, long total,std::
 long ClusterRaster::getFSIndex(PixelIterator& iterIn) {
 
     long index = 0;
+    bool undefined = false; // a pixel with an undefined value in any band has no place in the feature space
     do{
         BoundRange& br = _abrLookup[iterIn.position().z];
         double val = *iterIn;
+        if (isNumericalUndef(val)) {
+            undefined = true;
+            ++iterIn;
+            continue;
+        }
         // taking the 1% range needs check for values in the 1% range
         if (val < br.bottom) val = br.bottom;
         if (val > br.top) val = br.top;
@@ -222,7 +232,7 @@ long ClusterRaster::getFSIndex(PixelIterator& iterIn) {
         index += (subindex) << (_indexShift * iterIn.position().z);
         ++iterIn;
     } while(!iterIn.xchanged());
-    return index;
+    return undefined ? -1 : index;
 }
 
 void ClusterRaster::initFeatureSpaceHistogram(int noOfbands) {

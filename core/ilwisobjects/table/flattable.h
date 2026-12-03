@@ -116,6 +116,7 @@ public:
     bool merge(const IlwisObject *obj);
 	void recalcRanges();
     NumericStatistics statistics(const QString& columnName, int mode= NumericStatistics::pBASIC, int bins = 0);
+    bool isCompatibleWith(const IlwisObject *obj, bool strict) const override;
 protected:
     bool isColumnIndexValid(quint32 index) const{
         bool ok =  index != iUNDEF ;

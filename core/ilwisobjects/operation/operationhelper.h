@@ -110,6 +110,9 @@ public:
     static IIlwisObject variant2ilwisobject(const QVariant &variant, IlwisTypes tp);
     static QString variant2string(const QVariant &v, IlwisTypes tp);
     static QString unquote(const QString &name);
+    // The numbers in "name(a,b[,c])", "(a,b)" or "a b [c]" (optionally quoted), e.g. the text of a
+    // coordinate(...) or pixel(...) parameter; empty when the text holds anything else.
+    static std::vector<double> numbersFromText(const QString& text);
     static QString quote(const QString& str, bool always=false);
     static bool isUrl(const QString& text);
 	static QString expandWildCards(const QString& wildmaps);

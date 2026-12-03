@@ -14,6 +14,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
+#include <set>
 #include "geos/geom/PrecisionModel.h"
 #include "geos/algorithm/locate/SimplePointInAreaLocator.h"
 #include "geos/geom/Point.h"
@@ -68,6 +69,9 @@ PixelIterator::PixelIterator(const IRasterCoverage& raster, geos::geom::Geometry
     _box.min_corner().y = std::max(_box.min_corner().y, 0);
     _box.max_corner().x = std::min(_box.max_corner().x, (int)(raster->size().xsize() - 1));
     _box.max_corner().y = std::min(_box.max_corner().y, (int)(raster->size().ysize() - 1));
+    // the polygon limits x and y; every band is reachable
+    _box.min_corner().z = 0;
+    _box.max_corner().z = (int)raster->size().zsize() - 1;
     bool outside = _box.min_corner().x > _box.max_corner().x || _box.min_corner().y > _box.max_corner().y;
     init();
     if ( outside) {
@@ -93,15 +97,77 @@ PixelIterator::PixelIterator(const IRasterCoverage& raster, geos::geom::Geometry
     if ( selection->getGeometryTypeId() == geos::geom::GEOS_POLYGON || selection->getGeometryTypeId() == geos::geom::GEOS_MULTIPOLYGON)
         cleanUp4PolyBoundaries(selectionPix, selection);
     else{
-        for(qint64 i = 0; i < selectionPix.size(); ++i){
-            _selectionPixels[selectionPix[i].y].push_back(selectionPix[i].x) ;
+        // lines and points: the rasterized pixels, as runs of adjacent pixels per row
+        std::vector<std::set<qint32>> rows(_selectionPixels.size());
+        for(const Pixel& pixel : selectionPix){
+            if ( pixel.y >= 0 && pixel.y < (qint32)rows.size() && pixel.x >= _box.min_corner().x && pixel.x <= _box.max_corner().x)
+                rows[pixel.y].insert(pixel.x);
         }
-        _x = selectionPix[0].x;
-        _y = selectionPix[0].y;
+        for(quint32 y = 0; y < rows.size(); ++y){
+            for(qint32 x : rows[y]){
+                std::vector<qint64>& runs = _selectionPixels[y];
+                if ( runs.size() > 0 && runs.back() == x - 1)
+                    runs.back() = x; // extends the run
+                else {
+                    runs.push_back(x);
+                    runs.push_back(x);
+                }
+            }
+        }
+    }
+    // start at the first run
+    _selectionIndex = 0;
+    bool found = false;
+    for(quint32 y = _box.min_corner().y; y <= (quint32)_box.max_corner().y && y < _selectionPixels.size(); ++y){
+        if ( _selectionPixels[y].size() > 0){
+            _y = y;
+            _x = _selectionPixels[y][0];
+            found = true;
+            break;
+        }
+    }
+    if (!found){
+        _isValid = false;
+        return;
     }
     initPosition();
-    _selectionIndex = 1;
-    _insideSelection = true;
+}
+
+bool PixelIterator::stepInSelection()
+{
+    const std::vector<qint64>& runs = _selectionPixels[_y];
+    if ( _x < runs[_selectionIndex + 1]) { // within the run (its end is reachable too)
+        ++_x;
+        ++_linearposition;
+        ++_localOffset;
+        _xChanged = true;
+        _yChanged = _zChanged = false;
+        return true;
+    }
+    if ( _selectionIndex + 2 < (qint64)runs.size()) { // the next run on this row
+        qint64 xnew = runs[_selectionIndex + 2];
+        _linearposition += xnew - _x;
+        _localOffset += xnew - _x;
+        _x = xnew;
+        _selectionIndex += 2;
+        _xChanged = true;
+        _yChanged = _zChanged = false;
+        return true;
+    }
+    // the first run of the next row (or band) that has one
+    do {
+        _x = _endx + 1; // beyond the box, so moveYZ moves on a row (and a band after the last row)
+        if (!moveYZ(1))
+            return false; // at the end
+    } while (_selectionPixels[_y].size() == 0);
+    qint64 xnew = _selectionPixels[_y][0];
+    _localOffset += xnew - _x;
+    _x = xnew;
+    _selectionIndex = 0;
+    const Size<>& sz = _raster->size();
+    _linearposition = _x + _y * sz.xsize() + _z * sz.xsize() * sz.ysize();
+    _xChanged = true;
+    return true;
 }
 
 PixelIterator::PixelIterator(const IRasterCoverage &raster, const BoundingBox& box, Flow flow) :
@@ -235,9 +301,10 @@ void PixelIterator::init() {
 }
 
 bool PixelIterator::moveXY(qint64 delta){
-    _zChanged = (_z - delta) %  (qint64)_box.zlength() != 0;
+    qint64 oldz = _z - delta; // moveZXY already added delta
     qint64 tempx = _x + (_z - _box.min_corner().z) / _box.zlength();
     _z = _box.min_corner().z + (_z - _box.min_corner().z) % (qint64)_box.zlength();
+    _zChanged = _z != oldz; // also in a box that does not start at band 0
     _xChanged = tempx != _x;
     std::swap(_x,tempx);
     if ( _x > _endx) {
@@ -474,10 +541,11 @@ void PixelIterator::setFlow(Flow flw) {
 }
 
 bool PixelIterator::contains(const Pixel& pix) {
+    // the box is inclusive (max_corner is the last reachable pixel), as for z below
     bool ok =  pix.x >= _box.min_corner().x &&
-            pix.x < _box.max_corner().x  &&
+            pix.x <= _box.max_corner().x  &&
             pix.y >= _box.min_corner().y &&
-            pix.y < _box.max_corner().y;
+            pix.y <= _box.max_corner().y;
     if (isNumericalUndef(pix.z)){
         if( _box.min_corner().z == 0 && _box.max_corner().z == 0)
             return ok;
@@ -524,39 +592,6 @@ const IRasterCoverage& PixelIterator::raster() const
     return _raster;
 }
 
-
-bool PixelIterator::move2NextSelection(qint64 delta)
-{
-    if ( _selectionIndex  >= _selectionPixels[_y].size() - 1){ // this was the last boundary on this row
-        _x = _endx + 1; // put x beyond the edge of the box so moveXY will trigger a y shift
-        if(!moveYZ(delta))
-            return false;
-        while (_y < _selectionPixels.size() && _selectionPixels[_y].size() == 0) { // search for the next non-empty row
-            _x = _endx + 1; // put x beyond the edge of the box so moveXY will trigger a y shift
-            if(!moveYZ(delta))
-                return false;
-        }
-        if ( _y >= _selectionPixels.size())
-            return false;
-        qint64 xnew = _selectionPixels[_y][0];
-        _linearposition += xnew - _box.min_corner().x;
-        _localOffset += xnew - _box.min_corner().x;
-        _selectionIndex = 0;
-        _insideSelection = false; //  we are not yet in a selection
-        if ( _selectionPixels[_y].size() > 0){
-            _x = _selectionPixels[_y][0] - delta; // -delta because the next iteration will add delta again to it setting it exact at the edge again
-
-        }
-    }else{
-        qint64 xnew = _selectionPixels[_y][++_selectionIndex];
-        _linearposition += xnew - _box.min_corner().x;
-        _localOffset += xnew - _box.min_corner().x;
-        _x = xnew;
-        moveYZ(delta);
-        _x -= 1;
-    }
-    return true;
-}
 
 void PixelIterator::cleanUp4PolyBoundaries(const std::vector<Pixel>& selectionPix, geos::geom::Geometry* selection)
 {

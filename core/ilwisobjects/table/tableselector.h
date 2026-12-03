@@ -33,7 +33,8 @@ class TableSelector
 
     TableSelector();
     static std::vector<quint32> select(const Table *tbl, const QString &conditions) ;
-    static void numericCase(const LogicalExpressionPart &part, double val1, std::vector<bool>::iterator &iter);
+    // val1 the cell, val2 the condition's value (a julian day for a time column)
+    static void numericCase(const LogicalExpressionPart &part, double val1, double val2, std::vector<bool>::iterator &iter);
     static void stringCase(const LogicalExpressionPart &part, const Ilwis::ColumnDefinition &coldef,
                            const QVariant &val1, std::vector<bool>::iterator &iter);
 };

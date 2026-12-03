@@ -288,7 +288,9 @@ void MapFlowDirection::FillArray(int x, int y, std::vector<double>& vValue)
 		int nx = x + dx[i];
 		int ny = y + dy[i];
 
-		double rNbH = m_inDem[idx(nx, ny)];
+		// a neighbour outside the raster (edge pixels) counts as undefined; reading it would be out of bounds
+		bool inside = nx >= 0 && nx < _xsize && ny >= 0 && ny < _ysize;
+		double rNbH = inside ? m_inDem[idx(nx, ny)] : rUNDEF;
 
 		if (rNbH == rUNDEF) 
 		{
