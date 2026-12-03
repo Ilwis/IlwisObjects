@@ -39,7 +39,7 @@ bool InternalEllipsoidConnector::loadMetaData(IlwisObject *data, const IOOptions
 
 IlwisObject *InternalEllipsoidConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool InternalEllipsoidConnector::loadData(IlwisObject *, const IOOptions &)

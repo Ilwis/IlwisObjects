@@ -39,9 +39,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(ServiceObject)
 
-ServiceObject::ServiceObject()
-{
-}
+ServiceObject::ServiceObject() = default;
 
 ServiceObject::ServiceObject(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)

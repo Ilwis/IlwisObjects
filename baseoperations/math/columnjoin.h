@@ -26,9 +26,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class ColumnDefinition;
 class Coverage;
-typedef IlwisData<Coverage> ICoverage;
+using ICoverage = IlwisData<Coverage>;
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 
 namespace BaseOperations{
 class ColumnJoin : public NumericOperation

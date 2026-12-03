@@ -22,8 +22,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "operation.h"
 
 
-namespace Ilwis {
-namespace BaseOperations{
+
+namespace Ilwis::BaseOperations{
 class ServiceObject : public OperationImplementation
 {
 public:
@@ -45,6 +45,6 @@ private:
     void coordinateSystem(const IIlwisObject &obj, ExecutionContext *ctx, SymbolTable &symTable);
 };
 }
-}
+
 
 #endif // ASPECT_H

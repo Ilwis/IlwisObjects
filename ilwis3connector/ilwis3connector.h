@@ -34,7 +34,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 
 class CoordinateSystem;
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 
 namespace Ilwis3 {
 

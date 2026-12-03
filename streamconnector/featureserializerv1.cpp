@@ -150,7 +150,7 @@ bool FeatureSerializerV1::loadMetaData(IlwisObject *obj, const IOOptions &option
             return false;
         IDomain systemDomain = makeSystemObject<IDomain>(url);
         IDomain dom(type | valueType);
-        Range *range = 0;
+        Range *range = nullptr;
         types.push_back(valueType);
         domainStreamer->loadMetaData(dom.ptr(), options);
         if ( type != itTEXTDOMAIN){
@@ -193,7 +193,7 @@ bool FeatureSerializerV1::loadData(IlwisObject* obj, const IOOptions& options ){
     quint32 featureCount;
     _stream >> featureCount;
     for(quint32 f = 0; f < featureCount; ++f){
-        SPFeatureI feature = fcoverage->newFeature(0, false); // create an empty feature
+        SPFeatureI feature = fcoverage->newFeature(nullptr, false); // create an empty feature
         feature->load(fcoverage->attributeDefinitions(), _stream, options);
     }
     _dataLoaded = true;

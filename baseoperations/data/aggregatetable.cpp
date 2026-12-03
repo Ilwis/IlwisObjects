@@ -43,10 +43,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(AggregateTable)
 
-AggregateTable::AggregateTable()
-{
-
-}
+AggregateTable::AggregateTable() = default;
 
 AggregateTable::AggregateTable(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

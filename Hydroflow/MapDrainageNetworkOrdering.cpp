@@ -93,9 +93,7 @@ static double rSphericalDistance(double rRadius, const LatLon& ll_1, const LatLo
 	return c * rRadius;
 }
 
-DrainageNetworkOrdering::DrainageNetworkOrdering()
-{
-}
+DrainageNetworkOrdering::DrainageNetworkOrdering() = default;
 
 
 DrainageNetworkOrdering::DrainageNetworkOrdering(quint64 metaid, const Ilwis::OperationExpression& expr) : OperationImplementation(metaid, expr)
@@ -111,7 +109,7 @@ bool DrainageNetworkOrdering::execute(ExecutionContext* ctx, SymbolTable& symTab
 
 	bool resource = executeDrainageNetworkOrdering();
 
-	if (resource && ctx != 0) 
+	if (resource && ctx != nullptr) 
 	{
 		QVariant value;
 		value.setValue<ITable>(_outputTable);

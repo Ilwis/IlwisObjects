@@ -31,11 +31,9 @@
 
 using namespace pythonapi;
 
-Range::Range(){
-}
+Range::Range() = default;
 
-Range::~Range(){
-}
+Range::~Range() = default;
 
 Range::Range(Ilwis::Range *rng) : _range(rng) {
 
@@ -143,9 +141,7 @@ NumericRange::NumericRange(){
     _range.reset(new Ilwis::NumericRange());
 }
 
-NumericRange::~NumericRange(){
-
-}
+NumericRange::~NumericRange() = default;
 
 bool NumericRange::contains(double v, bool inclusive) const
 {
@@ -224,9 +220,7 @@ ItemRange::ItemRange(Ilwis::ItemRange* rng): Range(rng){
 
 }
 
-ItemRange::ItemRange(){
-
-}
+ItemRange::ItemRange() = default;
 
 void ItemRange::remove(const std::string &name)
 {
@@ -520,9 +514,7 @@ pythonapi::ThematicItem* ThematicRange::item(std::string name)
 
 //-----------------------------------------------------------------
 
-ColorRangeBase::ColorRangeBase(){
-
-}
+ColorRangeBase::ColorRangeBase() = default;
 
 ColorRangeBase::ColorRangeBase(IlwisTypes tp, ColorModel clrmodel)
 {

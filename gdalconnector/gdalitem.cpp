@@ -76,12 +76,12 @@ GDALItems::GDALItems(const QFileInfo &localContainerFile, IlwisTypes tp, IlwisTy
 					sz = findSize(file);
 					if (tp & itFEATURE) {
 						addItem(handle, url, code, featureCount, itFEATURE, itCOORDSYSTEM | itTABLE, sz, iUNDEF, false);
-						addItem(handle, url, 0, iUNDEF, itTABLE, itFEATURE, sz);
+						addItem(handle, url, nullptr, iUNDEF, itTABLE, itFEATURE, sz);
 						if (!mastercatalog()->id2Resource(csyId).isValid())
-							addItem(handle, QUrl(url), 0, iUNDEF, itCONVENTIONALCOORDSYSTEM, 0, sz);
+							addItem(handle, QUrl(url), nullptr, iUNDEF, itCONVENTIONALCOORDSYSTEM, 0, sz);
 					}
 					else if (tp & itTABLE)
-						addItem(handle, url, 0, iUNDEF, itTABLE, 0, sz, iUNDEF, false);
+						addItem(handle, url, nullptr, iUNDEF, itTABLE, 0, sz, iUNDEF, false);
 				}
 				else { // multiple layers, the file itself will be marked as container; internal layers will be added using this file as container
 					//TODO: atm the assumption is that all gdal containers are files. this is true in the majority of the cases but not in all. Without a proper testcase the non-file option will not(yet) be implemented
@@ -95,9 +95,9 @@ GDALItems::GDALItems(const QFileInfo &localContainerFile, IlwisTypes tp, IlwisTy
 								QString layerName(cname);
 								QString layerurl = url.toString() + "/" + layerName;
 								addItem(handle, QUrl(layerurl), code, featureCount, itFEATURE, itCOORDSYSTEM | itTABLE, sz, iUNDEF, false);
-								addItem(handle, QUrl(layerurl), 0, iUNDEF, itTABLE, itFEATURE, sz);
+								addItem(handle, QUrl(layerurl), nullptr, iUNDEF, itTABLE, itFEATURE, sz);
 								if (!mastercatalog()->id2Resource(csyId).isValid())
-									addItem(handle, QUrl(layerurl), 0, iUNDEF, itCONVENTIONALCOORDSYSTEM, 0, sz);
+									addItem(handle, QUrl(layerurl), nullptr, iUNDEF, itCONVENTIONALCOORDSYSTEM, 0, sz);
 							}
 						}
 					}
@@ -168,12 +168,12 @@ GDALItems::GDALItems(const QUrl &url, const QFileInfo &localFile, IlwisTypes tp,
 				sz = findSize(file);
 				if (tp & itFEATURE) {
 					addItem(handle, url, code, featureCount, featuretype, itCOORDSYSTEM | itTABLE, sz, iUNDEF, false);
-					addItem(handle, url, 0, iUNDEF, itTABLE, itFEATURE, sz);
+					addItem(handle, url, nullptr, iUNDEF, itTABLE, itFEATURE, sz);
 					if (!mastercatalog()->id2Resource(csyId).isValid())
-						addItem(handle, QUrl(url), 0, iUNDEF, itCONVENTIONALCOORDSYSTEM, 0, sz);
+						addItem(handle, QUrl(url), nullptr, iUNDEF, itCONVENTIONALCOORDSYSTEM, 0, sz);
 				}
 				else if (tp & itTABLE)
-					addItem(handle, url, 0, iUNDEF, itTABLE, 0, sz);
+					addItem(handle, url, nullptr, iUNDEF, itTABLE, 0, sz);
 			}
 			else { // multiple layers, the file itself will be marked as container; internal layers will be added using this file as container
 				//TODO: atm the assumption is that all gdal containers are files. this is true in the majority of the cases but not in all. Without a proper testcase the non-file option will not(yet) be implemented
@@ -187,9 +187,9 @@ GDALItems::GDALItems(const QUrl &url, const QFileInfo &localFile, IlwisTypes tp,
 							QString layerName(cname);
 							QString layerurl = url.toString() + "/" + layerName;
 							addItem(handle, QUrl(layerurl), code, featureCount, itFEATURE, itCOORDSYSTEM | itTABLE, sz, iUNDEF, false);
-							addItem(handle, QUrl(layerurl), 0, iUNDEF, itTABLE, itFEATURE, sz);
+							addItem(handle, QUrl(layerurl), nullptr, iUNDEF, itTABLE, itFEATURE, sz);
 							if (!mastercatalog()->id2Resource(csyId).isValid())
-								addItem(handle, QUrl(layerurl), 0, iUNDEF, itCONVENTIONALCOORDSYSTEM, 0, sz);
+								addItem(handle, QUrl(layerurl), nullptr, iUNDEF, itCONVENTIONALCOORDSYSTEM, 0, sz);
 						}
 					}
 				}
@@ -273,11 +273,11 @@ void GDALItems::addOffsetScale(void *handle, const int count, Resource & gdalite
 std::map<QString, QString> kvp2Map2(char **kvplist)
 {
     std::map<QString, QString> result;
-    if ( kvplist != 0){
+    if ( kvplist != nullptr){
 
         quint32 nItems=0;
 
-        while(*(kvplist + nItems) != NULL)
+        while(*(kvplist + nItems) != nullptr)
         {
             nItems++;
             //kvplist++;
@@ -297,7 +297,7 @@ std::map<QString, QString> kvp2Map2(char **kvplist)
 
 int GDALItems::handleComplexDataSet(void *handle){
     char **pdatasets = gdal()->getMetaData(handle, "SUBDATASETS");
-    if ( pdatasets == 0)
+    if ( pdatasets == nullptr)
         return iUNDEF;
 
     auto datasetdesc =   kvp2Map(pdatasets);
@@ -420,7 +420,7 @@ quint64 GDALItems::addCsy(GdalHandle* handle, const QString &path, const QUrl& u
 	code = sUNDEF;
     quint64 ret = i64UNDEF;
     OGRSpatialReferenceH srshandle = gdal()->srsHandle(handle, path, message);
-    if (srshandle != 0){
+    if (srshandle != nullptr){
         const char * projcs_epsg = gdal()->getAuthorityCode(srshandle, "PROJCS");
         const char * geocs_epsg = gdal()->getAuthorityCode(srshandle, "GEOGCS");
         const char * localcs_epsg = gdal()->getAuthorityCode(srshandle, "LOCAL_CS");
@@ -535,11 +535,11 @@ quint64 GDALItems::addCsy(GdalHandle* handle, const QString &path, const QUrl& u
 std::map<QString, GDALItems::AttributeInfo> GDALItems::kvp2Map(char **kvplist)
 {
     std::map<QString, AttributeInfo> result;
-    if ( kvplist != 0){
+    if ( kvplist != nullptr){
 
         quint32 nItems=0;
 
-        while(*(kvplist + nItems) != NULL)
+        while(*(kvplist + nItems) != nullptr)
         {
             nItems++;
             //kvplist++;

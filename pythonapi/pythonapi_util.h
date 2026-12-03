@@ -8,11 +8,11 @@
 #include "containerstatistics.h"
 #include "pythonapi_pyobject.h"
 
-namespace geos {
-namespace geom {
+
+namespace geos::geom {
     class Envelope;
 }
-}
+
 
 namespace Ilwis{
     template<class CrdType, bool useDouble> class Location;
@@ -63,8 +63,8 @@ namespace pythonapi {
             std::shared_ptr<Ilwis::Location<CrdType, false> > _data;
     };
 
-    typedef PixelTemplate<qint32> Pixel;
-    typedef PixelTemplate<double> PixelD;
+    using Pixel = PixelTemplate<qint32>;
+    using PixelD = PixelTemplate<double>;
 
 //-----------------------------------------------------------------------------------------------------------------
 
@@ -137,8 +137,8 @@ namespace pythonapi {
             Ilwis::Size<T>& data() const;
             std::shared_ptr<Ilwis::Size<T> > _data;
     };
-    typedef SizeTemplate<quint32> Size;
-    typedef SizeTemplate<double> SizeD;
+    using Size = SizeTemplate<quint32>;
+    using SizeD = SizeTemplate<double>;
 
 //-----------------------------------------------------------------------------------------------------------------
 
@@ -178,8 +178,8 @@ namespace pythonapi {
             Ilwis::Box<IlwisType>& data() const;
             std::shared_ptr<Ilwis::Box<IlwisType> > _data;
     };
-    typedef BoxTemplate<Ilwis::Coordinate, Coordinate, double> Envelope;
-    typedef BoxTemplate<Ilwis::Location<qint32, false>, Pixel, quint32 > Box;
+    using Envelope = BoxTemplate<Ilwis::Coordinate, Coordinate, double>;
+    using Box = BoxTemplate<Ilwis::Location<qint32, false>, Pixel, quint32 >;
 
 //-----------------------------------------------------------------------------------------------------------------
 
@@ -197,7 +197,7 @@ namespace pythonapi {
 
     };
 
-    typedef Properties::Values PropertySets;
+    using PropertySets = Properties::Values;
 
 
     template<typename DataType> class ContainerStatistics{
@@ -274,10 +274,10 @@ namespace pythonapi {
             return (*this->_data);
         }
         std::shared_ptr<Ilwis::ContainerStatistics<DataType> > _data;
-        typedef typename Ilwis::ContainerStatistics<DataType>::HistogramBin HistogramBin;
+        using HistogramBin = typename Ilwis::ContainerStatistics<DataType>::HistogramBin;
     };
 
-    typedef ContainerStatistics< double > NumericStatistics;
+    using NumericStatistics = ContainerStatistics< double >;
 
 //-----------------------------------------------------------------------------------------------------------------
     class IOOptions{
@@ -307,7 +307,7 @@ namespace pythonapi {
         enum Value{cmNONE, cmRGBA, cmHSLA, cmCYMKA, cmGREYSCALE};
     };
 
-    typedef ColorModelNS::Value ColorModel;
+    using ColorModel = ColorModelNS::Value;
 
     class Color{
     public:

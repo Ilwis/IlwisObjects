@@ -35,10 +35,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateBoundsOnlyCsy)
 
-CreateBoundsOnlyCsy::CreateBoundsOnlyCsy()
-{
-
-}
+CreateBoundsOnlyCsy::CreateBoundsOnlyCsy() = default;
 
 CreateBoundsOnlyCsy::CreateBoundsOnlyCsy(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

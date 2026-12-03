@@ -31,9 +31,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(FCoordinate)
 
-FCoordinate::FCoordinate()
-{
-}
+FCoordinate::FCoordinate() = default;
 
 FCoordinate::FCoordinate(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

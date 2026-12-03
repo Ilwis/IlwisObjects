@@ -36,10 +36,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace BaseOperations;
 
-TabCalc::TabCalc()
-{
-
-}
+TabCalc::TabCalc() = default;
 
 TabCalc::TabCalc(quint64 metaid, const Ilwis::OperationExpression &expr) : CalculatorOperation(metaid, expr)
 {

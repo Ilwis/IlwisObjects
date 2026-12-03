@@ -152,9 +152,7 @@ Ilwis::OperationImplementation *AggregateRasterStatistics::create(quint64 metaid
 	return new AggregateRasterStatistics(metaid, expr);
 }
 
-AggregateRasterStatistics::AggregateRasterStatistics()
-{
-}
+AggregateRasterStatistics::AggregateRasterStatistics() = default;
 
 AggregateRasterStatistics::AggregateRasterStatistics(quint64 metaid, const Ilwis::OperationExpression &expr) :
 	OperationImplementation(metaid, expr)
@@ -324,9 +322,7 @@ Ilwis::OperationImplementation *AggregateRasterStatisticsBySubset::create(quint6
 	return new AggregateRasterStatisticsBySubset(metaid, expr);
 }
 
-AggregateRasterStatisticsBySubset::AggregateRasterStatisticsBySubset()
-{
-}
+AggregateRasterStatisticsBySubset::AggregateRasterStatisticsBySubset() = default;
 
 AggregateRasterStatisticsBySubset::AggregateRasterStatisticsBySubset(quint64 metaid, const Ilwis::OperationExpression &expr) :
 	AggregateRasterStatistics(metaid, expr)

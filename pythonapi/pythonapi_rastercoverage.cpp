@@ -64,9 +64,7 @@ RasterCoverage::RasterCoverage(std::string resource){
         this->_ilwisObject = std::shared_ptr<Ilwis::IIlwisObject>(new Ilwis::IIlwisObject(rc));
 }
 
-RasterCoverage::~RasterCoverage(){
-
-}
+RasterCoverage::~RasterCoverage() = default;
 
 QString RasterCoverage::toId(QString val){ // make the scientific notation of values used in output name "id"-compatible
     return val.replace('-','_').replace('.','_');
@@ -467,7 +465,7 @@ void pythonapi::RasterCoverage::_array2Raster(PyObject* container, int band)
     PyObject_GetBuffer(container, &pybuf, PyBUF_FORMAT | PyBUF_C_CONTIGUOUS);
 #endif
 
-    if (pybuf.buf == NULL){
+    if (pybuf.buf == nullptr){
         throw InvalidObject("The data in the array is empty");
     }
     quint64 nItems = pybuf.len / pybuf.itemsize;
@@ -522,7 +520,7 @@ void RasterCoverage::_list2Raster(PyObject *container, int band)
     PyObject *iterator = PyObject_GetIter(container);
     PyObject *item;
 
-    if (iterator == NULL) {
+    if (iterator == nullptr) {
        throw InvalidObject("the container is not iterable");
     }
 

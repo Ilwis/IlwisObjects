@@ -168,7 +168,7 @@ Ilwis::Range  *Ilwis4DomainConnector::getRange(const QString& rangedef) {
 		return new ColorPalette(rangedef);
 	}
 
-	return 0;
+	return nullptr;
 }
 bool Ilwis4DomainConnector::loadMetaData(IlwisObject *obj, const IOOptions &options)
 {

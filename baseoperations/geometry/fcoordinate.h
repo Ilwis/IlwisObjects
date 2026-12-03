@@ -20,8 +20,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "operation.h"
 #include "ilwiscoordinate.h"
 
-namespace Ilwis {
-namespace BaseOperations {
+
+namespace Ilwis::BaseOperations {
 class FCoordinate : public OperationImplementation
 {
 public:
@@ -40,6 +40,6 @@ private:
     NEW_OPERATION(FCoordinate);
 };
 }
-}
+
 
 #endif // FCOORDINATE_H

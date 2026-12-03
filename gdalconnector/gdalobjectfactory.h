@@ -20,8 +20,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include "iooptions.h"
 #include "ilwisobjectfactory.h"  // IlwisObjectFactory (base class)
-namespace Ilwis {
-namespace Gdal{
+
+namespace Ilwis::Gdal{
 class GdalObjectFactory : public IlwisObjectFactory
 {
 public:
@@ -30,6 +30,6 @@ public:
     IlwisObject *create(const Resource &resource,const IOOptions& options=IOOptions()) const override;
 };
 }
-}
+
 
 #endif // GDALOBJECTFACTORY_H

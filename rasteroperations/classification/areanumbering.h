@@ -23,8 +23,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "itemdomain.h"
 #include "operation.h"
 
-namespace Ilwis {
-namespace RasterOperations {
+
+namespace Ilwis::RasterOperations {
 class AreaNumbering : public OperationImplementation
 {
 public:
@@ -60,6 +60,6 @@ private:
 };
 
 }
-}
+
 
 #endif // AreaNumbering_H

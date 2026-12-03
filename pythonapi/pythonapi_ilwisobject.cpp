@@ -18,14 +18,12 @@
 
 using namespace pythonapi;
 
-IlwisObject::IlwisObject(){
-}
+IlwisObject::IlwisObject() = default;
 
 IlwisObject::IlwisObject(Ilwis::IIlwisObject *object): _ilwisObject(std::shared_ptr<Ilwis::IIlwisObject>(object)){
 }
 
-IlwisObject::~IlwisObject(){
-}
+IlwisObject::~IlwisObject() = default;
 
 void IlwisObject::open(const std::string& url, const std::string& format, const std::string& fnamespace, const IOOptions& options){
     QString input (QString::fromStdString(url));
@@ -73,7 +71,7 @@ void IlwisObject::store(const std::string& url, const std::string& format, const
 }
 
 bool IlwisObject::__bool__() const{
-    if(this->_ilwisObject != NULL && this->_ilwisObject->isValid()){
+    if(this->_ilwisObject != nullptr && this->_ilwisObject->isValid()){
         if((*this->_ilwisObject)->ilwisType() != itITEMDOMAIN){
             return (*this->_ilwisObject)->isValid();
         } else {
@@ -193,30 +191,30 @@ IlwisTypes IlwisObject::determineBufferFormat(const Py_buffer &pybuf)
         if ( frmt.size() > 1) {// there is a size modifier
             sz2 = frmt.mid(1).toInt();
         }
-        typedef std::tuple<QChar, int, IlwisTypes> KeysizeCombos;
+        using KeysizeCombos = std::tuple<QChar, int, IlwisTypes>;
         std::vector<KeysizeCombos> combos;
-        combos.push_back(std::make_tuple('d', 8, itDOUBLE));
-        combos.push_back(std::make_tuple('d', 4, itFLOAT));
-        combos.push_back(std::make_tuple('f', 4, itFLOAT));
-        combos.push_back(std::make_tuple('f', 8, itDOUBLE));
-        combos.push_back(std::make_tuple('l', 8, itINT64));
-        combos.push_back(std::make_tuple('l', 4, itINT32));
-        combos.push_back(std::make_tuple('L', 8, itUINT64));
-        combos.push_back(std::make_tuple('L', 4, itUINT32));
-        combos.push_back(std::make_tuple('i', 4, itINT32));
-        combos.push_back(std::make_tuple('i', 8, itINT64));
-        combos.push_back(std::make_tuple('I', 4, itUINT32));
-        combos.push_back(std::make_tuple('I', 8, itUINT64));
-        combos.push_back(std::make_tuple('b', 1, itINT8));
-        combos.push_back(std::make_tuple('B', 1, itUINT8));
-        combos.push_back(std::make_tuple('h', 2, itINT16));
-        combos.push_back(std::make_tuple('H', 2, itUINT16));
+        combos.emplace_back('d', 8, itDOUBLE);
+        combos.emplace_back('d', 4, itFLOAT);
+        combos.emplace_back('f', 4, itFLOAT);
+        combos.emplace_back('f', 8, itDOUBLE);
+        combos.emplace_back('l', 8, itINT64);
+        combos.emplace_back('l', 4, itINT32);
+        combos.emplace_back('L', 8, itUINT64);
+        combos.emplace_back('L', 4, itUINT32);
+        combos.emplace_back('i', 4, itINT32);
+        combos.emplace_back('i', 8, itINT64);
+        combos.emplace_back('I', 4, itUINT32);
+        combos.emplace_back('I', 8, itUINT64);
+        combos.emplace_back('b', 1, itINT8);
+        combos.emplace_back('B', 1, itUINT8);
+        combos.emplace_back('h', 2, itINT16);
+        combos.emplace_back('H', 2, itUINT16);
         // 'q'/'Q' (long long) are 8 bytes; numpy's int64 on Windows, where 'l' is 4 bytes
-        combos.push_back(std::make_tuple('q', 4, itINT32));
-        combos.push_back(std::make_tuple('Q', 4, itUINT32));
-        combos.push_back(std::make_tuple('q', 8, itINT64));
-        combos.push_back(std::make_tuple('Q', 8, itUINT64));
-        combos.push_back(std::make_tuple('?', 1, itBOOL));
+        combos.emplace_back('q', 4, itINT32);
+        combos.emplace_back('Q', 4, itUINT32);
+        combos.emplace_back('q', 8, itINT64);
+        combos.emplace_back('Q', 8, itUINT64);
+        combos.emplace_back('?', 1, itBOOL);
 
         for(auto combo : combos){
             if(std::get<0>(combo)== firstChar &&

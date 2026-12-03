@@ -43,10 +43,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace Ilwis3;
 
-Ilwis3RepresentationConnector::~Ilwis3RepresentationConnector()
-{
-
-}
+Ilwis3RepresentationConnector::~Ilwis3RepresentationConnector() = default;
 
 Ilwis3RepresentationConnector::Ilwis3RepresentationConnector(const Ilwis::Resource &resource, bool load, const IOOptions &options) :
     Ilwis3Connector(resource, load, options)

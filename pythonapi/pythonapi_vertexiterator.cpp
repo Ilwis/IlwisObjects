@@ -17,11 +17,9 @@
 
 using namespace pythonapi;
 
-VertexIterator::VertexIterator(){
-}
+VertexIterator::VertexIterator() = default;
 
-VertexIterator::~VertexIterator(){
-}
+VertexIterator::~VertexIterator() = default;
 
 VertexIterator::VertexIterator(const Geometry &geom) : _ilwisVertexIterator(new Ilwis::VertexIterator(geom.ptr())){
 }

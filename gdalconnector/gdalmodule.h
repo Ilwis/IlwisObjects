@@ -21,8 +21,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "module.h"
 
 
-namespace Ilwis {
-namespace Gdal {
+
+namespace Ilwis::Gdal {
 
 // Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in gdalmodule.cpp.
 class GdalModule : public Module
@@ -37,6 +37,6 @@ public:
     void prepare() override;
 };
 }
-}
+
 
 #endif // GDALMODULE_H

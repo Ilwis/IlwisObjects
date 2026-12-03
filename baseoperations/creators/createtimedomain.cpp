@@ -36,10 +36,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateTimeDomain)
 
-CreateTimeDomain::CreateTimeDomain()
-{
-
-}
+CreateTimeDomain::CreateTimeDomain() = default;
 
 CreateTimeDomain::CreateTimeDomain(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

@@ -52,8 +52,7 @@ using namespace pythonapi;
 
 std::map<quint64, Ilwis::IWorkflow> Engine::_workflows;
 
-Engine::Engine(){
-}
+Engine::Engine() = default;
 
 qint64 Engine::_do2(std::string output_name, std::string operation, std::string c3, std::string c4, std::string c5,std::string c6, std::string c7, std::string c8, std::string c9, std::string c10, std::string c11){
     Ilwis::SymbolTable symtbl;
@@ -439,16 +438,16 @@ std::string Engine::operationMetaData(const std::string &name, const std::string
                 qDebug() << "stop";
             }
             ret += "{" ;
-            ret += "\"id\" : \""+ QString::number(it->id()) + "\",";
-            ret += "\"name\": \""+ it->name() + "\",";
-            ret += "\"description\": \""+ it->description() + "\",";
-            ret += "\"url\" :\""+ it->url().toString() + "\",";
-            ret += "\"rawurl\": \""+ it->url(true).toString() + "\",";
-            ret += "\"container\" : \""+ it->container().toString() + "\",";
-            ret += "\"rawcontainer\":\""+ it->container(true).toString() + "\",";
-            ret += "\"size\" :\"" + QString::number(it->size()) + "\",";
-            ret += "\"dimensions\": \"" + it->dimensions() + "\",";
-            ret += "\"type\": \"" + Ilwis::TypeHelper::type2name( it->ilwisType()) + "\",";
+            ret += R"("id" : ")"+ QString::number(it->id()) + "\",";
+            ret += R"("name": ")"+ it->name() + "\",";
+            ret += R"("description": ")"+ it->description() + "\",";
+            ret += R"("url" :")"+ it->url().toString() + "\",";
+            ret += R"("rawurl": ")"+ it->url(true).toString() + "\",";
+            ret += R"("container" : ")"+ it->container().toString() + "\",";
+            ret += R"("rawcontainer":")"+ it->container(true).toString() + "\",";
+            ret += R"("size" :")" + QString::number(it->size()) + "\",";
+            ret += R"("dimensions": ")" + it->dimensions() + "\",";
+            ret += R"("type": ")" + Ilwis::TypeHelper::type2name( it->ilwisType()) + "\",";
 
             QString parms = "\"parameters\" : ";
             std::map<int, std::map<QString, QString>> iparms;

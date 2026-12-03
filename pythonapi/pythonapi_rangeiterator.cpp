@@ -32,9 +32,7 @@ RangeIterator<OutputType, RangeType, IlwOutput, IlwRange>::RangeIterator(Ilwis::
 }
 
 template<typename OutputType, typename RangeType, typename IlwOutput, typename IlwRange>
-RangeIterator<OutputType, RangeType, IlwOutput, IlwRange>::~RangeIterator(){
-
-}
+RangeIterator<OutputType, RangeType, IlwOutput, IlwRange>::~RangeIterator() = default;
 
 template<typename OutputType, typename RangeType, typename IlwOutput, typename IlwRange> bool
 RangeIterator<OutputType, RangeType, IlwOutput, IlwRange>::__bool__() const{

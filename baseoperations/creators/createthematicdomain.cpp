@@ -35,10 +35,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateThematicDomain)
 
-CreateThematicDomain::CreateThematicDomain()
-{
-
-}
+CreateThematicDomain::CreateThematicDomain() = default;
 
 CreateThematicDomain::CreateThematicDomain(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

@@ -12,7 +12,7 @@ namespace Ilwis {
 }
 */
 
-typedef struct _object PyObject;
+using PyObject = struct _object;
 
 namespace pythonapi {
 

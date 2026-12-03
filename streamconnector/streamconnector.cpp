@@ -109,7 +109,7 @@ IlwisObject *StreamConnector::create() const
 	case itREPRESENTATION:
 		return new Representation(_resource);
     default:
-        return 0;
+        return nullptr;
     }
 }
 
@@ -130,10 +130,7 @@ StreamConnector::StreamConnector(const Ilwis::Resource &resource, bool load, con
     }
 }
 
-StreamConnector::~StreamConnector()
-{
-
-}
+StreamConnector::~StreamConnector() = default;
 
 bool StreamConnector::loadMetaData(IlwisObject *object, const IOOptions &options)
 {
@@ -263,7 +260,7 @@ bool StreamConnector::store(IlwisObject *obj, const IOOptions &options){
     flush(true);
 
     _datasource->close();
-    _versionedConnector.reset(0);
+    _versionedConnector.reset(nullptr);
 
     return ok;
 

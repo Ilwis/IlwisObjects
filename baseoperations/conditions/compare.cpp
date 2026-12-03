@@ -36,9 +36,7 @@ Ilwis::OperationImplementation *Compare::create(quint64 metaid, const Ilwis::Ope
     return new Compare(metaid, expr);
 }
 
-Compare::Compare()
-{
-}
+Compare::Compare() = default;
 
 Compare::Compare(quint64 metaid,const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

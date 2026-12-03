@@ -32,7 +32,7 @@ namespace Ilwis {
 class DataDefinition;
 class PixelIterator;
 class Domain;
-typedef IlwisData<Domain> IDomain;
+using IDomain = IlwisData<Domain>;
 
 namespace BaseOperations{
 
@@ -58,7 +58,7 @@ protected:
         ParmType _type = ITERATOR;
         PIXVALUETYPE _value = PIXVALUEUNDEF;
         int  _link = -1;
-        PixelIterator *_source = 0; // for mapcalc
+        PixelIterator *_source = nullptr; // for mapcalc
         QString _columName; // for tabcalc
         QString _string; // could be a string value or a colum name
         std::vector<QVariant> _columnValues;

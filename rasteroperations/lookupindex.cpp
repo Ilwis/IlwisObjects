@@ -41,9 +41,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(LookUpIndex)
 
-LookUpIndex::LookUpIndex()
-{
-}
+LookUpIndex::LookUpIndex() = default;
 
 
 LookUpIndex::LookUpIndex(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)

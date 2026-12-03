@@ -194,7 +194,7 @@ namespace pythonapi {
             PyObject *iterator = PyObject_GetIter(container);
             PyObject *item;
 
-            if (iterator == NULL) {
+            if (iterator == nullptr) {
                throw InvalidObject("the container is not iterable");
             }
 
@@ -230,7 +230,7 @@ namespace pythonapi {
         }else {
             Py_buffer pybuf;
             PyObject_GetBuffer(container, &pybuf, PyBUF_FORMAT | PyBUF_C_CONTIGUOUS);
-            if ( pybuf.buf == NULL){
+            if ( pybuf.buf == nullptr){
                 throw InvalidObject("the container is not a buffer object");
             }
             quint64 nItems = pybuf.len / pybuf.itemsize;

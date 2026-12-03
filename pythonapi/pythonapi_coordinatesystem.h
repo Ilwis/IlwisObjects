@@ -7,7 +7,7 @@
 
 namespace Ilwis{
     class CoordinateSystem;
-    typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+    using ICoordinateSystem = IlwisData<CoordinateSystem>;
 }
 
 namespace pythonapi {

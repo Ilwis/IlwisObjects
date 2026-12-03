@@ -39,9 +39,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(RasterSlicing)
 
-RasterSlicing::RasterSlicing()
-{
-}
+RasterSlicing::RasterSlicing() = default;
 
 
 RasterSlicing::RasterSlicing(quint64 metaid, const Ilwis::OperationExpression &expr) :

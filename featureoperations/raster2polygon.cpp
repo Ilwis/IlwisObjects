@@ -114,15 +114,9 @@ CoordBuf& CoordBuf::operator=(const CoordinateSequence* b) {
 
 REGISTER_OPERATION(RasterToPolygon)
 
-RasterToPolygon::RasterToPolygon()
-{
+RasterToPolygon::RasterToPolygon() = default;
 
-}
-
-RasterToPolygon::~RasterToPolygon()
-{
-
-}
+RasterToPolygon::~RasterToPolygon() = default;
 
 RasterToPolygon::RasterToPolygon(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

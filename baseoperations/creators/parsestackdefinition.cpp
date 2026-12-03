@@ -27,14 +27,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace BaseOperations;
 
-ParseStackDefinition::ParseStackDefinition()
-{
-}
+ParseStackDefinition::ParseStackDefinition() = default;
 
 
-ParseStackDefinition::~ParseStackDefinition()
-{
-}
+ParseStackDefinition::~ParseStackDefinition() = default;
 
 bool ParseStackDefinition::parseStackDefintion(const QString& stacDef, int nCoverages,const IDomain& stackDomain, std::vector<QString>& stackValueStrings, std::vector<double>& stackValueNumbers) {
 	QString stackDef = stacDef;

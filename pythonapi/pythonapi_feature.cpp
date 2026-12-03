@@ -40,7 +40,7 @@ Feature::Feature(Ilwis::SPFeatureI* ilwFeat, FeatureCoverage* fc): _ilwisSPFeatu
 }
 
 bool Feature::__bool__() const{
-    return  (bool)this->_ilwisSPFeatureI && this->_ilwisSPFeatureI->isValid() && this->_coverage != NULL && this->_coverage->__bool__();
+    return  (bool)this->_ilwisSPFeatureI && this->_ilwisSPFeatureI->isValid() && this->_coverage != nullptr && this->_coverage->__bool__();
 }
 
 std::string Feature::__str__(){
@@ -229,7 +229,7 @@ quint32 Feature::attributeColumnCount() const{
 }
 
 QVariant* Feature::checkIndex(PyObject *obj){
-    if( PyIsNone(obj) || obj == NULL)
+    if( PyIsNone(obj) || obj == nullptr)
         return new QVariant(COVERAGEATRIB);
     else
         return PyObject2QVariant(obj);

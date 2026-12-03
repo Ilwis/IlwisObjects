@@ -41,9 +41,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(MirrorRotateRaster)
 
-MirrorRotateRaster::MirrorRotateRaster()
-{
-}
+MirrorRotateRaster::MirrorRotateRaster() = default;
 
 MirrorRotateRaster::MirrorRotateRaster(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
@@ -152,7 +150,7 @@ bool MirrorRotateRaster::execute(ExecutionContext *ctx, SymbolTable &symTable)
 
 	bool ok = OperationHelperRaster::execute(ctx, Transform, { _inputRaster, _outputRaster });
 
-    if ( ok && ctx != 0) {
+    if ( ok && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(_outputRaster);
 		logOperation(_outputRaster, _expression, {_inputRaster});

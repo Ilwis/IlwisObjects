@@ -40,9 +40,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(RankOrderRasterFilter)
 
-RankOrderRasterFilter::RankOrderRasterFilter()
-{
-}
+RankOrderRasterFilter::RankOrderRasterFilter() = default;
 
 
 RankOrderRasterFilter::RankOrderRasterFilter(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
@@ -70,7 +68,7 @@ bool RankOrderRasterFilter::execute(ExecutionContext *ctx, SymbolTable &symTable
 
    bool res = OperationHelperRaster::execute(ctx, filterFun, { _inputRaster, _outputRaster });
 
-    if ( res && ctx != 0) {
+    if ( res && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(_outputRaster);
 		logOperation(_outputRaster, _expression, {_inputRaster});

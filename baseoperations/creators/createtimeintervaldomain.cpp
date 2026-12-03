@@ -39,10 +39,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateTimeIntervalDomain)
 
-CreateTimeIntervalDomain::CreateTimeIntervalDomain()
-{
-
-}
+CreateTimeIntervalDomain::CreateTimeIntervalDomain() = default;
 
 CreateTimeIntervalDomain::CreateTimeIntervalDomain(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

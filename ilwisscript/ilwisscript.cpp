@@ -66,9 +66,7 @@ OperationImplementation *IlwisScript::create(quint64 metaid, const Ilwis::Operat
     return p;
 }
 
-IlwisScript::IlwisScript()
-{
-}
+IlwisScript::IlwisScript() = default;
 
 IlwisScript::IlwisScript(quint64 metaid,const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

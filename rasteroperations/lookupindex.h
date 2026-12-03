@@ -26,9 +26,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 	namespace RasterOperations {
-		typedef std::function<bool(double, double)> TestFunction;
+		using TestFunction = std::function<bool(double, double)>;
 
 		class LookUpIndex : public OperationImplementation
 		{

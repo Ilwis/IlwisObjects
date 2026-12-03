@@ -47,7 +47,7 @@ bool InternalCombinationMatrixConnector::loadMetaData(IlwisObject *data, const I
 
 IlwisObject *InternalCombinationMatrixConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool InternalCombinationMatrixConnector::loadData(IlwisObject *, const IOOptions& )

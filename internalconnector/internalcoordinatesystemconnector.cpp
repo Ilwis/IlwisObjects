@@ -47,7 +47,7 @@ bool InternalCoordinatesystemConnector::loadMetaData(IlwisObject *data, const IO
 
 IlwisObject *InternalCoordinatesystemConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool InternalCoordinatesystemConnector::loadData(IlwisObject *, const IOOptions& )

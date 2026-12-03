@@ -25,8 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "iooptions.h"
 #include "resource.h"
 #include "catalogexplorer.h"
-namespace Ilwis {
-namespace Internal {
+
+namespace Ilwis::Internal {
 class InternalCatalogExplorer : public CatalogExplorer
 {
 public:
@@ -44,6 +44,6 @@ public:
     NEW_CATALOGEXPLORER(InternalCatalogExplorer);
 };
 }
-}
+
 
 #endif // INTERNALCATALOGCONNECTOR_H

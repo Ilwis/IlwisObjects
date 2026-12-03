@@ -26,8 +26,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
 
-namespace Ilwis {
-	namespace Stream {
+
+	namespace Ilwis::Stream {
 
 		class RepresentationSerializerV1 : public VersionedSerializer
 		{
@@ -39,6 +39,6 @@ namespace Ilwis {
 			static VersionedSerializer *create(QDataStream &stream, const QString &version);
 		};
 	}
-}
+
 
 #endif // REPRESENTATIONSERIALIZER_H

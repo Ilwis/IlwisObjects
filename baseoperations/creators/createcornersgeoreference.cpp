@@ -38,10 +38,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateCornersGeoreference)
 
-CreateCornersGeoreference::CreateCornersGeoreference()
-{
-
-}
+CreateCornersGeoreference::CreateCornersGeoreference() = default;
 
 CreateCornersGeoreference::CreateCornersGeoreference(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

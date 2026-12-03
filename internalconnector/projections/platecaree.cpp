@@ -29,9 +29,7 @@ PlateCaree::PlateCaree(const Ilwis::Resource &resource) : ProjectionImplementati
 
 }
 
-PlateCaree::~PlateCaree()
-{
-}
+PlateCaree::~PlateCaree() = default;
 
 Coordinate PlateCaree::pl2crd(const PhiLam &pl) const
 {
@@ -68,10 +66,7 @@ ProjectionImplementation *PlateCaree::clone()
     return csy;
 }
 
-PlateCaree::PlateCaree()
-{
-
-}
+PlateCaree::PlateCaree() = default;
 
 
 

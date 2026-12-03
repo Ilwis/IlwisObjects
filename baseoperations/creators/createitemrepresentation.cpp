@@ -40,10 +40,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateItemRepresentation)
 
-CreateItemRepresentation::CreateItemRepresentation()
-{
-
-}
+CreateItemRepresentation::CreateItemRepresentation() = default;
 
 CreateItemRepresentation::CreateItemRepresentation(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

@@ -43,8 +43,7 @@ Geometry::Geometry(Feature* feature):
     _ilwisGeometry(nullptr){
 }
 
-Geometry::~Geometry(){
-}
+Geometry::~Geometry() = default;
 
 bool Geometry::__bool__() const{
     if (this->_standalone){

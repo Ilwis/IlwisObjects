@@ -42,10 +42,7 @@ InternalCatalogExplorer::InternalCatalogExplorer(const Resource& resource, const
 {
 }
 
-InternalCatalogExplorer::~InternalCatalogExplorer()
-{
-
-}
+InternalCatalogExplorer::~InternalCatalogExplorer() = default;
 
 bool InternalCatalogExplorer::canUse(const Resource &res) const
 {

@@ -24,8 +24,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include "operation.h"
 
-namespace Ilwis {
-	namespace BaseOperations {
+
+	namespace Ilwis::BaseOperations {
 		class SystemProperty : public OperationImplementation
 		{
 		public:
@@ -44,6 +44,6 @@ namespace Ilwis {
 
 		};
 	}
-}
+
 
 #endif // SYSTEMPROPERTY_H

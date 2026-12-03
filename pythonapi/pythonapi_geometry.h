@@ -8,11 +8,11 @@
 #include "pythonapi_coordinatesystem.h"
 #include "pythonapi_util.h"
 
-namespace geos {
-namespace geom {
+
+namespace geos::geom {
     class Geometry;
 }
-}
+
 
 namespace pythonapi {
 

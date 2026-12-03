@@ -39,9 +39,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(SetValueRange)
 
-SetValueRange::SetValueRange()
-{
-}
+SetValueRange::SetValueRange() = default;
 
 SetValueRange::SetValueRange(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

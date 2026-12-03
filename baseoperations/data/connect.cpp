@@ -39,9 +39,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(Connect)
 
-Connect::Connect()
-{
-}
+Connect::Connect() = default;
 
 Connect::Connect(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)

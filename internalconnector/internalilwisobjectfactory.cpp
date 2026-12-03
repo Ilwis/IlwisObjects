@@ -84,13 +84,13 @@ InternalIlwisObjectFactory::InternalIlwisObjectFactory() : IlwisObjectFactory("I
 Ilwis::IlwisObject *InternalIlwisObjectFactory::create(const Resource& resource, const IOOptions &options) const
 {
     if ( resource.url().scheme()!="ilwis")
-        return 0;
+        return nullptr;
 
     if ( resource.url(true).scheme() == "file") { // we might have a streamed object
         QString filename = resource.url(true).toLocalFile();
         QFileInfo inf(filename);
         if ( inf.exists() && !hasType(resource.ilwisType(), itSINGLEOPERATION | itCATALOG)) // internal objects never exist on disk,
-            return 0;
+            return nullptr;
     }
 
 
@@ -127,7 +127,7 @@ Ilwis::IlwisObject *InternalIlwisObjectFactory::create(const Resource& resource,
     }else if ( resource.ilwisType() & itCOMBINATIONMATRIX) {
         return createCombinationMatrix(resource,options);
     }
-    return 0;
+    return nullptr;
 }
 
 IlwisObject *InternalIlwisObjectFactory::createCombinationMatrix(const Resource& resource, const IOOptions &options) const{
@@ -171,15 +171,15 @@ IlwisObject *InternalIlwisObjectFactory::createRepresentation(const Resource& re
                             }
                             rpr->readOnly(true);
                         }else
-                            return 0;
+                            return nullptr;
                     }else
-                        return 0;
+                        return nullptr;
                 }else
-                    return 0;
+                    return nullptr;
             }else
-                return 0;
+                return nullptr;
         }else
-            return 0;
+            return nullptr;
     }
 
 
@@ -197,11 +197,11 @@ IlwisObject *InternalIlwisObjectFactory::createCatalog(const Resource& resource,
 IlwisObject *InternalIlwisObjectFactory::createFeatureCoverage(const Resource& resource, const IOOptions &options) const{
     if ( !resource.isValid()) {
         ERROR1(ERR_NO_INITIALIZED_1,"resource");
-        return 0;
+        return nullptr;
     }
     FeatureCoverage *fcoverage = createFromResource<FeatureCoverage>(resource, options);
     if (!createCoverage(resource, fcoverage, options))
-        return 0;
+        return nullptr;
 
     return fcoverage;
 
@@ -295,7 +295,7 @@ IlwisObject *InternalIlwisObjectFactory::create(IlwisTypes type, const QString& 
     }
     if ( type & itFEATURE)
         return new FeatureCoverage();
-    return 0;
+    return nullptr;
 }
 
 bool InternalIlwisObjectFactory::canUse(const Resource& resource) const
@@ -412,11 +412,11 @@ bool InternalIlwisObjectFactory::createCoverage(const Resource& resource, Covera
 IlwisObject *InternalIlwisObjectFactory::createRasterCoverage(const Resource& resource, const IOOptions &options) const {
     if ( !resource.isValid()) {
         ERROR1(ERR_NO_INITIALIZED_1,"resource");
-        return 0;
+        return nullptr;
     }
     RasterCoverage *gcoverage = createFromResource<RasterCoverage>(resource, options);
     if (!createCoverage(resource, gcoverage, options))
-        return 0;
+        return nullptr;
 
     Size<> sz;
     QString typenm = resource["size"].typeName();
@@ -442,11 +442,11 @@ IlwisObject *InternalIlwisObjectFactory::createRasterCoverage(const Resource& re
         Resource newresource = resource.property2Resource("georeference", itGEOREF);
         if ( newresource.isValid()) {
             if (!grf.prepare(newresource))
-                return 0;
+                return nullptr;
         }
     } else if ( tpnam == "qulonglong"){
         if(!grf.prepare(resource["georeference"].value<quint64>()))
-                return 0;
+                return nullptr;
 
     } else{
         Envelope bounds = gcoverage->envelope();
@@ -460,7 +460,7 @@ IlwisObject *InternalIlwisObjectFactory::createRasterCoverage(const Resource& re
             grf->size(sz);
             if (!grf->compute()){
                 ERROR1(ERR_COULDNT_CREATE_OBJECT_FOR_1, "Georeference");
-                return 0;
+                return nullptr;
             }
 
         }
@@ -504,7 +504,7 @@ Domain* InternalIlwisObjectFactory::createItemDomain(Ilwis::InternalDatabaseConn
             return createItemDomain2<ThematicItem, ThematicRange>(rec,resource);
         }
     }
-    return 0;
+    return nullptr;
 }
 
 NumericDomain* InternalIlwisObjectFactory::createNumericDomain(const QString& code, InternalDatabaseConnection& db, const IOOptions &options, const Resource& resource) const
@@ -547,7 +547,7 @@ NumericDomain* InternalIlwisObjectFactory::createNumericDomain(const QString& co
             kernel()->issues()->log(TR(ERR_FIND_SYSTEM_OBJECT_1).arg(code));
         }
     }
-    return 0;
+    return nullptr;
 }
 
 IlwisObject *InternalIlwisObjectFactory::createDomain(const Resource& resource, const IOOptions &options) const{
@@ -569,7 +569,7 @@ IlwisObject *InternalIlwisObjectFactory::createDomain(const Resource& resource, 
     }
 
     QString code = resource.code();
-    Domain *newdomain = 0;
+    Domain *newdomain = nullptr;
     bool readonlyState = false;
     if ( code != sUNDEF) {
 
@@ -628,7 +628,7 @@ IlwisObject *InternalIlwisObjectFactory::createDomain(const Resource& resource, 
 }
 
 IlwisObject *InternalIlwisObjectFactory::createCsy(const Resource& resource, const IOOptions &options) const {
-    CoordinateSystem *csy = 0;
+    CoordinateSystem *csy = nullptr;
     if ( resource.ilwisType() == itBOUNDSONLYCSY){ // by default to csy unknow but this may be changed later
         csy = createFromResource<BoundsOnlyCoordinateSystem>(resource, options);
         csy->name("unknown");
@@ -664,11 +664,11 @@ IlwisObject *InternalIlwisObjectFactory::createCsyFromCode(const Resource& resou
                 projParms = rec.value("proj_params").toString();
             } else {
                 kernel()->issues()->log(TR(ERR_COULDNT_CREATE_OBJECT_FOR_2).arg("coordinatesystem", resource.name()));
-                return 0;
+                return nullptr;
             }
         }
     }
-    CoordinateSystem *csy = 0;
+    CoordinateSystem *csy = nullptr;
     if ( isUnknown){
         csy = createFromResource<BoundsOnlyCoordinateSystem>(resource, options);
         csy->name("unknown");
@@ -695,7 +695,7 @@ IlwisObject *InternalIlwisObjectFactory::createProjection(const Resource& resour
 		}
 		return def;
 	};
-    Projection *proj = 0;
+    Projection *proj = nullptr;
     if ( code == sUNDEF){ // meant for new projections which will be initialized later (e.g by the streaming connector)
         proj = createFromResource<Projection>(resource, options);
     }
@@ -712,7 +712,7 @@ IlwisObject *InternalIlwisObjectFactory::createProjection(const Resource& resour
                 const ProjectionFactory *factory =  kernel()->factory<ProjectionFactory>("ProjectionFactory",resource);
                 if ( factory) {
 
-                    ProjectionImplementation *projimpl = 0;
+                    ProjectionImplementation *projimpl = nullptr;
 					if (options.contains("proj4")) {
 						QString prj4 = parseDef(options["proj4"].toString());
 						projimpl = static_cast<ProjectionImplementation *>(factory->create(resource.code(), prj4));
@@ -721,7 +721,7 @@ IlwisObject *InternalIlwisObjectFactory::createProjection(const Resource& resour
                         projimpl = static_cast<ProjectionImplementation *>(factory->create(resource));
                     if (!projimpl) {
                         kernel()->issues()->log(TR(ERR_COULDNT_CREATE_OBJECT_FOR_2).arg("projection", resource.name()));
-                        return 0;
+                        return nullptr;
                     }
                     proj = createFromResource<Projection>(resource, options);
                     proj->setImplementation(projimpl);
@@ -758,7 +758,7 @@ GeodeticDatum *InternalIlwisObjectFactory::createDatum(const Resource& resource,
     }
 
     if ( query == "")
-        return 0;
+        return nullptr;
 
     InternalDatabaseConnection db;
     if (db.exec(query) && db.next()) {
@@ -781,7 +781,7 @@ GeodeticDatum *InternalIlwisObjectFactory::createDatum(const Resource& resource,
         return datum;
     }
 
-    return 0;
+    return nullptr;
 }
 GeoReference *InternalIlwisObjectFactory::createGrfFromCode(const Resource& resource) const{
     QString code = resource.code();
@@ -797,7 +797,7 @@ GeoReference *InternalIlwisObjectFactory::createGrfFromCode(const Resource& reso
        parameters[key] = value;
     }
     bool isCorners = parameters["type"] == "corners";
-    GeoReference *cgrf = 0;
+    GeoReference *cgrf = nullptr;
     ICoordinateSystem csy;
     Envelope env;
     Size<> sz;
@@ -811,8 +811,8 @@ GeoReference *InternalIlwisObjectFactory::createGrfFromCode(const Resource& reso
 		cgrf->create("undetermined");
 		cgrf->name(ANONYMOUS_PREFIX + QString::number(cgrf->id()));
 	}
-    if ( cgrf == 0)
-        return 0;
+    if ( cgrf == nullptr)
+        return nullptr;
 
     for(auto kvp : parameters){
         if ( kvp.first == "csy"){
@@ -829,21 +829,21 @@ GeoReference *InternalIlwisObjectFactory::createGrfFromCode(const Resource& reso
                 csy.prepare(name);
             }
             if (!csy.isValid())
-                return 0;
+                return nullptr;
         }
         if ( kvp.first == "envelope"){
             QString coordstring = kvp.second;
             QStringList coords = coordstring.split(" ");
             if (coords.size()!= 4 && coords.size() != 6)
-                return 0;
+                return nullptr;
             bool ok1, ok2;
             bool threed = coords.size() == 6;
             env += Coordinate(coords[0].toDouble(&ok1), coords[1].toDouble(&ok2));
             if (!ok1 || !ok2)
-                return 0;
+                return nullptr;
             env += Coordinate(coords[threed ? 3 : 2].toDouble(&ok1), coords[threed ? 4 : 3].toDouble(&ok2));
             if (!ok1 || !ok2)
-                return 0;
+                return nullptr;
         }
         if ( kvp.first == "gridsize"){
             QStringList dims = kvp.second.split(" ");
@@ -868,7 +868,7 @@ GeoReference *InternalIlwisObjectFactory::createGrfFromCode(const Resource& reso
         cgrf->compute();
         return cgrf;
     }
-    return 0;
+    return nullptr;
 }
 
 void InternalIlwisObjectFactory::variant2Csy(const QVariant& v, ICoordinateSystem& csy) const{
@@ -897,7 +897,7 @@ IlwisObject *InternalIlwisObjectFactory::createGeoreference(const Resource& reso
         cgrf->create("undetermined");
     } else if ( resource.code().indexOf("type=") != -1){ //
         cgrf = createGrfFromCode(resource);
-        if (cgrf == 0)
+        if (cgrf == nullptr)
             ERROR2(ERR_ILLEGAL_VALUE_2,"georef code", resource.code());
 
     }else {
@@ -935,7 +935,7 @@ IlwisObject *InternalIlwisObjectFactory::createTable(const Resource& resource, c
 
    if(!connector) {
        kernel()->issues()->log(TR(ERR_COULDNT_CREATE_OBJECT_FOR_2).arg("Connector",resource.name()));
-       return 0;
+       return nullptr;
    }
     Table *tbl;
     if ( resource.ilwisType() == itATTRIBUTETABLE)
@@ -950,7 +950,7 @@ IlwisObject *InternalIlwisObjectFactory::createEllipsoid(const Resource& resourc
     QString query    ;
     QString code = resource.code();
 
-    IlwisObject *ell = 0;
+    IlwisObject *ell = nullptr;
     if ( code == sUNDEF) // meant for new projections which will be initialized later (e.g by the streaming connector)
         ell = createFromResource<Ellipsoid>(resource, options);
     else if ( code != sUNDEF) {
@@ -982,6 +982,6 @@ IlwisObject *InternalIlwisObjectFactory::createEllipsoidFromQuery(const QString 
         ellipsoid->fromInternal(db.record());
         return ellipsoid;
     }
-    return 0;
+    return nullptr;
 }
 

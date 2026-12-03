@@ -21,8 +21,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "selectionbase.h"
 
 
-namespace Ilwis {
-namespace BaseOperations {
+
+namespace Ilwis::BaseOperations {
 
 class SelectionRaster : public SelectionBase
 {
@@ -80,5 +80,5 @@ public:
 
 };
 }
-}
+
 #endif // SELECTION_H

@@ -36,9 +36,7 @@ using namespace BaseOperations;
 REGISTER_OPERATION(WorkingCatalog)
 
 
-WorkingCatalog::WorkingCatalog()
-{
-}
+WorkingCatalog::WorkingCatalog() = default;
 
 
 WorkingCatalog::WorkingCatalog(quint64 metaid, const Ilwis::OperationExpression &expr) :  OperationImplementation(metaid, expr)

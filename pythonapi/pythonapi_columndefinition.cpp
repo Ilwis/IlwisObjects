@@ -51,9 +51,7 @@ ColumnDefinition::ColumnDefinition(const std::string& name, const Domain &dom, q
     _ilwisColDef.reset(new Ilwis::ColumnDefinition(QString::fromStdString(name), datdef.ptr(), colindex));
 }
 
-ColumnDefinition::~ColumnDefinition(){
-
-}
+ColumnDefinition::~ColumnDefinition() = default;
 
 DataDefinition &ColumnDefinition::datadef(){
     Ilwis::DataDefinition ilwDef (this->ptr()->datadef());
@@ -81,7 +79,7 @@ Range *ColumnDefinition::range()
 {
     if (this->ptr()->datadef().isValid())
         return datadef().range();
-    return NULL;
+    return nullptr;
 }
 
 IlwisTypes ColumnDefinition::valueType() const

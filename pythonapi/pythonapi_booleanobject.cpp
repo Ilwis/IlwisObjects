@@ -6,8 +6,7 @@
 
 using namespace pythonapi;
 
-BooleanObject::BooleanObject(){
-}
+BooleanObject::BooleanObject() = default;
 
 void BooleanObject::open(const std::string& url, const std::string& format, const std::string& fnamespace, const IOOptions& options){
 }

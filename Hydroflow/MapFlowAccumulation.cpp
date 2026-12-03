@@ -40,9 +40,7 @@ using namespace Hydroflow;
 
 REGISTER_OPERATION(MapFlowAccumulation)
 
-MapFlowAccumulation::MapFlowAccumulation()
-{
-}
+MapFlowAccumulation::MapFlowAccumulation() = default;
 
 
 MapFlowAccumulation::MapFlowAccumulation(quint64 metaid, const Ilwis::OperationExpression& expr) : OperationImplementation(metaid, expr)
@@ -59,7 +57,7 @@ bool MapFlowAccumulation::execute(ExecutionContext* ctx, SymbolTable& symTable)
    executeFlowAccumulation();
 
    bool resource = true;
-   if (resource && ctx != 0) {
+   if (resource && ctx != nullptr) {
 	   QVariant value;
 	   value.setValue<IRasterCoverage>(_outRaster);
 	   ctx->setOutput(symTable, value, _outRaster->name(), itRASTER, _outRaster->resource());
@@ -333,7 +331,7 @@ long MapFlowAccumulation::iFlowAcc1(Pixel startPxl)
 			}
 
 			if (isFlow) {
-				visitStack.push(Pixel(jn, in, 0));
+				visitStack.emplace(jn, in, 0);
 			}
 		}
 	}

@@ -21,8 +21,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QString>
 #include "coverageserializerv1.h"
 
-namespace Ilwis {
-namespace Stream {
+
+namespace Ilwis::Stream {
 
 
 class FeatureSerializerV1 : public CoverageSerializerV1
@@ -38,6 +38,6 @@ public:
     static Ilwis::Stream::VersionedSerializer *create(QDataStream &stream, const QString &version);
 };
 }
-}
+
 
 #endif // STREAMFEATUREDATAINTERFACEV1_H

@@ -336,7 +336,7 @@ bool Timesat::execute(ExecutionContext *ctx, SymbolTable& symTable)
     trq()->stop(_startClock, end);
 
     bool resource = true;
-    if ( resource && ctx != 0) {
+    if ( resource && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(outputRaster);
         logOperation(outputRaster,_expression);

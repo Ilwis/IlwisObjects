@@ -23,11 +23,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class FeatureCoverage;
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 class CoordinateSystem;
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 
 namespace FeatureOperations {
 class Gridding : public OperationImplementation

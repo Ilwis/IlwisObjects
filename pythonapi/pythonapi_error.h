@@ -6,7 +6,7 @@
 #include <typeinfo>
 
 //predeclaration of PyObject from object.h
-typedef struct _object PyObject;
+using PyObject = struct _object;
 
 namespace pythonapi{
 
@@ -49,7 +49,7 @@ namespace pythonapi{
     //to indicate next() == it.end() the Python way during for(each) loops
     class StopIteration : public std::exception{
         public:
-            StopIteration(){}
+            StopIteration() = default;
             const char* what() const throw() override {return "StopIteration";}
     };
 

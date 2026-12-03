@@ -25,12 +25,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 class QDataStream;
 
-namespace Ilwis {
-namespace Stream {
+
+namespace Ilwis::Stream {
 
 class VersionedSerializer;
 
-typedef std::function<VersionedSerializer *(QDataStream&, const QString &)> CreateStreamIO;
+using CreateStreamIO = std::function<VersionedSerializer *(QDataStream&, const QString &)>;
 
 struct StreamerKey {
     StreamerKey(const QString& version, IlwisTypes tp) : _version(version) {
@@ -62,6 +62,6 @@ inline bool operator==(const StreamerKey& key1, const StreamerKey& key2){
     return key1._version == key2._version && hasType(key1._type, key2._type);
 }
 }
-}
+
 
 #endif // VERSIONEDDATASTREAMFACTORY_H

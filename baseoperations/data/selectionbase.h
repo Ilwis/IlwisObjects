@@ -30,22 +30,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "location.h"
 #include "operation.h"        // OperationImplementation
 
-namespace geos {
-namespace geom {
+
+namespace geos::geom {
 class Geometry;
 class Point;
 }
-}
+
 
 namespace Ilwis {
 
 class SPFeatureI;
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 class Coverage;
-typedef IlwisData<Coverage> ICoverage;
+using ICoverage = IlwisData<Coverage>;
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 class OperationExpression;
 
 namespace BaseOperations {

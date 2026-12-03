@@ -39,7 +39,7 @@ bool InternalProjectionConnector::loadMetaData(IlwisObject *data, const IOOption
 
 IlwisObject *InternalProjectionConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool InternalProjectionConnector::loadData(IlwisObject *, const IOOptions &)

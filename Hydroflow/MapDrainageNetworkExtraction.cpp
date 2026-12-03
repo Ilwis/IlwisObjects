@@ -38,9 +38,7 @@ using namespace Ilwis;
 using namespace Hydroflow;
 
 
-DrainageNetworkExtractionBase::DrainageNetworkExtractionBase()
-{
-}
+DrainageNetworkExtractionBase::DrainageNetworkExtractionBase() = default;
 
 
 DrainageNetworkExtractionBase::DrainageNetworkExtractionBase(quint64 metaid, const Ilwis::OperationExpression& expr) : OperationImplementation(metaid, expr)
@@ -59,7 +57,7 @@ bool DrainageNetworkExtractionBase::execute(ExecutionContext* ctx, SymbolTable& 
 
 	bool resource = executeDrainageNetworkExtraction();
 
-	if (resource && ctx != 0) {
+	if (resource && ctx != nullptr) {
 		QVariant value;
 		value.setValue<IRasterCoverage>(_outRaster);
 		ctx->setOutput(symTable, value, _outRaster->name(), itRASTER, _outRaster->resource());

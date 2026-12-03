@@ -45,9 +45,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace RasterOperations;
 
-ZonalStatisticsBase::ZonalStatisticsBase()
-{
-}
+ZonalStatisticsBase::ZonalStatisticsBase() = default;
 
 ZonalStatisticsBase::ZonalStatisticsBase(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

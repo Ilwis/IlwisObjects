@@ -43,14 +43,14 @@ IlwisObject *GdalObjectFactory::create(const Resource &resource, const IOOptions
 
    if(!connector) {
        kernel()->issues()->log(TR(ERR_COULDNT_CREATE_OBJECT_FOR_2).arg("Connector",resource.name()));
-       return 0;
+       return nullptr;
    }
    IlwisObject *object = createObject(connector, options);
    if ( object)
        return object;
 
    delete connector;
-   return 0;
+   return nullptr;
 }
 
 bool GdalObjectFactory::canUse(const Resource &resource) const

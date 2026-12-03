@@ -36,8 +36,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class Coverage;
 }
-namespace Ilwis{
-namespace Gdal{
+
+namespace Ilwis::Gdal{
 
 class RasterCoverageConnector : public CoverageConnector
 {
@@ -47,7 +47,7 @@ struct GdalOffsetScale {
     double scale = rUNDEF;
 };
 
-typedef ::std::vector<GdalOffsetScale> GdalOffsetScales;
+using GdalOffsetScales = ::std::vector<GdalOffsetScale>;
 
 public:
 
@@ -68,7 +68,7 @@ public:
 private:
     GDALDataType _gdalValueType = GDT_Unknown;
     int _typeSize = iUNDEF;
-    GDALDriverH _driver = 0;
+    GDALDriverH _driver = nullptr;
     ColorRangeBase::ColorModel _colorModel = ColorRangeBase::cmNONE;
     bool _hasTransparency = false;   
     GdalOffsetScales _offsetScales;
@@ -145,7 +145,7 @@ private:
                 if (bandcount == raster->size().zsize())
                     break;
                 hband = gdal()->getRasterBand(dataset,++bandcount);
-                if (hband == 0)
+                if (hband == nullptr)
                     break;
                 setNoDataValue(hband, gdaltype);
             }
@@ -167,6 +167,6 @@ private:
     bool handleNumericLayerCase(int layer, RasterCoverage *raster);
 };
 }
-}
+
 
 #endif // GRIDCOVERAGECONNECTOR_H

@@ -38,10 +38,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreatePaletteDomain)
 
-CreatePaletteDomain::CreatePaletteDomain()
-{
-
-}
+CreatePaletteDomain::CreatePaletteDomain() = default;
 
 CreatePaletteDomain::CreatePaletteDomain(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

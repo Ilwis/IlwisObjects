@@ -26,9 +26,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 namespace RasterOperations {
 
 

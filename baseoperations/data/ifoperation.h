@@ -23,7 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class DataDefinition;
 class Coverage;
-typedef IlwisData<Coverage> ICoverage;
+using ICoverage = IlwisData<Coverage>;
 
 namespace BaseOperations {
 class IfOperation : public OperationImplementation

@@ -28,28 +28,28 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwisdata.h"
 #include "coverageconnector.h"  // CoverageConnector (base class)
 
-namespace geos {
-namespace geom {
+
+namespace geos::geom {
 class Geometry;
 }
-}
+
 namespace Ilwis {
 class FeatureCoverage;
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 class SPFeatureI;
 class ColumnDefinition;
 }
-namespace Ilwis{
-namespace Gdal {
+
+namespace Ilwis::Gdal {
 
 struct SourceHandles{
-    SourceHandles(OGRDataSourceH source=0, const std::vector<OGRLayerH>& layer=std::vector<OGRLayerH>()) : _source(source), _layers(layer) {}
+    SourceHandles(OGRDataSourceH source=nullptr, const std::vector<OGRLayerH>& layer=std::vector<OGRLayerH>()) : _source(source), _layers(layer) {}
     OGRDataSourceH _source;
     std::vector<OGRLayerH> _layers;
 };
-typedef std::vector<SourceHandles> FeatureSetHandles;
+using FeatureSetHandles = std::vector<SourceHandles>;
 
 class GdalFeatureConnector : public CoverageConnector{
 public:
@@ -64,7 +64,7 @@ public:
 protected:
 
 private:
-    OGRSFDriverH _driver = 0;
+    OGRSFDriverH _driver = nullptr;
 
     enum OutputState { osIndex2Layer=1,osType2Layer=2, osLayer2DataSource=4};
 
@@ -104,7 +104,7 @@ private:
                                    std::vector<bool> &validAttributes);
 };
 }
-}
+
 #endif // GDALFEATURECONNECTOR_H
 
 

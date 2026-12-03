@@ -15,6 +15,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QVariant>
+#include <memory>
 #include "eigen3/Eigen/LU"
 #include "ilwistypes.h"
 #include "ilwisobject.h"
@@ -36,9 +37,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace RasterOperations;
 
-RasterClassification::RasterClassification()
-{
-}
+RasterClassification::RasterClassification() = default;
 
 RasterClassification::RasterClassification(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
@@ -58,7 +57,7 @@ bool RasterClassification::execute(ExecutionContext *ctx, SymbolTable &symTable)
 
     bool res = _classifier->classify(iterIn, iterOut);
 
-    if ( res && ctx != 0) {
+    if ( res && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(_outputRaster);
         ctx->setOutput(symTable,value,_outputRaster->name(), itRASTER, _outputRaster->resource(IlwisObject::cmEXTENDED) );
@@ -143,7 +142,7 @@ Ilwis::OperationImplementation::State RasterClassificationImpl::prepare(Executio
             ERROR2(ERR_ILLEGAL_VALUE_2, "widen factor", QString(TR("Missing required parameter \"widen factor\"")));
             return sPREPAREFAILED;
         }
-        _classifier.reset(new BoxClassifier(widenFactor, _sampleSet));
+        _classifier = std::make_unique<BoxClassifier>(widenFactor, _sampleSet);
     }
     else if (_type == "mindist") {
         double threshold = rUNDEF;
@@ -155,7 +154,7 @@ Ilwis::OperationImplementation::State RasterClassificationImpl::prepare(Executio
                 return sPREPAREFAILED;
             }
         }
-        _classifier.reset(new MinDistClassifier(threshold, _sampleSet));
+        _classifier = std::make_unique<MinDistClassifier>(threshold, _sampleSet);
     }
     else if (_type == "minmahadist") {
         double threshold = rUNDEF;
@@ -167,7 +166,7 @@ Ilwis::OperationImplementation::State RasterClassificationImpl::prepare(Executio
                 return sPREPAREFAILED;
             }
         }
-        _classifier.reset(new MinMahaDistClassifier(threshold, _sampleSet));
+        _classifier = std::make_unique<MinMahaDistClassifier>(threshold, _sampleSet);
     }
     else if (_type == "maxlikelihood") {
         double threshold = rUNDEF;
@@ -179,7 +178,7 @@ Ilwis::OperationImplementation::State RasterClassificationImpl::prepare(Executio
                 return sPREPAREFAILED;
             }
         }
-        _classifier.reset(new MaxLikelihoodClassifier(threshold, _sampleSet));
+        _classifier = std::make_unique<MaxLikelihoodClassifier>(threshold, _sampleSet);
     }
     else if (_type == "spectralangle") {
         double threshold = rUNDEF;
@@ -191,7 +190,7 @@ Ilwis::OperationImplementation::State RasterClassificationImpl::prepare(Executio
                 return sPREPAREFAILED;
             }
         }
-        _classifier.reset(new SpectralAngleClassifier(threshold, _sampleSet));
+        _classifier = std::make_unique<SpectralAngleClassifier>(threshold, _sampleSet);
     }
     else if (_type == "priorprob") {
         if (_expression.parameterCount() < 5) {
@@ -229,7 +228,7 @@ Ilwis::OperationImplementation::State RasterClassificationImpl::prepare(Executio
                 return sPREPAREFAILED;
             }
         }
-        _classifier.reset(new PriorProbClassifier(threshold, _sampleSet, tblPrior, colPrior));
+        _classifier = std::make_unique<PriorProbClassifier>(threshold, _sampleSet, tblPrior, colPrior);
     }
 
     if(!_classifier->prepare())

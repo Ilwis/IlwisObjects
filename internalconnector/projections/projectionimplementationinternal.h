@@ -26,8 +26,8 @@ namespace Ilwis {
 class ConventionalCoordinateSystem;
 class Resource;
 }
-namespace Ilwis {
-namespace Internal {
+
+namespace Ilwis::Internal {
 class ProjectionImplementationInternal : public ProjectionImplementation
 {
 public:
@@ -54,6 +54,6 @@ protected:
 
 };
 }
-}
+
 
 #endif // PROJECTIONIMPLEMENTATIONINTERNAL_H

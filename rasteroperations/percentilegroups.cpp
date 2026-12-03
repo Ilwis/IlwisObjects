@@ -41,9 +41,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(PercentileGroups)
 
-PercentileGroups::PercentileGroups()
-{
-}
+PercentileGroups::PercentileGroups() = default;
 
 
 PercentileGroups::PercentileGroups(quint64 metaid, const Ilwis::OperationExpression &expr) :

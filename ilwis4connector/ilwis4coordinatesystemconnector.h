@@ -29,7 +29,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class CoordinateSystem;
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 	namespace Ilwis4C {
 
 		class Ilwis4CoordinateSystemConnector : public Ilwis4Connector

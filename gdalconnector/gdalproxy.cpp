@@ -45,10 +45,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "gdalproxy.h"
 
 
-Ilwis::Gdal::GDALProxy* Ilwis::Gdal::GDALProxy::_proxy = 0;
+Ilwis::Gdal::GDALProxy* Ilwis::Gdal::GDALProxy::_proxy = nullptr;
 
 Ilwis::Gdal::GDALProxy* Ilwis::Gdal::gdal() {
-    if (Ilwis::Gdal::GDALProxy::_proxy == 0) {
+    if (Ilwis::Gdal::GDALProxy::_proxy == nullptr) {
         Ilwis::Gdal::GDALProxy::_proxy = new Ilwis::Gdal::GDALProxy();
         Ilwis::Gdal::GDALProxy::_proxy->prepare();
 
@@ -64,9 +64,7 @@ using namespace Gdal;
 
 GdalHandle::GdalHandle(void* h, GdalHandleType t, quint64 o): _handle(h),_type(t),_owner(o){}
 
-GdalHandle::~GdalHandle()
-{
-}
+GdalHandle::~GdalHandle() = default;
 
 GdalHandle::GdalHandleType GdalHandle::type(){
     return _type;
@@ -267,7 +265,7 @@ bool GDALProxy::prepare() {
         for(int index = 0; index < ndrivers; ++index) {
             GDALDriverH driverH = getDriver(index);
             if ( driverH) {
-                QString cext = getMetaDataItem(driverH,GDAL_DMD_EXTENSION,NULL);//raster extensions only
+                QString cext = getMetaDataItem(driverH,GDAL_DMD_EXTENSION,nullptr);//raster extensions only
 				if (cext == "")
 					continue;
                 if ( cext == "mpr/mpl") // ilwis3 formats have their own handling
@@ -276,8 +274,8 @@ bool GDALProxy::prepare() {
 					continue;
                 if (cext == "nc") // nc has its own handling
                     continue;
-                QString create1 = getMetaDataItem(driverH,GDAL_DCAP_CREATE,NULL);//raster extensions only
-                QString create2 = getMetaDataItem(driverH,GDAL_DCAP_CREATECOPY,NULL);//raster extensions only
+                QString create1 = getMetaDataItem(driverH,GDAL_DCAP_CREATE,nullptr);//raster extensions only
+                QString create2 = getMetaDataItem(driverH,GDAL_DCAP_CREATECOPY,nullptr);//raster extensions only
                 QString access = create1.size() == 0 && create2.size() == 0 ? "r" : "rc";
                 DataFormat frm("gdal", getShortName(driverH), getLongName(driverH), cext, access, itRASTER);
 				frm.store();
@@ -413,7 +411,7 @@ bool GDALProxy::supports(const Resource &resource) const{
             if (ext != "" && sNotUsedExtensions.contains("." + ext))
                 return false;
             else
-                return 0 != gdal()->identifyDriver(resource.toLocalFile().toStdString().c_str(), 0); // last resort, let GDAL actually probe the file
+                return nullptr != gdal()->identifyDriver(resource.toLocalFile().toStdString().c_str(), nullptr); // last resort, let GDAL actually probe the file
         }
     }
 
@@ -435,14 +433,14 @@ GdalHandle* GDALProxy::openFile(const QString& name, quint64 asker, GDALAccess m
         if (handle) {
             return _openedDatasets[name] = new GdalHandle(handle, GdalHandle::etGDALDatasetH, asker);
         } else {
-            handle = gdal()->ogrOpen(name.toStdString().c_str(), mode, NULL);
+            handle = gdal()->ogrOpen(name.toStdString().c_str(), mode, nullptr);
             if (handle) {
                 return _openedDatasets[name] = new GdalHandle(handle, GdalHandle::etOGRDataSourceH, asker);
             }
 			else {
 				if (message)
 					ERROR1(ERR_COULD_NOT_OPEN_READING_1, name);
-				return NULL;
+				return nullptr;
 			}
 		}
     }
@@ -468,7 +466,7 @@ GdalHandle* GDALProxy::openUrl(const QUrl& url, quint64 asker, GDALAccess mode, 
         }
     }
     else {
-        handle = gdal()->ogrOpen(name.toStdString().c_str(), mode, NULL);
+        handle = gdal()->ogrOpen(name.toStdString().c_str(), mode, nullptr);
         if (handle){
             return _openedDatasets[name] = new GdalHandle(handle, GdalHandle::etOGRDataSourceH, asker);
         }else{
@@ -478,12 +476,12 @@ GdalHandle* GDALProxy::openUrl(const QUrl& url, quint64 asker, GDALAccess mode, 
             }else{
                 if ( message)
                     ERROR1(ERR_COULD_NOT_OPEN_READING_1,name);
-                return NULL;
+                return nullptr;
             }
         }
 
     }
-    return 0;
+    return nullptr;
 }
 
 void GDALProxy::closeFile(const QString &filename, quint64 asker){
@@ -509,7 +507,7 @@ OGRSpatialReferenceH GDALProxy::srsHandle(GdalHandle* handle, const QString& sou
     if (handle != nullptr){
         OGRSpatialReferenceH srshandle = nullptr;
         if (handle->_type == GdalHandle::etGDALDatasetH){
-            srshandle = newSpatialRef(NULL);
+            srshandle = newSpatialRef(nullptr);
             char *wkt = const_cast<char*>(getProjectionRef(handle->handle()));
             if (wkt) {
                 if ( importFromWkt(srshandle, &wkt) == OGRERR_NONE ){
@@ -517,12 +515,12 @@ OGRSpatialReferenceH GDALProxy::srsHandle(GdalHandle* handle, const QString& sou
                 }else{
                     if ( message)
                         kernel()->issues()->log(TR(ERR_NO_OBJECT_TYPE_FOR_2).arg("CoordinateSystem", source), IssueObject::itWarning);
-                    return NULL;
+                    return nullptr;
                 }
             }else{
                 if ( message)
                     kernel()->issues()->log(TR("Invalid or empty WKT for %1 %2").arg("CoordinateSystem", source), IssueObject::itWarning);
-                return NULL;
+                return nullptr;
             }
         }else if(handle->_type == GdalHandle::etOGRDataSourceH){
             OGRLayerH hLayer = getLayer(handle->handle(), 0);//take the first layer
@@ -533,20 +531,20 @@ OGRSpatialReferenceH GDALProxy::srsHandle(GdalHandle* handle, const QString& sou
                 }else{
                     if (message)
                         kernel()->issues()->log(TR(ERR_NO_OBJECT_TYPE_FOR_2).arg("CoordinateSystem", source), IssueObject::itWarning);
-                    return NULL;
+                    return nullptr;
                 }
             }else{
                 if ( message)
                     kernel()->issues()->log(TR(ERR_NO_OBJECT_TYPE_FOR_2).arg("CoordinateSystem", source), IssueObject::itWarning);
-                return NULL;
+                return nullptr;
             }
         }else{
             if ( message)
                 kernel()->issues()->log(TR(ERR_NO_OBJECT_TYPE_FOR_2).arg("CoordinateSystem", QString("%1 : nullptr").arg(source)), IssueObject::itWarning);
-            return NULL;
+            return nullptr;
         }
     }else{
-        return NULL;
+        return nullptr;
     }
 }
 

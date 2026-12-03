@@ -39,20 +39,14 @@ REGISTER_OPERATION(DistanceRaster)
 
 #define UNDEF -1e+308
 
-DistanceRaster::DistanceRaster()
-{
-
-}
+DistanceRaster::DistanceRaster() = default;
 
 DistanceRaster::DistanceRaster(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid,expr)
 {
 
 }
 
-DistanceRaster::~DistanceRaster()
-{
-
-}
+DistanceRaster::~DistanceRaster() = default;
 
 bool DistanceRaster::isValueMap() { return _inputRaster->datadef().domain<>()->ilwisType() == itNUMERICDOMAIN;}
 bool DistanceRaster::isItemMap() { return _inputRaster->datadef().domain<>()->ilwisType() == itITEMDOMAIN;}
@@ -226,7 +220,7 @@ bool DistanceRaster::execute(ExecutionContext *ctx, SymbolTable& symTable)
 
 	bool resource = OperationHelperRaster::execute(ctx, distanceFun, { _inputRaster, _inputOptWeightRaster,_inputThiessenRaster, _outputRaster });
 
-    if ( resource && ctx != 0) {
+    if ( resource && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(_outputRaster);
 		logOperation(_outputRaster, _expression, {_inputOptWeightRaster, _inputRaster, _inputThiessenRaster});

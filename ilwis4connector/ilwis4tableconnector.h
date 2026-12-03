@@ -25,8 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwisobject.h"
 
 
-namespace Ilwis {
-namespace Ilwis4C {
+
+namespace Ilwis::Ilwis4C {
 
 class Ilwis4TableConnector : public Ilwis4Connector
 {
@@ -45,6 +45,6 @@ protected:
 
 };
 }
-}
+
 
 #endif // ILWIS4TABLECONNECTOR_H

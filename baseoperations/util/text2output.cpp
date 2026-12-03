@@ -32,9 +32,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(Text2Output)
 
-Text2Output::Text2Output()
-{
-}
+Text2Output::Text2Output() = default;
 
 Text2Output::Text2Output(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)

@@ -47,7 +47,7 @@ bool InternalModelConnector::loadMetaData(IlwisObject *data, const IOOptions &op
 
 IlwisObject *InternalModelConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool InternalModelConnector::loadData(IlwisObject *, const IOOptions& )

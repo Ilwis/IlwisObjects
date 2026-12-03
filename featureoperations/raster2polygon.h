@@ -31,25 +31,25 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwiscoordinate.h"              // Coordinate
 #include "operation.h"
 
-namespace geos {
-namespace geom {
+
+namespace geos::geom {
 class GeometryFactory;
 class Polygon;
 }
-}
+
 
 namespace Ilwis {
 class FeatureCoverage;
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 
 	namespace FeatureOperations {
 
 		class CachedRelation
 		{
 		public:
-			CachedRelation() {};
+			CachedRelation() = default;
 			bool within(geos::geom::Geometry* g1, geos::geom::Geometry* g2) {
 				std::map<std::pair<geos::geom::Geometry*, geos::geom::Geometry*>, bool>::iterator item = cachedWithin.find(std::pair<geos::geom::Geometry*, geos::geom::Geometry*>(g1, g2));
 				if (item != cachedWithin.end()) {
@@ -109,7 +109,7 @@ typedef IlwisData<RasterCoverage> IRasterCoverage;
 				dlChain.insert(dlChain.begin(), ChainRec(db, iLength));
 			}
 			void Append(DirBound db, long iLength) {
-				dlChain.push_back(ChainRec(db, iLength));
+				dlChain.emplace_back(db, iLength);
 			}
 			ChainRec& crFirst() {
 				return dlChain.front();

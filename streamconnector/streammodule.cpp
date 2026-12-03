@@ -62,10 +62,7 @@ StreamModule::StreamModule() : Module("StreamModule", "iv40","1.0")
 
 }
 
-StreamModule::~StreamModule()
-{
-
-}
+StreamModule::~StreamModule() = default;
 
 QString StreamModule::getInterfaceVersion() const
 {

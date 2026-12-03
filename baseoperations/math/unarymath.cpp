@@ -22,9 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace BaseOperations;
 
-UnaryMath::UnaryMath() {
-
-}
+UnaryMath::UnaryMath() = default;
 
 UnaryMath::UnaryMath(quint64 metaid, const Ilwis::OperationExpression& expr, const QString &outputdom, UnaryFunction fun) :
     OperationImplementation(metaid, expr),

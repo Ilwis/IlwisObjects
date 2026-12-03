@@ -51,9 +51,7 @@ Ilwis::OperationImplementation *AggregateRaster::create(quint64 metaid, const Il
     return new AggregateRaster(metaid, expr);
 }
 
-AggregateRaster::AggregateRaster()
-{
-}
+AggregateRaster::AggregateRaster() = default;
 
 AggregateRaster::AggregateRaster(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr),
@@ -122,7 +120,7 @@ bool AggregateRaster::execute(ExecutionContext *ctx, SymbolTable& symTable)
     };
 	bool res = OperationHelperRaster::execute(ctx, aggregateFun, { _inputObj.as<RasterCoverage>(), outputRaster });
 
-    if ( res && ctx != 0) {
+    if ( res && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(outputRaster);
 		logOperation(outputRaster, _expression, {_inputObj, _targetGrf});

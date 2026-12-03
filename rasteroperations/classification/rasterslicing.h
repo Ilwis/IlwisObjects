@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class Interval;
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 namespace RasterOperations {
 class RasterSlicing : public OperationImplementation
 {

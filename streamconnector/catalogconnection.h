@@ -20,8 +20,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QString>
 #include "operation.h"
 
-namespace Ilwis {
-namespace Stream {
+
+namespace Ilwis::Stream {
 
 class CatalogConnection :public OperationImplementation
 {
@@ -45,6 +45,6 @@ private:
     quint32 _port;
 };
 }
-}
+
 
 #endif // CATALOGCONNECTION_H

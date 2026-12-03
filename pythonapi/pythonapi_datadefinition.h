@@ -23,7 +23,7 @@ class DataDefinition{
 public:
     DataDefinition();
     ~DataDefinition();
-    DataDefinition(const Domain& dm, Range *rng = 0);
+    DataDefinition(const Domain& dm, Range *rng = nullptr);
     DataDefinition(const DataDefinition &datdef);
     std::string __str__();
     bool __bool__() const;

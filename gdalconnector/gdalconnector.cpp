@@ -48,7 +48,7 @@ using namespace Gdal;
 
 GdalConnector::GdalConnector(const Resource &resource, bool load, const IOOptions &options) : IlwisObjectConnector(resource,load, options), _internalPath(sUNDEF)
 {
-    _handle = NULL;
+    _handle = nullptr;
     if ( resource.url(true).hasFragment())
         _internalPath = resource.url(true).fragment();
     if ( resource.code() != "") // if a code is set the code needs to be used to open the file (thatś the role of codes). This is only true (for the moment) for complex files, e.g. HDF like structures.
@@ -97,14 +97,14 @@ IlwisTypes GdalConnector::ilwisType(const QString &name)
         if ( context()->workingCatalog().isValid() )
             filename = context()->workingCatalog()->filesystemLocation().toLocalFile() + "/" + name;
     }
-    if ( gdal()->identifyDriver(filename.toStdString().c_str(), 0) != 0)
+    if ( gdal()->identifyDriver(filename.toStdString().c_str(), nullptr) != nullptr)
         return itRASTER;
 
     return itUNKNOWN; //TODO: add table formats here
 }
 
 bool GdalConnector::getHandle(IlwisObject *data) {
-	if (_handle == 0) {
+	if (_handle == nullptr) {
 		if (!gdal()->isValid()) {
 			return ERROR1(ERR_NO_INITIALIZED_1, "gdal library");
 		}
@@ -277,14 +277,14 @@ OGRFieldType GdalConnector::ilwisType2GdalFieldType(IlwisTypes tp) {
 
 QString GdalConnector::constructOutputName(GDALDriverH hdriver) const
 {
-    const char *cext = gdal()->getMetaDataItem(hdriver,GDAL_DMD_EXTENSION,NULL);
+    const char *cext = gdal()->getMetaDataItem(hdriver,GDAL_DMD_EXTENSION,nullptr);
     QFileInfo fileinfo =sourceRef().toLocalFile();
     QString filename = fileinfo.absoluteFilePath();
 	int index = filename.indexOf(".ilwis4.");
 	if (index != -1) {
 		filename = filename.remove(".ilwis4");
 	}
-    if ( cext != 0 ) {
+    if ( cext != nullptr ) {
         QString ext(cext);
         int index = filename.lastIndexOf(".");
         if ( index != -1) {

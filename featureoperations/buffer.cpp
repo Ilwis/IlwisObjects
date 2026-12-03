@@ -49,9 +49,7 @@ REGISTER_OPERATION(Buffer)
 
 
 
-Buffer::Buffer()
-{
-}
+Buffer::Buffer() = default;
 
 
 Buffer::Buffer(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)

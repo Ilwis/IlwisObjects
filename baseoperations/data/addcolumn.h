@@ -24,9 +24,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 class Domain;
-typedef IlwisData<Domain> IDomain;
+using IDomain = IlwisData<Domain>;
 
 namespace BaseOperations {
 class AddColumn :  public OperationImplementation

@@ -21,12 +21,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "unarymathrasterandnumber.h"
 #include "unarymathtable.h"
 
-namespace Ilwis {
-namespace BaseOperations{
+
+namespace Ilwis::BaseOperations{
 class SineCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    SineCoverage() {}
+    SineCoverage() = default;
     SineCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -37,7 +37,7 @@ public:
 class CosineCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    CosineCoverage() {}
+    CosineCoverage() = default;
     CosineCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -48,7 +48,7 @@ public:
 class TangentCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    TangentCoverage() {}
+    TangentCoverage() = default;
     TangentCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -59,7 +59,7 @@ public:
 class ArcsineCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    ArcsineCoverage() {}
+    ArcsineCoverage() = default;
     ArcsineCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -70,7 +70,7 @@ public:
 class ArccosineCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    ArccosineCoverage() {}
+    ArccosineCoverage() = default;
     ArccosineCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -82,7 +82,7 @@ public:
 class ArcTangentCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    ArcTangentCoverage() {}
+    ArcTangentCoverage() = default;
     ArcTangentCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -93,7 +93,7 @@ public:
 class Log10Coverage : public UnaryMathRasterAndNumber
 {
 public:
-    Log10Coverage() {}
+    Log10Coverage() = default;
     Log10Coverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -104,7 +104,7 @@ public:
 class SqrtCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    SqrtCoverage() {}
+    SqrtCoverage() = default;
     SqrtCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -115,7 +115,7 @@ public:
 class NaturalLogarithmCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    NaturalLogarithmCoverage() {}
+    NaturalLogarithmCoverage() = default;
     NaturalLogarithmCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -126,7 +126,7 @@ public:
 class EulerExpCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    EulerExpCoverage() {}
+    EulerExpCoverage() = default;
     EulerExpCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -137,7 +137,7 @@ public:
 class AbsCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    AbsCoverage() {}
+    AbsCoverage() = default;
     AbsCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -148,7 +148,7 @@ public:
 class CeilCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    CeilCoverage() {}
+    CeilCoverage() = default;
     CeilCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -160,7 +160,7 @@ public:
 class FloorCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    FloorCoverage() {}
+    FloorCoverage() = default;
     FloorCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -172,7 +172,7 @@ public:
 class SignCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    SignCoverage() {}
+    SignCoverage() = default;
     SignCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -183,7 +183,7 @@ public:
 class CosineHCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    CosineHCoverage() {}
+    CosineHCoverage() = default;
     CosineHCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -194,7 +194,7 @@ public:
 class SineHCoverage : public UnaryMathRasterAndNumber
 {
 public:
-    SineHCoverage() {}
+    SineHCoverage() = default;
     SineHCoverage(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -205,7 +205,7 @@ public:
 class SineTable : public UnaryMathTable
 {
 public:
-    SineTable() {}
+    SineTable() = default;
     SineTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -216,7 +216,7 @@ public:
 class CosineTable : public UnaryMathTable
 {
 public:
-    CosineTable() {}
+    CosineTable() = default;
     CosineTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -227,7 +227,7 @@ public:
 class TangentTable : public UnaryMathTable
 {
 public:
-    TangentTable() {}
+    TangentTable() = default;
     TangentTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -238,7 +238,7 @@ public:
 class ArcsineTable : public UnaryMathTable
 {
 public:
-    ArcsineTable() {}
+    ArcsineTable() = default;
     ArcsineTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -249,7 +249,7 @@ public:
 class ArccosineTable : public UnaryMathTable
 {
 public:
-    ArccosineTable() {}
+    ArccosineTable() = default;
     ArccosineTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -261,7 +261,7 @@ public:
 class ArcTangentTable : public UnaryMathTable
 {
 public:
-    ArcTangentTable() {}
+    ArcTangentTable() = default;
     ArcTangentTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -272,7 +272,7 @@ public:
 class Log10Table : public UnaryMathTable
 {
 public:
-    Log10Table() {}
+    Log10Table() = default;
     Log10Table(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -283,7 +283,7 @@ public:
 class SqrtTable : public UnaryMathTable
 {
 public:
-    SqrtTable() {}
+    SqrtTable() = default;
     SqrtTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -294,7 +294,7 @@ public:
 class NaturalLogarithmTable : public UnaryMathTable
 {
 public:
-    NaturalLogarithmTable() {}
+    NaturalLogarithmTable() = default;
     NaturalLogarithmTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -305,7 +305,7 @@ public:
 class EulerExpTable : public UnaryMathTable
 {
 public:
-    EulerExpTable() {}
+    EulerExpTable() = default;
     EulerExpTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -316,7 +316,7 @@ public:
 class AbsTable : public UnaryMathTable
 {
 public:
-    AbsTable() {}
+    AbsTable() = default;
     AbsTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -327,7 +327,7 @@ public:
 class CeilTable : public UnaryMathTable
 {
 public:
-    CeilTable() {}
+    CeilTable() = default;
     CeilTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -338,7 +338,7 @@ public:
 class FloorTable : public UnaryMathTable
 {
 public:
-    FloorTable() {}
+    FloorTable() = default;
     FloorTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -349,7 +349,7 @@ public:
 class SignTable : public UnaryMathTable
 {
 public:
-    SignTable() {}
+    SignTable() = default;
     SignTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -360,7 +360,7 @@ public:
 class CosineHTable : public UnaryMathTable
 {
 public:
-    CosineHTable() {}
+    CosineHTable() = default;
     CosineHTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -371,7 +371,7 @@ public:
 class SineHTable : public UnaryMathTable
 {
 public:
-    SineHTable() {}
+    SineHTable() = default;
     SineHTable(quint64 metaid, const Ilwis::OperationExpression &expr);
     static Ilwis::OperationImplementation *create(quint64 metaid,const Ilwis::OperationExpression& expr);
     static quint64 createMetadata();
@@ -379,6 +379,6 @@ public:
     NEW_OPERATION(SineHTable);
 };
 }
-}
+
 
 #endif // UnaryMathTableOPERATIONS_H

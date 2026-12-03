@@ -34,8 +34,8 @@ namespace std{
      * as a key in std::unordered_map */
 template<class Key> struct hash;
 template<> struct hash<QString> {
-    typedef QString Key;
-    typedef uint result_type;
+    using Key = QString;
+    using result_type = uint;
     inline uint operator()(const QString &s) const { return qHash(s); }
 };
 }
@@ -45,11 +45,11 @@ using namespace std;
 
 namespace Ilwis {
 
-typedef std::unordered_map<QString, QString> SectionEntries;
-typedef std::unordered_map<QString, SectionEntries> Sections;
+using SectionEntries = std::unordered_map<QString, QString>;
+using Sections = std::unordered_map<QString, SectionEntries>;
 
 class CatalogConnector;
-typedef std::unique_ptr<Ilwis::CatalogConnector> UPCatalogConnector;
+using UPCatalogConnector = std::unique_ptr<Ilwis::CatalogConnector>;
 
 class IniFile
 {
@@ -90,7 +90,7 @@ private:
     void setValue(const QString &section, const QString &key, const QString &value);
 };
 
-typedef QScopedPointer<IniFile> ODF;
+using ODF = QScopedPointer<IniFile>;
 
 }
 

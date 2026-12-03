@@ -45,7 +45,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis ;
 using namespace Ilwis3;
 
-BinaryIlwis3Table::BinaryIlwis3Table() : _rows(0), _columns(0),_recordSize(0),_records(0), _loaded(false)
+BinaryIlwis3Table::BinaryIlwis3Table() : _rows(0), _columns(0),_recordSize(0),_records(nullptr), _loaded(false)
 {
 }
 
@@ -253,7 +253,7 @@ bool BinaryIlwis3Table::get(quint32 row, quint32 column, double& v ) const {
     v = rUNDEF;
     char *p = moveTo(row,  info);
     if( info._isRaw  || info._type == itINT32){
-        qint32 raw = p != 0 ? *(qint32 *) p : iUNDEF;
+        qint32 raw = p != nullptr ? *(qint32 *) p : iUNDEF;
         v = raw;
     }
     else  if ( info._type == itDOUBLE) {

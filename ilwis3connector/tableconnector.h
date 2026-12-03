@@ -33,9 +33,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class Table;
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 class Domain;
-typedef IlwisData<Domain> IDomain;
+using IDomain = IlwisData<Domain>;
 class ColumnDefinition;
 namespace Ilwis3{
 

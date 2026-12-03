@@ -35,9 +35,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(PercentileGroupsColumn)
 
-PercentileGroupsColumn::PercentileGroupsColumn()
-{
-}
+PercentileGroupsColumn::PercentileGroupsColumn() = default;
 
 
 PercentileGroupsColumn::PercentileGroupsColumn(quint64 metaid, const Ilwis::OperationExpression &expr) :

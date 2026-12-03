@@ -30,10 +30,7 @@ using namespace FeatureOperations;
 
 REGISTER_OPERATION(TransformCoordinates)
 
-TransformCoordinates::TransformCoordinates()
-{
-
-}
+TransformCoordinates::TransformCoordinates() = default;
 
 TransformCoordinates::TransformCoordinates(quint64 metaid, const Ilwis::OperationExpression &expr): OperationImplementation(metaid,expr)
 {

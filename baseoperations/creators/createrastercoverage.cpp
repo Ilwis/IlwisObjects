@@ -49,10 +49,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateRasterCoverage)
 
-CreateRasterCoverage::CreateRasterCoverage()
-{
-
-}
+CreateRasterCoverage::CreateRasterCoverage() = default;
 
 CreateRasterCoverage::CreateRasterCoverage(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

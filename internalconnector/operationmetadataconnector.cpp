@@ -47,7 +47,7 @@ bool OperationMetadataConnector::loadMetaData(IlwisObject *data, const IOOptions
 
 IlwisObject *OperationMetadataConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool OperationMetadataConnector::loadData(IlwisObject *, const IOOptions& )

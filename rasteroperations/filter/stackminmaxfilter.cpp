@@ -38,9 +38,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(StackMinMaxFilter)
 
-StackMinMaxFilter::StackMinMaxFilter()
-{
-}
+StackMinMaxFilter::StackMinMaxFilter() = default;
 
 
 StackMinMaxFilter::StackMinMaxFilter(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
@@ -82,7 +80,7 @@ bool StackMinMaxFilter::execute(ExecutionContext *ctx, SymbolTable &symTable)
 
    bool res = OperationHelperRaster::execute(ctx, filterFun, { _inputRaster, _outputRaster });
 
-    if ( res && ctx != 0) {
+    if ( res && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(_outputRaster);
 		logOperation(_outputRaster, _expression, {_inputRaster});

@@ -20,8 +20,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QString>
 #include "module.h"
 
-namespace Ilwis {
-namespace Hydroflow {
+
+namespace Ilwis::Hydroflow {
 
 // Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in hydroflow_module.cpp.
 class Hydroflow_module  : public Module{
@@ -34,6 +34,6 @@ public:
     void prepare() override;
 };
 }
-}
+
 
 #endif // HYDROFLOW_MODULE_H

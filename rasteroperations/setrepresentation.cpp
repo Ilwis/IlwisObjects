@@ -32,9 +32,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(SetRepresentation)
 
-SetRepresentation::SetRepresentation()
-{
-}
+SetRepresentation::SetRepresentation() = default;
 
 
 SetRepresentation::SetRepresentation(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)

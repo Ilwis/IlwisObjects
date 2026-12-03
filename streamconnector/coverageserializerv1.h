@@ -21,8 +21,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QString>
 #include "versionedserializer.h"
 
-namespace Ilwis {
-namespace Stream {
+
+namespace Ilwis::Stream {
 
 
 class CoverageSerializerV1 : public VersionedSerializer
@@ -34,6 +34,6 @@ public:
     bool loadMetaData(IlwisObject*obj, const IOOptions & options) override;
 };
 }
-}
+
 
 #endif // STREAMCOVERAGEDATAINTERFACEV1_H

@@ -28,7 +28,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class FeatureCoverage;
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
 	namespace Ilwis4C {
 
 		class Ilwis4FeatureConnector : public Ilwis4Connector

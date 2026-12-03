@@ -37,10 +37,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateIntervalDomain)
 
-CreateIntervalDomain::CreateIntervalDomain()
-{
-
-}
+CreateIntervalDomain::CreateIntervalDomain() = default;
 
 CreateIntervalDomain::CreateIntervalDomain(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

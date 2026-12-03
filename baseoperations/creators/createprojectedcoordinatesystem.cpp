@@ -38,10 +38,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateProjectedCoordinateSystem)
 
-CreateProjectedCoordinateSystem::CreateProjectedCoordinateSystem()
-{
-
-}
+CreateProjectedCoordinateSystem::CreateProjectedCoordinateSystem() = default;
 
 Ilwis::BaseOperations::CreateProjectedCoordinateSystem::CreateProjectedCoordinateSystem(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

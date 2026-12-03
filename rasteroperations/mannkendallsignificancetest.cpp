@@ -53,9 +53,7 @@ using boost::math::normal;
 
 REGISTER_OPERATION(MannKendallSignificanceTest)
 
-MannKendallSignificanceTest::MannKendallSignificanceTest()
-{
-}
+MannKendallSignificanceTest::MannKendallSignificanceTest() = default;
 
 MannKendallSignificanceTest::MannKendallSignificanceTest(quint64 metaid, const Ilwis::OperationExpression &expr) :
 	OperationImplementation(metaid, expr)

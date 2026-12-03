@@ -31,9 +31,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(FPixel)
 
-FPixel::FPixel()
-{
-}
+FPixel::FPixel() = default;
 
 FPixel::FPixel(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

@@ -44,9 +44,7 @@ Ilwis::OperationImplementation *Junction::create(quint64 metaid, const Ilwis::Op
     return new Junction(metaid, expr);
 }
 
-Junction::Junction()
-{
-}
+Junction::Junction() = default;
 
 Junction::Junction(quint64 metaid,const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

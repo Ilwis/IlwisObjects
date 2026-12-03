@@ -33,28 +33,28 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 class FeatureCoverage;
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 class CoordinateSystem;
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 class NamedIdentifierRange;
 }
 
-namespace geos {
-	namespace geom {
+
+	namespace geos::geom {
 		class Geometery;
 	}
-}
 
-namespace Ilwis {
-	namespace Hydroflow {
+
+
+	namespace Ilwis::Hydroflow {
 
 			struct OutletLocation
 			{
-				OutletLocation() {}
+				OutletLocation() = default;
 				long   StreamID;
 				Pixel pxl;
 				long  StreveOrder;
@@ -66,7 +66,7 @@ namespace Ilwis {
 
 			struct DrainageAtt
 			{
-				DrainageAtt() {}
+				DrainageAtt() = default;
 				long ID;
 				std::vector<long> UpstreamID;
 				Pixel DownStreamCoord;
@@ -246,6 +246,6 @@ namespace Ilwis {
 
 
 	}
-}
+
 
 #endif //  MAPCATCHMENTMERGE_H

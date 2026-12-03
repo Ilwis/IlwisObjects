@@ -53,10 +53,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(ColumnJoin)
 
-ColumnJoin::ColumnJoin()
-{
-
-}
+ColumnJoin::ColumnJoin() = default;
 
 ColumnJoin::ColumnJoin(quint64 metaid, const Ilwis::OperationExpression &expr) : NumericOperation(metaid, expr)
 {

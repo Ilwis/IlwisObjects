@@ -21,10 +21,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <functional>
 #include "operation.h"
 
-namespace Ilwis {
-namespace BaseOperations{
 
-typedef std::function<double(double)> UnaryFunction;
+namespace Ilwis::BaseOperations{
+
+using UnaryFunction = std::function<double(double)>;
 
 class UnaryMath : public OperationImplementation
 {
@@ -42,6 +42,6 @@ protected:
 
 };
 }
-}
+
 
 #endif // UNARYMATH_H

@@ -53,7 +53,7 @@ ConnectorInterface *CoordinateSystemConnector::create(const Resource &resource, 
 }
 
 IlwisObject *CoordinateSystemConnector::create() const{
-    IlwisObject *object = 0;
+    IlwisObject *object = nullptr;
     if ( type() == itCONVENTIONALCOORDSYSTEM)
         object = new ConventionalCoordinateSystem(_resource);
 	if (hasType(type(), itBOUNDSONLYCSY))

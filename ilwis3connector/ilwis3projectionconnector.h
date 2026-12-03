@@ -25,8 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwis3connector.h"
 #include "catalog/resource.h"
 
-namespace Ilwis {
-namespace Ilwis3 {
+
+namespace Ilwis::Ilwis3 {
 class ProjectionConnector : public Ilwis3Connector
 {
 public:
@@ -39,6 +39,6 @@ private:
     QString _internalCode;
 };
 }
-}
+
 
 #endif // PROJECTIONCONNECTOR_H

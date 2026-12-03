@@ -20,9 +20,7 @@ using namespace pythonapi;
 
 //==============================================Domain Item==============================================================
 
-DomainItem::DomainItem(){
-
-}
+DomainItem::DomainItem() = default;
 
 DomainItem::DomainItem(Ilwis::DomainItem* ilwItem) : _ilwisItem(ilwItem){
 
@@ -34,7 +32,7 @@ DomainItem::DomainItem(double d){
 }
 
 bool DomainItem::__bool__() const{
-    return this->_ilwisItem != NULL && this->_ilwisItem->isValid();
+    return this->_ilwisItem != nullptr && this->_ilwisItem->isValid();
 }
 
 std::string DomainItem::__str__(){
@@ -67,9 +65,7 @@ std::shared_ptr<Ilwis::DomainItem> DomainItem::ptr() const{
 
 //==============================================IndexedIdentifier==============================================================
 
-IndexedIdentifier::IndexedIdentifier(){
-
-}
+IndexedIdentifier::IndexedIdentifier() = default;
 
 IndexedIdentifier::IndexedIdentifier(const std::string& label, quint32 ind, qint32 cnt){
     this->_ilwisItem.reset(new Ilwis::IndexedIdentifier(QString::fromStdString(label), ind, cnt));
@@ -96,9 +92,7 @@ bool IndexedIdentifier::operator==(IndexedIdentifier& item) const{
 
 //==============================================NamedIdentifier==============================================================
 
-NamedIdentifier::NamedIdentifier(){
-
-}
+NamedIdentifier::NamedIdentifier() = default;
 
 NamedIdentifier::NamedIdentifier(const std::string& name, quint32 rawvalue){
     this->_ilwisItem.reset(new Ilwis::NamedIdentifier(QString::fromStdString(name), rawvalue));
@@ -120,9 +114,7 @@ bool NamedIdentifier::operator==(NamedIdentifier& item) const{
 
 //==============================================Thematic Item==============================================================
 
-ThematicItem::ThematicItem(){
-
-}
+ThematicItem::ThematicItem() = default;
 
 ThematicItem::ThematicItem(Ilwis::DomainItem *ilwItem){
     this->_ilwisItem.reset(ilwItem);
@@ -159,9 +151,7 @@ void ThematicItem::code(std::string& code){
 
 //==============================================Interval==============================================================
 
-Interval::Interval(){
-
-}
+Interval::Interval() = default;
 
 Interval::Interval(const std::string &label, NumericRange &nr){
     Ilwis::NumericRange* ilwNumRan = static_cast<Ilwis::NumericRange*>(nr._range.get());

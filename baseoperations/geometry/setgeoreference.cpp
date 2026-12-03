@@ -34,9 +34,7 @@ using namespace BaseOperations;
 
 //REGISTER_OPERATION(SetGeoreference)
 
-SetGeoreference::SetGeoreference()
-{
-}
+SetGeoreference::SetGeoreference() = default;
 
 SetGeoreference::SetGeoreference(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

@@ -44,9 +44,7 @@ using namespace FeatureOperations;
 
 REGISTER_OPERATION(PointRasterCrossing)
 
-PointRasterCrossing::PointRasterCrossing()
-{
-}
+PointRasterCrossing::PointRasterCrossing() = default;
 
 PointRasterCrossing::PointRasterCrossing(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid,expr)
 {

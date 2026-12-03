@@ -13,10 +13,10 @@
 namespace Ilwis {
 	struct ExecutionContext;
 	class RasterCoverage;
-	typedef IlwisData<RasterCoverage> IRasterCoverage;
+	using IRasterCoverage = IlwisData<RasterCoverage>;
 
 	namespace RasterOperations {
-		typedef std::vector< std::tuple<double, double, qint32> > Limits;
+		using Limits = std::vector< std::tuple<double, double, qint32> >;
 
 		class MannKendallSignificanceTest : public OperationImplementation
 		{

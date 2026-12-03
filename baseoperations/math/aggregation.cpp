@@ -46,9 +46,7 @@ using namespace BaseOperations;
 REGISTER_OPERATION(Aggregation)
 
 
-Aggregation::Aggregation()
-{
-}
+Aggregation::Aggregation() = default;
 
 Aggregation::Aggregation(quint64 metaid, const Ilwis::OperationExpression &expr) : NumericOperation(metaid, expr)
 {

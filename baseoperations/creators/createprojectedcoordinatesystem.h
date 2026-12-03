@@ -27,9 +27,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class Projection;
-typedef IlwisData<Projection> IProjection;
+using IProjection = IlwisData<Projection>;
 class Ellipsoid;
-typedef IlwisData<Ellipsoid> IEllipsoid;
+using IEllipsoid = IlwisData<Ellipsoid>;
 
 namespace BaseOperations {
 class CreateProjectedCoordinateSystem :  public OperationImplementation

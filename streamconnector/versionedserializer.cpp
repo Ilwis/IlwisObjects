@@ -41,10 +41,7 @@ VersionedSerializer::VersionedSerializer(QDataStream& stream, const QString &ver
 {
 }
 
-VersionedSerializer::~VersionedSerializer()
-{
-
-}
+VersionedSerializer::~VersionedSerializer() = default;
 
 bool VersionedSerializer::loadItems(std::vector<Resource> &){
     QString var;
@@ -191,7 +188,7 @@ bool VersionedSerializer::loadDataDefinition(DataDefinition &def, QDataStream &s
 
     IDomain systemDomain = makeSystemObject<IDomain>(url);
     IDomain dom(type | valueType);
-    Range *range = 0;
+    Range *range = nullptr;
     domainStreamer->loadMetaData(dom.ptr(), options);
     if ( type != itTEXTDOMAIN){
         range = Range::create(dom->valueType());

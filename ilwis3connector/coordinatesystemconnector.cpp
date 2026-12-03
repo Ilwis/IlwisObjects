@@ -56,7 +56,7 @@ CoordinateSystemConnector::CoordinateSystemConnector(const Resource &resource, b
 }
 
 IlwisObject *CoordinateSystemConnector::create() const {
-    IlwisObject *object = 0;
+    IlwisObject *object = nullptr;
     if ( type() == itCONVENTIONALCOORDSYSTEM)
         object = new ConventionalCoordinateSystem(_resource);
     if ( type() == itBOUNDSONLYCSY)
@@ -211,7 +211,7 @@ QString CoordinateSystemConnector::prjParam2IlwisName(Projection::ProjectionPara
 GeodeticDatum *CoordinateSystemConnector::getDatum(IEllipsoid& ell) {
     QString datum =_odf->value("CoordSystem","Datum");
     if ( datum == sUNDEF)
-        return 0; // not an error; simply no datum with this csy
+        return nullptr; // not an error; simply no datum with this csy
 
     QString area = _odf->value("CoordSystem","Datum Area");
     if ( area != sUNDEF && area != "" )
@@ -222,7 +222,7 @@ GeodeticDatum *CoordinateSystemConnector::getDatum(IEllipsoid& ell) {
         QString dx = _odf->value("Datum", "dx");
         if ( dx == sUNDEF){
             kernel()->issues()->log(TR("No datum code for this alias %1").arg(datum));
-            return 0;
+            return nullptr;
         }
         QString dy = _odf->value("Datum", "dy");
         QString dz = _odf->value("Datum", "dz");
@@ -272,7 +272,7 @@ GeodeticDatum *CoordinateSystemConnector::getDatum(IEllipsoid& ell) {
     } else {
         kernel()->issues()->logSql(stmt.lastError());
     }
-    return 0;
+    return nullptr;
 }
 
 IProjection CoordinateSystemConnector::getProjection(ConventionalCoordinateSystem *csycc) {

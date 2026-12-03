@@ -47,15 +47,9 @@ using namespace RasterOperations;
 REGISTER_OPERATION(PolygonToRaster)
 
 
-PolygonToRaster::PolygonToRaster()
-{
+PolygonToRaster::PolygonToRaster() = default;
 
-}
-
-PolygonToRaster::~PolygonToRaster()
-{
-
-}
+PolygonToRaster::~PolygonToRaster() = default;
 
 PolygonToRaster::PolygonToRaster(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid,expr)
 {

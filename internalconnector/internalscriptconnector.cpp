@@ -47,7 +47,7 @@ bool InternalScriptConnector::loadMetaData(IlwisObject *data, const IOOptions &o
 
 IlwisObject *InternalScriptConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool InternalScriptConnector::loadData(IlwisObject *, const IOOptions& )

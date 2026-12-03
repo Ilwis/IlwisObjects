@@ -39,9 +39,7 @@ Ilwis::OperationImplementation *TestOperation::create(quint64 metaid, const Ilwi
     return new TestOperation(metaid, expr);
 }
 
-TestOperation::TestOperation()
-{
-}
+TestOperation::TestOperation() = default;
 
 TestOperation::TestOperation(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

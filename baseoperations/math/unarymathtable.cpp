@@ -35,9 +35,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace BaseOperations;
 
-UnaryMathTable::UnaryMathTable() {
-
-}
+UnaryMathTable::UnaryMathTable() = default;
 
 UnaryMathTable::UnaryMathTable(quint64 metaid, const Ilwis::OperationExpression& expr, const QString& outdom,  UnaryFunction fun) :
     UnaryMath(metaid, expr, outdom,fun)

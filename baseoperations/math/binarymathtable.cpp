@@ -45,9 +45,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(BinaryMathTable)
 
-BinaryMathTable::BinaryMathTable()
-{
-}
+BinaryMathTable::BinaryMathTable() = default;
 
 BinaryMathTable::BinaryMathTable(quint64 metaid, const Ilwis::OperationExpression &expr) : NumericOperation(metaid, expr)
 {
@@ -125,7 +123,7 @@ OperationImplementation::State BinaryMathTable::prepare(ExecutionContext *ctx, c
 
     mathoperator(_expression.parm(3).value());
 
-    NumericRange *newRange = 0;
+    NumericRange *newRange = nullptr;
     if ( def1.isValid() && def2.isValid())  {
         if (!def1.datadef().domain<>()->isCompatibleWith(def2.datadef().domain<>().ptr())){
             ERROR2(ERR_NOT_COMPATIBLE2,_column1, _column2);

@@ -30,9 +30,7 @@ using namespace Ilwis;
 using namespace BaseOperations;
 
 
-IfOperation::IfOperation()
-{
-}
+IfOperation::IfOperation() = default;
 
 IfOperation::IfOperation(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

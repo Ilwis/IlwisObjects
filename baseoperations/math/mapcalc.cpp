@@ -41,9 +41,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace BaseOperations;
 
-MapCalc::MapCalc()
-{
-}
+MapCalc::MapCalc() = default;
 
 MapCalc::MapCalc(quint64 metaid,const Ilwis::OperationExpression &expr) : CalculatorOperation(metaid, expr)
 {
@@ -162,7 +160,7 @@ std::vector<IIlwisObject> MapCalc::rasters() const {
 		maps[inpRaster.second.raster()->id()] = inpRaster.second.raster();
 	}
 	for (auto item : maps) {
-		result.push_back(item.second);
+		result.emplace_back(item.second);
 	}
 	return result;
 

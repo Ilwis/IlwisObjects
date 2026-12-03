@@ -122,9 +122,6 @@ void ProjectionImplementationInternal::copyTo(ProjectionImplementation *prj)
     impl->_lam0 = _lam0;
 }
 
-ProjectionImplementationInternal::ProjectionImplementationInternal()
-{
-
-}
+ProjectionImplementationInternal::ProjectionImplementationInternal() = default;
 
 

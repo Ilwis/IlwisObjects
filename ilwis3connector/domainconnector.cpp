@@ -172,7 +172,7 @@ bool DomainConnector::handleItemDomains(IlwisObject* data) {
 bool DomainConnector::handleValueDomains(IlwisObject* data) {
     NumericDomain *vdata = static_cast<NumericDomain*>(data);
     IlwisTypes odfType = _resource.ilwisType();
-    Range *range = 0;
+    Range *range = nullptr;
     if ( (odfType & itDOMAIN) != 0){ // domain objects
         range = handleValueDomainObjects();
     } else {
@@ -213,13 +213,13 @@ Range * DomainConnector::handleValueDomainObjects() const {
     vmin = _odf->value(type, "Min").toDouble(&isOk);
     if (!isOk) {
         kernel()->issues()->log(TR(ERR_INVALID_PROPERTY_FOR_2).arg("Minimum", _resource.name()));
-        return 0;
+        return nullptr;
     }
 
     vmax = _odf->value(type ,"Max").toDouble(&isOk);
     if (!isOk) {
         kernel()->issues()->log(TR(ERR_INVALID_PROPERTY_FOR_2).arg("Maximum", _resource.name()));
-        return 0;
+        return nullptr;
     }
     double resolution = _odf->value(type , "Step").toDouble(&isOk);
     if (!isOk || fmod(resolution , 1.0) == 0)
@@ -439,7 +439,7 @@ IlwisObject *DomainConnector::fromValueRange() const{
             return new NumericDomain( new NumericRange(vmin, vmax, resolution));
         }
     }
-    return 0;
+    return nullptr;
 }
 IlwisObject *DomainConnector::create() const
 {
@@ -494,7 +494,7 @@ IlwisObject *DomainConnector::create() const
             return dm;
         }
     }
-    return 0;
+    return nullptr;
 }
 
 QString DomainConnector::format() const

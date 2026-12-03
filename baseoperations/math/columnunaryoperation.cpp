@@ -46,10 +46,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(ColumnUnaryOperation)
 
-ColumnUnaryOperation::ColumnUnaryOperation()
-{
-
-}
+ColumnUnaryOperation::ColumnUnaryOperation() = default;
 
 ColumnUnaryOperation::ColumnUnaryOperation(quint64 metaid, const Ilwis::OperationExpression &expr) : NumericOperation(metaid, expr),
     _method(NumericStatistics::pSUM)
@@ -163,7 +160,7 @@ Ilwis::OperationImplementation::State ColumnUnaryOperation::prepare(ExecutionCon
     else{
         _outputTable = _inputTable;
     }
-    NumericRange *newRange = 0;
+    NumericRange *newRange = nullptr;
 
     int index = _outputTable->columnIndex(_outColumn);
 

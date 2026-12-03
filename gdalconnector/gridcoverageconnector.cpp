@@ -670,7 +670,7 @@ bool RasterCoverageConnector::loadDriver()
     if ( !_driver ) {
         return ERROR2(ERR_COULD_NOT_LOAD_2, "data-source", _fileUrl.toString());
     }
-    const char* metaitem = gdal()->getMetaDataItem(_driver, GDAL_DCAP_CREATE, NULL);
+    const char* metaitem = gdal()->getMetaDataItem(_driver, GDAL_DCAP_CREATE, nullptr);
     if (QString(metaitem).toLower() != "yes") {
         return ERROR2(ERR_OPERATION_NOTSUPPORTED2, "write data-source", _fileUrl.toString());
     }
@@ -707,13 +707,13 @@ bool RasterCoverageConnector::store(IlwisObject *obj, const IOOptions &options )
     bool isColorMap = currentDef.domain()->ilwisType() == itCOLORDOMAIN;
     bool ispaletteMap = currentDef.domain()->valueType() == itPALETTECOLOR;
 
-    GDALDatasetH dataset = 0;
+    GDALDatasetH dataset = nullptr;
     if ( ispaletteMap && format() == "GTiff"){
         char options[20] = "PHOTOMETRIC=PALETTE";
         dataset = gdal()->create( _driver, filename.toStdString().c_str(), sz.xsize(), sz.ysize(),  sz.zsize(), gdalType, (char **)options);
     }else
-        dataset = gdal()->create( _driver, filename.toStdString().c_str(), sz.xsize(), sz.ysize(),  isColorMap ?  sz.zsize() * 3 : sz.zsize(), gdalType, 0 );
-    if ( dataset == 0) {
+        dataset = gdal()->create( _driver, filename.toStdString().c_str(), sz.xsize(), sz.ysize(),  isColorMap ?  sz.zsize() * 3 : sz.zsize(), gdalType, nullptr );
+    if ( dataset == nullptr) {
         return ERROR2(ERR_COULDNT_CREATE_OBJECT_FOR_2, "data set",_fileUrl.toLocalFile());
     }
     bool ok = setGeotransform(raster, dataset);
@@ -831,11 +831,11 @@ bool RasterCoverageConnector::saveByteBand(RasterCoverage *raster, GDALDatasetH 
 bool RasterCoverageConnector::setSRS(Coverage *raster, GDALDatasetH dataset) const
 {
     OGRSpatialReferenceH srsH = createSRS(raster->coordinateSystem());
-    if ( srsH == 0) { // we are not setting CRS
+    if ( srsH == nullptr) { // we are not setting CRS
        // reportError(dataset);
         return true;
     }
-    char *wktText = NULL;
+    char *wktText = nullptr;
     gdal()->exportToWkt(srsH,&wktText);
     CPLErr err = gdal()->setProjection(dataset, wktText);
     gdal()->free(wktText);

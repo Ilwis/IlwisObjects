@@ -38,9 +38,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace BaseOperations;
 
-UnaryMathRasterAndNumber::UnaryMathRasterAndNumber() {
-
-}
+UnaryMathRasterAndNumber::UnaryMathRasterAndNumber() = default;
 
 UnaryMathRasterAndNumber::UnaryMathRasterAndNumber(quint64 metaid, const Ilwis::OperationExpression& expr, const QString& outputdom,UnaryFunction func) :
     UnaryMath(metaid, expr,outputdom, func),
@@ -72,7 +70,7 @@ bool UnaryMathRasterAndNumber::execute(ExecutionContext *ctx, SymbolTable& symTa
 
 
         bool resource = OperationHelperRaster::execute(ctx, unaryFun, { _outputGC });
-        if ( resource && ctx != 0) {
+        if ( resource && ctx != nullptr) {
             QVariant value;
             value.setValue<IRasterCoverage>(_outputGC);
              _outputGC->addDescription(_expression.toString());

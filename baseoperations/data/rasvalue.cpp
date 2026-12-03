@@ -32,9 +32,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(RasValue)
 
-RasValue::RasValue()
-{
-}
+RasValue::RasValue() = default;
 
 RasValue::RasValue(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)

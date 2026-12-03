@@ -29,18 +29,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 using namespace Ilwis;
 
-IniFile::IniFile()
-{
-}
+IniFile::IniFile() = default;
 
 IniFile::IniFile(const QFileInfo &file, bool loadfile)
 {
     setIniFile(file, loadfile);
 }
 
-IniFile::~IniFile()
-{
-}
+IniFile::~IniFile() = default;
 
 bool IniFile::setIniFile(const QFileInfo& file, bool loadfile) {
 

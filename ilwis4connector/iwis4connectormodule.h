@@ -24,8 +24,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwistypes.h"
 #include "module.h"
 
-namespace Ilwis {
-namespace Ilwis4C {
+
+namespace Ilwis::Ilwis4C {
 
 // Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in iwis4connectormodule.cpp.
 class Ilwis4ConnectorModule  : public Module{
@@ -39,7 +39,7 @@ public:
 	IlwisTypes ilwisType(const QString &name);
 };
 }
-}
+
 
 #endif // IWIS4CONNECTORMODULE_H
 

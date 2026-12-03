@@ -21,8 +21,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwistypes.h"
 #include "module.h"
 
-namespace Ilwis {
-namespace Stream {
+
+namespace Ilwis::Stream {
 
 // Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in streammodule.cpp.
 class StreamModule : public Module
@@ -40,6 +40,6 @@ private:
     static IlwisTypes ilwisType(const QString &name);
 };
 }
-}
+
 
 #endif // STREAMMODULE_H

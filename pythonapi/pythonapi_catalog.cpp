@@ -45,8 +45,7 @@ namespace pythonapi {
         _catalog.prepare(location.toString());
     }
 
-    Catalog::~Catalog(){
-    }
+    Catalog::~Catalog() = default;
 
     bool Catalog::__bool__() const{
         return this->_catalog.isValid() && this->_catalog->isValid();

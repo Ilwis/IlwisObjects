@@ -36,9 +36,7 @@ Ilwis::OperationImplementation *RangeOperation::create(quint64 metaid, const Ilw
     return new RangeOperation(metaid, expr);
 }
 
-RangeOperation::RangeOperation()
-{
-}
+RangeOperation::RangeOperation() = default;
 
 RangeOperation::RangeOperation(quint64 metaid,const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

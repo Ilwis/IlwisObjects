@@ -9,10 +9,10 @@
 
 namespace Ilwis {
     class Domain;
-    typedef IlwisData<Domain> IDomain;
+    using IDomain = IlwisData<Domain>;
 
     class NumericDomain;
-    typedef IlwisData<NumericDomain> INumericDomain;
+    using INumericDomain = IlwisData<NumericDomain>;
 
 }
 

@@ -36,7 +36,7 @@ int main()
 
         //bool scriptStatementAtBegin = false;
 
-        QString expr = "mapcalc(\"@1+@2\", \"small9_6.mpr\", \"small9_6.mpr\")";
+        QString expr = R"(mapcalc("@1+@2", "small9_6.mpr", "small9_6.mpr"))";
 
       //  if (!scriptStatementAtBegin)
       //      expr = "script " + expr;

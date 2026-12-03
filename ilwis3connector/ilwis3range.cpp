@@ -30,9 +30,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace Ilwis3;
 
-Ilwis3Range::Ilwis3Range()
-{
-}
+Ilwis3Range::Ilwis3Range() = default;
 
 Range *Ilwis3Range::findRange(const ODF &odf, const QString& section) {
     double vmin=-1e300, vmax=1e300;
@@ -43,14 +41,14 @@ Range *Ilwis3Range::findRange(const ODF &odf, const QString& section) {
     if ( minmax != sUNDEF ) {
         ok = minMax2minMax(odf,minmax,vmin, vmax);
         if (!ok)
-            return 0;
+            return nullptr;
     }
     if ( vmin >= vmax) {  // if minmax is not defined we figure it out from the range, less precise but good enough
         QString range = odf->value(section,"Range");
         if ( range != sUNDEF ) {
             ok = range2MinMax(odf,range, vmin, vmax,isInteger);
             if (!ok)
-                return 0;
+                return nullptr;
         }
     }
     QString inf = odf->value(section,"DomainInfo");

@@ -40,9 +40,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(SetAttributeTable)
 
-SetAttributeTable::SetAttributeTable()
-{
-}
+SetAttributeTable::SetAttributeTable() = default;
 
 
 SetAttributeTable::SetAttributeTable(quint64 metaid, const Ilwis::OperationExpression &expr) :

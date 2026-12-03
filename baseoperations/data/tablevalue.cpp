@@ -40,9 +40,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(TableValue)
 
-TableValue::TableValue()
-{
-}
+TableValue::TableValue() = default;
 
 TableValue::TableValue(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)

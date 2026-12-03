@@ -43,9 +43,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(Property)
 
-Property::Property()
-{
-}
+Property::Property() = default;
 
 Property::Property(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)

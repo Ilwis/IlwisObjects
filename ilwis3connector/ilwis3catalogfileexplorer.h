@@ -26,8 +26,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "iooptions.h"
 
 
-namespace Ilwis{
-namespace Ilwis3{
+
+namespace Ilwis::Ilwis3{
 class Ilwis3CatalogFileExplorer : public CatalogExplorer
 {
 public:
@@ -48,6 +48,6 @@ public:
 private:
 };
 }
-}
+
 
 #endif // ILWIS3CATALOGFILEEXPLORER_H

@@ -51,15 +51,9 @@ using namespace FeatureOperations;
 
 REGISTER_OPERATION(RasterToPoint)
 
-RasterToPoint::RasterToPoint()
-{
+RasterToPoint::RasterToPoint() = default;
 
-}
-
-RasterToPoint::~RasterToPoint()
-{
-
-}
+RasterToPoint::~RasterToPoint() = default;
 
 RasterToPoint::RasterToPoint(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid,expr)
 {

@@ -51,7 +51,7 @@ public:
 
 protected:
     QDataStream& _stream;
-    StreamConnector *_streamconnector = 0;
+    StreamConnector *_streamconnector = nullptr;
     bool _dataLoaded = false;
 	QString _version;
 

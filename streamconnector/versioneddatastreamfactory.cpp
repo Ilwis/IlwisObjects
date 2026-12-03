@@ -45,14 +45,14 @@ VersionedDataStreamFactory::VersionedDataStreamFactory() : AbstractFactory("Vers
 VersionedSerializer *VersionedDataStreamFactory::create(const QString &version,IlwisTypes tp, QDataStream& stream)
 {
     if ( version == "")
-        return 0;
+        return nullptr;
 
     StreamerKey key(version, tp)    ;
 
     auto iter =  _dataStreamers.find(key);
     if ( iter != _dataStreamers.end())
         return ((*iter).second)(stream, version);
-    return 0;
+    return nullptr;
 }
 
 void VersionedDataStreamFactory::addCreator(const QString &keys, IlwisTypes tp, CreateStreamIO streamer)

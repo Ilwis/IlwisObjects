@@ -39,7 +39,7 @@ class GeoReference;
 class Domain;
 class NumericDomain;
 class CoordinateSystem;
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 
 namespace Internal {
 /*!

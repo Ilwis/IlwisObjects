@@ -106,9 +106,7 @@ static long linkId(const QVariant& v)
 	return (!ok || isNumericalUndef(d) || d < 1) ? iUNDEF : (long)d;
 }
 
-MapCatchmentMerge::MapCatchmentMerge()
-{
-}
+MapCatchmentMerge::MapCatchmentMerge() = default;
 
 
 MapCatchmentMerge::MapCatchmentMerge(quint64 metaid, const Ilwis::OperationExpression& expr) : OperationImplementation(metaid, expr)
@@ -124,7 +122,7 @@ bool MapCatchmentMerge::execute(ExecutionContext* ctx, SymbolTable& symTable)
 			return false;
 
 	bool resource = executeCatchmentMerging();
-	if (resource && ctx != 0)
+	if (resource && ctx != nullptr)
 	{
 
 		if (_outMergeRaster.isValid())

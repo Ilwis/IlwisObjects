@@ -32,8 +32,8 @@ namespace Ilwis {
 class DataFormat;
 }
 
-namespace Ilwis{
-namespace Gdal {
+
+namespace Ilwis::Gdal {
 
 class GDALCONNECTORSHARED_EXPORT GdalConnector : public IlwisObjectConnector
 {
@@ -59,11 +59,11 @@ protected:
     QString _internalPath;
     QString _gdalShortName;
     bool _readOnly = true;
-    GdalHandle* _handle = 0;
+    GdalHandle* _handle = nullptr;
 	QString _prefix;
     QString _code;
 };
 }
-}
+
 
 #endif // GDALCONNECTOR_H

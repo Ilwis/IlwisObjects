@@ -55,10 +55,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateFeatureCoverage)
 
-CreateFeatureCoverage::CreateFeatureCoverage()
-{
-
-}
+CreateFeatureCoverage::CreateFeatureCoverage() = default;
 
 CreateFeatureCoverage::CreateFeatureCoverage(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

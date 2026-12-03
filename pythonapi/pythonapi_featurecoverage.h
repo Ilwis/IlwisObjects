@@ -12,7 +12,7 @@
 
 namespace Ilwis {
     class FeatureCoverage;
-    typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+    using IFeatureCoverage = IlwisData<FeatureCoverage>;
 }
 
 namespace pythonapi {

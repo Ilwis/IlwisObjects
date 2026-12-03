@@ -20,8 +20,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QString>
 #include "module.h"
 
-namespace Ilwis {
-namespace BaseOperations {
+
+namespace Ilwis::BaseOperations {
 // Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in baseoperationsmodule.cpp.
 class BaseOperationsModule : public Module
 {
@@ -34,6 +34,6 @@ public:
     void prepare() override;
 };
 }
-}
+
 
 #endif // RASTERAPPLICATIONSMODULE_H

@@ -22,8 +22,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "range.h"
 #include "rawconverter.h"
 
-namespace Ilwis {
-namespace Ilwis3{
+
+namespace Ilwis::Ilwis3{
 
 class Ilwis3Range
 {
@@ -36,6 +36,6 @@ public:
     static RawConverter converter(const ODF &odf, const QString &range);
 };
 }
-}
+
 
 #endif // ILWIS3RANGE_H

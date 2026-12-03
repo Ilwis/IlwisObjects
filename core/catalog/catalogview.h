@@ -50,7 +50,7 @@ public:
     CatalogView(const CatalogView& cat);
     CatalogView(const Resource &resource);
     CatalogView(const QString &baseFilter);
-    ~CatalogView()= default;
+    ~CatalogView() = default;
 
     CatalogView& operator=(const CatalogView& view);
 

@@ -8,10 +8,10 @@
 
 namespace Ilwis {
     class Table;
-    typedef IlwisData<Table> ITable;
+    using ITable = IlwisData<Table>;
 }
 
-typedef struct _object PyObject;
+using PyObject = struct _object;
 
 namespace pythonapi {
     class ColumnDefinition;

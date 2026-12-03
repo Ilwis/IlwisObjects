@@ -21,7 +21,7 @@ struct FlowVal{
     enum Value{ XYZ, YXZ, XZY, YZX, ZXY, ZYX};
 };
 
-typedef FlowVal::Value Flow;
+using Flow = FlowVal::Value;
 
 class RasterCoverage;
 

@@ -122,7 +122,7 @@ bool TableSerializerV1::loadMetaData(IlwisObject *obj, const IOOptions &options)
 		static_cast<VersionedSerializer *>(domainStreamer.get())->connector(_streamconnector);
         IDomain systemDomain = makeSystemObject<IDomain>(url);
         IDomain dom(type | valueType);
-        Range *range = 0;
+        Range *range = nullptr;
         types.push_back(valueType);
         domainStreamer->loadMetaData(dom.ptr(), options);
         if ( type != itTEXTDOMAIN){

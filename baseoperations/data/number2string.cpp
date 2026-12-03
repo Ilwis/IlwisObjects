@@ -31,9 +31,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(Number2String)
 
-Number2String::Number2String()
-{
-}
+Number2String::Number2String() = default;
 
 Number2String::Number2String(quint64 metaid, const Ilwis::OperationExpression &expr) :
 	OperationImplementation(metaid, expr)

@@ -29,8 +29,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "resource.h"
 #include "size.h"
 #include "gdalproxy.h"   // GdalHandle
-namespace Ilwis {
-namespace Gdal {
+
+namespace Ilwis::Gdal {
 class GDALItems : public std::set<Resource>
 {
 public:
@@ -65,6 +65,6 @@ private:
 
 };
 }
-}
+
 
 #endif // GDALITEM_H

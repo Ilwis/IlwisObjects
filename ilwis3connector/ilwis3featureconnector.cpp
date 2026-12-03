@@ -595,7 +595,7 @@ bool FeatureConnector::storeBinaryDataPolygon(FeatureCoverage *fcov, const QStri
     FeatureIterator iter(cov);
     double raw = 1;
     std::for_each(iter, iter.end(), [&](SPFeatureI feature){
-        if ( feature->geometry().get() != 0){
+        if ( feature->geometry().get() != nullptr){
             storePolygon(feature->geometry(), fcov,output_file,raw);
             auto indexes = fcov->attributeDefinitions().indexes();
             for(auto& index : indexes) {
@@ -952,7 +952,7 @@ void FeatureConnector::countPlainGeometries(FeatureCoverage *fcov, quint32 & poi
     polygons = 0;
     IFeatureCoverage features(fcov) ;
     for(const auto& feature : features){
-        if ( feature->geometry().get() != 0){
+        if ( feature->geometry().get() != nullptr){
             const UPGeometry& geometry = feature->geometry();
             geos::geom::GeometryTypeId geostype = geometry->getGeometryTypeId();
             switch (geostype) {

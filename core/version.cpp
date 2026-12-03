@@ -32,7 +32,7 @@ const QString Ilwis::Version::interfaceVersion42 = QString("iv42");
 const QString Ilwis::Version::cacheVersion = QString("ilwiscache5");
 const QString Ilwis::Version::adjustmentVersion = QString("objadjustments5");
 
-Version::Version()= default;
+Version::Version() = default;
 
 
 bool Version::supportsBinaryVersion(Version::BinaryVersion version, bool throwError) {

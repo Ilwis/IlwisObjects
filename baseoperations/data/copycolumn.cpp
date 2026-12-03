@@ -41,10 +41,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CopyColumn)
 
-CopyColumn::CopyColumn()
-{
-
-}
+CopyColumn::CopyColumn() = default;
 
 CopyColumn::CopyColumn(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

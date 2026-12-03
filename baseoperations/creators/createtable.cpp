@@ -40,10 +40,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateTable)
 
-CreateTable::CreateTable()
-{
-
-}
+CreateTable::CreateTable() = default;
 
 CreateTable::CreateTable(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

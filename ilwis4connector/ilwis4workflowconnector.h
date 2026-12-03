@@ -29,7 +29,7 @@ namespace Ilwis {
 	class WorkFlowNode;
 	class Workflow;
 
-	typedef std::shared_ptr<WorkFlowNode> SPWorkFlowNode;
+	using SPWorkFlowNode = std::shared_ptr<WorkFlowNode>;
 
 	namespace Ilwis4C {
 

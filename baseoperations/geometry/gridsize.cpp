@@ -33,9 +33,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(GridSize)
 
-GridSize::GridSize()
-{
-}
+GridSize::GridSize() = default;
 
 GridSize::GridSize(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

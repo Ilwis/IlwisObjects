@@ -9,7 +9,7 @@
 
 namespace Ilwis{
     class GeoReference;
-    typedef IlwisData<GeoReference> IGeoReference;
+    using IGeoReference = IlwisData<GeoReference>;
 }
 
 namespace pythonapi {

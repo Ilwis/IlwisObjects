@@ -46,9 +46,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace FeatureOperations;
 
-Gridding::Gridding()
-{
-}
+Gridding::Gridding() = default;
 
 Gridding::Gridding(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

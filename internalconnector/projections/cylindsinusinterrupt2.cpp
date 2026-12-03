@@ -33,10 +33,7 @@ Ilwis::Internal::CylindSinusInterrupt2::CylindSinusInterrupt2(const Ilwis::Resou
 
 }
 
-CylindSinusInterrupt2::~CylindSinusInterrupt2()
-{
-
-}
+CylindSinusInterrupt2::~CylindSinusInterrupt2() = default;
 
 Coordinate CylindSinusInterrupt2::pl2crd(const PhiLam &pl) const
 {
@@ -98,9 +95,6 @@ ProjectionImplementation *CylindSinusInterrupt2::clone()
     return csy;
 }
 
-CylindSinusInterrupt2::CylindSinusInterrupt2()
-{
-
-}
+CylindSinusInterrupt2::CylindSinusInterrupt2() = default;
 
 

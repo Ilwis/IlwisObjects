@@ -37,10 +37,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateIdentifierDomain)
 
-CreateIdentifierDomain::CreateIdentifierDomain()
-{
-
-}
+CreateIdentifierDomain::CreateIdentifierDomain() = default;
 
 CreateIdentifierDomain::CreateIdentifierDomain(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

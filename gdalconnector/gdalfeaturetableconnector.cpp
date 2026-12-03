@@ -81,12 +81,12 @@ bool GdalFeatureTableConnector::loadData(IlwisObject * data, const IOOptions &){
 
         GdalTableLoader loader;
         loader.setColumnCallbacks(attTable, hLayer);
-        OGRFeatureH hFeature = 0;
+        OGRFeatureH hFeature = nullptr;
         gdal()->resetReading(hLayer);
         //each FEATURE
         try {
             quint32 index = 0;
-            while( (hFeature = gdal()->getNextFeature(hLayer)) != NULL){
+            while( (hFeature = gdal()->getNextFeature(hLayer)) != nullptr){
                 loader.loadRecord(attTable, hFeature, record);
                 attTable->record(index++, record);
                 gdal()->destroyFeature( hFeature );

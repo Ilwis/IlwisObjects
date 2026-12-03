@@ -42,9 +42,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(SpatialRelationOperation)
 
-SpatialRelationOperation::SpatialRelationOperation()
-{
-}
+SpatialRelationOperation::SpatialRelationOperation() = default;
 
 SpatialRelationOperation::SpatialRelationOperation(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
@@ -119,14 +117,14 @@ void SpatialRelationOperation::collectResults( const geos::geom::Geometry *geomR
     const geos::geom::Geometry *geomCoverage = inputfeature->geometry().get();
     for(int gi = 0; gi < geomRelation->getNumGeometries(); ++gi){
 
-        if ( geomCoverage!= 0 &&_relation(geomCoverage,geomRelation->getGeometryN(gi) )){
+        if ( geomCoverage!= nullptr &&_relation(geomCoverage,geomRelation->getGeometryN(gi) )){
             outFeatures.push_back(inputfeature);
         }
         int variantCount = inputfeature->subFeatureCount();
         for(int subGindex = 0; subGindex < variantCount; ++subGindex){
             const geos::geom::Geometry *geomCoverage =  inputfeature->subFeatureRef(gi)->geometry().get();
 
-            if ( geomCoverage!= 0 &&_relation(geomCoverage,geomRelation->getGeometryN(subGindex) )){
+            if ( geomCoverage!= nullptr &&_relation(geomCoverage,geomRelation->getGeometryN(subGindex) )){
                 outFeatures.push_back(inputfeature);
             }
         }
@@ -143,7 +141,7 @@ bool SpatialRelationOperation::execute(ExecutionContext *ctx, SymbolTable &symTa
     int count = 0;
     geos::geom::Geometry *geomRelation = _geometry.get();
     try{
-        if ( geomRelation != 0) {
+        if ( geomRelation != nullptr) {
             for(auto feature : _inputFeatures){
                 collectResults(geomRelation, feature, resultset);
                 updateTranquilizer(count++, 20);

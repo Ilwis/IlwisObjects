@@ -33,14 +33,12 @@
 
 using namespace pythonapi;
 
-Domain::Domain(){
-}
+Domain::Domain() = default;
 
 Domain::Domain(const Ilwis::IDomain &domain) : IlwisObject(new Ilwis::IIlwisObject(domain)){
 }
 
-Domain::~Domain(){
-}
+Domain::~Domain() = default;
 
 bool Domain::isStrict() const{
     return this->ptr()->as<Ilwis::Domain>()->isStrict();
@@ -426,7 +424,7 @@ PyObject *ItemDomain::item(int index, bool labelOnly)
     default:
         break;
     }
-    return 0;
+    return nullptr;
 }
 
 //-----------------------------------------------------------------------------------------

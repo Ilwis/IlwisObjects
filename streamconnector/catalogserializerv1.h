@@ -22,8 +22,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <vector>
 #include "versionedserializer.h"
 
-namespace Ilwis {
-namespace Stream {
+
+namespace Ilwis::Stream {
 class CatalogserializerV1 : public VersionedSerializer
 {
 public:
@@ -40,6 +40,6 @@ private:
     QString adaptedUrl(const QString &baseUrl, const Resource &resource, bool asRaw) const;
 };
 }
-}
+
 
 #endif // CATALOGSERIALIZER_H

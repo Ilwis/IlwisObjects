@@ -27,8 +27,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwistypes.h"
 
 
-namespace Ilwis {
-namespace Stream {
+
+namespace Ilwis::Stream {
 
 class VersionedSerializer;
 
@@ -66,6 +66,6 @@ private:
 };
 
 }
-}
+
 
 #endif // StreamConnector_H

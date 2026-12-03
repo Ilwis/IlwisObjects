@@ -52,10 +52,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(ConvertColumnDomain)
 
-ConvertColumnDomain::ConvertColumnDomain()
-{
-
-}
+ConvertColumnDomain::ConvertColumnDomain() = default;
 
 ConvertColumnDomain::ConvertColumnDomain(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

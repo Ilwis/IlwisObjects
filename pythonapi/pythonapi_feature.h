@@ -16,7 +16,7 @@ namespace Ilwis{
 
 class QVariant;
 
-typedef struct _object PyObject;
+using PyObject = struct _object;
 
 namespace pythonapi{
 
@@ -78,7 +78,7 @@ namespace pythonapi{
         Feature(Ilwis::SPFeatureI* ilwFeat, FeatureCoverage* fc);
         std::shared_ptr<Ilwis::FeatureInterface> ptr() const;
         std::shared_ptr<Ilwis::FeatureInterface> _ilwisSPFeatureI;
-        FeatureCoverage* _coverage = 0;
+        FeatureCoverage* _coverage = nullptr;
         Ilwis::ICoordinateSystem coordinateSystem() const;
     };
 

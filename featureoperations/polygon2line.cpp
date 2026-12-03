@@ -47,15 +47,9 @@ using namespace FeatureOperations;
 
 REGISTER_OPERATION(Polygon2Line)
 
-Polygon2Line::Polygon2Line()
-{
+Polygon2Line::Polygon2Line() = default;
 
-}
-
-Polygon2Line::~Polygon2Line()
-{
-
-}
+Polygon2Line::~Polygon2Line() = default;
 
 Polygon2Line::Polygon2Line(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid,expr)
 {

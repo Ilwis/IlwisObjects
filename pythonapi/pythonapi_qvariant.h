@@ -5,13 +5,13 @@
 #include <vector>
 
 //Qt typedefs
-typedef unsigned int uint;
-typedef qint64 qlonglong;
-typedef quint64 qulonglong;
+using uint = unsigned int;
+using qlonglong = qint64;
+using qulonglong = quint64;
 
 class QVariant;
 
-typedef struct _object PyObject;
+using PyObject = struct _object;
 
 namespace pythonapi{
 

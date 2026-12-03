@@ -43,9 +43,7 @@ using namespace Hydroflow;
 
 REGISTER_OPERATION(MapFillSinks)
 
-MapFillSinks::MapFillSinks()
-{
-}
+MapFillSinks::MapFillSinks() = default;
 
 
 MapFillSinks::MapFillSinks(quint64 metaid, const Ilwis::OperationExpression& expr) : OperationImplementation(metaid, expr)
@@ -62,7 +60,7 @@ bool MapFillSinks::execute(ExecutionContext* ctx, SymbolTable& symTable)
     executeFillSink();
 
     bool resource = true;
-    if (resource && ctx != 0) {
+    if (resource && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(_outRaster);
         ctx->setOutput(symTable, value, _outRaster->name(), itRASTER, _outRaster->resource());

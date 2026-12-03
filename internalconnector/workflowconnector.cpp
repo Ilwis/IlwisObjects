@@ -47,7 +47,7 @@ bool WorkflowConnector::loadMetaData(IlwisObject *data, const IOOptions &options
 
 IlwisObject *WorkflowConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool WorkflowConnector::loadData(IlwisObject *, const IOOptions& )

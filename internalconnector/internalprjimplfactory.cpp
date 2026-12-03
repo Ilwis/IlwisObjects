@@ -39,7 +39,7 @@ ProjectionImplementation *ProjectionImplFactory::create(const Ilwis::Resource &r
     if ( prj == "PRJDRD")
         return new DutchRD(resource);
 
-    return 0;
+    return nullptr;
 }
 
 ProjectionImplementation *ProjectionImplFactory::create(const QString&,const QString &) const

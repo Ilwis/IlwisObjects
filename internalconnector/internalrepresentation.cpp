@@ -39,7 +39,7 @@ bool InternalRepresentationConnector::loadMetaData(IlwisObject *data, const IOOp
 
 IlwisObject *InternalRepresentationConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool InternalRepresentationConnector::loadData(IlwisObject *, const IOOptions &)

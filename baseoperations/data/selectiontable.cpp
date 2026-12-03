@@ -47,19 +47,14 @@ Ilwis::OperationImplementation *SelectionTable::create(quint64 metaid, const Ilw
     return new SelectionTable(metaid, expr);
 }
 
-SelectionTable::SelectionTable()
-{
-}
+SelectionTable::SelectionTable() = default;
 
 SelectionTable::SelectionTable(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
 
 }
 
-SelectionTable::~SelectionTable()
-{
-
-}
+SelectionTable::~SelectionTable() = default;
 
 bool SelectionTable::execute(ExecutionContext *ctx, SymbolTable &symTable)
 {
@@ -117,7 +112,7 @@ Ilwis::OperationImplementation::State SelectionTable::prepare(ExecutionContext *
         }
         QStringList parts = selectionExpression.mid(12).split(",");
         for(int i=0; i < parts.size() / 2; i+=2) {
-            _records.push_back(std::pair<quint32, quint32>(parts[i].toUInt(), parts[i+1].toUInt()));
+            _records.emplace_back(parts[i].toUInt(), parts[i+1].toUInt());
         }
     }
     TableMerger merger;

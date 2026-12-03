@@ -34,9 +34,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(StringFind)
 
-StringFind::StringFind()
-{
-}
+StringFind::StringFind() = default;
 
 StringFind::StringFind(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
@@ -103,9 +101,7 @@ quint64 StringFind::createMetadata()
 //--------------------------------------------------------------------------------------------------------
 REGISTER_OPERATION(StringSub)
 
-StringSub::StringSub()
-{
-}
+StringSub::StringSub() = default;
 
 StringSub::StringSub(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
@@ -177,9 +173,7 @@ quint64 StringSub::createMetadata()
 //---------------------------------------------------------------------------------
 REGISTER_OPERATION(StringReplace)
 
-StringReplace::StringReplace()
-{
-}
+StringReplace::StringReplace() = default;
 
 StringReplace::StringReplace(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
@@ -235,9 +229,7 @@ quint64 StringReplace::createMetadata()
 //---------------------------------------------------------------------------------
 REGISTER_OPERATION(StringAdd)
 
-StringAdd::StringAdd()
-{
-}
+StringAdd::StringAdd() = default;
 
 StringAdd::StringAdd(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

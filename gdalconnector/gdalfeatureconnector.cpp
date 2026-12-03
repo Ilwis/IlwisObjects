@@ -132,7 +132,7 @@ bool GdalFeatureConnector::loadMetaData(Ilwis::IlwisObject *data,const IOOptions
     }
 
     gdal()->closeFile(sourceRef().toLocalFile(), data->id());
-	_handle = 0;
+	_handle = nullptr;
 
     return true;
 }
@@ -158,11 +158,11 @@ bool GdalFeatureConnector::loadData(IlwisObject* data, const IOOptions &){
             attTable->dataLoaded(true); // new table, dont want any loading behaviour
             loader.setColumnCallbacks(attTable.ptr(), hLayer);
             std::vector<QVariant> record(attTable->columnCount());
-            OGRFeatureH hFeature = 0;
+            OGRFeatureH hFeature = nullptr;
             gdal()->resetReading(hLayer);
             //each FEATURE
             try {
-                while( (hFeature = gdal()->getNextFeature(hLayer)) != NULL){
+                while( (hFeature = gdal()->getNextFeature(hLayer)) != nullptr){
                     loader.loadRecord(attTable.ptr(), hFeature, record);
                     geos::geom::Geometry * geometry = fillFeature(fcoverage, gdal()->getGeometryRef(hFeature));
                     if (geometry){
@@ -190,7 +190,7 @@ bool GdalFeatureConnector::loadData(IlwisObject* data, const IOOptions &){
         fcoverage->envelope(bbox);
     }
     gdal()->closeFile(sourceRef().toLocalFile(), data->id());
-	_handle = 0;
+	_handle = nullptr;
     _binaryIsLoaded = ok;
     return ok;
 }
@@ -214,7 +214,7 @@ geos::geom::Geometry* GdalFeatureConnector::fillFeature(FeatureCoverage *fcovera
             return fillGeometryCollection(fcoverage, geometry);
         }
     }else
-        return 0;
+        return nullptr;
 }
 namespace {
 // The x and y of the points of an OGR geometry, as an XYZ sequence (z NaN), which is what
@@ -246,7 +246,7 @@ geos::geom::Geometry* GdalFeatureConnector::fillPoint(FeatureCoverage *fcoverage
 geos::geom::Geometry* GdalFeatureConnector::fillLine(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
     int count = gdal()->getPointCount(geometry);
     if ( count == 0)
-        return 0;
+        return nullptr;
 
     return fcoverage->geomfactory()->createLineString(readCoordinates(geometry, count)).release();
 }
@@ -256,7 +256,7 @@ geos::geom::Geometry* GdalFeatureConnector::fillPolygon(FeatureCoverage *fcovera
     if(hSubGeometry){
         int count = gdal()->getPointCount(hSubGeometry);
         if ( count == 0)
-            return 0;
+            return nullptr;
         const UPGeomFactory& factory = fcoverage->geomfactory();
         //OUTER POLYGON
         std::unique_ptr<geos::geom::LinearRing> outerring = factory->createLinearRing(readCoordinates(hSubGeometry, count));
@@ -275,7 +275,7 @@ geos::geom::Geometry* GdalFeatureConnector::fillPolygon(FeatureCoverage *fcovera
         return factory->createPolygon(std::move(outerring), std::move(inners)).release();
     }else{
         ERROR1("GDAL couldn't find outer ring of a polygon for a record in %1",_fileUrl.toString());
-        return 0;
+        return nullptr;
     }
 }
 
@@ -299,7 +299,7 @@ geos::geom::Geometry* GdalFeatureConnector::fillMultiPoint(FeatureCoverage *fcov
         auto parts = fillParts(geometry, [&](OGRGeometryH sub) { return fillPoint(fcoverage, sub); });
         return fcoverage->geomfactory()->createMultiPoint(std::move(parts)).release();
     }else
-        return 0;
+        return nullptr;
 }
 
 geos::geom::Geometry* GdalFeatureConnector::fillMultiLine(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
@@ -307,7 +307,7 @@ geos::geom::Geometry* GdalFeatureConnector::fillMultiLine(FeatureCoverage *fcove
         auto parts = fillParts(geometry, [&](OGRGeometryH sub) { return fillLine(fcoverage, sub); });
         return fcoverage->geomfactory()->createMultiLineString(std::move(parts)).release();
     }else
-        return 0;
+        return nullptr;
 }
 
 geos::geom::Geometry* GdalFeatureConnector::fillMultiPolygon(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
@@ -315,7 +315,7 @@ geos::geom::Geometry* GdalFeatureConnector::fillMultiPolygon(FeatureCoverage *fc
         auto parts = fillParts(geometry, [&](OGRGeometryH sub) { return fillPolygon(fcoverage, sub); });
         return fcoverage->geomfactory()->createMultiPolygon(std::move(parts)).release();
     }else
-        return 0;
+        return nullptr;
 }
 
 geos::geom::Geometry* GdalFeatureConnector::fillGeometryCollection(FeatureCoverage *fcoverage, OGRGeometryH geometry ) const{
@@ -323,7 +323,7 @@ geos::geom::Geometry* GdalFeatureConnector::fillGeometryCollection(FeatureCovera
         auto parts = fillParts(geometry, [&](OGRGeometryH sub) { return fillFeature(fcoverage, sub); });
         return fcoverage->geomfactory()->createGeometryCollection(std::move(parts)).release();
     }else
-        return 0;
+        return nullptr;
 }
 
 
@@ -336,28 +336,28 @@ OGRDataSourceH GdalFeatureConnector::createFileBasedDataSource(const QString& po
                 //return 0;
             }
     }
-    OGRDataSourceH datasource = gdal()->createDatasource(_driver, outputname.toStdString().c_str(),0);
-    if ( datasource == 0) {
+    OGRDataSourceH datasource = gdal()->createDatasource(_driver, outputname.toStdString().c_str(),nullptr);
+    if ( datasource == nullptr) {
         ERROR2(ERR_COULDNT_CREATE_OBJECT_FOR_2, "data source",fileinfo.fileName());
-        return 0;
+        return nullptr;
     }
 
     return datasource;
 }
 
 OGRLayerH GdalFeatureConnector::createLayer(const QString& name,OGRwkbGeometryType type,OGRSpatialReferenceH srs, OGRDataSourceH  source ) {
-    if ( source == 0)
-        return 0;
-    OGRLayerH layer = gdal()->createOgrLayer(source, name.toStdString().c_str(),srs,type, 0);
-    if ( layer == 0){
+    if ( source == nullptr)
+        return nullptr;
+    OGRLayerH layer = gdal()->createOgrLayer(source, name.toStdString().c_str(),srs,type, nullptr);
+    if ( layer == nullptr){
         ERROR2(ERR_COULDNT_CREATE_OBJECT_FOR_2, "layer",name);
-        return 0;
+        return nullptr;
     }
     return layer;
 }
 
 bool GdalFeatureConnector::createAttributes(const ITable& tbl, OGRLayerH layer, const std::vector<OGRFieldDefnH>& fielddefs,std::vector<bool>& validAttributes) {
-    if ( layer == 0)
+    if ( layer == nullptr)
         return false;
 
     int index=0;
@@ -433,7 +433,7 @@ bool GdalFeatureConnector::createDataSourceAndLayers(IlwisTypes types,
     int typeIndex  = ilwisType2Index(types);
     ITable tbl = features->attributeTable();
     datasources[typeIndex]._source =  createFileBasedDataSource(postfix, fileinfo);
-    if ( datasources[typeIndex]._source == 0)
+    if ( datasources[typeIndex]._source == nullptr)
         return false;
     datasources[typeIndex]._layers.push_back(createLayer(features->name(), ilwisType2GdalFeatureType(types), srs,datasources[typeIndex]._source));
     if (  datasources[typeIndex]._layers.back() == 0)
@@ -453,7 +453,7 @@ bool GdalFeatureConnector::setDataSourceAndLayers(const IFeatureCoverage& featur
     for(int i=0; i < tbl->columnCount(); ++i){
         OGRFieldType ogrtype = ilwisType2GdalFieldType(tbl->columndefinition(i).datadef().domain<>()->valueType());
         OGRFieldDefnH fieldef = gdal()->createAttributeDefintion(tbl->columndefinition(i).name().toStdString().c_str(),ogrtype);
-        if ( fieldef == 0){
+        if ( fieldef == nullptr){
             WARN2(ERR_INVALID_INIT_FOR_2, TR("data-type"), tbl->columndefinition(i).name());
         }else
             validAttributes[i] = true;
@@ -499,7 +499,7 @@ int GdalFeatureConnector::ilwisType2Index(IlwisTypes tp)
 
 OGRGeometryH GdalFeatureConnector::createFeature(const geos::geom::Geometry* geom){
     geos::geom::GeometryTypeId type = geom->getGeometryTypeId();
-    OGRGeometryH hgeom = 0;
+    OGRGeometryH hgeom = nullptr;
     switch (type){
         case geos::geom::GEOS_POINT: hgeom = createPoint(geom); break;
         case geos::geom::GEOS_LINESTRING: hgeom = createLine(geom); break;
@@ -686,7 +686,7 @@ bool GdalFeatureConnector::store(IlwisObject *obj, const IOOptions&   )
         }
     }
     for(auto& datasource : datasources){
-        if ( datasource._source != 0)
+        if ( datasource._source != nullptr)
             gdal()->destroyDataSource(datasource._source);
     }
 

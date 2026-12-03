@@ -43,9 +43,7 @@ Ilwis::OperationImplementation *IsCompatible::create(quint64 metaid, const Ilwis
     return new IsCompatible(metaid, expr);
 }
 
-IsCompatible::IsCompatible()
-{
-}
+IsCompatible::IsCompatible() = default;
 
 IsCompatible::IsCompatible(quint64 metaid,const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

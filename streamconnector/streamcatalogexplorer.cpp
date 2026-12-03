@@ -197,7 +197,7 @@ IlwisObject *StreamCatalogExplorer::createType(IlwisTypes tp){
     case itWORKFLOW:
         return new Workflow();
     }
-    return 0;
+    return nullptr;
 }
 
 bool StreamCatalogExplorer::canUse(const Resource &resource) const

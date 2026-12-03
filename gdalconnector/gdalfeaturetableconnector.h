@@ -19,8 +19,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
 #include "gdalconnector.h"  // GdalConnector (base class)
-namespace Ilwis{
-    namespace Gdal {
+
+    namespace Ilwis::Gdal {
 
         class GdalFeatureTableConnector : public GdalConnector{
             public:
@@ -39,5 +39,5 @@ namespace Ilwis{
         };
 
     }
-}
+
 #endif // GDALFEATURETABLECONNECTOR_H

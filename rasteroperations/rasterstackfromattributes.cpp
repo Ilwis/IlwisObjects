@@ -16,7 +16,4 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include "rasterstackfromattributes.h"
 
-RasterStackFromAttributes::RasterStackFromAttributes()
-{
-
-}
+RasterStackFromAttributes::RasterStackFromAttributes() = default;

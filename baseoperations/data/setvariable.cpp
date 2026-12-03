@@ -31,9 +31,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(SetVariable)
 
-SetVariable::SetVariable()
-{
-}
+SetVariable::SetVariable() = default;
 
 SetVariable::SetVariable(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)

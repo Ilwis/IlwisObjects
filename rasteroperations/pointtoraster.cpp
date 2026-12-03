@@ -44,15 +44,9 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(PointToRaster)
 
-PointToRaster::PointToRaster()
-{
+PointToRaster::PointToRaster() = default;
 
-}
-
-PointToRaster::~PointToRaster()
-{
-
-}
+PointToRaster::~PointToRaster() = default;
 
 PointToRaster::PointToRaster(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid,expr)
 {

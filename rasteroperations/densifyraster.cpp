@@ -44,20 +44,14 @@ using namespace RasterOperations;
 REGISTER_OPERATION(DensifyRaster)
 
 
-DensifyRaster::DensifyRaster()
-{
-
-}
+DensifyRaster::DensifyRaster() = default;
 
 DensifyRaster::DensifyRaster(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid,expr)
 {
 
 }
 
-DensifyRaster::~DensifyRaster()
-{
-
-}
+DensifyRaster::~DensifyRaster() = default;
 
 bool DensifyRaster::isValueMap() { return _inputRaster->datadef().domain<>()->ilwisType() == itNUMERICDOMAIN;}
 bool DensifyRaster::isItemMap() { return _inputRaster->datadef().domain<>()->ilwisType() == itITEMDOMAIN;}
@@ -87,7 +81,7 @@ bool DensifyRaster::execute(ExecutionContext *ctx, SymbolTable& symTable)
 
 	bool resource = OperationHelperRaster::execute(ctx, densifyFun, { _inputRaster, _outputRaster });
 
-	if (resource && ctx != 0) {
+	if (resource && ctx != nullptr) {
 		QVariant value;
 		value.setValue<IRasterCoverage>(_outputRaster);
 		logOperation(_outputRaster, _expression, {_inputRaster});

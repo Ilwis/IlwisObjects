@@ -33,7 +33,7 @@ namespace Ilwis {
 class DataDefinition;
 class Coverage;
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 namespace Ilwis3{
 
 class TableConnector;

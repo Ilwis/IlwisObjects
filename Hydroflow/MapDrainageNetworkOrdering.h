@@ -32,26 +32,26 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 class FeatureCoverage;
-typedef IlwisData<FeatureCoverage> IFeatureCoverage;
+using IFeatureCoverage = IlwisData<FeatureCoverage>;
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 class CoordinateSystem;
-typedef IlwisData<CoordinateSystem> ICoordinateSystem;
+using ICoordinateSystem = IlwisData<CoordinateSystem>;
 class NamedIdentifierRange;
 }
 
-namespace geos {
-	namespace geom {
+
+	namespace geos::geom {
 		class Geometery;
 	}
-}
 
-namespace Ilwis {
-	namespace Hydroflow {
 
-		typedef std::unique_ptr<geos::geom::Geometry> UPGeometry;
+
+	namespace Ilwis::Hydroflow {
+
+		using UPGeometry = std::unique_ptr<geos::geom::Geometry>;
 
 #define iDrainage -1
 #define iOffDrainage -2 
@@ -60,7 +60,7 @@ namespace Ilwis {
 
 		struct RecordObj
 		{
-			RecordObj() {}
+			RecordObj() = default;
 			long   id;
 			QString UpstreamLink;
 			Pixel  UpstreamCoord;
@@ -164,7 +164,7 @@ namespace Ilwis {
 	
 	}
 		
-}
+
 
 #endif //DRAINAGENETWORKORDERING_H
 

@@ -22,7 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class GeoReference;
-typedef IlwisData<GeoReference> IGeoReference;
+using IGeoReference = IlwisData<GeoReference>;
 
 namespace BaseOperations {
 

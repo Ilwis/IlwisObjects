@@ -20,7 +20,7 @@
 #include <string>
 #include <limits>
 
-typedef struct _object PyObject;
+using PyObject = struct _object;
 
 #include "pythonapi_qtGNUTypedefs.h"
 

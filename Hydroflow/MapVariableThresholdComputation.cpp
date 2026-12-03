@@ -45,9 +45,7 @@ static bool isEven(int elem)
 }
 
 
-VariableThresholdComputationBase::VariableThresholdComputationBase()
-{
-}
+VariableThresholdComputationBase::VariableThresholdComputationBase() = default;
 
 VariableThresholdComputationBase::VariableThresholdComputationBase(quint64 metaid, const Ilwis::OperationExpression& expr) : OperationImplementation(metaid, expr)
 {
@@ -86,7 +84,7 @@ bool VariableThresholdComputationBase::execute(ExecutionContext* ctx, SymbolTabl
     else
         ok = executeThresholdComputation();
 
-    if (ok && ctx != 0) 
+    if (ok && ctx != nullptr) 
     {
         if (_reliefRaster.isValid())
         {

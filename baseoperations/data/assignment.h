@@ -25,8 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "operation.h"
 #include "catalog/resource.h"
 
-namespace Ilwis {
-namespace BaseOperations {
+
+namespace Ilwis::BaseOperations {
 
 class Assignment : public OperationImplementation
 {
@@ -66,6 +66,6 @@ private:
 
 };
 }
-}
+
 
 #endif // ASSIGNMENT_H

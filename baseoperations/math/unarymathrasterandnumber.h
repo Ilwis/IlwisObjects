@@ -28,13 +28,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 
 class NumericRange;
 
 namespace BaseOperations{
 
-typedef std::function<double(double)> UnaryFunction;
+using UnaryFunction = std::function<double(double)>;
 
 class UnaryMathRasterAndNumber : public UnaryMath
 {

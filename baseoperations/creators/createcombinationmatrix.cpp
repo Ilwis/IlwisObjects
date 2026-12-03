@@ -40,10 +40,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateCombinationMatrix)
 
-CreateCombinationMatrix::CreateCombinationMatrix()
-{
-
-}
+CreateCombinationMatrix::CreateCombinationMatrix() = default;
 
 CreateCombinationMatrix::CreateCombinationMatrix(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

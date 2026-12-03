@@ -32,9 +32,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(MasterGeoreference)
 
-MasterGeoreference::MasterGeoreference()
-{
-}
+MasterGeoreference::MasterGeoreference() = default;
 
 Ilwis::OperationImplementation *MasterGeoreference::create(quint64 metaid, const Ilwis::OperationExpression &expr)
 {

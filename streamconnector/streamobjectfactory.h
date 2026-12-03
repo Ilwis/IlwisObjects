@@ -19,8 +19,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include "ilwisobjectfactory.h"
 
-namespace Ilwis {
-namespace Stream {
+
+namespace Ilwis::Stream {
 
 class StreamObjectFactory : public IlwisObjectFactory
 {
@@ -31,6 +31,6 @@ public:
     IlwisObject *create(const Resource &resource,const IOOptions& options=IOOptions()) const override;
 };
 }
-}
+
 
 #endif // StreamOBJECTFACTORY_H

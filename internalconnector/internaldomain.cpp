@@ -39,7 +39,7 @@ bool InternalDomainConnector::loadMetaData(IlwisObject *data, const IOOptions &o
 
 IlwisObject *InternalDomainConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool InternalDomainConnector::loadData(IlwisObject *, const IOOptions &)

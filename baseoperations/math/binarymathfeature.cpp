@@ -42,9 +42,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(BinaryMathFeature)
 
-BinaryMathFeature::BinaryMathFeature()
-{
-}
+BinaryMathFeature::BinaryMathFeature() = default;
 
 BinaryMathFeature::BinaryMathFeature(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

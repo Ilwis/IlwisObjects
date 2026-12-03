@@ -41,9 +41,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(TableValueByPrimaryKey)
 
-TableValueByPrimaryKey::TableValueByPrimaryKey()
-{
-}
+TableValueByPrimaryKey::TableValueByPrimaryKey() = default;
 
 TableValueByPrimaryKey::TableValueByPrimaryKey(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)

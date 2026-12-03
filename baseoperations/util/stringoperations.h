@@ -20,8 +20,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QString>
 #include "operation.h"
 
-namespace Ilwis {
-namespace BaseOperations {
+
+namespace Ilwis::BaseOperations {
 class StringFind : public OperationImplementation
 {
 public:
@@ -105,5 +105,5 @@ private:
     NEW_OPERATION(StringAdd);
 };
 }
-}
+
 #endif // STRINGOPERATIONS_H

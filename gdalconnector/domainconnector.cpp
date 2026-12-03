@@ -86,5 +86,5 @@ IlwisObject *DomainConnector::create() const
     //else if ( type() == itTHEMATICDOMAIN) {
     //    return new ItemDomain<ThematicItem>(_resource);
     //}
-    return 0;
+    return nullptr;
 }

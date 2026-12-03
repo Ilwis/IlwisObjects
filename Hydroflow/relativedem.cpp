@@ -45,9 +45,7 @@ Ilwis::OperationImplementation *RelativeDEM::create(quint64 metaid, const Ilwis:
     return new RelativeDEM(metaid, expr);
 }
 
-RelativeDEM::RelativeDEM()
-{
-}
+RelativeDEM::RelativeDEM() = default;
 
 RelativeDEM::RelativeDEM(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)
@@ -184,7 +182,7 @@ bool RelativeDEM::execute(ExecutionContext *ctx, SymbolTable& symTable)
     trq()->stop(_startClock, end);
 
     bool resource = true;
-    if ( resource && ctx != 0) {
+    if ( resource && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(outputRaster);
         ctx->setOutput(symTable, value, outputRaster->name(), itRASTER, outputRaster->resource() );

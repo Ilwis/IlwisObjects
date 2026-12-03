@@ -22,8 +22,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QString>
 #include "operation.h"
 
-namespace Ilwis {
-	namespace BaseOperations {
+
+	namespace Ilwis::BaseOperations {
 		class Number2String : public OperationImplementation
 		{
 		public:
@@ -42,6 +42,6 @@ namespace Ilwis {
 
 		};
 	}
-}
+
 
 #endif // NUMBER2STRING_H

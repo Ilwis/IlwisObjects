@@ -22,8 +22,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
-namespace Ilwis {
-namespace Ilwis4C {
+
+namespace Ilwis::Ilwis4C {
 
 class Ilwis4ObjectFactory : public IlwisObjectFactory
 {
@@ -34,6 +34,6 @@ public:
     IlwisObject *create(const Resource &resource,const IOOptions& options=IOOptions()) const override;
 };
 }
-}
+
 
 #endif // ILWIS4OBJECTFACTORY_H

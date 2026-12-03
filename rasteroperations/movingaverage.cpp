@@ -47,15 +47,9 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(MovingAverage)
 
-MovingAverage::MovingAverage()
-{
+MovingAverage::MovingAverage() = default;
 
-}
-
-MovingAverage::~MovingAverage()
-{
-
-}
+MovingAverage::~MovingAverage() = default;
 
 MovingAverage::MovingAverage(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid,expr)
 {

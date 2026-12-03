@@ -12,18 +12,18 @@
 #include "pythonapi_util.h"
 #include "pythonapi_domainitem.h"
 
-typedef std::shared_ptr<Ilwis::Range> SPPRange;
+using SPPRange = std::shared_ptr<Ilwis::Range>;
 
 namespace Ilwis {
 class Range;
 class NumericRange;
 class DomainItem;
-typedef QSharedPointer<DomainItem> SPDomainItem;
+using SPDomainItem = QSharedPointer<DomainItem>;
  class IntervalRange;
  class ColorPalette;
 }
 
-typedef struct _object PyObject;
+using PyObject = struct _object;
 
 namespace pythonapi {
     class NumericRange;

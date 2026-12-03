@@ -50,17 +50,13 @@ REGISTER_OPERATION(SelectionFeatures)
 //-----------------------------------------------------------------------------------------------
 
 //
-SelectionFeatures::SelectionFeatures()
-{
-}
+SelectionFeatures::SelectionFeatures() = default;
 
 SelectionFeatures::SelectionFeatures(quint64 metaid, const Ilwis::OperationExpression &expr) : SelectionBase(metaid, expr)
 {
 }
 
-SelectionFeatures::~SelectionFeatures()
-{
-}
+SelectionFeatures::~SelectionFeatures() = default;
 
 bool SelectionFeatures::execute(ExecutionContext *ctx, SymbolTable &symTable)
 {

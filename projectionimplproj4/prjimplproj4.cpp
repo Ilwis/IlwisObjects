@@ -90,7 +90,7 @@ void ProjectionImplementationProj4::setParameter(Projection::ProjectionParamValu
     }
     if ( _pjBase){
         pj_free(_pjBase);
-        _pjBase = 0;
+        _pjBase = nullptr;
     }
 
     _pjBase = pj_init_plus(_targetDef.toStdString().c_str());
@@ -222,13 +222,13 @@ bool ProjectionImplementationProj4::prepare(const QString &parms)
         _targetDef = _targetDef.trimmed();
         if ( _pjBase){
             pj_free(_pjBase);
-            _pjBase = 0;
+            _pjBase = nullptr;
         }
 
         _pjBase = pj_init_plus(_targetDef.toStdString().c_str());
         return true;
     }
-    else if ( _coordinateSystem != 0) {
+    else if ( _coordinateSystem != nullptr) {
         if ( _coordinateSystem->ellipsoid().isValid()) {
             _targetDef += " " + _coordinateSystem->ellipsoid()->code();
         }
@@ -238,7 +238,7 @@ bool ProjectionImplementationProj4::prepare(const QString &parms)
         _targetDef = _targetDef.trimmed();
         if ( _pjBase) {
             pj_free(_pjBase);
-            _pjBase = 0;
+            _pjBase = nullptr;
         }
 
         _pjBase = pj_init_plus(_targetDef.toStdString().c_str());
@@ -316,14 +316,11 @@ void ProjectionImplementationProj4::copyTo(ProjectionImplementation *prj)
     prjimpl->_targetDef = _targetDef;
 }
 
-ProjectionImplementationProj4::ProjectionImplementationProj4()
-{
-
-}
+ProjectionImplementationProj4::ProjectionImplementationProj4() = default;
 
 Coordinate ProjectionImplementationProj4::latlon2coord(const LatLon &ll) const
 {
-    if ( _pjBase == 0 || _pjLatlon == 0 ) {
+    if ( _pjBase == nullptr || _pjLatlon == nullptr ) {
         int *err = pj_get_errno_ref();
         if (*err != 0){
             QString error(pj_strerrno(*err));
@@ -335,7 +332,7 @@ Coordinate ProjectionImplementationProj4::latlon2coord(const LatLon &ll) const
 
     double y = ll.Phi();
     double x = ll.Lambda();
-    int err = pj_transform(_pjLatlon, _pjBase, 1, 1, &x, &y, NULL );
+    int err = pj_transform(_pjLatlon, _pjBase, 1, 1, &x, &y, nullptr );
     if ( err != 0) {
         QString error(pj_strerrno(err));
         error = "projection error:" + error;
@@ -356,9 +353,9 @@ LatLon ProjectionImplementationProj4::coord2latlon(const Coordinate &crd) const
     if ( !crd.isValid())
         return LatLon();
 
-    if ( _pjBase == 0 || _pjLatlon == 0 ){
+    if ( _pjBase == nullptr || _pjLatlon == nullptr ){
         int *err = pj_get_errno_ref();
-        if (err != 0){
+        if (err != nullptr){
             QString error(pj_strerrno(*err));
             error = "projection error:" + error;
             kernel()->issues()->log(error);
@@ -368,7 +365,7 @@ LatLon ProjectionImplementationProj4::coord2latlon(const Coordinate &crd) const
 
     double x = crd.x;
     double y = crd.y;
-    int err = pj_transform(_pjBase,_pjLatlon, 1, 1, &x, &y, NULL );
+    int err = pj_transform(_pjBase,_pjLatlon, 1, 1, &x, &y, nullptr );
     if ( err != 0) {
         QString error(pj_strerrno(err));
         error = "projection error:" + error;

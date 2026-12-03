@@ -40,9 +40,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(ClusterRaster)
 
-ClusterRaster::ClusterRaster()
-{
-}
+ClusterRaster::ClusterRaster() = default;
 
 ClusterRaster::ClusterRaster(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid,expr)
 {

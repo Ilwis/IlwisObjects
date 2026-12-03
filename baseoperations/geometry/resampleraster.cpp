@@ -46,9 +46,7 @@ Ilwis::OperationImplementation *ResampleRaster::create(quint64 metaid, const Ilw
     return new ResampleRaster(metaid, expr);
 }
 
-ResampleRaster::ResampleRaster()
-{
-}
+ResampleRaster::ResampleRaster() = default;
 
 ResampleRaster::ResampleRaster(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr),
@@ -84,7 +82,7 @@ bool ResampleRaster::execute(ExecutionContext *ctx, SymbolTable& symTable)
 	bool OK = OperationHelperRaster::execute(ctx, resampleFun, { _inputRaster, _outputRaster });
 
 
-    if ( OK && ctx != 0) {
+    if ( OK && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(_outputRaster);
 		

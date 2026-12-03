@@ -27,7 +27,7 @@ namespace Ilwis {
     class IlwisObject;
 
     template<class T> class IlwisData;
-    typedef IlwisData<IlwisObject> IIlwisObject;
+    using IIlwisObject = IlwisData<IlwisObject>;
 }
 
 namespace pythonapi {

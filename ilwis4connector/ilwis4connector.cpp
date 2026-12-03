@@ -106,9 +106,9 @@ IlwisObject *Ilwis4Connector::create() const
 	case itREPRESENTATION:
 		return new Representation(_resource);
     default:
-        return 0;
+        return nullptr;
     }
-    return 0;
+    return nullptr;
 }
 
 
@@ -128,10 +128,7 @@ Ilwis4Connector::Ilwis4Connector(const Ilwis::Resource &resource, bool load, con
     }
 }
 
-Ilwis4Connector::~Ilwis4Connector()
-{
-
-}
+Ilwis4Connector::~Ilwis4Connector() = default;
 
 int Ilwis4Connector::loadMetaData(IlwisObject *object, const IOOptions &, const QJsonValue& jvalue)
 {

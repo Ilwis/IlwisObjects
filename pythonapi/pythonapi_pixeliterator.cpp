@@ -47,8 +47,7 @@ PixelIterator::PixelIterator(Ilwis::PixelIterator* ilwIt){
 
 }
 
-PixelIterator::~PixelIterator(){
-}
+PixelIterator::~PixelIterator() = default;
 
 PixelIterator* PixelIterator::__iter__(){
     return this;

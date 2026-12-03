@@ -23,8 +23,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "pixeliterator.h"
 #include "operation.h"
 
-namespace Ilwis {
-namespace Hydroflow {
+
+namespace Ilwis::Hydroflow {
 
 class RelativeDEM : public OperationImplementation
 {
@@ -54,6 +54,6 @@ private:
     NEW_OPERATION(RelativeDEM);
 };
 }
-}
+
 
 #endif // RELATIVEDEM_H

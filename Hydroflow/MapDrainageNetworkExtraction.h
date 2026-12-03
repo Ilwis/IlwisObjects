@@ -27,11 +27,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 }
 
-namespace Ilwis {
-	namespace Hydroflow {
+
+	namespace Ilwis::Hydroflow {
 
 		class DrainageNetworkExtractionBase : public OperationImplementation
 		{
@@ -99,7 +99,7 @@ namespace Ilwis {
 			NEW_OPERATION(DrainageNetworkExtractionWithStreamThreshold);
 		};
 	}
-}
+
 
 #endif //MAPDRAINAGENETWOREXTRACTION_H
 

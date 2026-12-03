@@ -32,23 +32,23 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwisobject.h"
 #include "ilwistypes.h"
 
-namespace geos {
-    namespace geom{
+
+    namespace geos::geom{
     class Polygon;
     }
-}
-namespace geos {
-namespace geom {
+
+
+namespace geos::geom {
 class CoordinateSequence;
 class Geometry;
 class LinearRing;
 class LineString;
 class Point;
 }
-}
+
 namespace Ilwis {
 class Table;
-typedef IlwisData<Table> ITable;
+using ITable = IlwisData<Table>;
 
 class FeatureCoverage;
 

@@ -36,9 +36,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(IffRaster)
 
-IffRaster::IffRaster()
-{
-}
+IffRaster::IffRaster() = default;
 
 
 IffRaster::IffRaster(quint64 metaid, const Ilwis::OperationExpression &expr) :
@@ -91,7 +89,7 @@ bool IffRaster::execute(ExecutionContext *ctx, SymbolTable& symTable)
 
 	bool resource = OperationHelperRaster::execute(ctx, iffunc, { _inputGC, _outputGC });
 
-    if ( resource && ctx != 0) {
+    if ( resource && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(_outputGC);
 		logOperation(_outputGC, _expression, { _inputGC });

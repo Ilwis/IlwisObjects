@@ -19,8 +19,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include "numericoperation.h"
 
-namespace Ilwis {
-namespace BaseOperations{
+
+namespace Ilwis::BaseOperations{
 class NumberCondition : public NumericOperation
 {
 public:
@@ -40,6 +40,6 @@ private:
 
 };
 }
-}
+
 
 #endif // NUMBERCONDITION_H

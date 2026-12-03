@@ -161,7 +161,7 @@ IlwisObject *Ilwis4CatalogExplorer::createType(IlwisTypes tp) {
 	case itWORKFLOW:
 		return new Workflow();
 	}
-	return 0;
+	return nullptr;
 }
 
 bool Ilwis4CatalogExplorer::canUse(const Resource &resource) const

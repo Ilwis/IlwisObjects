@@ -40,15 +40,9 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(Line2Raster)
 
-Line2Raster::Line2Raster()
-{
+Line2Raster::Line2Raster() = default;
 
-}
-
-Line2Raster::~Line2Raster()
-{
-
-}
+Line2Raster::~Line2Raster() = default;
 
 Line2Raster::Line2Raster(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid,expr)
 {

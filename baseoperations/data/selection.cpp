@@ -44,18 +44,14 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(SelectionRaster)
 
-SelectionRaster::SelectionRaster()
-{
-}
+SelectionRaster::SelectionRaster() = default;
 
 
 SelectionRaster::SelectionRaster(quint64 metaid, const Ilwis::OperationExpression &expr) : SelectionBase(metaid, expr)
 {
 }
 
-SelectionRaster::~SelectionRaster()
-{
-}
+SelectionRaster::~SelectionRaster() = default;
 
 
 bool SelectionRaster::execute(ExecutionContext *ctx, SymbolTable& symTable)

@@ -20,14 +20,14 @@
 
 
 
-typedef quint64 IlwisTypes;
+using IlwisTypes = quint64;
 
 namespace pythonapi{
 
     class Object{
     public:
-        Object(){}
-        virtual ~Object(){}
+        Object() = default;
+        virtual ~Object() = default;
         virtual bool __bool__() const = 0;
         virtual std::string __str__() = 0;
         virtual IlwisTypes ilwisType() = 0;

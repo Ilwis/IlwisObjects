@@ -17,6 +17,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QString>
 #include <QVariant>
 #include <functional>
+#include <memory>
 #include "ilwistypes.h"
 #include "errmessages.h"
 #include "ilwisobject.h"
@@ -40,9 +41,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(LinearRasterFilter)
 
-LinearRasterFilter::LinearRasterFilter()
-{
-}
+LinearRasterFilter::LinearRasterFilter() = default;
 
 
 LinearRasterFilter::LinearRasterFilter(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
@@ -71,7 +70,7 @@ bool LinearRasterFilter::execute(ExecutionContext *ctx, SymbolTable &symTable)
 
    bool res = OperationHelperRaster::execute(ctx, filterFun, { _inputRaster, _outputRaster });
 
-    if ( res && ctx != 0) {
+    if ( res && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(_outputRaster);
 		logOperation(_outputRaster, _expression, { _inputRaster });
@@ -113,7 +112,7 @@ Ilwis::OperationImplementation::State LinearRasterFilter::prepare(ExecutionConte
 
     if ( outputName != sUNDEF)
         _outputRaster->name(outputName);
-    _filter.reset(new LinearGridFilter(expr));
+    _filter = std::make_unique<LinearGridFilter>(expr);
     if ( !_filter->isValid())
         return sPREPAREFAILED;
 

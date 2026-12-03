@@ -137,7 +137,7 @@ namespace pythonapi {
             return true;
         }else{
             Py_DECREF(tuple);
-            tuple = NULL;
+            tuple = nullptr;
             return false;
         }
     }
@@ -179,7 +179,7 @@ namespace pythonapi {
 
     Py_buffer* newPyBuffer(void* buf, int len, int readOnly){
         Py_buffer* ret =(Py_buffer*)malloc(sizeof *ret);
-        if (PyBuffer_FillInfo(ret, NULL,  buf, len, readOnly, PyBUF_WRITEABLE)) {
+        if (PyBuffer_FillInfo(ret, nullptr,  buf, len, readOnly, PyBUF_WRITEABLE)) {
           throw PyExc_BufferError;
         }
         return ret;

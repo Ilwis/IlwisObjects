@@ -20,8 +20,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
 #include "ilwisobjectconnector.h"
-namespace Ilwis {
-namespace Internal {
+
+namespace Ilwis::Internal {
 
 
 class InternalDomainConnector : public IlwisObjectConnector
@@ -38,6 +38,6 @@ public:
     QString provider() const override;
 };
 }
-}
+
 
 #endif // INTERNALDOMAIN_H

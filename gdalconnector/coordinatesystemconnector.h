@@ -26,8 +26,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class ConventionalCoordinateSystem;
 }
-namespace Ilwis{
-namespace Gdal{
+
+namespace Ilwis::Gdal{
 
 class CoordinateSystemConnector : public GdalConnector
 {
@@ -50,6 +50,6 @@ private:
     void setDatum(ConventionalCoordinateSystem *csyp, OGRSpatialReferenceH srshandle);
 };
 }
-}
+
 
 #endif // COORDINATESYSTEMCONNECTOR_H

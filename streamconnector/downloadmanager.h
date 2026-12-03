@@ -57,7 +57,7 @@ private:
     std::unique_ptr<VersionedSerializer> _versionedConnector;
     std::vector<std::byte> _bytes;
     std::vector<Resource> _items;
-    IlwisObject *_object = 0;
+    IlwisObject *_object = nullptr;
 
     //raster only
     quint32 _blockSizeBytes =0;

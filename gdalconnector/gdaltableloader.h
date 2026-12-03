@@ -25,8 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class Table;
 }
-namespace Ilwis{
-namespace Gdal{
+
+namespace Ilwis::Gdal{
 
 struct FillerColumnDef;
 
@@ -55,6 +55,6 @@ struct FillerColumnDef{
 };
 
 }
-}
+
 
 #endif // GDALTABLELOADER_H

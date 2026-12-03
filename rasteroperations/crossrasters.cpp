@@ -46,9 +46,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace RasterOperations;
 
-CrossRastersBase::CrossRastersBase()
-{
-}
+CrossRastersBase::CrossRastersBase() = default;
 
 CrossRastersBase::CrossRastersBase(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
@@ -274,7 +272,7 @@ bool CrossRastersBase::execute(ExecutionContext *ctx, SymbolTable &symTable)
     else
         ok = crossNoRaster(_inputRaster1->size());
 
-    if ( ok && ctx != 0) {
+    if ( ok && ctx != nullptr) {
         QVariant value;
         value.setValue<ITable>(_outputTable);
         logOperation(_outputTable,_expression);

@@ -20,8 +20,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include <QString>
 #include "projectionimplementationinternal.h"
-namespace Ilwis {
-namespace Internal {
+
+namespace Ilwis::Internal {
 class PlateCaree : public ProjectionImplementationInternal
 {
 public:
@@ -36,6 +36,6 @@ private:
     PlateCaree();
 };
 }
-}
+
 
 #endif // PLATECAREE_H

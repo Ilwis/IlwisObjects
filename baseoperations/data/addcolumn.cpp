@@ -38,10 +38,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(AddColumn)
 
-AddColumn::AddColumn()
-{
-
-}
+AddColumn::AddColumn() = default;
 
 AddColumn::AddColumn(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

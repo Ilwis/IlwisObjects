@@ -19,8 +19,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 #include "operation.h"
 
-namespace Ilwis {
-namespace FeatureOperations {
+
+namespace Ilwis::FeatureOperations {
 
 class TransformCoordinates : public OperationImplementation
 {
@@ -39,6 +39,6 @@ public:
 
 };
 }
-}
+
 
 #endif // TRANSFORMCOORDINATES_H

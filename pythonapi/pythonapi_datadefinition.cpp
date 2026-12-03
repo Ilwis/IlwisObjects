@@ -38,8 +38,7 @@ DataDefinition::DataDefinition(const DataDefinition &datdef){
         this->_ilwisDatadef.reset(new Ilwis::DataDefinition(datdef.ptr()));
 }
 
-DataDefinition::~DataDefinition(){
-}
+DataDefinition::~DataDefinition() = default;
 
 std::string DataDefinition::__str__(){
     if(std::regex_match(this->domain()->name(), std::regex("(_ANONYMOUS_)(.*)")))
@@ -112,7 +111,7 @@ Range* DataDefinition::range() const{
         //TODO others
         return new Range(this->ptr().range()->clone());
     }else
-        return NULL;
+        return nullptr;
 }
 
 Domain* DataDefinition::domain() const{
@@ -120,7 +119,7 @@ Domain* DataDefinition::domain() const{
     if(ilwDom.isValid()){
         return new Domain(ilwDom);
     }else
-        return NULL;
+        return nullptr;
 }
 
 Ilwis::DataDefinition& DataDefinition::ptr() const{

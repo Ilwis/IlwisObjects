@@ -29,9 +29,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 namespace Ilwis {
 class RasterCoverage;
-typedef IlwisData<RasterCoverage> IRasterCoverage;
+using IRasterCoverage = IlwisData<RasterCoverage>;
 	namespace RasterOperations {
-		typedef std::function<double(std::vector<double>&)> StatFunction;
+		using StatFunction = std::function<double(std::vector<double>&)>;
 
 		class AggregateRasterStatistics : public OperationImplementation
 		{

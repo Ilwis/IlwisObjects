@@ -28,7 +28,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class Resource;
 class Ellipsoid;
-typedef IlwisData<Ellipsoid> IEllipsoid;
+using IEllipsoid = IlwisData<Ellipsoid>;
 }
 namespace Ilwis {
 class ProjectionImplementationProj4 : public ProjectionImplementation

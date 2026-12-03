@@ -20,8 +20,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QString>
 #include "module.h"
 
-namespace Ilwis {
-namespace Ilwis3{
+
+namespace Ilwis::Ilwis3{
 
 // Exported to the plugin loader with QTWRAPPER_PLUGIN_INSTANCE in ilwis3module.cpp.
 class Ilwis3Module : public Module
@@ -35,6 +35,6 @@ public:
     void prepare() override;
 };
 }
-}
+
 
 #endif // ILWIS3MODULE_H

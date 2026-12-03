@@ -27,13 +27,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include "ilwistypes.h"
 #include "inifile.h"
 
-namespace Ilwis {
-namespace Ilwis3{
+
+namespace Ilwis::Ilwis3{
 
 class ODFItem : public Resource
 {
 public:
-    ODFItem(const IniFile& file, std::unordered_map<QString, IniFile> *knownInis = 0);
+    ODFItem(const IniFile& file, std::unordered_map<QString, IniFile> *knownInis = nullptr);
     bool resolveNames(const QHash<QString, Resource>& names, const std::map<QString, QString>& fileContainers);
     std::vector<Resource> resolveNames();
 
@@ -72,7 +72,7 @@ private:
     QString cleanName(const QString&) const;
     Resource resolveName(const QString &name, IlwisTypes tp);
 
-    std::unordered_map<QString, IniFile> *_knownOdfs=0;
+    std::unordered_map<QString, IniFile> *_knownOdfs=nullptr;
     QString _grfname;
     QString _domname;
     QString _csyname;
@@ -86,6 +86,6 @@ private:
     bool getIni(IniFile &ini, const QString &localpath) const;
 };
 }
-}
+
 
 #endif // ODFITEM_H

@@ -40,10 +40,7 @@ Ilwis::Internal::DutchRD::DutchRD(const Ilwis::Resource &resource) : ProjectionI
 
 }
 
-DutchRD::~DutchRD()
-{
-
-}
+DutchRD::~DutchRD() = default;
 
 void DutchRD::setCoordinateSystem(ConventionalCoordinateSystem *csy)
 {
@@ -198,9 +195,6 @@ ProjectionImplementation *DutchRD::clone()
     return csy;
 }
 
-DutchRD::DutchRD()
-{
-
-}
+DutchRD::DutchRD() = default;
 
 

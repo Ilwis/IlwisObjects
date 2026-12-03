@@ -41,10 +41,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(CreateValueRepresentation)
 
-CreateValueRepresentation::CreateValueRepresentation()
-{
-
-}
+CreateValueRepresentation::CreateValueRepresentation() = default;
 
 CreateValueRepresentation::CreateValueRepresentation(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {

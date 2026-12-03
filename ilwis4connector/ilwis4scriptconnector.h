@@ -26,8 +26,8 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
-namespace Ilwis {
-	namespace Ilwis4C {
+
+	namespace Ilwis::Ilwis4C {
 
 		class Ilwis4ScriptConnector : public Ilwis4Connector
 		{
@@ -43,6 +43,6 @@ namespace Ilwis {
 			static bool loadMetaData(IlwisObject* object, const IOOptions& options, const QJsonValue& jvalue);
 		};
 	}
-}
+
 
 #endif // ILWIS4SCRIPTCONNECTOR_H

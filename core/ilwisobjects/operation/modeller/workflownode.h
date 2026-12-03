@@ -82,7 +82,7 @@ protected:
 };
 
 struct IdTypePair {
-     IdTypePair()= default;
+     IdTypePair() = default;
     IdTypePair(NodeId nid, WorkFlowNode::NodeTypes tp) : _nodeid(nid), _nodeType(tp){}
     NodeId _nodeid = i64UNDEF;
     WorkFlowNode::NodeTypes _nodeType = WorkFlowNode::ntUNDEFINED;

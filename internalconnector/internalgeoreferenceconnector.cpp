@@ -47,7 +47,7 @@ bool InternalGeoReferenceConnector::loadMetaData(IlwisObject *data, const IOOpti
 
 IlwisObject *InternalGeoReferenceConnector::create() const
 {
-    return 0;
+    return nullptr;
 }
 
 bool InternalGeoReferenceConnector::loadData(IlwisObject *, const IOOptions &)

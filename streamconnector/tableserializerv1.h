@@ -21,8 +21,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 #include <QString>
 #include "versionedserializer.h"
 
-namespace Ilwis {
-namespace Stream {
+
+namespace Ilwis::Stream {
 
 class TableSerializerV1 : public VersionedSerializer
 {
@@ -36,6 +36,6 @@ public:
     bool storeData(IlwisObject *obj, const IOOptions &options) override;
 };
 }
-}
+
 
 #endif // STREAMTABLEDATAINTERFACEV1_H

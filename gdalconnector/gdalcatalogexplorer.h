@@ -31,8 +31,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class DataFormat;
 }
-namespace Ilwis{
-namespace Gdal{
+
+namespace Ilwis::Gdal{
 class GdalCatalogExplorer : public CatalogExplorer
 {
 public:
@@ -56,6 +56,6 @@ private:
     NEW_CATALOGEXPLORER(GdalCatalogExplorer);
 };
 }
-}
+
 
 #endif // GDALCATALOGCONNECTOR_H

@@ -35,9 +35,7 @@ Ilwis::OperationImplementation *NumberCondition::create(quint64 metaid, const Il
     return new NumberCondition(metaid, expr);
 }
 
-NumberCondition::NumberCondition()
-{
-}
+NumberCondition::NumberCondition() = default;
 
 NumberCondition::NumberCondition(quint64 metaid,const Ilwis::OperationExpression &expr) : NumericOperation(metaid, expr)
 {

@@ -40,9 +40,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(IfFeature)
 
-Ilwis::BaseOperations::IfFeature::IfFeature()
-{
-}
+Ilwis::BaseOperations::IfFeature::IfFeature() = default;
 
 IfFeature::IfFeature(quint64 metaid, const Ilwis::OperationExpression &expr) : IfOperation(metaid, expr)
 {
@@ -71,7 +69,7 @@ bool IfFeature::execute(ExecutionContext *ctx, SymbolTable &symTable)
 
     bool resource = OperationHelperFeatures::execute(ctx, iffunc, _inputFC, _outputFC);
 
-	if (resource && ctx != 0) {
+	if (resource && ctx != nullptr) {
 		QVariant value;
 		value.setValue<IFeatureCoverage>(_outputFC);
 		logOperation(_outputFC, _expression, { _inputFC });

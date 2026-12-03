@@ -132,9 +132,7 @@ static double rSphericalDistance(double rRadius, const LatLon& ll_1, const LatLo
 //}
 //
 
-MapCatchmentExtraction::MapCatchmentExtraction()
-{
-}
+MapCatchmentExtraction::MapCatchmentExtraction() = default;
 
 
 MapCatchmentExtraction::MapCatchmentExtraction(quint64 metaid, const Ilwis::OperationExpression& expr) : OperationImplementation(metaid, expr)
@@ -150,7 +148,7 @@ bool MapCatchmentExtraction::execute(ExecutionContext* ctx, SymbolTable& symTabl
 
     bool resource =  executeCatchmentExtraction();
 
-	if (resource && ctx != 0) 
+	if (resource && ctx != nullptr) 
 	{
 		if (_outCatchmentRaster.isValid()) {
 			_outCatchmentRaster->setAttributes(_outputTable);
@@ -183,7 +181,7 @@ bool MapCatchmentExtraction::execute(ExecutionContext* ctx, SymbolTable& symTabl
 						_outputTable->setCell("Perimeter", rec, length);
 						_outputTable->setCell("CatchmentArea", rec, area);
 
-						m_vvCatchmentArea.push_back(AttCatchmentArea(long(rec),area));
+						m_vvCatchmentArea.emplace_back(long(rec),area);
 
 						AttUpstreamLink vULs(m_vvUpstreamLinks[rec]);
 

@@ -36,9 +36,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(AddRasterBand)
 
-AddRasterBand::AddRasterBand()
-{
-}
+AddRasterBand::AddRasterBand() = default;
 
 AddRasterBand::AddRasterBand(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)
@@ -143,7 +141,7 @@ Ilwis::OperationImplementation::State AddRasterBand::prepare(ExecutionContext *c
             kernel()->issues()->log(TR("Raster can not be loaded:") + rasterUrl);
             return sPREPAREFAILED;
         }
-        _bands.push_back(BandMergeInfo(band));
+        _bands.emplace_back(band);
     }
     for(auto band : _bands){
         auto iscompat = _inputRaster->datadef().isCompatibleWith(band._band->datadef());
@@ -182,7 +180,7 @@ Ilwis::OperationImplementation::State AddRasterBand::prepare(ExecutionContext *c
         for(auto newIndexValue : newIndexesValues){
             int foundIdx = _inputRaster->stackDefinition().contains(newIndexValue);
             if ( foundIdx != iUNDEF && _mergeOptions != RasterCoverage::moNONE){
-               band._clashes.push_back(std::pair<int, QString>(foundIdx, newIndexValue));
+               band._clashes.emplace_back(foundIdx, newIndexValue);
             }else{
                 if ( foundIdx != iUNDEF){
                     if ( hasType(stackType,itINTEGER)){

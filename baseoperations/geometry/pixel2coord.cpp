@@ -34,9 +34,7 @@ using namespace Ilwis;
 
 REGISTER_OPERATION(Pixel2Coord)
 
-Pixel2Coord::Pixel2Coord()
-{
-}
+Pixel2Coord::Pixel2Coord() = default;
 
 Pixel2Coord::Pixel2Coord(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
@@ -95,7 +93,7 @@ Ilwis::OperationImplementation::State Pixel2Coord::prepare(ExecutionContext *ctx
         _pixel = Pixel(x,y,z)    ;
     }
     if ( _expression.parameterCount(false) == 1) {
-        _outName = _expression.parm(0,true,false).value();
+        _outName = _expression.parm(nullptr,true,false).value();
     }
     if ( _pixel.isValid())
         return sPREPARED;

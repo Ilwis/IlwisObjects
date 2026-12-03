@@ -24,8 +24,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class ConventionalCoordinateSystem;
 }
-namespace Ilwis {
-namespace Internal {
+
+namespace Ilwis::Internal {
 class DutchRD : public ProjectionImplementationInternal
 {
 public:
@@ -49,6 +49,6 @@ private:
     double _ell_e2;
 };
 }
-}
+
 
 #endif // DUTCHRD_H

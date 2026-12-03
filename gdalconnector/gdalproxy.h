@@ -36,145 +36,145 @@ namespace Ilwis {
 class Resource;
 }
 
-namespace Ilwis{
-
-namespace Gdal{
-
-typedef void *(*IGDALClose)(GDALDatasetH) ;
-typedef void *(*IGDALAllRegister )() ;
-typedef GDALDriverH (*IGDALIdentifyDriver )(const char *, char **) ;
-typedef GDALDatasetH (*IGDALOpen )(const char *, GDALAccess) ;
-typedef int (*IGDALGetSize )(GDALDatasetH) ;
-typedef GDALRasterBandH (*IGDALGetRasterBand )(GDALDatasetH, int) ;
-typedef GDALDatasetH (*IGDALCreate )(GDALDriverH hDriver, const char *, int, int, int, GDALDataType, char **) ;
-typedef GDALDataType (*IGDALGetRasterDataType )(GDALRasterBandH) ;
-typedef char * (*IGDALGetProjectionRef )(GDALDatasetH) ;
-typedef OGRSpatialReferenceH (*IOSRNewSpatialReference )(const char *) ;
-typedef CPLErr (*IGDALSetProjection)(GDALDatasetH,const char *);
-typedef CPLErr (*IGDALGetGeoTransform )(GDALDatasetH, double *) ;
-typedef CPLErr (*IGDALSetGeoTransform)(GDALDatasetH, double * );
-typedef CPLErr (*IGDALRasterIO )(GDALRasterBandH , GDALRWFlag , int , int , int , int , void *, int , int , GDALDataType , int , int ) ;
-typedef int (*IGDALGetDataTypeSize )(GDALDataType) ;
-typedef int (*IGDALGetAccess )(GDALDatasetH) ;
-typedef GDALDriverH (*IGDALGetDriver )(int) ;
-typedef int (*IGDALGetDriverCount )() ;
-typedef GDALDriverH (*IGDALGetDriverByName)(const char * ) ;
-typedef GDALDriverH (*IGDALGetDatasetDriver)(GDALDatasetH );
-typedef const char* (*IGDALGetDriverName )(GDALDriverH) ;
-typedef const char* (*IGDALGetMetadataItem )(GDALMajorObjectH , const char *, const char *) ;
-typedef char ** (*IGDALGetMetadata)(GDALMajorObjectH , const char *);
-typedef double (*IGDALRasValue)(GDALRasterBandH, int * );
-typedef GDALColorInterp (*IGDALGetRasterColorInterpretation)(GDALRasterBandH);
-typedef int (*IGDALGetGCPCountFunc)(GDALDatasetH);
-typedef const char* (*IGDALGetGCPProjectionFunc)(GDALDatasetH);
-typedef const GDAL_GCP* (*IGDALGetGCPsFunc)(GDALDatasetH);
 
 
-typedef void (*IGDALSetColorEntry)(GDALColorTableH,int,const GDALColorEntry * );
-typedef GDALColorEntry *(*IGDALGetColorEntry)(GDALColorTableH,int );
-typedef CPLErr (*IGDALSetRasterColorTable)(	GDALRasterBandH,GDALColorTableH );
-typedef GDALColorTableH (*IGDALGetRasterColorTable)(GDALRasterBandH);
-typedef GDALColorTableH (*IGDALCreateColorTable)(GDALPaletteInterp);
-typedef int (*IGDALGetColorEntryCount)(GDALColorTableH);
-typedef GDALPaletteInterp (*IGDALGetPaletteInterpretation)(GDALColorTableH) 	;
-typedef  CPLErr (*IGDALSetRasterColorInterpretation)(GDALRasterBandH,GDALColorInterp)	;
+namespace Ilwis::Gdal{
 
-typedef CPLErr (*IGDALSetRasterNoDataValue)(GDALRasterBandH ,double);
-typedef double (*IGDALGetRasterNoDataValue)(GDALRasterBandH ,int * );
+using IGDALClose = void *(*)(GDALDatasetH) ;
+using IGDALAllRegister = void *(* )() ;
+using IGDALIdentifyDriver = GDALDriverH (* )(const char *, char **) ;
+using IGDALOpen = GDALDatasetH (* )(const char *, GDALAccess) ;
+using IGDALGetSize = int (* )(GDALDatasetH) ;
+using IGDALGetRasterBand = GDALRasterBandH (* )(GDALDatasetH, int) ;
+using IGDALCreate = GDALDatasetH (* )(GDALDriverH hDriver, const char *, int, int, int, GDALDataType, char **) ;
+using IGDALGetRasterDataType = GDALDataType (* )(GDALRasterBandH) ;
+using IGDALGetProjectionRef = char * (* )(GDALDatasetH) ;
+using IOSRNewSpatialReference = OGRSpatialReferenceH (* )(const char *) ;
+using IGDALSetProjection = CPLErr (*)(GDALDatasetH,const char *);
+using IGDALGetGeoTransform = CPLErr (* )(GDALDatasetH, double *) ;
+using IGDALSetGeoTransform = CPLErr (*)(GDALDatasetH, double * );
+using IGDALRasterIO = CPLErr (* )(GDALRasterBandH , GDALRWFlag , int , int , int , int , void *, int , int , GDALDataType , int , int ) ;
+using IGDALGetDataTypeSize = int (* )(GDALDataType) ;
+using IGDALGetAccess = int (* )(GDALDatasetH) ;
+using IGDALGetDriver = GDALDriverH (* )(int) ;
+using IGDALGetDriverCount = int (* )() ;
+using IGDALGetDriverByName = GDALDriverH (*)(const char * ) ;
+using IGDALGetDatasetDriver = GDALDriverH (*)(GDALDatasetH );
+using IGDALGetDriverName = char* (* )(GDALDriverH) ;
+using IGDALGetMetadataItem = char* (* )(GDALMajorObjectH , const char *, const char *) ;
+using IGDALGetMetadata = char ** (*)(GDALMajorObjectH , const char *);
+using IGDALRasValue = double (*)(GDALRasterBandH, int * );
+using IGDALGetRasterColorInterpretation = GDALColorInterp (*)(GDALRasterBandH);
+using IGDALGetGCPCountFunc = int (*)(GDALDatasetH);
+using IGDALGetGCPProjectionFunc = char* (*)(GDALDatasetH);
+using IGDALGetGCPsFunc = GDAL_GCP* (*)(GDALDatasetH);
 
 
-typedef double (*IGDALGetRasterScale)	(	GDALRasterBandH , int *);
-typedef double (*IGDALGetRasterOffset)	(	GDALRasterBandH,int *);
+using IGDALSetColorEntry = void (*)(GDALColorTableH,int,const GDALColorEntry * );
+using IGDALGetColorEntry = GDALColorEntry *(*)(GDALColorTableH,int );
+using IGDALSetRasterColorTable = CPLErr (*)(	GDALRasterBandH,GDALColorTableH );
+using IGDALGetRasterColorTable = GDALColorTableH (*)(GDALRasterBandH);
+using IGDALCreateColorTable = GDALColorTableH (*)(GDALPaletteInterp);
+using IGDALGetColorEntryCount = int (*)(GDALColorTableH);
+using IGDALGetPaletteInterpretation = GDALPaletteInterp (*)(GDALColorTableH) 	;
+using IGDALSetRasterColorInterpretation = CPLErr (*)(GDALRasterBandH,GDALColorInterp)	;
 
-typedef OGRErr (*IOSRImportFromWkt )(OGRSpatialReferenceH, char **) ;
-typedef OGRErr (*IOSRSetWellKnownGeogCS )(OGRSpatialReferenceH, char *) ;
-typedef int (*IOSRIsProjectedFunc )(OGRSpatialReferenceH) ;
-typedef const char* (*IOSRGetAttrValue )(OGRSpatialReferenceH, const char *, int) ;
-typedef OGRErr (*IOSRImportFromEPSG )(OGRSpatialReferenceH, int) ;
-typedef OGRErr (*IOSRExportToPrettyWkt )(OGRSpatialReferenceH, char **,int) ;
-typedef double (*IOSRGetProjParm )(OGRSpatialReferenceH, const char *,double ,OGRErr *) ;
-typedef const char* (*IOSRGetAuthorityCode)( OGRSpatialReferenceH, const char *);
-typedef const char* (*IOSRGetAuthorityName)( OGRSpatialReferenceH, const char*);
+using IGDALSetRasterNoDataValue = CPLErr (*)(GDALRasterBandH ,double);
+using IGDALGetRasterNoDataValue = double (*)(GDALRasterBandH ,int * );
 
-typedef OGRDataSourceH (*IOGROpen )(const char *, int, OGRSFDriverH *) ;
-typedef void (*IOGRRegisterAll )() ;
-typedef int (*IOGRGetDriverCount )() ;
-typedef OGRSFDriverH (*IOGRGetDriver )(int) ;
-typedef const char * (*IOGRGetDriverName )(OGRSFDriverH) ;
-typedef OGRSFDriverH  (*IOGRGetDriverByName )(const char *) ;
-typedef int (*IOGRTestDriverCapability)(OGRSFDriverH ,const char *);
-typedef OGRLayerH (*IOGR_DS_GetLayerByName )(OGRDataSourceH, const char *) ;
-typedef int (*IGetLayerCount )(OGRDataSourceH) ;
-typedef OGRLayerH (*IGetLayer )(OGRDataSourceH, int) ;
-typedef const char * (*IGetLayerName )(OGRLayerH) ;
-typedef OGRwkbGeometryType (*IGetLayerGeometryType )(OGRLayerH ) ;
-typedef void (*IResetReading )(OGRLayerH) ;
-typedef OGRFeatureH (*IGetNextFeature )(OGRLayerH ) ;
-typedef OGRFeatureDefnH (*IGetLayerDefn )(OGRLayerH ) ;
-typedef int (*IGetFieldCount )( OGRFeatureDefnH )  ;
-typedef OGRFieldDefnH (*IGetFieldDefn )(OGRFeatureDefnH,int ) ;
-typedef OGRFieldType (*IGetFieldType )(OGRFieldDefnH 	hDefn ) ;
-typedef int (*IGetFieldAsInteger )(OGRFeatureH,int) ;
-typedef double (*IGetFieldAsDouble )(OGRFeatureH,int) ;
-typedef const char* (*IGetFieldAsString )(OGRFeatureH,int) ;
-typedef int (*IOGR_F_GetFieldAsDateTime) (OGRFeatureH, int, int *, int *, int *, int *, int *, int *, int *) ;
-typedef OGRGeometryH (*IGetGeometryRef )(OGRFeatureH ) ;
-typedef OGRwkbGeometryType (*IGetGeometryType )(OGRGeometryH) ;
-typedef void (*IDestroyFeature )(OGRFeatureH ) ;
-typedef int (*IGetPointCount )(OGRGeometryH) ;
-typedef void (*IGetPoints )(OGRGeometryH,int,double *,double *,double *) ;
-typedef int (*IGetSubGeometryCount )(OGRGeometryH)  ;
-typedef OGRGeometryH (*IGetSubGeometryRef )(OGRGeometryH,int) ;
-typedef OGRSpatialReferenceH (*IGetSpatialRef )(OGRLayerH hLayer) ;
-typedef OGRErr (*IExportToWkt )(OGRSpatialReferenceH,char **) ;
-typedef OGRErr (*IOSRImportFromProj4)(OGRSpatialReferenceH, const char *);
-typedef OGRErr (*IOSRExportToProj4)(OGRSpatialReferenceH hSRS, char **);
-typedef int (*IGetFeatureCount )(OGRLayerH,int) ;
-typedef OGRErr 	(*IGetLayerExtent )(OGRLayerH, OGREnvelope *, int) ;
-typedef const char * (*IGetFieldName )(OGRFieldDefnH) ;
 
-typedef void (*ICPLPushFinderLocation )( const char * ) ;
-typedef const char* (*ICPLGetLastErrorMsg)();
-typedef CPLErrorHandler (*ICPLSetErrorHandler)(	CPLErrorHandler );
+using IGDALGetRasterScale = double (*)	(	GDALRasterBandH , int *);
+using IGDALGetRasterOffset = double (*)	(	GDALRasterBandH,int *);
 
-typedef OGRErr (*IOGRReleaseDataSource) (OGRDataSourceH);
-typedef OGRGeometryH (*IOGRGetSpatialFilter)(OGRLayerH);
-typedef void (*IOGRGetEnvelope3D) (OGRGeometryH, OGREnvelope*);
-typedef void (*IFree)( void * );
-typedef int (*IOGRGetGeomFieldCoun) (OGRFeatureH);
-typedef void (*IOGR_DS_Destroy) (OGRDataSourceH);
-typedef OGRDataSourceH  (*IOGR_Dr_CreateDataSource)(OGRSFDriverH,const char *,char ** );
-typedef OGRLayerH (*IOGR_DS_CreateLayer)(OGRDataSourceH,const char *,OGRSpatialReferenceH,OGRwkbGeometryType,char ** );
-typedef OGRFieldDefnH (*IOGR_Fld_Create)(const char *,OGRFieldType);
-typedef OGRErr (*IOGR_L_CreateField)(OGRLayerH,OGRFieldDefnH,int);
-typedef void (*IOGR_Fld_Destroy)(OGRFieldDefnH);
-typedef OGRFeatureH (*IOGR_F_Create)(OGRFeatureDefnH);
-typedef OGRFeatureDefnH  (*IOGR_L_GetLayerDefn)(OGRLayerH);
-typedef int (*IOGR_F_GetFieldIndex)(OGRFeatureH,const char *);
-typedef void (* IOGR_F_SetFieldDateTime)(OGRFeatureH, int, int, int, int, int, int, int, int);
-typedef void (* IOGR_F_SetFieldDouble)(OGRFeatureH,int, double);
-typedef void (* IOGR_F_SetFieldInteger)(OGRFeatureH,int, int);
-typedef void (* IOGR_F_SetFieldString)(OGRFeatureH,int, const char *);
-typedef OGRGeometryH (*IOGR_G_CreateGeometry)(OGRwkbGeometryType);
-typedef void (*IOGR_G_SetPoint)(	OGRGeometryH, int,double,double,double);
-typedef void (*IOGR_G_SetPoint_2D)(	OGRGeometryH, int,double,double);
-typedef void (*IOGR_G_AddPoint)(	OGRGeometryH, double,double,double);
-typedef void (*IOGR_G_AddPoint_2D)(	OGRGeometryH, double,double);
-typedef OGRErr (*IOGR_F_SetGeometry)(OGRFeatureH, OGRGeometryH)	;
-typedef OGRErr (*IOGR_F_SetGeometryDirectly)(OGRFeatureH, OGRGeometryH)	;
-typedef void (*IOGR_G_DestroyGeometry)(	OGRGeometryH);
-typedef OGRErr (*IOGR_L_CreateFeature)(OGRLayerH,OGRFeatureH);
-typedef OGRErr (*IOGR_G_AddGeometry)(OGRGeometryH,OGRGeometryH);
-typedef OGRErr (*IOGR_G_AddGeometryDirectly)(OGRGeometryH,OGRGeometryH);
-typedef int (*IOGR_G_GetCoordinateDimension)(OGRGeometryH);
-typedef void (*IOSRRelease)( OGRSpatialReferenceH );
+using IOSRImportFromWkt = OGRErr (* )(OGRSpatialReferenceH, char **) ;
+using IOSRSetWellKnownGeogCS = OGRErr (* )(OGRSpatialReferenceH, char *) ;
+using IOSRIsProjectedFunc = int (* )(OGRSpatialReferenceH) ;
+using IOSRGetAttrValue = char* (* )(OGRSpatialReferenceH, const char *, int) ;
+using IOSRImportFromEPSG = OGRErr (* )(OGRSpatialReferenceH, int) ;
+using IOSRExportToPrettyWkt = OGRErr (* )(OGRSpatialReferenceH, char **,int) ;
+using IOSRGetProjParm = double (* )(OGRSpatialReferenceH, const char *,double ,OGRErr *) ;
+using IOSRGetAuthorityCode = char* (*)( OGRSpatialReferenceH, const char *);
+using IOSRGetAuthorityName = char* (*)( OGRSpatialReferenceH, const char*);
+
+using IOGROpen = OGRDataSourceH (* )(const char *, int, OGRSFDriverH *) ;
+using IOGRRegisterAll = void (* )() ;
+using IOGRGetDriverCount = int (* )() ;
+using IOGRGetDriver = OGRSFDriverH (* )(int) ;
+using IOGRGetDriverName = char * (* )(OGRSFDriverH) ;
+using IOGRGetDriverByName = OGRSFDriverH  (* )(const char *) ;
+using IOGRTestDriverCapability = int (*)(OGRSFDriverH ,const char *);
+using IOGR_DS_GetLayerByName = OGRLayerH (* )(OGRDataSourceH, const char *) ;
+using IGetLayerCount = int (* )(OGRDataSourceH) ;
+using IGetLayer = OGRLayerH (* )(OGRDataSourceH, int) ;
+using IGetLayerName = char * (* )(OGRLayerH) ;
+using IGetLayerGeometryType = OGRwkbGeometryType (* )(OGRLayerH ) ;
+using IResetReading = void (* )(OGRLayerH) ;
+using IGetNextFeature = OGRFeatureH (* )(OGRLayerH ) ;
+using IGetLayerDefn = OGRFeatureDefnH (* )(OGRLayerH ) ;
+using IGetFieldCount = int (* )( OGRFeatureDefnH )  ;
+using IGetFieldDefn = OGRFieldDefnH (* )(OGRFeatureDefnH,int ) ;
+using IGetFieldType = OGRFieldType (* )(OGRFieldDefnH 	hDefn ) ;
+using IGetFieldAsInteger = int (* )(OGRFeatureH,int) ;
+using IGetFieldAsDouble = double (* )(OGRFeatureH,int) ;
+using IGetFieldAsString = char* (* )(OGRFeatureH,int) ;
+using IOGR_F_GetFieldAsDateTime = int (*) (OGRFeatureH, int, int *, int *, int *, int *, int *, int *, int *) ;
+using IGetGeometryRef = OGRGeometryH (* )(OGRFeatureH ) ;
+using IGetGeometryType = OGRwkbGeometryType (* )(OGRGeometryH) ;
+using IDestroyFeature = void (* )(OGRFeatureH ) ;
+using IGetPointCount = int (* )(OGRGeometryH) ;
+using IGetPoints = void (* )(OGRGeometryH,int,double *,double *,double *) ;
+using IGetSubGeometryCount = int (* )(OGRGeometryH)  ;
+using IGetSubGeometryRef = OGRGeometryH (* )(OGRGeometryH,int) ;
+using IGetSpatialRef = OGRSpatialReferenceH (* )(OGRLayerH hLayer) ;
+using IExportToWkt = OGRErr (* )(OGRSpatialReferenceH,char **) ;
+using IOSRImportFromProj4 = OGRErr (*)(OGRSpatialReferenceH, const char *);
+using IOSRExportToProj4 = OGRErr (*)(OGRSpatialReferenceH hSRS, char **);
+using IGetFeatureCount = int (* )(OGRLayerH,int) ;
+using IGetLayerExtent = OGRErr 	(* )(OGRLayerH, OGREnvelope *, int) ;
+using IGetFieldName = char * (* )(OGRFieldDefnH) ;
+
+using ICPLPushFinderLocation = void (* )( const char * ) ;
+using ICPLGetLastErrorMsg = char* (*)();
+using ICPLSetErrorHandler = CPLErrorHandler (*)(	CPLErrorHandler );
+
+using IOGRReleaseDataSource = OGRErr (*) (OGRDataSourceH);
+using IOGRGetSpatialFilter = OGRGeometryH (*)(OGRLayerH);
+using IOGRGetEnvelope3D = void (*) (OGRGeometryH, OGREnvelope*);
+using IFree = void (*)( void * );
+using IOGRGetGeomFieldCoun = int (*) (OGRFeatureH);
+using IOGR_DS_Destroy = void (*) (OGRDataSourceH);
+using IOGR_Dr_CreateDataSource = OGRDataSourceH  (*)(OGRSFDriverH,const char *,char ** );
+using IOGR_DS_CreateLayer = OGRLayerH (*)(OGRDataSourceH,const char *,OGRSpatialReferenceH,OGRwkbGeometryType,char ** );
+using IOGR_Fld_Create = OGRFieldDefnH (*)(const char *,OGRFieldType);
+using IOGR_L_CreateField = OGRErr (*)(OGRLayerH,OGRFieldDefnH,int);
+using IOGR_Fld_Destroy = void (*)(OGRFieldDefnH);
+using IOGR_F_Create = OGRFeatureH (*)(OGRFeatureDefnH);
+using IOGR_L_GetLayerDefn = OGRFeatureDefnH  (*)(OGRLayerH);
+using IOGR_F_GetFieldIndex = int (*)(OGRFeatureH,const char *);
+using IOGR_F_SetFieldDateTime = void (* )(OGRFeatureH, int, int, int, int, int, int, int, int);
+using IOGR_F_SetFieldDouble = void (* )(OGRFeatureH,int, double);
+using IOGR_F_SetFieldInteger = void (* )(OGRFeatureH,int, int);
+using IOGR_F_SetFieldString = void (* )(OGRFeatureH,int, const char *);
+using IOGR_G_CreateGeometry = OGRGeometryH (*)(OGRwkbGeometryType);
+using IOGR_G_SetPoint = void (*)(	OGRGeometryH, int,double,double,double);
+using IOGR_G_SetPoint_2D = void (*)(	OGRGeometryH, int,double,double);
+using IOGR_G_AddPoint = void (*)(	OGRGeometryH, double,double,double);
+using IOGR_G_AddPoint_2D = void (*)(	OGRGeometryH, double,double);
+using IOGR_F_SetGeometry = OGRErr (*)(OGRFeatureH, OGRGeometryH)	;
+using IOGR_F_SetGeometryDirectly = OGRErr (*)(OGRFeatureH, OGRGeometryH)	;
+using IOGR_G_DestroyGeometry = void (*)(	OGRGeometryH);
+using IOGR_L_CreateFeature = OGRErr (*)(OGRLayerH,OGRFeatureH);
+using IOGR_G_AddGeometry = OGRErr (*)(OGRGeometryH,OGRGeometryH);
+using IOGR_G_AddGeometryDirectly = OGRErr (*)(OGRGeometryH,OGRGeometryH);
+using IOGR_G_GetCoordinateDimension = int (*)(OGRGeometryH);
+using IOSRRelease = void (*)( OGRSpatialReferenceH );
 //typedef OGRSFDriverH (*IOGR_DS_GetDriver)(OGRDataSourceH);
-typedef GDALDriverH (*IOGR_DS_GetDriver)(OGRDataSourceH);
-typedef const char * (*IOGR_Dr_GetName)(OGRSFDriverH);
+using IOGR_DS_GetDriver = GDALDriverH (*)(OGRDataSourceH);
+using IOGR_Dr_GetName = char * (*)(OGRSFDriverH);
 
 
-typedef FILE* (*IVSIFileFromMemBuffer)( const char *, GByte *, vsi_l_offset ,int  );
-typedef int (*IVSIFCloseL)( FILE * );
+using IVSIFileFromMemBuffer = FILE* (*)( const char *, GByte *, vsi_l_offset ,int  );
+using IVSIFCloseL = int (*)( FILE * );
 
 
 class GdalHandle {
@@ -391,6 +391,6 @@ class GDALProxy {
 GDALProxy *gdal();
 }
 
-}
+
 
 #endif // GDALPROXY_H

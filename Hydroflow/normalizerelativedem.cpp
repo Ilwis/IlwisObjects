@@ -54,9 +54,7 @@ Ilwis::OperationImplementation *NormalizeRelativeDEM::create(quint64 metaid, con
     return new NormalizeRelativeDEM(metaid, expr);
 }
 
-NormalizeRelativeDEM::NormalizeRelativeDEM()
-{
-}
+NormalizeRelativeDEM::NormalizeRelativeDEM() = default;
 
 NormalizeRelativeDEM::NormalizeRelativeDEM(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)
@@ -145,7 +143,7 @@ bool NormalizeRelativeDEM::execute(ExecutionContext *ctx, SymbolTable& symTable)
     trq()->stop(_startClock, end);
 
     bool resource = true;
-    if ( resource && ctx != 0) {
+    if ( resource && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(outputRaster);
         ctx->setOutput(symTable, value, outputRaster->name(), itRASTER, outputRaster->resource() );

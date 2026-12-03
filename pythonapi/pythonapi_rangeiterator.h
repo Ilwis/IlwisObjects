@@ -68,7 +68,7 @@ protected:
 
 };
 
-typedef RangeIterator<double, NumericRange, double, Ilwis::NumericRange> NumericRangeIterator;
+using NumericRangeIterator = RangeIterator<double, NumericRange, double, Ilwis::NumericRange>;
 //typedef RangeIterator<DomainItem, ItemRange, Ilwis::SPDomainItem, Ilwis::ItemRange> ItemRangeIterator;
 }
 

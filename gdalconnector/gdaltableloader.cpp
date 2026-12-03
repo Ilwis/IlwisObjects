@@ -39,8 +39,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace Gdal;
 
-GdalTableLoader::GdalTableLoader(){
-}
+GdalTableLoader::GdalTableLoader() = default;
 
 GdalTableLoader::~GdalTableLoader()
 {

@@ -46,8 +46,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace BaseOperations;
 
-CalculatorOperation::CalculatorOperation()
-{}
+CalculatorOperation::CalculatorOperation() = default;
 
 CalculatorOperation::CalculatorOperation(quint64 metaid,const Ilwis::OperationExpression &expr) : NumericOperation(metaid, expr)
 {
@@ -476,7 +475,7 @@ IDomain CalculatorOperation::linearize(const QStringList &tokens)
                 tokenstack.push(token);
             }else {
                 if ( token == "?"){
-                    tokenstack.push(sUNDEF);
+                    tokenstack.emplace(sUNDEF);
                 }
                 else if ( token[0] == '\''){
                     tokenstack.push(token);
@@ -581,7 +580,7 @@ IDomain CalculatorOperation::linearize(const QStringList &tokens)
 }
 
 PIXVALUETYPE CalculatorOperation::calc(const std::vector<Action>& localActions) {
-    auto GetValue = [&](const ParmValue& parm,const std::vector<PIXVALUETYPE>& result, bool *isNumeric=0)->PIXVALUETYPE{
+    auto GetValue = [&](const ParmValue& parm,const std::vector<PIXVALUETYPE>& result, bool *isNumeric=nullptr)->PIXVALUETYPE{
         switch(parm._type){
         case ParmType::LINK:
             return result[parm._link];break;

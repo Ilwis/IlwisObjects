@@ -12,7 +12,7 @@
 
 namespace Ilwis {
     class RasterCoverage;
-    typedef IlwisData<RasterCoverage> IRasterCoverage;
+    using IRasterCoverage = IlwisData<RasterCoverage>;
 }
 
 namespace pythonapi {

@@ -4,13 +4,13 @@
 #include <string>
 #include "pythonapi_object.h"
 
-typedef struct _object PyObject;
-typedef std::tuple<QString, QStringList> FParameters;
+using PyObject = struct _object;
+using FParameters = std::tuple<QString, QStringList>;
 
 namespace Ilwis{
     template<class T> class IlwisData;
     class Workflow;
-    typedef IlwisData<Workflow> IWorkflow;
+    using IWorkflow = IlwisData<Workflow>;
 }
 namespace pythonapi {
     class Catalog;

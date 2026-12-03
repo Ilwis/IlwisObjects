@@ -43,10 +43,7 @@ using namespace RasterOperations;
 
 REGISTER_OPERATION(ComboClassification)
 
-ComboClassification::ComboClassification()
-{
-
-}
+ComboClassification::ComboClassification() = default;
 
 ComboClassification::ComboClassification(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr){
 

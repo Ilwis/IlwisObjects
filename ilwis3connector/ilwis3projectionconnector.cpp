@@ -114,5 +114,5 @@ IlwisObject *ProjectionConnector::create() const
         return factory->create(resource);
     }
 
-    return 0;
+    return nullptr;
 }

@@ -31,8 +31,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 namespace Ilwis {
 class DataFormat;
 }
-namespace Ilwis{
-namespace Gdal{
+
+namespace Ilwis::Gdal{
 class GdalCatalogFileExplorer : public CatalogExplorer
 {
 public:
@@ -54,6 +54,6 @@ private:
     void getTypes(const std::multimap<QString, DataFormat> &formats, const QString &ext, IlwisTypes & tp, IlwisTypes & extendedType) const;
 };
 }
-}
+
 
 #endif // GDALCATALOGFILEEXPLORER_H

@@ -37,9 +37,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 using namespace Ilwis;
 using namespace RasterOperations;
 
-LinearStretchOperation::LinearStretchOperation()
-{
-}
+LinearStretchOperation::LinearStretchOperation() = default;
 
 LinearStretchOperation::LinearStretchOperation(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)
@@ -100,7 +98,7 @@ bool LinearStretchOperation::execute(ExecutionContext *ctx,SymbolTable& symTable
 
     bool ok = stretch(_inputRaster);
 
-    if ( ok && ctx != 0) {
+    if ( ok && ctx != nullptr) {
         _outputRaster->datadefRef().range<NumericRange>()->min(_limitsTo.first);
         _outputRaster->datadefRef().range<NumericRange>()->max(_limitsTo.second);
         for (int i = 0; i < _outputRaster->size().zsize(); ++i) {
@@ -153,7 +151,7 @@ Ilwis::OperationImplementation::State LinearStretchOperation::prepare(ExecutionC
             stats.calculate(iter, iter.end(), NumericStatistics::pHISTOGRAM);
             double minValue = stats(NumericStatistics::pMIN, percent);
             double maxValue = stats(NumericStatistics::pMAX, percent);
-            _limitsFrom.push_back(std::pair<double, double>(minValue, maxValue));
+            _limitsFrom.emplace_back(minValue, maxValue);
         }
 
         _limitsTo = std::pair<double, double>(0, 255);
@@ -166,7 +164,7 @@ Ilwis::OperationImplementation::State LinearStretchOperation::prepare(ExecutionC
             return sPREPAREFAILED;
         }
         for (int i = 0; i < _outputRaster->size().zsize(); ++i)
-            _limitsFrom.push_back(std::pair<double, double>(lowerin, upperin));
+            _limitsFrom.emplace_back(lowerin, upperin);
         _limitsTo = std::pair<double, double>(0, 255);
     }
     else if (parameterCount == 4) {
@@ -189,7 +187,7 @@ Ilwis::OperationImplementation::State LinearStretchOperation::prepare(ExecutionC
             stats.calculate(iter, iter.end(), NumericStatistics::pHISTOGRAM);
             double minValue = stats(NumericStatistics::pMIN, percent);
             double maxValue = stats(NumericStatistics::pMAX, percent);
-            _limitsFrom.push_back(std::pair<double, double>(minValue, maxValue));
+            _limitsFrom.emplace_back(minValue, maxValue);
         }
         _limitsTo = std::pair<double, double>(lowerout, upperout);
     }
@@ -209,7 +207,7 @@ Ilwis::OperationImplementation::State LinearStretchOperation::prepare(ExecutionC
         }
 
         for (int i = 0; i < _outputRaster->size().zsize(); ++i)
-            _limitsFrom.push_back(std::pair<double, double>(lowerin, upperin));
+            _limitsFrom.emplace_back(lowerin, upperin);
         _limitsTo = std::pair<double, double>(lowerout, upperout);
     }
 

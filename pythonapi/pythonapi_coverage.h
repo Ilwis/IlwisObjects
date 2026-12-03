@@ -5,11 +5,11 @@
 #include "pythonapi_coordinatesystem.h"
 
 
-typedef struct _object PyObject;
+using PyObject = struct _object;
 
 namespace Ilwis {
     class Coverage;
-    typedef IlwisData<Coverage> ICoverage;
+    using ICoverage = IlwisData<Coverage>;
 }
 
 namespace pythonapi{
@@ -22,7 +22,7 @@ namespace pythonapi{
             Coverage();
             Coverage(const Ilwis::ICoverage& coverage);
         public:
-            ~Coverage() override{}
+            ~Coverage() override = default;
             CoordinateSystem coordinateSystem();
             pythonapi::Envelope envelope();
             void setEnvelope(const pythonapi::Envelope& env);

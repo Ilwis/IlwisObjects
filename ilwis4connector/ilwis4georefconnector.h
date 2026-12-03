@@ -27,8 +27,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.*/
 
 
-namespace Ilwis {
-	namespace Ilwis4C {
+
+	namespace Ilwis::Ilwis4C {
 
 		class Ilwis4GeorefConnector : public Ilwis4Connector
 		{
@@ -47,6 +47,6 @@ namespace Ilwis {
 			
 		};
 	}
-}
+
 
 #endif // ILWIS4GEOREFCONNECTOR_H

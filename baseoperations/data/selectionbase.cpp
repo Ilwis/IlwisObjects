@@ -48,10 +48,7 @@ using namespace BaseOperations;
 
 UPGeomFactory SelectionBase::_geomfactory;
 
-SelectionBase::SelectionBase()
-{
-
-}
+SelectionBase::SelectionBase() = default;
 
 SelectionBase::SelectionBase(quint64 metaid, const Ilwis::OperationExpression &expr) : OperationImplementation(metaid, expr)
 {
@@ -108,8 +105,8 @@ SelectionBase::ExpressionPart::ExpressionPart(const ICoverage& coverage, const Q
         _type = ptBOX;
 
     }else if ( (index = part.indexOf("polygon(")) != -1){
-        _polygon.reset(GeometryHelper::fromWKT(part,0));
-        _isValid = _polygon.get() != 0;
+        _polygon.reset(GeometryHelper::fromWKT(part,nullptr));
+        _isValid = _polygon.get() != nullptr;
         _type = ptPOLYGON;
 
     }else if ( part.indexOf("attributes(")!= -1) {
@@ -206,7 +203,7 @@ bool SelectionBase::ExpressionPart::match(const SPFeatureI &feature,SelectionBas
     if ( _type == ExpressionPart::ptENVELOPE && _envelope.isValid())   {
         return _envelope.contains(feature->geometry().get());
     }
-    if ( _type == ExpressionPart::ptPOLYGON && _polygon.get() != 0)   {
+    if ( _type == ExpressionPart::ptPOLYGON && _polygon.get() != nullptr)   {
         return _polygon->contains(feature->geometry().get());
     }
 
@@ -234,7 +231,7 @@ bool SelectionBase::ExpressionPart::match(const Pixel& location,double pixelValu
     if ( _type == ExpressionPart::ptBOX && _box.isValid())   {
         return _box.contains(location);
     }
-    if ( _type == ExpressionPart::ptPOLYGON && _polygon.get() != 0)   {
+    if ( _type == ExpressionPart::ptPOLYGON && _polygon.get() != nullptr)   {
        std::unique_ptr<geos::geom::Point> pnt = operation->pixel2point(location);
        return pnt && _polygon->contains(pnt.get());
     }

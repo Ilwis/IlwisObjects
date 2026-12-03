@@ -35,9 +35,7 @@ using namespace BaseOperations;
 
 REGISTER_OPERATION(SaveAs)
 
-SaveAs::SaveAs()
-{
-}
+SaveAs::SaveAs() = default;
 
 SaveAs::SaveAs(quint64 metaid, const Ilwis::OperationExpression &expr) :
     OperationImplementation(metaid, expr)

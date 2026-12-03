@@ -222,7 +222,7 @@ bool CoverageConnector::loadMetaData(Ilwis::IlwisObject *data,const IOOptions& o
                     IItemDomain domain = raster->datadef().domain().as<ItemDomain<DomainItem>>();
                     std::vector<QVariant> values;
                     for(auto item : domain){
-                        values.push_back(item->raw());
+                        values.emplace_back(item->raw());
                     }
                     tbl->column(0,values);
                 }
@@ -462,11 +462,11 @@ TableConnector *CoverageConnector::createTableStoreConnector(ITable& attTable, C
 
         IOOptions opt({"attributedomain"}, _domainName == "" ?  attDom : _domainName);
         attTable->connectTo(QUrl(dataFilePath),"table","ilwis3", IlwisObject::cmOUTPUT,opt);
-        TableConnector *conn = tp == itRASTER ? 0 : new TableConnector(Resource(dataFilePath, itTABLE), false, opt);
+        TableConnector *conn = tp == itRASTER ? nullptr : new TableConnector(Resource(dataFilePath, itTABLE), false, opt);
         //TableConnector *conn = new TableConnector(Resource(dataFilePath, itTABLE), false);
         return conn;
     }
-    return 0;
+    return nullptr;
 }
 
 DataDefinition CoverageConnector::determineDataDefinition(const ODF& odf,  const IOOptions &options) const{

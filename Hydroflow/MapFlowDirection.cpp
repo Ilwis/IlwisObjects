@@ -45,9 +45,7 @@ using namespace Hydroflow;
 
 REGISTER_OPERATION(MapFlowDirection)
 
-MapFlowDirection::MapFlowDirection()
-{
-}
+MapFlowDirection::MapFlowDirection() = default;
 
 MapFlowDirection::MapFlowDirection(quint64 metaid, const Ilwis::OperationExpression& expr) : OperationImplementation(metaid, expr)
 {
@@ -62,7 +60,7 @@ bool MapFlowDirection::execute(ExecutionContext* ctx, SymbolTable& symTable)
 	executeFlowDirection();
 
     bool resource = true;
-    if (resource && ctx != 0) {
+    if (resource && ctx != nullptr) {
         QVariant value;
         value.setValue<IRasterCoverage>(_outRaster);
         ctx->setOutput(symTable, value, _outRaster->name(), itRASTER, _outRaster->resource());
@@ -880,8 +878,8 @@ void FlowDirectionAlgorithm::locateOutlet( int startX, int startY,std::vector<Ce
 
 	m_flowDem[idx(startX, startY)] = flag;
 
-	srcList.push_back(Cell(startX, startY,10));
-	flatList.push_back(Cell(startX, startY,10));
+	srcList.emplace_back(startX, startY,10);
+	flatList.emplace_back(startX, startY,10);
 
 	while (!srcList.empty()) {
 
@@ -904,14 +902,14 @@ void FlowDirectionAlgorithm::locateOutlet( int startX, int startY,std::vector<Ce
 						continue;
 
 					if (m_inDem[nidx] == flatElevation && hasFlow(m_flowDem[nidx])) {
-						outList.push_back(Cell(nx, ny, m_flowDem[nidx]));
-						desList.push_back(Cell(nx, ny,10));
+						outList.emplace_back(nx, ny, m_flowDem[nidx]);
+						desList.emplace_back(nx, ny,10);
 						m_flowDem[nidx] = flag;
 					}
 					else if (m_inDem[nidx] == flatElevation) {
 						m_flowDem[nidx] = flag;
-						flatList.push_back(Cell(nx, ny,10));
-						desList.push_back(Cell(nx, ny,10));
+						flatList.emplace_back(nx, ny,10);
+						desList.emplace_back(nx, ny,10);
 					}
 				}
 			}

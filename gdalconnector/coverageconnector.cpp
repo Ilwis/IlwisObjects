@@ -94,15 +94,15 @@ OGRSpatialReferenceH CoverageConnector::createSRS(const ICoordinateSystem& coord
         IConventionalCoordinateSystem csy = coordsystem.as<ConventionalCoordinateSystem>();
         if ( csy->projection().isValid()){
             QString proj4def = csy->projection()->toProj4();
-            OGRSpatialReferenceH srsH = gdal()->newSpatialRef(0);
+            OGRSpatialReferenceH srsH = gdal()->newSpatialRef(nullptr);
             OGRErr errOgr = gdal()->importFromProj4(srsH, proj4def.toStdString().c_str());
             if ( errOgr != OGRERR_NONE) {
-                return 0;
+                return nullptr;
             }
             return srsH;
         }
     }
-    return 0;
+    return nullptr;
 }
 
 
