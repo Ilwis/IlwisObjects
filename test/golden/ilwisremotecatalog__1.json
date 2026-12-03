@@ -1,0 +1,4 @@
+{
+ "type": "value",
+ "value": "http://localhost:8080/dataaccess?datasource=data&ilwistype=catalog&service=ilwisobjects&username=u&password=p"
+}

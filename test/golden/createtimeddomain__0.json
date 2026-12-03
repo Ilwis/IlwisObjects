@@ -1,0 +1,5 @@
+{
+ "type": "NumericDomain",
+ "valueType": 137438953472,
+ "range": "timeinterval:2014-01-01|2014-12-31"
+}

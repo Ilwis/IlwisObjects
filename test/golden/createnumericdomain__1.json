@@ -1,0 +1,5 @@
+{
+ "type": "NumericDomain",
+ "valueType": 67108864,
+ "range": "numericrange:0|100|1"
+}

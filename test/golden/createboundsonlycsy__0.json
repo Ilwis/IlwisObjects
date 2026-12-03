@@ -1,0 +1,10 @@
+{
+ "type": "CoordinateSystem",
+ "proj4": null,
+ "envelope": [
+  0.0,
+  25.0,
+  30.0,
+  60.0
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "type": "table",
+ "columns": [
+  "ints",
+  "floats",
+  "items",
+  "strings1",
+  "strings2",
+  "strings3",
+  "intt"
+ ],
+ "records": [
+  [
+   22.0
+  ],
+  [
+   72.0
+  ],
+  [
+   190.0
+  ]
+ ]
+}

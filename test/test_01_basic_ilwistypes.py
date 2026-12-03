@@ -1,14 +1,12 @@
 import unittest as ut
 import basetest as bt
 import ilwis
-import inspect
 
 class TestValuesIlwisTypes(bt.BaseTest):
     def setUp(self):
         self.prepare('base')
 
     def test_IlwisTypes(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         self.isEqual( ilwis.it.UNKNOWN,0, "testing UNKNOWN")
         self.isEqual( ilwis.it.POINT,1, "testing POINT")
         self.isEqual( ilwis.it.LINE,2, "testing LINE")
@@ -76,12 +74,13 @@ class TestValuesIlwisTypes(bt.BaseTest):
         self.isEqual( ilwis.it.CHART,9223372036854775808, "testing CHART")
 
     def test_constants(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         self.isEqual(ilwis.Const.sUNDEF, "?", "Testing sUNDEF")
-        self.isEqual(ilwis.Const.shUNDEF, 32767, "Testing short undef")
+        # ILWIS's own values (ilwis.h): the type's maximum - 2, double -1e308
+        self.isEqual(ilwis.Const.shUNDEF, 32765, "Testing short undef")
         self.isEqual(ilwis.Const.iUNDEF, 2147483645, "Testing int undef")
-        self.isEqual(ilwis.Const.flUNDEF, 1e38, "Testing float undef")
+        self.isAlmostEqualNum(ilwis.Const.flUNDEF, 3.4028234663852886e+38, 1e31, "Testing float undef")
         self.isEqual(ilwis.Const.rUNDEF, -1e308, "Testing double precession undef")
-        self.isEqual(ilwis.Const.i64UNDEF, 9223372036854775808, "Testing 64 bit int undef")
+        self.isEqual(ilwis.Const.i64UNDEF, 9223372036854775805, "Testing 64 bit int undef")
+        self.isEqual(ilwis.Const.i64UNDEF, ilwis.constants.i64UNDEF, "Const and the C++ constants agree")
         
 

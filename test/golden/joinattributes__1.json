@@ -1,0 +1,41 @@
+{
+ "type": "table",
+ "columns": [
+  "ints",
+  "floats",
+  "items",
+  "strings1",
+  "strings2",
+  "strings3",
+  "intt"
+ ],
+ "records": [
+  [
+   22.0,
+   34.987,
+   1.0,
+   "aap",
+   "100",
+   "houses",
+   null
+  ],
+  [
+   309.0,
+   40.12,
+   2.0,
+   "mies",
+   "300",
+   "houses",
+   null
+  ],
+  [
+   309.0,
+   477.23,
+   3.0,
+   "noot",
+   "200",
+   "water",
+   null
+  ]
+ ]
+}

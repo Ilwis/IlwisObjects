@@ -1,7 +1,6 @@
 import unittest as ut
 import basetest as bt
 import ilwis
-import inspect
 import datetime as dt
 
 class TestDomains(bt.BaseTest):
@@ -10,7 +9,6 @@ class TestDomains(bt.BaseTest):
         self.prepare('base')
 
     def test_05_numericItemDomain(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         interrange = ilwis.NumericItemRange()
         interrange.add(("sealevel", 40.0, 100.0))
         interrange.add(("dijks", 101.0, 151.0))
@@ -32,7 +30,6 @@ class TestDomains(bt.BaseTest):
 
 
     def test_01_numericDomain(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         nr = ilwis.NumericRange(5, 60, 5)
         childnumdom = ilwis.NumericDomain("numbers")
         childnumdom.setRange(nr)
@@ -72,7 +69,6 @@ class TestDomains(bt.BaseTest):
         self.isEqual(childnumdom.contains(72.5), "cNONE","double range containment relation csNONE, wrong step size")
 
     def test_04_thematicDomain(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
 
         tr = ilwis.ThematicRange()
         tr.add("hound", "3.1", "Fierce doggy")
@@ -102,7 +98,6 @@ class TestDomains(bt.BaseTest):
         self.isEqual(td.theme(), "Hounds", "Setting theme of an item domain")
 
     def test_03_NamedIdentifiers(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
 
         nr = ilwis.NamedItemRange()
         nr.add("Perth")
@@ -132,7 +127,6 @@ class TestDomains(bt.BaseTest):
         self.isEqual(namedDom.count(), 3, "Adding item NamedItem domain")
 
     def test_06_IndexedItemDomain(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         nr = ilwis.IndexedItemRange()
         nr.add(("c", 0, 4))
 
@@ -148,7 +142,6 @@ class TestDomains(bt.BaseTest):
         #self.isEqual(nchild.contains("c_3"), "cNONE","indexed item range containment csNONE")
 
     def test_07_colorDomain(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         color1 = ilwis.Color(ilwis.ColorModel.cmRGBA, (220.0, 20.0, 30.0, 200.0))
         color2 = ilwis.Color(ilwis.ColorModel.cmRGBA, (255.0, 80.0, 60.0, 240.0))
         color3 = ilwis.Color(ilwis.ColorModel.cmRGBA, (230.0, 60.0, 50.0, 240.0))
@@ -189,7 +182,6 @@ class TestDomains(bt.BaseTest):
         self.isEqual(colDom.containsColor(color3), "cSELF","Color is part of the HSLA color domain")
 
     def test_08_colorPalette(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
 
         col1 = ilwis.Color(ilwis.ColorModel.cmRGBA, (220.0, 20.0, 30.0, 200.0))
         col2 = ilwis.Color(ilwis.ColorModel.cmRGBA, (255.0, 80.0, 60.0, 240.0))
@@ -214,7 +206,6 @@ class TestDomains(bt.BaseTest):
         self.isEqual(colPal.count(), 0, "Check size of cleared palette")
 
     def test_09_timeDomain(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
 
         ti = ilwis.TimeInterval(dt.date(2014, 2, 17), dt.date(2016, 2, 17))
         td = ilwis.TimeDomain(ti)
@@ -231,8 +222,8 @@ class TestDomains(bt.BaseTest):
         td.setStrict(False)
         self.isEqual(td.contains(dt.date(2013, 5, 17)), "cPARENT", "Check if a certain time is present in the parent")
 
-        self.isEqual(str(tip.begin()), "2013-02-17 00:00:00", "Check beginning of time domain")
-        self.isEqual(str(tip.end()), "2017-02-16 00:00:00", "check end of time domain")
+        self.isEqual(str(tip.begin()), "2013-02-17", "Check beginning of time domain (a date interval gives dates)")
+        self.isEqual(str(tip.end()), "2017-02-16", "check end of time domain (a date interval gives dates)")
 
 
 

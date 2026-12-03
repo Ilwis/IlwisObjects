@@ -1,9 +1,8 @@
 import unittest as ut
 import basetest as bt
 import ilwis
-import inspect
 
-class TestStringMethods(bt.BaseTest):
+class TestGeometries(bt.BaseTest):
 
     def setUp(self):
         self.prepare('base')
@@ -13,16 +12,15 @@ class TestStringMethods(bt.BaseTest):
         del self.csy
 
     def test_PointGeometry(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         g = ilwis.Geometry("POINT(5.4 6 9.0)", self.csy)
-        self.isEqual(str(g), "POINT (5.4000000000000004 6.0000000000000000)", "Geometry(fromWKT), str(g)")
-        self.isEqual(g.toWKT(),"POINT (5.4000000000000004 6.0000000000000000)",  "Geometry(fromWKT), g.toWKT()")
+        # GEOS 3.15 keeps the Z and writes the shortest exact digits (GEOS 3.4 wrote 2D with 16 decimals)
+        self.isEqual(str(g), "POINT Z (5.4 6 9)", "Geometry(fromWKT), str(g)")
+        self.isEqual(g.toWKT(), "POINT Z (5.4 6 9)", "Geometry(fromWKT), g.toWKT()")
         self.isEqual(g.ilwisType(), ilwis.it.POINT, "comparing IlwisType" )
         self.isEqual(g.coordinateSystem().name(), "Sibun Gorge 1922","ilwis.Coordinate system identity")
         self.isEqual(g.coordinateSystem(), self.csy, "Csy point equals Csy global")
 
     def test_Envelope(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         g = ilwis.Geometry("POLYGON((1 1,1 10,10 10,10 1,1 1))", self.csy)
         e = g.envelope()
         g = ilwis.Geometry("POINT(1 1 1)", self.csy)
@@ -49,7 +47,6 @@ class TestStringMethods(bt.BaseTest):
         self.isFalse(ilwis.Coordinate(1.5, -0.5, 0.5) in env, "Is a certain coordinate not in a envelope")
    
     def test_SimpleFeatureOperators(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         p = ilwis.Geometry("POLYGON((1 1,1 10,10 10,10 1,1 1))", self.csy)
         pin = ilwis.Geometry("POINT(5 5)", self.csy)
         self.isTrue(p.contains(pin),"operator contains() with point/polygon")
@@ -74,7 +71,6 @@ class TestStringMethods(bt.BaseTest):
         self.isEqual(p.getLength(), 36, "circumference of a polygon")
 
     def test_PixelCoordinate(self): 
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         p = ilwis.Pixel(4, 5)
         self.isEqual(str(p), "pixel(4,5)","string representation pixel 2D")
         p *= 3
@@ -111,7 +107,6 @@ class TestStringMethods(bt.BaseTest):
         self.isEqual(c.x, 4.323,"check component y")
 
     def test_Size(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         sz = ilwis.Size(2, 4, 5)
         self.isEqual(str(sz), "Size(2, 4, 5)", "Test string representation of Size")
         self.isEqual(sz.linearSize(), 2 * 4 * 5, "Linear size of Size object")

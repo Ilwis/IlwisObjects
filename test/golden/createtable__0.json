@@ -1,0 +1,9 @@
+{
+ "type": "table",
+ "columns": [
+  "a",
+  "b",
+  "c"
+ ],
+ "records": []
+}

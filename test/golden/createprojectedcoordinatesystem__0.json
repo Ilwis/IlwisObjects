@@ -1,0 +1,5 @@
+{
+ "type": "CoordinateSystem",
+ "proj4": "+proj=utm +datum=WGS84 +zone=31 +a=6378137.000000000000 +b=6356752.314245179296",
+ "envelope": null
+}

@@ -1,0 +1,25 @@
+{
+ "type": "GeoReference",
+ "size": [
+  15,
+  12
+ ],
+ "pixelSize": 2.41522945769824,
+ "centerOfPixel": false,
+ "envelope": [
+  0.0,
+  25.0,
+  30.0,
+  60.0
+ ],
+ "coordinateSystem": {
+  "type": "CoordinateSystem",
+  "proj4": "+proj=longlat +datum=WGS84",
+  "envelope": [
+   0.0,
+   25.0,
+   30.0,
+   60.0
+  ]
+ }
+}

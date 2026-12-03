@@ -1,7 +1,6 @@
 import unittest as ut
 import basetest as bt
 import ilwis
-import inspect
 import numpy as np
 
 class TestBasicRasterCoverage(bt.BaseTest):
@@ -14,7 +13,6 @@ class TestBasicRasterCoverage(bt.BaseTest):
 
 
     def test_01_createEmptyNumericRaster(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
         rc = self.createEmptySmallNumericRaster()
         rc.setSize(ilwis.Size(15,12,3))
         self.isEqual(rc.size().xsize, self.baseXSize,"Check X Size of raster")
@@ -24,20 +22,26 @@ class TestBasicRasterCoverage(bt.BaseTest):
         datadef = rc.datadef()
         nr = datadef.range().toNumericRange()
         self.isEqual(nr.min(), 0, "Minimum value of rasters numeric range")
-        self.isEqual(nr.max(), 1000000.0, "Minimum value of rasters numeric range")
+        self.isEqual(nr.max(), 1000000.0, "Maximum value of rasters numeric range")
         csy = rc.coordinateSystem()
         self.isEqual(csy.name(), "LatLon WGS 84", "Check if the coordinate system of the raster is correct")
         
-        self.isAlmostEqualEnvelope(rc.envelope(), ilwis.Envelope("-1.071429 23.409091 31.071429 61.590909"), 0.000001, "Is the raster bounded by the correct coordinates")
+        # GeoReference(csy, envelope, size) is 'cornerofcorners' by default (since 2023): the envelope
+        # is the outer edge of the corner pixels
+        self.isAlmostEqualEnvelope(rc.envelope(), ilwis.Envelope("0 25 30 60"), 0.000001, "Is the raster bounded by the correct coordinates")
+
+        # 'centerofcorners': the envelope runs through the centres of the corner pixels, so the raster
+        # extends half a pixel beyond it (pixel size 30/14 by 35/11)
+        grf = ilwis.GeoReference("epsg:4326", ilwis.Envelope("0 25 30 60"), ilwis.Size(15,12), "centerofcorners")
+        rc = ilwis.RasterCoverage()
+        rc.setGeoReference(grf)
+        self.isAlmostEqualEnvelope(rc.envelope(), ilwis.Envelope("-1.071429 23.409091 31.071429 61.590909"), 0.000001, "Raster envelope with a centerofcorners georeference")
 
     def test_02_createThematicRaster(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
 
         rc = self.createSmallThematicRaster1Layer()
     
         self.isEqual(self.dfThematic.domain().getRange().toThematicRange().listAll(), rc.datadef().domain().getRange().toThematicRange().listAll(),"Thematic domain set correctly")
-        print(rc.pix2value(ilwis.Pixel(1,1)))
-        print(rc.pix2value(ilwis.Pixel(9,7)))
 
         self.isEqual(rc.pix2value(ilwis.Pixel(1,1)), 1, "Checking pixel value at 1,1, default case")
         self.isEqual(rc.pix2value(ilwis.Pixel(9,7)), 0, "Checking pixel value at 9,7, default case")
@@ -46,13 +50,24 @@ class TestBasicRasterCoverage(bt.BaseTest):
 
 
     def test_05_addRasterBandsBands(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
 
         rc = self.createSmallNumericRaster1Layer()
         # atm the raster has only one band (default)
       
         self.isEqual(rc.pix2value(ilwis.Pixel(1,1)), 160, "Checking pixel value at 1,1, default case")
         self.isEqual(rc.pix2value(ilwis.Pixel(9,7)), 1140, "Checking pixel value at 9,7, default case")
+        self.isEqual(rc.pix2value(ilwis.Pixel(9,0)), ilwis.Const.rUNDEF, "iUNDEF in an int64 array is an undefined pixel")
+
+        # array2raster turns the undefined markers of each array type into undefined pixels
+        for dtype, undef in ((np.int16, ilwis.Const.shUNDEF), (np.int32, ilwis.Const.iUNDEF), (np.uint32, ilwis.Const.iUNDEF),
+                             (np.int64, ilwis.Const.iUNDEF), (np.float32, ilwis.Const.flUNDEF), (np.float64, ilwis.Const.rUNDEF)):
+            rc = self.createEmptySmallNumericRaster()
+            rc.setSize(ilwis.Size(15,12))
+            arr = np.arange(15 * 12).astype(dtype)
+            arr[3] = undef
+            rc.array2raster(arr)
+            self.isEqual(rc.pix2value(ilwis.Pixel(3,0)), ilwis.Const.rUNDEF, f"array2raster {np.dtype(dtype).name}: undefined marker")
+            self.isEqual(rc.pix2value(ilwis.Pixel(4,0)), 4, f"array2raster {np.dtype(dtype).name}: other values unchanged")
 
         rc = self.createSmallNumericRaster3Layers()
        

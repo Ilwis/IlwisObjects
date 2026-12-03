@@ -1,0 +1,16 @@
+{
+ "type": "features",
+ "count": 1,
+ "features": [
+  {
+   "wkt": "POINT (25 60)",
+   "record": [
+    7120.0,
+    2.58,
+    0.0,
+    "no idead",
+    "1020"
+   ]
+  }
+ ]
+}

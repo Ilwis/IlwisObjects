@@ -1,0 +1,26 @@
+{
+ "type": "features",
+ "count": 2,
+ "features": [
+  {
+   "wkt": "POLYGON ((24.7 56, 27.7 38, 31 38, 27 46, 24.7 56))",
+   "record": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "wkt": "POINT (25 60)",
+   "record": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ ]
+}

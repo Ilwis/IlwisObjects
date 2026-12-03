@@ -1,259 +1,81 @@
-from pickle import FALSE
-import unittest as ut
 import basetest as bt
 import ilwis
-import inspect
-import numpy as np
 
-class TestBasicPixelIterator(bt.BaseTest):
+UNDEF = ilwis.Const.rUNDEF
+
+
+class TestMapcalc(bt.BaseTest):
     def setUp(self):
         self.prepare('base')
-        
+
+    def checkMapcalc(self, expression, inputs, expected, delta=None):
+        """Runs mapcalc(expression, *inputs) and checks the pixels: [((x, y, z), value), ...]."""
+        rc = ilwis.do("mapcalc", expression, *inputs)
+        self.checkPixels(rc, 'mapcalc ' + expression, expected, delta)
+
+    # rc: 3 bands of i * 10 (+ 180 * 10 per band), undefined at 0,2,0
+    # rc3: the same plus a sine wave, so it is a bit above or below rc
     def test_01_basic_operations(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
-
         rc = self.createSmallNumericRaster3Layers()
-        rc2 = ilwis.do("mapcalc", "@1+1", rc)
-
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,0)),1391, "pixel value at 4,9,0,basic mapcalc add")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,1)), 3191, "pixel value at 4,9,1,basic mapcalc add")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,2)),4991, "pixel value at 4,9,2, basic mapcalc add")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc add undef")
-
-        rc2 = ilwis.do("mapcalc", "@1-1", rc)
-
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,0)),1389, "pixel value at 4,9,0,basic mapcalc minus")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,1)), 3189, "pixel value at 4,9,1,basic mapcalc minus")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,2)),4989, "pixel value at 4,9,2, basic mapcalc minus")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc minus undef")        
-
-        rc2 =  ilwis.do("mapcalc", "@1*2", rc)  
-
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,0)),2780, "pixel value at 4,9,0,basic mapcalc mult")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,1)), 6380, "pixel value at 4,9,1,basic mapcalc mult")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,2)),9980, "pixel value at 4,9,2, basic mapcalc mult") 
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc mult undef")    
-
-        rc2 =  ilwis.do("mapcalc", "@1/2", rc)  
-
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,0)),695, "pixel value at 4,9,0,basic mapcalc divide")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,1)), 1595, "pixel value at 4,9,1,basic mapcalc divide")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,2)),2495, "pixel value at 4,9,2, basic mapcalc divide") 
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc divide undef")         
-
-        rc2 = ilwis.do("mapcalc", "(@1+1) * 2", rc)
-
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,0)),2782, "pixel value at 4,9,0,basic mapcalc bracket use")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,1)), 6382, "pixel value at 4,9,1,basic mapcalc bracket use")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,2)),9982, "pixel value at 4,9,2, basic mapcalc bracket use")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc bracket undef")
-
-        rc2 = ilwis.do("mapcalc", "(@1+1) * (@1 + 10)", rc)
-
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,0)),1947400, "pixel value at 4,9,0,basic mapcalc bracket use 2 pairs")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,1)), 10211200, "pixel value at 4,9,1,basic mapcalc bracket use 2 pairs")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,2)),24955000, "pixel value at 4,9,2, basic mapcalc bracket use 2 pairs")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc bracket pair undef")
-
         rc3 = self.createSmallNumericRaster3Layers(1)
 
-        rc2 = ilwis.do("mapcalc", "@1 - @2", rc3, rc)
+        self.checkMapcalc('@1+1', [rc], [((4,9,0), 1391), ((4,9,1), 3191), ((4,9,2), 4991), ((0,2,0), UNDEF)])
+        self.checkMapcalc('@1-1', [rc], [((4,9,0), 1389), ((4,9,1), 3189), ((4,9,2), 4989), ((0,2,0), UNDEF)])
+        self.checkMapcalc('@1*2', [rc], [((4,9,0), 2780), ((4,9,1), 6380), ((4,9,2), 9980), ((0,2,0), UNDEF)])
+        self.checkMapcalc('@1/2', [rc], [((4,9,0), 695), ((4,9,1), 1595), ((4,9,2), 2495), ((0,2,0), UNDEF)])
+        self.checkMapcalc('(@1+1) * 2', [rc], [((4,9,0), 2782), ((4,9,1), 6382), ((4,9,2), 9982), ((0,2,0), UNDEF)])
+        self.checkMapcalc('(@1+1) * (@1 + 10)', [rc], [((4,9,0), 1947400), ((4,9,1), 10211200), ((4,9,2), 24955000), ((0,2,0), UNDEF)])
 
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,0)),-8, "pixel value at 4,9,0, mapcalc substract 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,1)), -16, "pixel value at 4,9,1, mapcalc substract 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,2)),-46, "pixel value at 4,9,2, mapcalc substract 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc subs maps undef")
-           
-        rc2 = ilwis.do("mapcalc", "@1 * @2", rc3, rc)
-   
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,0)),1920980.0, "pixel value at 4,9,0, mapcalc mult 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,1)), 10125060.0, "pixel value at 4,9,1, mapcalc mult 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,2)),24670560.0, "pixel value at 4,9,2, mapcalc mult 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc add maps undef")      
-        
-        rc2 = ilwis.do("mapcalc", "@1 / @2", rc3, rc)
+        self.checkMapcalc('@1 - @2', [rc3, rc], [((4,9,0), -8), ((4,9,1), -16), ((4,9,2), -46), ((0,2,0), UNDEF)])
+        self.checkMapcalc('@1 * @2', [rc3, rc], [((4,9,0), 1920980.0), ((4,9,1), 10125060.0), ((4,9,2), 24670560.0), ((0,2,0), UNDEF)])
+        self.checkMapcalc('@1 / @2', [rc3, rc], [((4,9,0), 0.9942), ((4,9,1), 0.995), ((4,9,2), 0.9908), ((0,2,0), UNDEF)], delta=0.001)
+        self.checkMapcalc('@1 + @2', [rc3, rc], [((4,9,0), 2772), ((4,9,1), 6364), ((4,9,2), 9934), ((0,2,0), UNDEF)])
 
-        self.isAlmostEqualNum(rc2.pix2value(ilwis.Pixel(4,9,0)),0.9942, 0.001,  "pixel value at 4,9,0, mapcalc div 2 maps")
-        self.isAlmostEqualNum(rc2.pix2value(ilwis.Pixel(4,9,1)), 0.995, 0.001, "pixel value at 4,9,1, mapcalc div 2 maps")
-        self.isAlmostEqualNum(rc2.pix2value(ilwis.Pixel(4,9,2)),0.9908, 0.001, "pixel value at 4,9,2, mapcalc div 2 maps")  
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc subs divide undef") 
+        self.checkMapcalc('@1 > @2', [rc3, rc], [((2,1,0), 1), ((7,4,1), 0), ((9,11,2), 0), ((0,2,0), UNDEF)])
+        self.checkMapcalc('@1 < @2', [rc3, rc], [((2,1,0), 0), ((7,4,1), 1), ((9,11,2), 1), ((0,2,0), UNDEF)])
+        self.checkMapcalc('@1 >= @2', [rc3, rc], [((2,1,0), 1), ((7,4,1), 0), ((9,11,2), 0), ((0,2,0), UNDEF)])
+        self.checkMapcalc('@1 <= @2', [rc3, rc], [((2,1,0), 0), ((7,4,1), 1), ((9,11,2), 1), ((0,2,0), UNDEF)])
+        self.checkMapcalc('@1 == @2', [rc3, rc], [((3,1,0), 1), ((7,4,1), 0), ((9,11,2), 0), ((0,2,0), UNDEF)])
+        self.checkMapcalc('@1 != @2', [rc3, rc], [((3,1,0), 0), ((7,4,1), 1), ((9,11,2), 1), ((0,2,0), UNDEF)])
 
-        rc2 = ilwis.do("mapcalc", "@1 + @2", rc3, rc)
+    # the first and last pixels of the raster (the last one was once computed from the first input pixel)
+    def test_03_first_and_last_pixel(self):
+        rc = self.createSmallNumericRaster3Layers()
+        rc1 = self.createSmallNumericRaster1Layer()   # one band: i * 10, undefined at 9,0
 
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,0)),2772, "pixel value at 4,9,0, mapcalc add 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,1)), 6364, "pixel value at 4,9,1, mapcalc add 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(4,9,2)),9934, "pixel value at 4,9,2, mapcalc add 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc add maps undef")
+        self.checkMapcalc('@1+1', [rc], [((0,0,0), 1), ((14,11,0), 1791), ((0,0,2), 3601), ((14,11,2), 5391)])
+        self.checkMapcalc('@1+1', [rc1], [((0,0), 1), ((14,11), 1791), ((9,0), UNDEF)])
+        # a one-band raster with a three-band one: the one band is used for every band
+        self.checkMapcalc('@1+@2', [rc, rc1], [((0,0,0), 0), ((4,9,1), 4580), ((14,11,0), 3580), ((14,11,2), 7180), ((9,0,2), UNDEF)])
 
-        rc2 = ilwis.do("mapcalc", "@1 > @2", rc3, rc)
-        
-        self.isEqual(rc2.pix2value(ilwis.Pixel(2,1,0)),1, "pixel value at 2,1,0, mapcalc greater relation 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(7,4,1)), 0, "pixel value at 7,4,1, mapcalc greater relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(9,11,2)),0, "pixel value at 9,11,2, mapcalc greater relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc < maps undef")
-
-        rc2 = ilwis.do("mapcalc", "@1 < @2", rc3, rc)
-
-        self.isEqual(rc2.pix2value(ilwis.Pixel(2,1,0)),0, "pixel value at 2,1,0, mapcalc less relation 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(7,4,1)), 1, "pixel value at 7,4,1, mapcalc less relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(9,11,2)),1, "pixel value at 9,11,2, mapcalc less relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc > maps undef")
-
-        rc2 = ilwis.do("mapcalc", "@1 >= @2", rc3, rc)
-        
-        self.isEqual(rc2.pix2value(ilwis.Pixel(2,1,0)),1, "pixel value at 2,1,0, mapcalc greater equal relation 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(7,4,1)), 0, "pixel value at 7,4,1, mapcalc greater equal relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(9,11,2)),0, "pixel value at 9,11,2, mapcalc greater equal relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc >= maps undef")
-
-        rc2 = ilwis.do("mapcalc", "@1 <= @2", rc3, rc)
-
-        self.isEqual(rc2.pix2value(ilwis.Pixel(2,1,0)),0, "pixel value at 2,1,0, mapcalc less equal relation 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(7,4,1)), 1, "pixel value at 7,4,1, mapcalc less equal relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(9,11,2)),1, "pixel value at 9,11,2, mapcalc less equal relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc <= maps undef")
-
-        rc2 = ilwis.do("mapcalc", "@1 == @2", rc3, rc)
-
-        self.isEqual(rc2.pix2value(ilwis.Pixel(3,1,0)),1, "pixel value at 3,1,0, mapcalc equal relation 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(7,4,1)), 0, "pixel value at 7,4,1, mapcalc equal relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(9,11,2)),0, "pixel value at 9,11,2, mapcalc equal relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc == maps undef")
-
-        rc2 = ilwis.do("mapcalc", "@1 != @2", rc3, rc)
-
-        self.isEqual(rc2.pix2value(ilwis.Pixel(3,1,0)),0, "pixel value at 3,1,0, mapcalc not equal relation 2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(7,4,1)), 1, "pixel value at 7,4,1, mapcalc not equal relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(9,11,2)),1, "pixel value at 9,11,2, mapcalc not equal relation  2 maps")
-        self.isEqual(rc2.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc != maps undef")
-
-    def test_01_functions(self):
-        self.decorateFunction(__name__, inspect.stack()[0][3])
-
+    def test_02_functions(self):
         rc1 = self.createSmallNumericRaster3Layers()
-        rc2 = self.createSmallNumericRaster3Layers(1) 
+        rc2 = self.createSmallNumericRaster3Layers(1)
 
-        rc3 = ilwis.do("mapcalc", "iff(@1>@2, @1, @2)", rc1, rc2)
-
-        self.isEqual(rc3.pix2value(ilwis.Pixel(11,2,0)),417, "pixel value at 11,2,0,basic mapcalc iff")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(4,9,1)), 3190, "pixel value at 4,9,1,basic mapcalc iff")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(4,9,2)),4990, "pixel value at 4,9,2, basic mapcalc iff")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0 basic mapcalc iff")
-
-        rc3 = ilwis.do("mapcalc", "sin(@1)", rc1)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),0.9880502161512134, 0.01,"pixel value at 4,9,0,basic mapcalc sin")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)), -0.959001196690617, 0.01, "pixel value at 4,9,1,basic mapcalc sin")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),0.9131173886021952, 0.01, "pixel value at 4,9,2, basic mapcalc sin")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc sin undef")
-
-        rc3 = ilwis.do("mapcalc", "cos(@1)", rc1)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),0.1541323144689025, 0.01,"pixel value at 4,9,0,basic mapcalc cos")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)), -0.2834020196575257, 0.01, "pixel value at 4,9,1,basic mapcalc cos")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),0.4076967434654192, 0.01, "pixel value at 4,9,2, basic mapcalc cos")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2, 0, basic mapcalc cos undef")
-
-        rc3 = ilwis.do("mapcalc", "tan(@1)", rc1)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),6.410402773459688, 0.01,"pixel value at 4,9,0,basic mapcalc tan")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)), 3.383889775554572, 0.01, "pixel value at 4,9,1,basic mapcalc tan")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),2.2396975282184113, 0.01, "pixel value at 4,9,2, basic mapcalc tan")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc tan undef")
-
-        rc3 = ilwis.do("mapcalc", "asin(sin(@1))", rc1)
- 
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),1.4160471133113888, 0.01,"pixel value at 4,9,0,basic mapcalc asin")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)), -1.2834566063598631, 0.01, "pixel value at 4,9,1,basic mapcalc asin")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),1.1508660994083375, 0.01, "pixel value at 4,9,2, basic mapcalc asin")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc asin undef")
-
-        rc3 = ilwis.do("mapcalc", "acos(cos(@1))", rc1)
- 
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),1.4160471133113888, 0.01,"pixel value at 4,9,0,basic mapcalc acos")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)), 1.8581360472299302, 0.01, "pixel value at 4,9,1,basic mapcalc acos")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),1.1508660994083375, 0.01, "pixel value at 4,9,2, basic mapcalc acos")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc acos undef")
-
-        rc3 = ilwis.do("mapcalc", "pow(@1,2)", rc1)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),1932100.0, 0.01,"pixel value at 4,9,0,basic mapcalc pow")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),10176100.0, 0.01, "pixel value at 4,9,1,basic mapcalc pow")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),24900100.0, 0.01, "pixel value at 4,9,2, basic mapcalc pow")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc pow undef")
-
-        rc3 = ilwis.do("mapcalc", "ln(@1)", rc1)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),7.237059026124737, 0.01,"pixel value at 4,9,0,basic mapcalc ln")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),8.06777619577889, 0.01, "pixel value at 4,9,1,basic mapcalc ln")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),8.515191188745565, 0.01, "pixel value at 4,9,2, basic mapcalc ln")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc ln undef")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,0,0)),ilwis.Const.rUNDEF, "pixel value at 0,0,0, basic mapcalc ln 0")
-  
-        rc3 = ilwis.do("mapcalc", "ln(@1/1000)", rc1)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),0.3293037471426003, 0.01,"pixel value at 4,9,0,basic mapcalc exp")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),1.1600209167967532, 0.01, "pixel value at 4,9,1,basic mapcalc exp")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),1.6074359097634274, 0.01, "pixel value at 4,9,2, basic mapcalc exp")
-
-        rc3 = ilwis.do("mapcalc", "log10(@1)", rc1)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),3.143014800254095, 0.01,"pixel value at 4,9,0,basic mapcalc log10")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),3.503790683057181, 0.01, "pixel value at 4,9,1,basic mapcalc log10")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),3.6981005456233897, 0.01, "pixel value at 4,9,2, basic mapcalc log10")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc log10 undef")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,0,0)),ilwis.Const.rUNDEF, "pixel value at 0,0,0, basic mapcalc log10 0")
-
-        rc3 = ilwis.do("mapcalc", "max(@1,@2)", rc1, rc2)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(11,2,0)),417, 0.01,"pixel value at 11,2,0,basic mapcalc max")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),3190, 0.01, "pixel value at 4,9,1,basic mapcalc max")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),4990, 0.01, "pixel value at 4,9,2, basic mapcalc max")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc max undef")
-
-        rc3 = ilwis.do("mapcalc", "min(@1,@2)", rc1, rc2)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(11,2,0)),410, 0.01,"pixel value at 11,2,0,basic mapcalc min")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),3174, 0.01, "pixel value at 4,9,1,basic mapcalc min")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),4944, 0.01, "pixel value at 4,9,2, basic mapcalc min")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc min undef")
-
-        rc3 = ilwis.do("mapcalc", "ceil(sin(@1) * 3)", rc1)
-  
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(11,2,0)),3, 0.01,"pixel value at 11,2,0,basic mapcalc ceil")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),-2, 0.01, "pixel value at 4,9,1,basic mapcalc ceil")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),3, 0.01, "pixel value at 4,9,2, basic mapcalc ceil")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc ceil undef")
-
-        rc3 = ilwis.do("mapcalc", "floor(sin(@1) * 3)", rc1)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(11,2,0)),2, 0.01,"pixel value at 11,2,0,basic mapcalc floor")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),-3, 0.01, "pixel value at 4,9,1,basic mapcalc floor")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),2, 0.01, "pixel value at 4,9,2, basic mapcalc floor")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc floor undef")
-
-        rc3 = ilwis.do("mapcalc", "abs(sin(@1))", rc1)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),0.9880502161512134, 0.01,"pixel value at 11,2,0,basic mapcalc abs")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),0.959001196690617, 0.01, "pixel value at 4,9,1,basic mapcalc abs")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),0.9131173886021952, 0.01, "pixel value at 4,9,2, basic mapcalc abs")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc abs undef")
-
-        rc3 = ilwis.do("mapcalc", "sq(@1)", rc1)
- 
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),1932100.0, 0.01,"pixel value at 11,2,0,basic mapcalc sq")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),10176100.0, 0.01, "pixel value at 4,9,1,basic mapcalc sq")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),24900100.0, 0.01, "pixel value at 4,9,2, basic mapcalc sq")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc sq undef")
-
-        rc3 = ilwis.do("mapcalc", "sqrt(@1)", rc1)
-
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,0)),37.282703764614496, 0.01,"pixel value at 11,2,0,basic mapcalc sqrt")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,1)),56.480084985771754, 0.01, "pixel value at 4,9,1,basic mapcalc sqrt")
-        self.isAlmostEqualNum(rc3.pix2value(ilwis.Pixel(4,9,2)),70.63993204979744, 0.01, "pixel value at 4,9,2, basic mapcalc sqrt")
-        self.isEqual(rc3.pix2value(ilwis.Pixel(0,2,0)),ilwis.Const.rUNDEF, "pixel value at 0,2,0, basic mapcalc sqrt undef")
-
-        
-
-       
+        self.checkMapcalc('iff(@1>@2, @1, @2)', [rc1, rc2], [((11,2,0), 417), ((4,9,1), 3190), ((4,9,2), 4990), ((0,2,0), UNDEF)])
+        self.checkMapcalc('sin(@1)', [rc1], [((4,9,0), 0.9880502161512134), ((4,9,1), -0.959001196690617), ((4,9,2), 0.9131173886021952), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('cos(@1)', [rc1], [((4,9,0), 0.1541323144689025), ((4,9,1), -0.2834020196575257), ((4,9,2), 0.4076967434654192), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('tan(@1)', [rc1], [((4,9,0), 6.410402773459688), ((4,9,1), 3.383889775554572), ((4,9,2), 2.2396975282184113), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('asin(sin(@1))', [rc1], [((4,9,0), 1.4160471133113888), ((4,9,1), -1.2834566063598631), ((4,9,2), 1.1508660994083375), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('acos(cos(@1))', [rc1], [((4,9,0), 1.4160471133113888), ((4,9,1), 1.8581360472299302), ((4,9,2), 1.1508660994083375), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('arcsin(sin(@1))', [rc1], [((4,9,0), 1.4160471133113888), ((4,9,1), -1.2834566063598631), ((4,9,2), 1.1508660994083375), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('arccos(cos(@1))', [rc1], [((4,9,0), 1.4160471133113888), ((4,9,1), 1.8581360472299302), ((4,9,2), 1.1508660994083375), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('atan(@1)', [rc1], [((4,9,0), 1.5700769024585828), ((4,9,1), 1.5704828471813406), ((4,9,2), 1.570595925995976), ((0,2,0), UNDEF)], delta=0.0001)
+        self.checkMapcalc('arctan(@1)', [rc1], [((4,9,0), 1.5700769024585828), ((4,9,1), 1.5704828471813406), ((4,9,2), 1.570595925995976), ((0,2,0), UNDEF)], delta=0.0001)
+        self.checkMapcalc('asinh(@1/1000)', [rc1], [((4,9,0), 1.1321558865374093), ((4,9,1), 1.8768765808782881), ((4,9,2), 2.3104752918167666), ((0,2,0), UNDEF)], delta=0.0001)
+        self.checkMapcalc('arcsinh(@1/1000)', [rc1], [((4,9,0), 1.1321558865374093), ((4,9,1), 1.8768765808782881), ((4,9,2), 2.3104752918167666), ((0,2,0), UNDEF)], delta=0.0001)
+        self.checkMapcalc('acosh(@1/1000)', [rc1], [((4,9,0), 0.856733176646083), ((4,9,1), 1.8276425380669532), ((4,9,2), 2.2903882987985305), ((0,2,0), UNDEF)], delta=0.0001)
+        self.checkMapcalc('arccosh(@1/1000)', [rc1], [((4,9,0), 0.856733176646083), ((4,9,1), 1.8276425380669532), ((4,9,2), 2.2903882987985305), ((0,2,0), UNDEF)], delta=0.0001)
+        self.checkMapcalc('atanh(@1/10000)', [rc1], [((4,9,0), 0.13990572950972568), ((4,9,1), 0.3305334232839011), ((4,9,2), 0.5479736985088665), ((0,2,0), UNDEF)], delta=0.0001)
+        self.checkMapcalc('pow(@1,2)', [rc1], [((4,9,0), 1932100.0), ((4,9,1), 10176100.0), ((4,9,2), 24900100.0), ((0,2,0), UNDEF)], delta=0.01)
+        # ln and log10 of 0 (pixel 0,0,0) are undefined
+        self.checkMapcalc('ln(@1)', [rc1], [((4,9,0), 7.237059026124737), ((4,9,1), 8.06777619577889), ((4,9,2), 8.515191188745565), ((0,2,0), UNDEF), ((0,0,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('ln(@1/1000)', [rc1], [((4,9,0), 0.3293037471426003), ((4,9,1), 1.1600209167967532), ((4,9,2), 1.6074359097634274)], delta=0.01)
+        self.checkMapcalc('log10(@1)', [rc1], [((4,9,0), 3.143014800254095), ((4,9,1), 3.503790683057181), ((4,9,2), 3.6981005456233897), ((0,2,0), UNDEF), ((0,0,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('max(@1,@2)', [rc1, rc2], [((11,2,0), 417), ((4,9,1), 3190), ((4,9,2), 4990), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('min(@1,@2)', [rc1, rc2], [((11,2,0), 410), ((4,9,1), 3174), ((4,9,2), 4944), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('ceil(sin(@1) * 3)', [rc1], [((11,2,0), 3), ((4,9,1), -2), ((4,9,2), 3), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('floor(sin(@1) * 3)', [rc1], [((11,2,0), 2), ((4,9,1), -3), ((4,9,2), 2), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('abs(sin(@1))', [rc1], [((4,9,0), 0.9880502161512134), ((4,9,1), 0.959001196690617), ((4,9,2), 0.9131173886021952), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('sq(@1)', [rc1], [((4,9,0), 1932100.0), ((4,9,1), 10176100.0), ((4,9,2), 24900100.0), ((0,2,0), UNDEF)], delta=0.01)
+        self.checkMapcalc('sqrt(@1)', [rc1], [((4,9,0), 37.282703764614496), ((4,9,1), 56.480084985771754), ((4,9,2), 70.63993204979744), ((0,2,0), UNDEF)], delta=0.01)
