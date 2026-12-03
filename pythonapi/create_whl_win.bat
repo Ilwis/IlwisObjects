@@ -28,6 +28,8 @@ if not exist "%WHEELDIR%" mkdir "%WHEELDIR%" || exit /b 1
 for /d %%d in ("%WHEELDIR%\*") do rd /s /q "%%d"
 del /q "%WHEELDIR%\*" 2>nul
 copy /y "%~dp0setup.py" "%WHEELDIR%" >nul || exit /b 1
+rem setup.py reads README.md (the package's long description)
+copy /y "%~dp0README.md" "%WHEELDIR%" >nul || exit /b 1
 rem setup.py reads the version number from version.cpp in the current folder on Windows
 copy /y "%VERSIONCPP%" "%WHEELDIR%\version.cpp" >nul || exit /b 1
 xcopy /s /q /y /i "%PACKAGEDIR%" "%WHEELDIR%\ilwis" >nul || exit /b 1
@@ -37,6 +39,6 @@ pushd "%WHEELDIR%"
 set RESULT=%ERRORLEVEL%
 if %RESULT%==0 move /y dist\*.whl . >nul
 rd /s /q build ilwis ilwis.egg-info dist 2>nul
-del /q setup.py version.cpp
+del /q setup.py README.md version.cpp
 popd
 exit /b %RESULT%
